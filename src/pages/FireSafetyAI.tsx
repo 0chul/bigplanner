@@ -139,13 +139,11 @@ export default function FireSafetyAI() {
             </div>
           </details>
         </div>
-        <FireSafetyScrollStory />
-
         <section className="fa-section fa-product-section" id="product-demo" aria-labelledby="fa-product-demo-title">
           <div className="fa-container">
             <div className="fa-section-heading fa-heading-center">
               <p className="fa-eyebrow">문의에 맞춰 나누는 AI와 담당자의 역할</p>
-              <h2 id="fa-product-demo-title">반복 문의는 AI가 안내하고,<br />현장 민원은 담당자가 확인합니다.</h2>
+              <h2 id="fa-product-demo-title">점검도 해야하고, 일지도 써야하고, 할일은 많은데...<br />에어컨 문의만 수십통..</h2>
               <p>반복 설명과 접수 정보 정리에 드는 수고를 덜어줍니다.</p>
               <a className="fa-text-link mt-3" href="/fire-safety-ai/demo-video/">27초 데모 영상 보기 <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
@@ -153,6 +151,8 @@ export default function FireSafetyAI() {
             <div className="fa-workflow-note"><Phone size={18} aria-hidden="true" /><p>기존 전화는 현장 여건에 맞춰 병행합니다. 챗봇으로 접수한 내용은 관리자 화면에서 확인합니다.</p></div>
           </div>
         </section>
+
+        <FireSafetyScrollStory />
 
         <section className="fa-section fa-benefits" id="benefits" aria-labelledby="fa-benefits-title">
           <div className="fa-container"><div className="fa-section-heading"><p className="fa-eyebrow">각자의 업무에 맞는 도입 가치</p><h2 id="fa-benefits-title">본사와 현장이<br />함께 활용합니다.</h2></div>
