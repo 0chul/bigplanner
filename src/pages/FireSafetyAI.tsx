@@ -86,6 +86,10 @@ export default function FireSafetyAI() {
     trackFireSafetyEvent('demo_cta_click', { source });
   };
 
+  const languageLinks = fireSafetyTranslations.map(({ code, label, path }) => (
+    <a key={code} href={path} lang={code} hrefLang={code} dir="auto">{label}</a>
+  ));
+
   return (
     <div className="fire-ai">
       <SEO
@@ -111,6 +115,25 @@ export default function FireSafetyAI() {
       <header className="fa-header">
         <div className="fa-container fa-header-inner">
           <a href="#fa-main" className="fa-brand" aria-label="방재실 AI 민원 도우미 첫 화면"><span className="fa-brand-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><span className="fa-brand-service">방재실 <b>AI</b><br />민원 도우미</span></a>
+          <details
+            className="fa-language-picker"
+            onToggle={(event) => { if (event.currentTarget.open) setMenuOpen(false); }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && event.currentTarget.open) {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }
+            }}
+          >
+            <summary aria-label="페이지 언어 선택, 현재 한국어">
+              <img src="/images/fire-safety-korean-flag.png" width="22" height="15" alt="" />
+              한국어 <ChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <nav aria-label="페이지 언어 선택">{languageLinks}</nav>
+          </details>
           <nav className="fa-desktop-nav" aria-label="서비스 메뉴">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
           <a className="fa-button fa-button-small fa-header-cta" href="#demo-request" onClick={() => trackCTA('header')}>데모 시연 신청 <ArrowUpRight size={15} /></a>
           <button ref={menuButton} type="button" className="fa-menu-toggle" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="fa-mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button>
@@ -120,25 +143,6 @@ export default function FireSafetyAI() {
 
       <main id="fa-main" tabIndex={-1}>
         <FireSafetyHero />
-        <nav className="fa-container fa-language-nav" aria-label="서비스 소개 언어">
-          {fireSafetyTranslations.map(({ code, label, path }) => <a key={code} href={path} lang={code} hrefLang={code} dir="auto">{label}</a>)}
-        </nav>
-        <div className="fa-container">
-          <details className="fs-share share" data-fs-share>
-            <summary>링크 공유</summary>
-            <div className="fs-share-panel">
-              <label className="fs-share-address">페이지 주소
-                <input data-fs-share-url type="url" dir="ltr" readOnly value={fireSafetyCanonicalUrl} />
-              </label>
-              <div className="fs-share-actions">
-                <button data-fs-share-native type="button" hidden>앱으로 공유</button>
-                <button data-fs-share-copy type="button" hidden>링크 복사</button>
-                <a href={shareByEmail}>이메일로 공유</a>
-              </div>
-              <p className="fs-share-status" data-fs-share-status role="status" data-copied="링크를 복사했습니다." data-manual="주소를 선택했습니다. 직접 복사해 주세요." />
-            </div>
-          </details>
-        </div>
         <section className="fa-section fa-product-section" id="product-demo" aria-labelledby="fa-product-demo-title">
           <div className="fa-container">
             <div className="fa-section-heading fa-heading-center">
@@ -214,7 +218,29 @@ export default function FireSafetyAI() {
         <section className="fa-section fa-demo-section" id="demo-request" aria-labelledby="fa-demo-title"><div className="fa-container fa-demo-grid"><div className="fa-demo-intro"><p className="fa-eyebrow">우리 건물의 업무로 확인하세요</p><h2 id="fa-demo-title">우리 현장에서<br />줄일 수 있는 업무부터<br /><span>확인하세요.</span></h2><p>실제 화면을 보며 AI에 맡길 업무와<br />현장에 필요한 구축 범위를 함께 확인합니다.</p><ul className="fa-demo-agenda"><li><span>01</span><div><strong>맡길 수 있는 반복 업무</strong><p>우리 건물의 반복 문의 중 AI로 안내할 내용</p></div></li><li><span>02</span><div><strong>접수 항목과 전달 방식</strong><p>AI가 정리할 정보와 관리자가 확인할 업무</p></div></li><li><span>03</span><div><strong>구축·교육·운영지원 범위</strong><p>매뉴얼 정리부터 현장 사용과 갱신 지원까지</p></div></li></ul><div className="fa-demo-footnote"><FileText size={17} /><span>첫 신청에는 매뉴얼이나 실제 민원 자료가 필요하지 않습니다.<br />신청 후 이메일로 온라인 시연 일정을 조율합니다.</span></div></div><div className="fa-form-panel"><FireSafetyDemoRequestForm /></div></div></section>
       </main>
 
-      <footer className="fa-footer"><div className="fa-container"><div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} /></a></div><div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div></div></footer>
+      <footer className="fa-footer">
+        <div className="fa-container">
+          <div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} /></a></div>
+          <div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div>
+          <div className="fa-footer-tools">
+            <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
+            <details className="fs-share share" data-fs-share>
+              <summary>링크 공유</summary>
+              <div className="fs-share-panel">
+                <label className="fs-share-address">페이지 주소
+                  <input data-fs-share-url type="url" dir="ltr" readOnly value={fireSafetyCanonicalUrl} />
+                </label>
+                <div className="fs-share-actions">
+                  <button data-fs-share-native type="button" hidden>앱으로 공유</button>
+                  <button data-fs-share-copy type="button" hidden>링크 복사</button>
+                  <a href={shareByEmail}>이메일로 공유</a>
+                </div>
+                <p className="fs-share-status" data-fs-share-status role="status" data-copied="링크를 복사했습니다." data-manual="주소를 선택했습니다. 직접 복사해 주세요." />
+              </div>
+            </details>
+          </div>
+        </div>
+      </footer>
       {!demoVisible && <div className="fa-mobile-cta"><a className="fa-button" href="#demo-request" onClick={() => trackCTA('mobile_sticky')}>데모 시연 신청<ArrowUpRight size={17} /></a></div>}
     </div>
   );
