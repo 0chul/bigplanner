@@ -565,11 +565,6 @@
 @media (prefers-reduced-motion: reduce) {
   .fire-ai *, .fire-ai *::before, .fire-ai *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-.fa-footer-tools { margin-top: 24px; padding-top: 12px; border-top: 1px solid #374151; }
-.fa-language-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.1rem; padding-block: .85rem; font-size: .9rem; }
+.fa-language-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: 24px; padding-block: 24px 12px; border-top: 1px solid #374151; font-size: .9rem; }
 .fa-language-nav a { min-height: 1.7rem; display: inline-flex; align-items: center; color: #d1d5db; text-decoration: underline; text-underline-offset: .2em; }
-.fa-language-nav a:hover, .fa-footer-tools .fs-share > summary { color: #fff; }
-.fa-footer-tools .fs-share { margin-block-start: 0; }
-.fa-footer-tools .fs-share > summary, .fa-footer-tools .fs-share-panel { margin-inline: auto; }
-.fa-footer-tools .fs-share > summary:focus-visible { outline-color: #fff; }
-.fa-footer-tools .fs-share-panel :focus-visible { outline-color: #195649; }
+.fa-language-nav a:hover { color: #fff; }

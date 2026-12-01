@@ -13,7 +13,6 @@ import { fireSafetyProductStructuredData } from '../utils/fireSafetyStructuredDa
 import './fire-safety-ai.css';
 
 const organicShareImage = 'https://bigplanner.co.kr/images/fire-safety-organic-og.jpg';
-const shareByEmail = `mailto:?subject=${encodeURIComponent('방재실 AI 민원 도우미')}&body=${encodeURIComponent(fireSafetyCanonicalUrl)}`;
 const seoTitle = '방재실 AI 민원 도우미 | 민원 접수·응대 챗봇 구축';
 const seoDescription = '건물 매뉴얼로 주차·시설 이용 문의를 안내하고, 냉난방 등 현장 확인이 필요한 민원은 접수 카드로 정리하는 방재실 AI 챗봇입니다. 업무 흐름을 데모로 확인하세요.';
 const productData = fireSafetyProductStructuredData({
@@ -104,8 +103,6 @@ export default function FireSafetyAI() {
         <link rel="describedby" href={`${siteOrigin}/llms.txt`} />
         {fireSafetyAlternates.map(({ code, path }) => <link key={code} rel="alternate" hrefLang={code} href={siteOrigin + path} />)}
         <link rel="alternate" type="application/rss+xml" title="시설관리 실무 자료 RSS" href={siteOrigin + fireSafetyKoreanFeedPath} />
-        <link rel="stylesheet" href="/fire-safety-ai/share.css" />
-        <script async src="/fire-safety-ai/share.js" />
         <meta property="og:image:alt" content="빅플래너파트너스 방재실 AI 민원 도우미와 냉방 불편 접수 예시" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -222,23 +219,7 @@ export default function FireSafetyAI() {
         <div className="fa-container">
           <div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} /></a></div>
           <div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div>
-          <div className="fa-footer-tools">
-            <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
-            <details className="fs-share share" data-fs-share>
-              <summary>링크 공유</summary>
-              <div className="fs-share-panel">
-                <label className="fs-share-address">페이지 주소
-                  <input data-fs-share-url type="url" dir="ltr" readOnly value={fireSafetyCanonicalUrl} />
-                </label>
-                <div className="fs-share-actions">
-                  <button data-fs-share-native type="button" hidden>앱으로 공유</button>
-                  <button data-fs-share-copy type="button" hidden>링크 복사</button>
-                  <a href={shareByEmail}>이메일로 공유</a>
-                </div>
-                <p className="fs-share-status" data-fs-share-status role="status" data-copied="링크를 복사했습니다." data-manual="주소를 선택했습니다. 직접 복사해 주세요." />
-              </div>
-            </details>
-          </div>
+          <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
         </div>
       </footer>
       {!demoVisible && <div className="fa-mobile-cta"><a className="fa-button" href="#demo-request" onClick={() => trackCTA('mobile_sticky')}>데모 시연 신청<ArrowUpRight size={17} /></a></div>}
