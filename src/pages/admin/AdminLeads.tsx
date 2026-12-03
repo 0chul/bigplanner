@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase, supabaseUrl } from '../../supabase';
-import { UserPlus, X, Edit2, Trash2, ArrowRight, Send, Check, ChevronDown, ChevronUp, MessageSquare } from 'lucide-react';
+import { X, Edit2, Trash2, ArrowRight, Send, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { formatPhoneNumber } from '../../utils/phoneUtils';
 import SMSModal from '../../components/SMSModal';
 import { getRelativeTime } from '../../utils/dateUtils';

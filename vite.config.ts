@@ -1,15 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import {defineConfig} from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fireSafetyGlobalPages } from './scripts/fire-safety-global/pages.js';
 import { fireSafetyTranslations } from './src/utils/fireSafetyLocales.js';
 
 const fireSafetyStaticSlugs = ['handoff-checklist', 'adoption-guide', 'after-hours-hvac-request', 'faq-manual', 'demo-video', 'resources', 'workload-calculator', ...fireSafetyTranslations.map(({ code }) => code.toLowerCase())];
 
-export default defineConfig(({mode}) => {
-  const env = loadEnv(mode, '.', '');
+export default defineConfig(() => {
   return {
     base: '/',
     plugins: [
@@ -59,9 +58,6 @@ export default defineConfig(({mode}) => {
         }
       })
     ],
-    define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

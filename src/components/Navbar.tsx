@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, NavLink } from 'react-router-dom';
@@ -10,17 +10,8 @@ const desktopLinkStyle = 'whitespace-nowrap text-sm font-medium text-white trans
 const mobileLinkStyle = 'block rounded px-3 py-2 text-base font-medium text-gray-900 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 aria-[current=page]:underline aria-[current=page]:underline-offset-4';
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navLinks = [
     { name: language === 'ko' ? '회사소개' : 'About', href: '/about' },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../supabase';
-import { Trash2, ChevronDown, ChevronUp, MessageSquare, X } from 'lucide-react';
+import { Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 import { getRelativeTime } from '../../utils/dateUtils';
 
 interface Partnership {

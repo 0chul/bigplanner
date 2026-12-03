@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { CheckCircle2, Send } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -16,7 +16,6 @@ const categories = [
 export default function Partners() {
   const [activeCategory, setActiveCategory] = useState('architecture');
   const [agreed, setAgreed] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { language } = useLanguage();
   
   const [formData, setFormData] = useState({
@@ -61,8 +60,6 @@ export default function Partners() {
       return;
     }
 
-    setIsSubmitting(true);
-    
     const { error } = await supabase
       .from('partnerships')
       .insert([
@@ -75,8 +72,6 @@ export default function Partners() {
           status: 'new'
         }
       ]);
-
-    setIsSubmitting(false);
 
     if (error) {
       console.error('Submission error:', error);

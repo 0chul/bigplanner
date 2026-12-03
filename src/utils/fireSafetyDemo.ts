@@ -79,5 +79,3 @@ export function createDemoRequestPayload(values: DemoFormValues, id: string) {
     source_path: DEMO_SOURCE_PATH,
   };
 }
-
-export type DemoRequestPayload = ReturnType<typeof createDemoRequestPayload>;

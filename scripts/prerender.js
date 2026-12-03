@@ -117,7 +117,7 @@ async function prerender() {
   app.use(express.static(distPath));
   
   // Fallback for SPA routing
-  app.get('*', (req, res) => {
+  app.get('*', (_req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
   });
 

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
-import { Target, Shield, Briefcase, CheckCircle2, Building2, Lightbulb, TrendingUp, ArrowRight, ArrowDown } from 'lucide-react';
+import { Target, Shield, Briefcase, CheckCircle2, Building2, Lightbulb, TrendingUp, ArrowDown } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ContactCTA from '../components/ContactCTA';

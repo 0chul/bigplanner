@@ -2,10 +2,9 @@ import { useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Building2, Lightbulb, TrendingUp, ShieldCheck, 
-  FileSignature, Wallet, Smartphone, CheckCircle2, AlertCircle,
-  Users, FileText, CheckSquare, Banknote, Search, X, Menu,
+import {
+  ShieldCheck, FileSignature, Wallet, Smartphone, CheckCircle2, AlertCircle,
+  Users, FileText, CheckSquare, Banknote, X, Menu,
   ArrowRight, Landmark, CreditCard, Briefcase
 } from 'lucide-react';
 import ContactCTA from '../components/ContactCTA';

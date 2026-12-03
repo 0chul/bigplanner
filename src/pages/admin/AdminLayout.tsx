@@ -1,7 +1,7 @@
 import { useAuth } from '../../contexts/AuthContext';
 import { Link, Outlet, useLocation, useMatch } from 'react-router-dom';
 import { LayoutDashboard, FolderKanban, Calculator, MessageSquare, UserPlus, LogOut, Menu, X, Handshake, ShieldCheck } from 'lucide-react';
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../supabase';
 
 export default function AdminLayout() {
