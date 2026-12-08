@@ -8,22 +8,14 @@ import FireSafetyScrollStory from '../components/FireSafetyScrollStory';
 import FireSafetyDemoRequestForm from '../components/FireSafetyDemoRequestForm';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { fireSafetyCanonicalUrl } from '../utils/fireSafetyLanding';
-import { fireSafetyAlternates, fireSafetyChecklistPath, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanFeedPath, fireSafetyKoreanOverviewPdf, fireSafetyKoreanPilotKitPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanVideoPath, fireSafetyKoreanWorkloadPath, fireSafetyTranslations, siteOrigin } from '../utils/fireSafetyLocales.js';
+import { fireSafetyAlternates, fireSafetyChecklistPath, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanFeedPath, fireSafetyKoreanOverviewPdf, fireSafetyKoreanPilotKitPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanVideoPath, fireSafetyKoreanWorkloadPath, fireSafetyPath, fireSafetyTranslations, siteOrigin } from '../utils/fireSafetyLocales.js';
 import { fireSafetyProductStructuredData } from '../utils/fireSafetyStructuredData.js';
 import './fire-safety-ai.css';
 
 const organicShareImage = 'https://bigplanner.co.kr/images/fire-safety-organic-og.jpg';
-const seoTitle = '방재실 AI 민원 도우미 | 민원 접수·응대 챗봇 구축';
-const seoDescription = '건물 매뉴얼로 주차·시설 이용 문의를 안내하고, 냉난방 등 현장 확인이 필요한 민원은 접수 카드로 정리하는 방재실 AI 챗봇입니다. 업무 흐름을 데모로 확인하세요.';
-const productData = fireSafetyProductStructuredData({
-  code: 'ko',
-  url: fireSafetyCanonicalUrl,
-  title: seoTitle,
-  description: seoDescription,
-  videoPath: fireSafetyKoreanVideoPath,
-  handoverPath: fireSafetyChecklistPath,
-  workloadPath: fireSafetyKoreanWorkloadPath,
-});
+const seoTitle = '방재실 AI 민원 도우미 | 건물관리·시설 민원 접수 AI 챗봇';
+const seoDescription = '건물 매뉴얼로 주차·시설 이용 문의를 24시간 안내하고, 냉난방 등 현장 민원은 위치·내용을 정리해 방재실 담당자에게 전달하는 AI 챗봇입니다. 27초 데모와 도입 효과를 확인하세요.';
+const seoKeywords = '방재실 AI 민원 도우미, 건물관리 AI 챗봇, 시설관리 민원 접수, 빌딩 VOC 자동화, 방재실 인수인계, 스마트 빌딩 관리, 오피스 민원 챗봇, 빅플래너파트너스';
 
 const navItems = [
   { label: '업무 흐름', href: '#workflow' },
@@ -41,6 +33,41 @@ const process = [
   { title: '운영지원·개선', text: '협의한 범위에 따라 유지관리와 매뉴얼 갱신을 지원합니다.', tag: '지속 지원' },
 ];
 
+const aeoFacts = [
+  { term: '주요 도입 대상', value: '빌딩 관리(FM·PM) 기업 본사, 오피스·상업시설·지식산업센터 관리사무소 및 방재실' },
+  { term: '지원 민원·문의 유형', value: '방문객 주차 등록, 공용 시설 이용 안내, 냉난방·공조 불편, 야간·휴일 연장 운전, 작업 일정 승인 요청' },
+  { term: '기존 전화·시스템 병행', value: '기존 방재실 전화와 긴급 대응 절차를 유지하면서 웹·모바일 챗봇 및 관리자 접수 화면으로 병행 운영' },
+  { term: 'PoC 실증 기록', value: '내부 운영 접수 59건 기준 담당자 전달 누락 0건 확인 (2026. 9. 23. ~ 10. 22. 내부 표본)' },
+];
+
+const comparisonRows = [
+  {
+    stage: '반복 이용 문의',
+    legacy: '방문자·입주사마다 같은 주차·시설 안내를 전화로 반복 설명',
+    ai: '건물 운영 매뉴얼을 바탕으로 웹·모바일 챗봇이 24시간 먼저 안내',
+  },
+  {
+    stage: '현장 확인 민원',
+    legacy: '통화 중 구두 확인 후 메모·메신저에 수기로 옮겨 적으며 정보 누락 위험',
+    ai: '위치(층·공간)·민원 유형·회신 연락처를 하나의 접수 카드로 자동 구조화',
+  },
+  {
+    stage: '담당자 전달·지정',
+    legacy: '단톡방·전화 전달로 담당자 지정 여부와 처리 상태 파악이 분산됨',
+    ai: '관리자가 같은 접수 카드에서 내용을 확인하고 즉시 시설 담당자를 지정',
+  },
+  {
+    stage: '교대 인수인계',
+    legacy: '교대 시 메모지·메신저 대화를 거슬러 올라가며 이전 안내 이력을 탐색',
+    ai: '고유 접수번호 아래 AI 안내, 담당자 지정, 전달 이력을 한곳에서 연속 확인',
+  },
+  {
+    stage: '긴급·안전·승인',
+    legacy: '일반 문의와 긴급 전화가 뒤섞여 즉각 대응이 필요한 전화 응대가 지연됨',
+    ai: '반복 문의를 AI가 분산하고 긴급·안전·승인 사안은 담당자가 전화와 현장 판단으로 직접 대응',
+  },
+];
+
 const faqs = [
   { q: '전화도 받는데 챗봇까지 관리하면 일이 늘지 않나요?', a: '챗봇으로 접수한 내용은 관리자 화면에서 확인하고, 기존 전화는 현장 여건에 맞춰 병행합니다. 먼저 적용할 반복 문의와 접수 업무를 정한 뒤, 시범 적용에서 관리자의 확인 동선과 운영 부담까지 함께 점검합니다.' },
   { q: '입주사는 어떻게 챗봇을 사용하나요?', a: '입주사가 웹·모바일로 문의할 수 있는 접속 경로와 안내 방법을 현장에 맞춰 정합니다. 기존 채널 이용 방식과 입주사 특성을 확인해 구성하며, 전화·메신저 등 기존 시스템과의 연동은 별도로 검토합니다.' },
@@ -48,7 +75,31 @@ const faqs = [
   { q: '매뉴얼은 누가 정리하고 갱신하나요?', a: '보유한 안내문과 업무 문서, 반복 문의를 함께 살펴보고 초기 정리를 지원합니다. 현장 담당자가 안내 기준을 확인하며, 이후 갱신의 주체와 지원 범위·주기는 견적과 운영 조건에 구체적으로 정합니다.' },
   { q: '기존 관리 시스템과 연동할 수 있나요?', a: '시스템의 제공 기능과 접근 방식, 현장 요구사항을 확인한 뒤 개별 검토합니다. 연동 범위와 추가 개발 여부는 제안 단계에서 안내합니다.' },
   { q: '구축비와 운영비는 어떻게 정해지나요?', a: '건물 수, 매뉴얼과 접수 업무, 시스템 연동, 교육·운영지원 범위를 확인한 뒤 개별 견적으로 안내합니다. 유지관리, 매뉴얼 갱신, 모델·알림 사용량 비용의 포함 범위도 견적에서 구체적으로 정합니다.' },
+  { q: '어떤 건물이나 시설에 방재실 AI 민원 도우미를 도입할 수 있나요?', a: '입주사와 방문객 문의가 지속적으로 발생하는 오피스 빌딩, 지식산업센터, 상업·리테일 시설, 복합건물의 관리사무소와 방재실에 적합합니다. 단일 건물 시범 도입(PoC) 후 건물관리 기업 본사 차원의 다수 사업장 확산도 검토할 수 있습니다.' },
+  { q: '입주사가 남긴 연락처와 민원 접수 정보는 어떻게 관리되나요?', a: '접수 확인과 회신에 필요한 최소 항목(위치, 문의 내용, 회신 연락처)을 중심으로 정리하며, 관리자 권한이 있는 현장 담당자가 확인하도록 구성합니다. 데모 시연 신청 시 수집하는 개인정보 역시 신청일로부터 최대 90일 보관 후 지체 없이 파기합니다.' },
 ];
+
+const productData = fireSafetyProductStructuredData({
+  code: 'ko',
+  url: fireSafetyCanonicalUrl,
+  title: seoTitle,
+  description: seoDescription,
+  videoPath: fireSafetyKoreanVideoPath,
+  handoverPath: fireSafetyChecklistPath,
+  workloadPath: fireSafetyKoreanWorkloadPath,
+  image: organicShareImage,
+  faqs,
+  steps: process,
+  howToName: '방재실 AI 민원 도우미 도입 및 운영 절차',
+  videoMeta: {
+    name: '방재실 AI 민원 도우미 27초 데모',
+    description: '입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.',
+    thumbnailUrl: `${siteOrigin}${fireSafetyPath}handoff-checklist/handoff-demo-cover.jpg`,
+    contentUrl: `${siteOrigin}${fireSafetyPath}handoff-checklist/handoff-demo.mp4`,
+    uploadDate: '2026-11-27T10:26:31+09:00',
+    duration: 'PT27S',
+  },
+});
 
 export default function FireSafetyAI() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -96,11 +147,16 @@ export default function FireSafetyAI() {
         description={seoDescription}
         url={fireSafetyCanonicalUrl}
         image={organicShareImage}
+        keywords={seoKeywords}
       />
       <Helmet>
         <html lang="ko" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta name="author" content="빅플래너파트너스 (BIGPLANNER PARTNERS)" />
         <script type="application/ld+json">{productData}</script>
         <link rel="describedby" href={`${siteOrigin}/llms.txt`} />
+        <link rel="alternate" type="text/markdown" title="방재실 AI 민원 도우미 AI 요약 (llms.txt)" href={`${siteOrigin}/llms.txt`} />
+        <link rel="alternate" type="text/plain" title="방재실 AI 민원 도우미 AI 상세 문서 (llms-full.txt)" href={`${siteOrigin}/llms-full.txt`} />
         {fireSafetyAlternates.map(({ code, path }) => <link key={code} rel="alternate" hrefLang={code} href={siteOrigin + path} />)}
         <link rel="alternate" type="application/rss+xml" title="시설관리 실무 자료 RSS" href={siteOrigin + fireSafetyKoreanFeedPath} />
         <meta property="og:image:alt" content="빅플래너파트너스 방재실 AI 민원 도우미와 냉방 불편 접수 예시" />
@@ -180,6 +236,62 @@ export default function FireSafetyAI() {
           </div>
         </section>
 
+        <section className="fa-section fa-aeo-section" id="aeo-overview" aria-labelledby="fa-aeo-title">
+          <div className="fa-container">
+            <nav aria-label="브레드크럼" className="fa-breadcrumb">
+              <a href="/">홈</a>
+              <span aria-hidden="true">/</span>
+              <a href="/service/">서비스</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">방재실 AI 민원 도우미</span>
+            </nav>
+            <div className="fa-section-heading">
+              <p className="fa-eyebrow">서비스 핵심 요약 및 방식 비교</p>
+              <h2 id="fa-aeo-title">방재실 AI 민원 도우미란 무엇이며,<br />기존 방식과 무엇이 다른가요?</h2>
+            </div>
+
+            <article className="fa-aeo-answer" aria-label="방재실 AI 민원 도우미 핵심 정의">
+              <p>
+                <strong>방재실 AI 민원 도우미</strong>는 오피스 빌딩·지식산업센터·상업시설의 건물 매뉴얼을 기반으로 주차·시설 이용 문의를 24시간 먼저 안내하고, 냉난방·설비 점검처럼 현장 확인이 필요한 민원은 위치·내용·회신 연락처를 하나의 접수 카드로 정리해 관리소·방재실 담당자에게 전달하는 B2B 시설관리 AI 챗봇입니다.
+              </p>
+              <p>
+                기존 방재실 전화와 긴급 안전 대응 절차를 그대로 유지하면서, 반복 설명과 수기 이관·교대 인수인계 이력 누락을 줄이는 데 초점을 맞췄습니다.
+              </p>
+            </article>
+
+            <dl className="fa-aeo-facts" aria-label="서비스 주요 사양 및 적용 범위">
+              {aeoFacts.map((fact) => (
+                <div key={fact.term}>
+                  <dt>{fact.term}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="fa-aeo-table-wrap">
+              <table className="fa-aeo-table">
+                <caption>기존 전화·수기 민원 처리 방식과 방재실 AI 민원 도우미 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">업무 단계</th>
+                    <th scope="col">기존 전화·메신저·수기 방식</th>
+                    <th scope="col">방재실 AI 민원 도우미</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.stage}>
+                      <th scope="row" data-label="업무 단계">{row.stage}</th>
+                      <td data-label="기존 방식">{row.legacy}</td>
+                      <td data-label="방재실 AI 민원 도우미">{row.ai}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <section className="fa-section fa-case" id="case-study" aria-labelledby="fa-case-title">
           <div className="fa-container fa-case-grid"><div className="fa-case-copy"><p className="fa-eyebrow">현장 문제에서 출발한 레퍼런스</p><span className="fa-case-label">PoC 구축 사례 · 익명</span><h2 id="fa-case-title">건물관리 기업의<br />방재실 VOC 챗봇 PoC</h2>
             <dl className="fa-case-story">
@@ -200,7 +312,7 @@ export default function FireSafetyAI() {
           <div className="fa-container"><div className="fa-section-heading fa-heading-split"><div><p className="fa-eyebrow">도입과 정착을 함께</p><h2 id="fa-process-title">구축부터 현장 정착까지<br />함께합니다.</h2></div><p>우리 건물의 업무를 이해하는 것부터<br />담당자가 직접 활용하는 순간까지.</p></div><ol className="fa-process-list">{process.map((step, index) => <li key={step.title}><span className="fa-process-index">0{index + 1}</span><div><span className="fa-process-tag">{step.tag}</span><h3>{step.title}</h3></div><p>{step.text}</p></li>)}</ol><div className="fa-price-note"><Layers3 size={22} /><div><strong>건물과 업무에 맞춰 구축비·운영지원비를 제안합니다.</strong><p>건물 수, 매뉴얼, 연동과 운영지원 범위를 확인한 뒤 개별 견적으로 안내합니다.</p></div></div></div>
         </section>
 
-        <section className="fa-section fa-faq" aria-labelledby="fa-faq-title"><div className="fa-container fa-faq-grid"><div className="fa-section-heading"><p className="fa-eyebrow">자주 묻는 질문</p><h2 id="fa-faq-title">도입 전<br />궁금한 점</h2><p>우리 현장에 어떻게 적용할지,<br />데모에서 함께 확인하세요.</p>
+        <section className="fa-section fa-faq" id="faq" aria-labelledby="fa-faq-title"><div className="fa-container fa-faq-grid"><div className="fa-section-heading"><p className="fa-eyebrow">자주 묻는 질문</p><h2 id="fa-faq-title">도입 전<br />궁금한 점</h2><p>우리 현장에 어떻게 적용할지,<br />데모에서 함께 확인하세요.</p>
               <div className="mt-3 grid justify-items-start">
                 <a className="fa-text-link" href="/fire-safety-ai/handoff-checklist/">민원 접수·교대 인수인계 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
                 <a className="fa-text-link" href="/fire-safety-ai/adoption-guide/">시설관리 민원 접수 시스템 도입 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
@@ -218,7 +330,7 @@ export default function FireSafetyAI() {
       <footer className="fa-footer">
         <div className="fa-container">
           <div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} /></a></div>
-          <div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div>
+          <div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href="/service/">서비스 전체 안내</a><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="/llms.txt">AI 안내 색인 (llms.txt)</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div>
           <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
         </div>
       </footer>

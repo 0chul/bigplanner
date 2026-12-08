@@ -3,7 +3,7 @@ import { fireSafetyAlternates, fireSafetyEnglishAfterHoursPath, fireSafetyEnglis
 import { fireSafetyProductStructuredData } from '../../src/utils/fireSafetyStructuredData.js';
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
 import { renderFaqManualPages } from './faq-authoring.js';
-import { renderFacilitiesIndex } from './facilities-index.js';
+import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
@@ -43,7 +43,24 @@ function renderLanding(language, content, handover) {
   const url = `${siteOrigin}${path}`;
   const title = escapeHtml(`${content.title} | BigPlanner Partners`);
   const description = escapeHtml(content.description);
-  const productData = fireSafetyProductStructuredData({ ...language, url, title: content.title, description: content.description });
+  const productData = fireSafetyProductStructuredData({
+    ...language,
+    url,
+    title: content.title,
+    description: content.description,
+    image: siteOrigin + artworkPath,
+    faqs: content.faq,
+    steps: content.steps,
+    howToName: content.workflowTitle,
+    videoMeta: {
+      name: content.watch.title,
+      description: content.watch.description,
+      thumbnailUrl: siteOrigin + demoVideo.thumbnail,
+      contentUrl: siteOrigin + demoVideo.content,
+      uploadDate: demoVideo.uploadDate,
+      duration: `PT${demoVideo.duration}S`,
+    },
+  });
   const alternates = fireSafetyAlternates.map(({ code, path }) =>
     `  <link rel="alternate" hreflang="${code}" href="${siteOrigin}${path}">`).join('\n');
   const navigation = fireSafetyLanguages.map(({ code: itemCode, label: itemLabel, path: itemPath }) =>
@@ -66,9 +83,11 @@ function renderLanding(language, content, handover) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${description}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="${url}">
 ${alternates}
   <link rel="describedby" href="${siteOrigin}/llms.txt">
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="${siteOrigin}/llms-full.txt">
   <script type="application/ld+json">${productData}</script>
   ${rssHead}
   <meta property="og:type" content="website">
@@ -351,6 +370,7 @@ export function fireSafetyGlobalPages() {
   });
   const files = new Map([
     ['/llms.txt', renderFacilitiesIndex()],
+    ['/llms-full.txt', renderFacilitiesFullIndex()],
     ...renderAdoptionPages(),
     ...renderFaqManualPages(styles),
     ...renderMaintenanceRequestPages(styles),

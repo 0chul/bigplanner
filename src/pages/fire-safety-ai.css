@@ -468,3 +468,49 @@
 .fa-language-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: 24px; padding-block: 24px 12px; border-top: 1px solid #374151; font-size: .9rem; }
 .fa-language-nav a { min-height: 1.7rem; display: inline-flex; align-items: center; color: #d1d5db; text-decoration: underline; text-underline-offset: .2em; }
 .fa-language-nav a:hover { color: #fff; }
+.fa-footer-bottom > div:last-child { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+@media (max-width: 1000px) {
+  .fa-footer-bottom > div:last-child { align-items: flex-start; }
+}
+
+/* AEO Overview, Entity Facts & Comparison Table */
+.fa-aeo-section { background: var(--fa-surface); border-top: 1px solid var(--fa-line); padding-block: 96px; }
+.fa-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--fa-muted); margin-bottom: 24px; }
+.fa-breadcrumb a { color: var(--fa-muted); text-decoration: underline; text-underline-offset: 3px; }
+.fa-breadcrumb a:hover { color: var(--fa-ink); }
+.fa-breadcrumb [aria-current="page"] { color: var(--fa-ink); font-weight: 600; }
+.fa-aeo-section .fa-section-heading { margin-bottom: 34px; }
+.fa-aeo-answer { background: #fff; border: 1px solid var(--fa-line); border-left: 4px solid var(--fa-ink); border-radius: 12px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.fa-aeo-answer p { font-size: 18px; line-height: 1.9; color: var(--fa-ink); }
+.fa-aeo-answer strong { font-weight: 700; color: var(--fa-brand); }
+.fa-aeo-facts { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fa-aeo-facts > div { background: #fff; border: 1px solid var(--fa-line); border-radius: 10px; padding: 20px 24px; }
+.fa-aeo-facts dt { font-size: 14px; font-weight: 700; color: var(--fa-ink); margin-bottom: 6px; }
+.fa-aeo-facts dd { margin: 0; font-size: 16px; line-height: 1.75; color: var(--fa-muted); }
+.fa-aeo-table-wrap { margin-top: 28px; background: #fff; border: 1px solid var(--fa-line); border-radius: 12px; overflow: hidden; }
+.fa-aeo-table { width: 100%; border-collapse: collapse; text-align: left; }
+.fa-aeo-table caption { padding: 20px 24px 12px; text-align: left; font-size: 16px; font-weight: 700; color: var(--fa-ink); caption-side: top; border-bottom: 1px solid var(--fa-line); background: #fff; }
+.fa-aeo-table thead th { padding: 15px 24px; font-size: 15px; font-weight: 700; color: var(--fa-ink); background: var(--fa-tint); border-bottom: 1px solid var(--fa-line); }
+.fa-aeo-table tbody th, .fa-aeo-table tbody td { padding: 18px 24px; font-size: 16px; line-height: 1.75; border-bottom: 1px solid var(--fa-line); vertical-align: top; }
+.fa-aeo-table tbody tr:last-child th, .fa-aeo-table tbody tr:last-child td { border-bottom: 0; }
+.fa-aeo-table tbody th { font-weight: 650; color: var(--fa-ink); width: 18%; white-space: nowrap; }
+.fa-aeo-table tbody td:first-of-type { color: var(--fa-muted); width: 39%; }
+.fa-aeo-table tbody td:last-of-type { color: var(--fa-ink); font-weight: 500; width: 43%; background: #fafafa; }
+@media (max-width: 760px) {
+  .fa-aeo-section { padding-block: 64px; }
+  .fa-aeo-answer { padding: 22px 20px; }
+  .fa-aeo-answer p { font-size: 16px; line-height: 1.85; }
+  .fa-aeo-facts { grid-template-columns: 1fr; gap: 12px; }
+  .fa-aeo-facts > div { padding: 18px 18px; }
+  .fa-aeo-facts dd { font-size: 16px; }
+  .fa-aeo-table-wrap { background: transparent; border: 0; border-radius: 0; }
+  .fa-aeo-table, .fa-aeo-table tbody, .fa-aeo-table tr, .fa-aeo-table th, .fa-aeo-table td { display: block; width: 100%; }
+  .fa-aeo-table caption { padding: 0 0 14px; border-bottom: 0; background: transparent; font-size: 16px; }
+  .fa-aeo-table thead { display: none; }
+  .fa-aeo-table tbody tr { background: #fff; border: 1px solid var(--fa-line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+  .fa-aeo-table tbody tr:last-child { margin-bottom: 0; }
+  .fa-aeo-table tbody th, .fa-aeo-table tbody td { width: auto; padding: 8px 0; border-bottom: 1px solid var(--fa-line); white-space: normal; }
+  .fa-aeo-table tbody th { font-size: 17px; padding-top: 0; }
+  .fa-aeo-table tbody td:last-of-type { background: transparent; border-bottom: 0; padding-bottom: 0; }
+  .fa-aeo-table tbody td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 700; color: var(--fa-subtle); margin-bottom: 4px; }
+}

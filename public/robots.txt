@@ -15,5 +15,39 @@ User-agent: Daumoa
 Allow: /
 Disallow: /admin
 
-Sitemap: https://bigplanner.co.kr/sitemap.xml
+User-agent: bingbot
+Allow: /
+Disallow: /admin
 
+# AI Search & Answer Engine Crawlers (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+
+# LLMs.txt: https://bigplanner.co.kr/llms.txt
+# LLMs-Full: https://bigplanner.co.kr/llms-full.txt
+Sitemap: https://bigplanner.co.kr/sitemap.xml
