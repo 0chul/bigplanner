@@ -20,6 +20,9 @@ import { useAuth } from '../../contexts/AuthContext';
 import { loadPmWorkspace } from '../../features/pm-access';
 import { supabase } from '../../supabase';
 import PmEstimateDownloads from './PmEstimateDownloads';
+import PmStatusDonutCard, {
+  ProjectStatusCounts,
+} from '../../components/admin/pm-estimates/PmStatusDonutCard';
 import PmStepperHeader from '../../components/admin/pm-estimates/PmStepperHeader';
 import StepBasicInfo from '../../components/admin/pm-estimates/StepBasicInfo';
 import StepSpaceDetails from '../../components/admin/pm-estimates/StepSpaceDetails';
@@ -247,12 +250,18 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
   const [errors, setErrors] = useState<PmFormErrors>({});
   const [validationTrigger, setValidationTrigger] = useState(0);
   const [isWizardCompleted, setIsWizardCompleted] = useState(false);
+  const [savedToInquiries, setSavedToInquiries] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [savingInquiry, setSavingInquiry] = useState(false);
   const [saveNotice, setSaveNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null,
   );
+  const [inquiryStatusCounts, setInquiryStatusCounts] = useState<{
+    completed: number;
+    pending: number;
+  }>({ completed: 0, pending: 0 });
+  const [loadingStatusCounts, setLoadingStatusCounts] = useState(false);
 
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const stepBodyRef = useRef<HTMLDivElement | null>(null);
@@ -271,6 +280,40 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
     );
     return () => controller.abort();
   }, [accountId, sample, attempt]);
+
+  // Fetch project/inquiry status distribution for the top Donut Chart
+  useEffect(() => {
+    if (sample) return;
+    let cancelled = false;
+    setLoadingStatusCounts(true);
+
+    async function fetchStatusCounts() {
+      try {
+        const { data, error } = await supabase.from('inquiries').select('id, status');
+        if (cancelled || error || !Array.isArray(data)) return;
+        let completed = 0;
+        let pending = 0;
+        for (const row of data as Array<{ status?: string }>) {
+          if (row.status === 'completed') {
+            completed += 1;
+          } else if (row.status !== 'failed') {
+            pending += 1;
+          }
+        }
+        setInquiryStatusCounts({ completed, pending });
+      } catch {
+        // Keep zero fallback silently on transient errors
+      } finally {
+        if (!cancelled) setLoadingStatusCounts(false);
+      }
+    }
+
+    fetchStatusCounts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [sample]);
 
   // Clean up transient timers on unmount
   useEffect(() => {
@@ -510,6 +553,7 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
     setValidationTrigger(0);
     setCurrentStep(0);
     setIsWizardCompleted(false);
+    setSavedToInquiries(false);
     setConfirmReset(false);
     setSaveNotice(null);
     setLastSavedAt(null);
@@ -575,6 +619,11 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
 
       setCompletedSteps({ 0: true, 1: true, 2: true });
       setIsWizardCompleted(true);
+      setSavedToInquiries(true);
+      setInquiryStatusCounts((prev) => ({
+        ...prev,
+        pending: prev.pending + 1,
+      }));
       setSaveNotice({
         type: 'success',
         text: '작성된 견적 요청이 고객 문의 관리에 등록되었습니다.',
@@ -599,6 +648,38 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
   }
 
   const currentStepMeta = WIZARD_STEPS[currentStep];
+
+  const hasCurrentDraftActivity =
+    hasUserEnteredFields(formData) ||
+    lastSavedAt !== null ||
+    currentStep > 0 ||
+    Object.values(completedSteps).some(Boolean);
+
+  let otherAccountDrafts = 0;
+  try {
+    const currentKey = getDraftStorageKey(accountId);
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith('bp_pm_wizard_draft_') || key === currentKey) continue;
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (!isStoredDraftExpired(parsed)) {
+        otherAccountDrafts += 1;
+      }
+    }
+  } catch {
+    // Ignore storage enumeration errors
+  }
+
+  const statusCounts: ProjectStatusCounts = {
+    draft:
+      otherAccountDrafts +
+      (!savedToInquiries && !isWizardCompleted && hasCurrentDraftActivity ? 1 : 0),
+    completed:
+      inquiryStatusCounts.completed + (!savedToInquiries && isWizardCompleted ? 1 : 0),
+    pending: inquiryStatusCounts.pending,
+  };
 
   return (
     <section
@@ -678,15 +759,17 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
         </div>
       </header>
 
-      {/* Downloads Bar (Preserved in calculator mode) */}
-      {!sample && (
-        <div className="shrink-0 print:hidden">
-          <PmEstimateDownloads />
-        </div>
-      )}
+      {/* Main Workspace Body: Top Donut Status Card + Downloads + Split Workspace */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden lg:overflow-hidden print:overflow-visible">
+        {!sample && (
+          <div className="shrink-0 print:hidden">
+            <PmStatusDonutCard counts={statusCounts} loading={loadingStatusCounts} />
+            <PmEstimateDownloads />
+          </div>
+        )}
 
-      {/* Main Split Workspace: Left 3-Step Form Wizard + Right Private Calculator/Proposal Iframe */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden lg:flex-row lg:overflow-hidden print:overflow-visible">
+        {/* Split Workspace: Left 3-Step Form Wizard + Right Private Calculator/Proposal Iframe */}
+        <div className="flex min-h-0 flex-1 flex-col lg:flex-row lg:overflow-hidden print:overflow-visible">
         {/* Stepper Wizard Panel (Calculator Mode Only) */}
         {!sample && (
           <aside
@@ -1039,6 +1122,7 @@ function PmWorkspace({ accountId, sample }: { accountId: string; sample: boolean
               />
             )}
           </div>
+        </div>
         </div>
       </div>
 
