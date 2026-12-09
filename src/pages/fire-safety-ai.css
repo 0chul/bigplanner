@@ -123,7 +123,7 @@
 .fa-record-id { font-size: 13px; font-weight: 500; letter-spacing: .3px; color: var(--fa-muted); }
 .fa-record-status { font-size: 13px; background: var(--fa-tint); color: var(--fa-accent); border-radius: 4px; padding: 4px 8px; }
 .fa-record-status.is-assigned { background: #e8f6ee; color: #29744c; }
-.fa-admin-record h3 { font-size: 19px; line-height: 1.6; margin: 16px 0 22px !important; font-weight: 650; letter-spacing: -.3px; overflow-wrap: anywhere; }
+.fa-admin-record :is(h3, .fa-measure-record-title) { font-size: 19px; line-height: 1.6; margin: 16px 0 22px !important; font-weight: 650; letter-spacing: -.3px; overflow-wrap: anywhere; }
 .fa-admin-record dl { margin: 0; }
 .fa-admin-record dl > div { margin-bottom: 13px; display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 12px; }
 .fa-admin-record dt { font-size: 14px; color: var(--fa-muted); }
@@ -358,7 +358,7 @@
   .fa-admin-screen > .fa-screen-label { top: -33px; }
   .fa-admin-heading strong { font-size: 19px; }
   .fa-admin-nav { font-size: 14px; gap: 20px; }
-  .fa-admin-record h3 { font-size: 18px; }
+  .fa-admin-record :is(h3, .fa-measure-record-title) { font-size: 18px; }
   .fa-admin-record dl > div { grid-template-columns: 85px minmax(0, 1fr); gap: 10px; }
   .fa-admin-record dt { font-size: 14px; }
   .fa-admin-record dd { font-size: 15px; }

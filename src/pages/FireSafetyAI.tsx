@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, ArrowUpRight, Building2, CheckCheck, ChevronDown, FileText, Headphones, Layers3, Mail, Menu, Phone, X } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -103,9 +103,22 @@ const productData = fireSafetyProductStructuredData({
 
 export default function FireSafetyAI() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [demoVisible, setDemoVisible] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const viewTracked = useRef(false);
+
+  useLayoutEffect(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
+    const script = document.createElement('script');
+    script.id = 'fire-safety-ld-json';
+    script.type = 'application/ld+json';
+    script.textContent = productData;
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (!viewTracked.current) {
@@ -153,7 +166,6 @@ export default function FireSafetyAI() {
         <html lang="ko" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="author" content="빅플래너파트너스 (BIGPLANNER PARTNERS)" />
-        <script type="application/ld+json">{productData}</script>
         <link rel="describedby" href={`${siteOrigin}/llms.txt`} />
         <link rel="alternate" type="text/markdown" title="방재실 AI 민원 도우미 AI 요약 (llms.txt)" href={`${siteOrigin}/llms.txt`} />
         <link rel="alternate" type="text/plain" title="방재실 AI 민원 도우미 AI 상세 문서 (llms-full.txt)" href={`${siteOrigin}/llms-full.txt`} />
@@ -170,22 +182,30 @@ export default function FireSafetyAI() {
           <a href="#fa-main" className="fa-brand" aria-label="방재실 AI 민원 도우미 첫 화면"><span className="fa-brand-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><span className="fa-brand-service">방재실 <b>AI</b><br />민원 도우미</span></a>
           <details
             className="fa-language-picker"
-            onToggle={(event) => { if (event.currentTarget.open) setMenuOpen(false); }}
+            onToggle={(event) => {
+              const isOpen = event.currentTarget.open;
+              setLanguageMenuOpen(isOpen);
+              if (isOpen) setMenuOpen(false);
+            }}
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                event.currentTarget.open = false;
+                setLanguageMenuOpen(false);
+              }
             }}
             onKeyDown={(event) => {
               if (event.key === 'Escape' && event.currentTarget.open) {
                 event.currentTarget.open = false;
+                setLanguageMenuOpen(false);
                 event.currentTarget.querySelector('summary')?.focus();
               }
             }}
           >
             <summary aria-label="페이지 언어 선택, 현재 한국어">
-              <img src="/images/fire-safety-korean-flag.png" width="22" height="15" alt="" />
+              <img src="/images/fire-safety-korean-flag.png" width="22" height="15" alt="" aria-hidden="true" />
               한국어 <ChevronDown size={14} aria-hidden="true" />
             </summary>
-            <nav aria-label="페이지 언어 선택">{languageLinks}</nav>
+            {languageMenuOpen && <nav aria-label="페이지 언어 선택">{languageLinks}</nav>}
           </details>
           <nav className="fa-desktop-nav" aria-label="서비스 메뉴">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
           <a className="fa-button fa-button-small fa-header-cta" href="#demo-request" onClick={() => trackCTA('header')}>데모 시연 신청 <ArrowUpRight size={15} /></a>
@@ -329,12 +349,12 @@ export default function FireSafetyAI() {
 
       <footer className="fa-footer">
         <div className="fa-container">
-          <div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} /></a></div>
+          <div className="fa-footer-top"><div><strong>방재실 AI 민원 도우미</strong><span>접수에서 전달, 그리고 기록까지.</span></div><a href="https://bigplanner.co.kr/" className="fa-footer-company" aria-label="빅플래너파트너스 홈페이지"><span className="fa-footer-logo"><img src="/images/bigplanner-logo.png" width="280" height="33" alt="BIGPLANNER PARTNERS" /></span><ArrowUpRight size={15} aria-hidden="true" /></a></div>
           <div className="fa-footer-bottom"><div><p>빅플래너파트너스 · 사업자등록번호 265-87-02571</p><p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p><p><a href="tel:027900799"><Phone size={12} />02-790-0799</a><a href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a></p></div><div><a href="/service/">서비스 전체 안내</a><a href={fireSafetyKoreanFeedPath}>시설관리 자료 RSS</a><a href="/llms.txt">AI 안내 색인 (llms.txt)</a><a href="#demo-privacy">개인정보 수집·이용 안내</a><span>© {new Date().getFullYear()} BIGPLANNER PARTNERS</span></div></div>
           <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
         </div>
       </footer>
-      {!demoVisible && <div className="fa-mobile-cta"><a className="fa-button" href="#demo-request" onClick={() => trackCTA('mobile_sticky')}>데모 시연 신청<ArrowUpRight size={17} /></a></div>}
+      {!demoVisible && <div className="fa-mobile-cta"><a className="fa-button" href="#demo-request" onClick={() => trackCTA('mobile_sticky')}>데모 시연 신청<ArrowUpRight size={17} aria-hidden="true" /></a></div>}
     </div>
   );
 }

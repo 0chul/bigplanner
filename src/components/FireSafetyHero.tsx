@@ -21,7 +21,7 @@ export default function FireSafetyHero() {
           <p className="fa-intro-kicker"><span />방재실 AI 민원 도우미</p>
           <p className="fa-intro-audience">빌딩 관리 기업 · 관리소 · 방재실을 위한 AI 업무 도우미</p>
           <h1 id="fa-intro-title">
-            <span className="fa-intro-title-line">반복 응대는 줄이고,</span>
+            <span className="fa-intro-title-line">반복 응대는 줄이고,</span>{' '}
             <span className="fa-intro-title-benefit">현장 업무에 <br className="fa-intro-title-mobile-break" />집중하세요.</span>
           </h1>
           <p className="fa-intro-description">

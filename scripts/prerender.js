@@ -33,16 +33,29 @@ async function verifyFireSafetyPage(page) {
     const description = document.head.querySelectorAll('meta[name="description"]');
     const shareImages = document.head.querySelectorAll('meta[property="og:image"]');
     const twitterImage = document.head.querySelector('meta[name="twitter:image"]');
+    const robots = document.head.querySelectorAll('meta[name="robots"]');
+    const googlebot = document.head.querySelectorAll('meta[name="googlebot"]');
+    const author = document.head.querySelectorAll('meta[name="author"]');
+    const describedby = document.head.querySelectorAll('link[rel="describedby"]');
+    const ldJsonScripts = document.querySelectorAll('script[type="application/ld+json"]');
     if (canonical.length !== 1 || ogUrl.length !== 1 || description.length !== 1 || shareImages.length !== 1 ||
+        robots.length !== 1 || googlebot.length !== 0 || author.length !== 1 || describedby.length !== 1 || ldJsonScripts.length !== 1 ||
+        document.head.querySelectorAll('script[type="application/ld+json"]').length !== 1 ||
         shareImages[0].content !== 'https://bigplanner.co.kr/images/fire-safety-organic-og.jpg' ||
         twitterImage?.content !== shareImages[0].content ||
         ogUrl[0].content !== canonical[0].href || !description[0].content.includes('방재실') ||
         !document.title.includes('방재실')) {
       throw new Error('Invalid fire safety landing page metadata.');
     }
+    const graphData = JSON.parse(ldJsonScripts[0].textContent || '{}');
+    const orgs = (graphData['@graph'] || []).filter((item) => item['@type'] === 'Organization');
+    if (orgs.length !== 1 || orgs[0]?.logo?.url !== 'https://bigplanner.co.kr/images/bigplanner-logo.png') {
+      throw new Error('Fire safety landing page must expose a single unified @graph Organization schema.');
+    }
     for (const { code, path } of alternates) {
-      if (document.head.querySelector(`link[rel="alternate"][hreflang="${code}"]`)?.href !== origin + path) {
-        throw new Error(`Missing fire safety language alternate: ${code}`);
+      const matches = document.head.querySelectorAll(`link[rel="alternate"][hreflang="${code}"]`);
+      if (matches.length !== 1 || matches[0]?.href !== origin + path) {
+        throw new Error(`Invalid fire safety language alternate: ${code}`);
       }
     }
   }, fireSafetyAlternates, siteOrigin);

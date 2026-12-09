@@ -53,7 +53,7 @@
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-heading strong { font-size:18px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-nav { display:none; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record { padding-top:10px; }
-.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record h3 { margin:8px 0 11px!important; font-size:18px; }
+.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record :is(h3, .fa-measure-record-title) { margin:8px 0 11px!important; font-size:18px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dl > div { grid-template-columns:84px minmax(0,1fr); gap:10px; margin-bottom:6px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dd { font-size:17px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-record-assignment { margin-top:10px; padding-top:8px; }
@@ -92,7 +92,7 @@
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-nav > span { padding-bottom:10px; }
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record { padding-top:14px; }
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-record-id, .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-record-status { font-size:14px; }
-  .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record h3 { font-size:22px; line-height:1.5; margin:12px 0 16px!important; }
+  .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record :is(h3, .fa-measure-record-title) { font-size:22px; line-height:1.5; margin:12px 0 16px!important; }
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dl > div { grid-template-columns:96px minmax(0,1fr); gap:12px; margin-bottom:10px; }
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dt { font-size:16px; }
   .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dd { font-size:20px; }

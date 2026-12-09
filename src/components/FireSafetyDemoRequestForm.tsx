@@ -20,6 +20,7 @@ export default function FireSafetyDemoRequestForm({
   const [submitError, setSubmitError] = useState<'invalidRequest' | 'failedRequest' | ''>('');
   const [submitting, setSubmitting] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
@@ -109,14 +110,16 @@ export default function FireSafetyDemoRequestForm({
   });
 
   const privacyNotice = (
-    <details className="fa-form-privacy" id="demo-privacy">
+    <details className="fa-form-privacy" id="demo-privacy" onToggle={(e) => setPrivacyOpen(e.currentTarget.open)}>
       <summary>{copy.privacy.title}</summary>
-      <dl>
-        {copy.privacy.rows.map(([term, description]) => (
-          <div key={term}><dt>{term}</dt><dd>{description}</dd></div>
-        ))}
-        <div><dt>{copy.privacy.contact}</dt><dd><a href="mailto:bigplanner0799@gmail.com">bigplanner0799@gmail.com</a></dd></div>
-      </dl>
+      {privacyOpen && (
+        <dl>
+          {copy.privacy.rows.map(([term, description]) => (
+            <div key={term}><dt>{term}</dt><dd>{description}</dd></div>
+          ))}
+          <div><dt>{copy.privacy.contact}</dt><dd><a href="mailto:bigplanner0799@gmail.com">bigplanner0799@gmail.com</a></dd></div>
+        </dl>
+      )}
     </details>
   );
 

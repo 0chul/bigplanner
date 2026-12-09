@@ -33,12 +33,13 @@ const scenarios = [
   },
 ] as const;
 
-function ProductScene({ index, assigned, onAssign, sceneId, measure = false }: {
+function ProductScene({ index, assigned, onAssign, sceneId, measure = false, showHeading = true }: {
   index: number;
   assigned: boolean;
   onAssign: () => void;
   sceneId: string;
   measure?: boolean;
+  showHeading?: boolean;
 }) {
   const scenario = scenarios[index];
   const chat = useRef<HTMLDivElement>(null);
@@ -59,9 +60,11 @@ function ProductScene({ index, assigned, onAssign, sceneId, measure = false }: {
 
   return (
     <article className={measure ? 'fa-product-measure-scene' : 'fa-product-scene'} data-scenario={index} id={sceneId} aria-labelledby={`fa-scenario-${index}`}>
-      <div className="fa-product-scene-heading">
-        <span>{scenario.number}</span><h3>{scenario.label}</h3>
-      </div>
+      {showHeading && (
+        <div className="fa-product-scene-heading">
+          <span>{scenario.number}</span><h3>{scenario.label}</h3>
+        </div>
+      )}
       <div className="fa-product-screens">
         <div className="fa-chat-screen">
           <div className="fa-screen-label"><MessageSquare size={13} /> 입주사 화면</div>
@@ -90,7 +93,7 @@ function ProductScene({ index, assigned, onAssign, sceneId, measure = false }: {
           <div className="fa-admin-nav"><span className="fa-admin-active">접수 내역</span><span>담당자</span><span>매뉴얼</span></div>
           <div className="fa-admin-record" key={scenario.id}>
             <div className="fa-record-top"><span className="fa-record-id">{scenario.recordId}</span><span className={`fa-record-status${assigned ? ' is-assigned' : ''}`}>{assigned ? '담당자 지정' : scenario.status}</span></div>
-            <h3>{scenario.summary}</h3>
+            {measure ? <p className="fa-measure-record-title">{scenario.summary}</p> : <h3>{scenario.summary}</h3>}
             <dl>
               <div><dt>민원 유형</dt><dd>{scenario.category}</dd></div>
               <div><dt>위치</dt><dd>{scenario.location}</dd></div>
@@ -268,12 +271,12 @@ export default function FireSafetyProductDemo() {
       <div ref={viewer} className="fa-product-scroll-sticky">
         <div className="fa-product">
           {header}{navigation}
-          <div key={scenarios[active].id} className="fa-product-scene-transition"><ProductScene index={active} assigned={assigned[active]} onAssign={() => toggleAssigned(active)} sceneId="fa-scenario-panel" /></div>
+          <div key={scenarios[active].id} className="fa-product-scene-transition"><ProductScene index={active} assigned={assigned[active]} onAssign={() => toggleAssigned(active)} sceneId="fa-scenario-panel" showHeading={false} /></div>
           {caption}
         </div>
         <div ref={measurement} className="fa-product-scroll-measure" aria-hidden="true" inert>
           {scenarios.map((scenario, index) => <div key={scenario.id}>
-            <ProductScene index={index} assigned={index !== 0} onAssign={() => {}} sceneId={`fa-product-measure-${index}`} measure />
+            <ProductScene index={index} assigned={index !== 0} onAssign={() => {}} sceneId={`fa-product-measure-${index}`} measure showHeading={false} />
           </div>)}
         </div>
       </div>

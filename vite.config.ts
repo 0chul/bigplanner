@@ -23,7 +23,15 @@ export default defineConfig(() => {
           skipWaiting: true,
           clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-          navigateFallbackDenylist: [new RegExp(`^/fire-safety-ai/(?:${fireSafetyStaticSlugs.join('|')})(?:/|\\?|$)`)],
+          navigateFallbackDenylist: [
+            new RegExp(`^/fire-safety-ai/(?:${fireSafetyStaticSlugs.join('|')})(?:/|\\?|$)`),
+            /^\/robots\.txt$/i,
+            /^\/sitemap\.xml$/i,
+            /^\/llms[^/]*\.txt$/i,
+            /\/rss\.xml$/i,
+            /\.xml$/i,
+            /\.txt$/i,
+          ],
           runtimeCaching: [
             {
               // Storage(이미지 등) 요청만 캐싱하도록 정규식 수정 (REST API는 캐싱 제외)

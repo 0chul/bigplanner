@@ -9,15 +9,18 @@ import './index.css';
 const { hostname, pathname } = window.location;
 const pathWithTrailingSlash = pathname.endsWith('/') ? pathname : pathname + '/';
 const isDemoRequest = fireSafetyRequestPages.has(pathWithTrailingSlash);
-if (pathWithTrailingSlash === fireSafetyPath || pathWithTrailingSlash === '/service/' ||
-    isDemoRequest ||
-    (hostname === fireSafetyHost && pathname === '/')) {
+const isFireSafetyRoute =
+  pathWithTrailingSlash === fireSafetyPath ||
+  isDemoRequest ||
+  (hostname === fireSafetyHost && pathname === '/');
+if (isFireSafetyRoute || pathWithTrailingSlash === '/service/') {
   // React 19 recreates these route tags after loading a fallback or pre-rendered page.
   document.head.querySelectorAll('title, link[rel="canonical"], meta[name="description"], meta[name="keywords"], meta[property^="og:"], meta[name^="twitter:"]')
     .forEach(tag => tag.remove());
 }
-if (isDemoRequest) {
-  document.head.querySelectorAll('meta[name="robots"]').forEach(tag => tag.remove());
+if (isFireSafetyRoute) {
+  document.head.querySelectorAll('meta[name="robots"], meta[name="googlebot"], meta[name="author"], link[rel="alternate"], link[rel="describedby"], script[type="application/ld+json"]')
+    .forEach(tag => tag.remove());
 }
 
 createRoot(document.getElementById('root')!).render(
