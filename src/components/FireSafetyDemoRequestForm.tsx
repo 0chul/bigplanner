@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, CheckCircle2, LoaderCircle, Mail } from 'lucide-react';
 import { supabase } from '../supabase';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import { trackLeadConversion } from '../utils/leadAnalytics';
 import {
   createDemoRequestPayload, EMPTY_DEMO_FORM, validateDemoForm,
   type DemoFormErrors, type DemoFormValues,
@@ -79,6 +80,12 @@ export default function FireSafetyDemoRequestForm({
       setValues({ ...EMPTY_DEMO_FORM });
       attemptRef.current = null;
       trackFireSafetyEvent('demo_request_success', { role: payload.role });
+      trackLeadConversion({
+        leadType: 'fire_safety_demo',
+        leadSource: locale === 'ko' ? 'fire_safety_landing' : 'fire_safety_international',
+        leadCategory: payload.role,
+        language: locale,
+      });
     } catch {
       setSubmitError('failedRequest');
       trackFireSafetyEvent('demo_request_error');

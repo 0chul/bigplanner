@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Train, Bus } from 'lucide-react';
 import { supabase } from '../supabase';
 import { useLanguage } from '../contexts/LanguageContext';
+import { trackLeadConversion } from '../utils/leadAnalytics';
 
 export default function Contact() {
   const { language } = useLanguage();
@@ -70,7 +71,14 @@ export default function Contact() {
       }]);
 
       if (error) throw error;
-      
+
+      trackLeadConversion({
+        leadType: 'contact_inquiry',
+        leadSource: 'contact_page',
+        leadCategory: 'general_inquiry',
+        language,
+      });
+
       setSubmitSuccess(true);
       setFormData({ name: '', email: '', phone: '', address: '', message: '' });
       setTimeout(() => setSubmitSuccess(false), 5000);

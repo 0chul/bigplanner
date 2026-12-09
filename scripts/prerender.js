@@ -235,65 +235,76 @@ async function prerender() {
     headless: 'new',
     executablePath: process.env.CHROME_PATH || (process.platform === 'win32' && fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')
       ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined),
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+      '--disable-background-networking',
+    ]
   });
 
   // 4. Prerender URLs with concurrency pool
-  const CONCURRENCY = 4;
+  const CONCURRENCY = 6;
   let cursor = 0;
 
   async function worker(workerId) {
-    while (cursor < targetUrls.length) {
-      const index = cursor++;
-      const url = targetUrls[index];
-      const page = await browser.newPage();
-      
-      try {
-        await page.setBypassServiceWorker(true);
-        await page.setRequestInterception(true);
-        page.on('request', (req) => {
-          const type = req.resourceType();
-          if (['image', 'media', 'font'].includes(type) || /google-analytics\.com|googletagmanager\.com/.test(req.url())) {
-            req.abort();
-          } else {
-            req.continue();
+    const page = await browser.newPage();
+    try {
+      await page.setBypassServiceWorker(true);
+      await page.setRequestInterception(true);
+      page.on('request', (req) => {
+        const type = req.resourceType();
+        const reqUrl = req.url();
+        if (['image', 'media', 'font'].includes(type) || /google-analytics\.com|googletagmanager\.com|dapi\.kakao\.com|t1\.daumcdn\.net/.test(reqUrl)) {
+          req.abort();
+        } else if (/cdn\.jsdelivr\.net/.test(reqUrl) && type === 'stylesheet') {
+          req.respond({ status: 200, contentType: 'text/css', body: '' });
+        } else {
+          req.continue();
+        }
+      });
+
+      while (cursor < targetUrls.length) {
+        const index = cursor++;
+        const url = targetUrls[index];
+
+        try {
+          const activePort = server.address()?.port || port;
+          await page.goto(`http://localhost:${activePort}${url}`, {
+            waitUntil: 'domcontentloaded',
+            timeout: requiredSpaRoutes.has(url) ? 30000 : 6000
+          });
+
+          const requestLanguage = fireSafetyRequestPages.get(url);
+          if (url === fireSafetyPath) await verifyFireSafetyPage(page);
+          else if (requestLanguage) await verifyDemoRequest(page, requestLanguage);
+          else if (url === servicePath) await verifyServicePage(page);
+          else if (url === '/') await page.waitForSelector('#services-overview a[href="' + fireSafetyPath + '"]');
+          else await new Promise(r => setTimeout(r, 50));
+          if (url === fireSafetyPath || requestLanguage) {
+            // The saved form must not accept input before React attaches the submit handler.
+            await page.$eval('#demo-request form fieldset', (fieldset) => { fieldset.disabled = true; });
           }
-        });
+          const html = await page.content();
 
-        const activePort = server.address()?.port || port;
-        await page.goto(`http://localhost:${activePort}${url}`, { 
-          waitUntil: 'domcontentloaded', 
-          timeout: requiredSpaRoutes.has(url) ? 30000 : 6000
-        });
-        
-        const requestLanguage = fireSafetyRequestPages.get(url);
-        if (url === fireSafetyPath) await verifyFireSafetyPage(page);
-        else if (requestLanguage) await verifyDemoRequest(page, requestLanguage);
-        else if (url === servicePath) await verifyServicePage(page);
-        else if (url === '/') await page.waitForSelector('#services-overview a[href="' + fireSafetyPath + '"]');
-        else await new Promise(r => setTimeout(r, 100));
-        if (url === fireSafetyPath || requestLanguage) {
-          // The saved form must not accept input before React attaches the submit handler.
-          await page.$eval('#demo-request form fieldset', (fieldset) => { fieldset.disabled = true; });
+          const routePath = url === '/' ? '/index.html' : `${url}/index.html`;
+          const filePath = path.join(distPath, routePath);
+          const dirPath = path.dirname(filePath);
+
+          if (!fs.existsSync(dirPath)) {
+            fs.mkdirSync(dirPath, { recursive: true });
+          }
+
+          fs.writeFileSync(filePath, html);
+          console.log(`[${index + 1}/${targetUrls.length}] Saved ${routePath}`);
+        } catch (error) {
+          if (requiredSpaRoutes.has(url)) throw error;
+          console.warn(`[${index + 1}/${targetUrls.length}] Skip ${url}: ${error.message}`);
         }
-        const html = await page.content();
-
-        const routePath = url === '/' ? '/index.html' : `${url}/index.html`;
-        const filePath = path.join(distPath, routePath);
-        const dirPath = path.dirname(filePath);
-
-        if (!fs.existsSync(dirPath)) {
-          fs.mkdirSync(dirPath, { recursive: true });
-        }
-
-        fs.writeFileSync(filePath, html);
-        console.log(`[${index + 1}/${targetUrls.length}] Saved ${routePath}`);
-      } catch (error) {
-        if (requiredSpaRoutes.has(url)) throw error;
-        console.warn(`[${index + 1}/${targetUrls.length}] Skip ${url}: ${error.message}`);
-      } finally {
-        await page.close().catch(() => {});
       }
+    } finally {
+      await page.close().catch(() => {});
     }
   }
 

@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../supabase';
+import { trackLeadConversion } from '../utils/leadAnalytics';
 
 const categories = [
   { id: 'architecture', label: '건축제휴' },
@@ -77,6 +78,12 @@ export default function Partners() {
       console.error('Submission error:', error);
       alert(language === 'ko' ? "문의 접수 중 오류가 발생했습니다. 다시 시도해주세요." : "An error occurred while submitting your inquiry. Please try again.");
     } else {
+      trackLeadConversion({
+        leadType: 'partnership_inquiry',
+        leadSource: 'partners_page',
+        leadCategory: activeCategory === 'architecture' ? 'architectural' : 'business',
+        language,
+      });
       alert(language === 'ko' ? "문의가 접수되었습니다." : "Your inquiry has been submitted.");
       setFormData({ name: '', phone: '', email: '', title: '', message: '' });
       setAgreed(false);

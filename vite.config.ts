@@ -64,7 +64,7 @@ export default defineConfig(() => {
       },
     },
     build: {
-      sourcemap: true,
+      sourcemap: process.env.BUILD_SOURCEMAP === 'true',
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
