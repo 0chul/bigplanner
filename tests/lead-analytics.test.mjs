@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { trackLeadConversion } from '../src/utils/leadAnalytics.ts';
 
-test('tracks GA4 generate_lead and channel conversion events for contact inquiries', () => {
+test('tracks GA4 generate_lead conversion event for Korean Fire Safety AI demo submissions', () => {
   const events = [];
   globalThis.window = {
     gtag: (...args) => events.push(args),
-    location: { pathname: '/contact', search: '?utm_source=naver' },
+    location: { pathname: '/fire-safety-ai/', search: '?utm_source=naver' },
   };
 
   trackLeadConversion({
-    leadType: 'contact_inquiry',
-    leadSource: 'contact_page',
-    leadCategory: 'general_inquiry',
+    leadType: 'fire_safety_demo',
+    leadSource: 'fire_safety_landing',
+    leadCategory: 'site',
     language: 'ko',
   });
 
@@ -21,22 +21,11 @@ test('tracks GA4 generate_lead and channel conversion events for contact inquiri
       'event',
       'generate_lead',
       {
-        lead_type: 'contact_inquiry',
-        lead_source: 'contact_page',
-        lead_category: 'general_inquiry',
+        lead_type: 'fire_safety_demo',
+        lead_source: 'fire_safety_landing',
+        lead_category: 'site',
         language: 'ko',
-        page_path: '/contact',
-      },
-    ],
-    [
-      'event',
-      'contact_inquiry_submit',
-      {
-        lead_type: 'contact_inquiry',
-        lead_source: 'contact_page',
-        lead_category: 'general_inquiry',
-        language: 'ko',
-        page_path: '/contact',
+        page_path: '/fire-safety-ai',
       },
     ],
   ]);
@@ -44,30 +33,7 @@ test('tracks GA4 generate_lead and channel conversion events for contact inquiri
   delete globalThis.window;
 });
 
-test('tracks GA4 generate_lead and partnership_inquiry_submit for partnership inquiries', () => {
-  const events = [];
-  globalThis.window = {
-    gtag: (...args) => events.push(args),
-    location: { pathname: '/partners/' },
-  };
-
-  trackLeadConversion({
-    leadType: 'partnership_inquiry',
-    leadSource: 'partners_page',
-    leadCategory: 'architectural',
-    language: 'ko',
-  });
-
-  assert.equal(events.length, 2);
-  assert.equal(events[0][1], 'generate_lead');
-  assert.equal(events[0][2].lead_category, 'architectural');
-  assert.equal(events[0][2].page_path, '/partners');
-  assert.equal(events[1][1], 'partnership_inquiry_submit');
-
-  delete globalThis.window;
-});
-
-test('tracks GA4 generate_lead for fire safety demo requests and strips PII-like categories', () => {
+test('tracks GA4 generate_lead for international Fire Safety AI demo submissions and strips PII-like categories', () => {
   const events = [];
   globalThis.window = {
     gtag: (...args) => events.push(args),
@@ -98,14 +64,14 @@ test('tracks GA4 generate_lead for fire safety demo requests and strips PII-like
     gtag: () => {
       throw new Error('Blocked');
     },
-    location: { pathname: '/contact' },
+    location: { pathname: '/fire-safety-ai' },
   };
   assert.doesNotThrow(() =>
-    trackLeadConversion({ leadType: 'contact_inquiry', leadSource: 'contact_page' }),
+    trackLeadConversion({ leadType: 'fire_safety_demo', leadSource: 'fire_safety_landing' }),
   );
 
   delete globalThis.window;
   assert.doesNotThrow(() =>
-    trackLeadConversion({ leadType: 'contact_inquiry', leadSource: 'contact_page' }),
+    trackLeadConversion({ leadType: 'fire_safety_demo', leadSource: 'fire_safety_landing' }),
   );
 });

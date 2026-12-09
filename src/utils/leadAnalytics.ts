@@ -1,7 +1,4 @@
-export type LeadType =
-  | 'contact_inquiry'
-  | 'partnership_inquiry'
-  | 'fire_safety_demo';
+export type LeadType = 'fire_safety_demo';
 
 export interface LeadConversionParams {
   leadType: LeadType;
@@ -12,11 +9,6 @@ export interface LeadConversionParams {
 
 type GtagFn = (...args: unknown[]) => void;
 
-const SPECIFIC_CONVERSION_EVENT: Partial<Record<LeadType, string>> = {
-  contact_inquiry: 'contact_inquiry_submit',
-  partnership_inquiry: 'partnership_inquiry_submit',
-};
-
 function sanitizeCategory(value?: string): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim().toLowerCase();
@@ -25,8 +17,8 @@ function sanitizeCategory(value?: string): string | undefined {
 }
 
 /**
- * Fires Google Analytics 4 conversion tracking (`generate_lead` + channel event)
- * when any public lead form is successfully submitted. Never transmits PII.
+ * Fires Google Analytics 4 standard conversion event (`generate_lead`)
+ * when a Fire Safety AI demo lead form is submitted. Never transmits PII.
  */
 export function trackLeadConversion({
   leadType,
@@ -53,10 +45,6 @@ export function trackLeadConversion({
 
   try {
     analytics('event', 'generate_lead', payload);
-    const channelEvent = SPECIFIC_CONVERSION_EVENT[leadType];
-    if (channelEvent) {
-      analytics('event', channelEvent, payload);
-    }
   } catch {
     // Analytics availability must never interfere with form completion UX.
   }
