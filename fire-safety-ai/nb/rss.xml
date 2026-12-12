@@ -69,6 +69,59 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Vanlige spørsmål fra leietakere – gratis Excel-mal for svar</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/</guid>
+      <description><![CDATA[<section>
+      <div>
+        <h1>Mal for vanlige spørsmål fra leietakere</h1>
+        <p>Skriv korte svar ut fra gjeldende rutiner for bygget. Noter kilden, datoen for neste gjennomgang og hvem som håndterer unntak. Få svarene godkjent før bruk.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/building-faq-worksheet.xlsx" download="">Last ned gratis Excel-mal</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Åpne sjekklisten for vaktskifte</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Slik lager dere svar og får dem godkjent</h2>
+        <ol>
+          <li><h3>Velg ett spørsmål som går igjen</h3><p>Samle spørsmål som gjelder samme behov. Begynn med noe leietakerne ofte spør om, for eksempel gjesteparkering, tider for varelevering eller hvor de kan melde fra om en feil. Oppgi hvilket bygg svaret gjelder.</p></li>
+          <li><h3>Bruk gjeldende rutiner for bygget</h3><p>Ta utgangspunkt i en godkjent kilde og skriv et kort svar som viser leietakeren hva neste steg er. Noter kildens tittel og versjon, hvem som har ansvar for å godkjenne svaret, og datoen for neste gjennomgang. Be den ansvarlige godkjenne svaret før dere tar det i bruk.</p></li>
+          <li><h3>Avklar når en medarbeider må overta</h3><p>Avtal hvem som følger opp når opplysninger mangler, en forespørsel krever godkjenning eller saken faller utenfor rutinene. Avklar hva mottakeren trenger å vite, for eksempel hvilket bygg det gjelder og hva leietakeren spør om. I nødsituasjoner følger dere byggets etablerte varslingsrutiner.</p></li>
+          <li><h3>Prøv ulike måter å stille spørsmålet på</h3><p>Test både standardspørsmålet og en variant som «Hvor kan gjesten min parkere?». Begge bør gi samme godkjente svar. Test også et uklart spørsmål og et unntak, for eksempel en forespørsel om helgeparkering. Sjekk at brukerstøtten ber om flere opplysninger eller sender saken videre til en medarbeider.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Fiktivt eksempel på gjesteparkering</h2>
+        <p>Bygg A, parkeringsreglene og datoene i eksemplet er fiktive.</p>
+        <dl>
+          <div><dt>Spørsmål fra leietakeren</dt><dd>Hvordan ordner vi parkering for besøkende?</dd></div>
+          <div><dt>Eksempel på svar</dt><dd>I bygg A bruker leietakeren leietakerportalen til å melde fra til resepsjonen om egne gjester før de kommer. Resepsjonen bekrefter om det er ledig plass og hva parkeringen eventuelt koster etter gjeldende regler for gjesteparkering.</dd></div>
+          <div><dt>Kilde og godkjenning</dt><dd>Svaret gjelder ordinære besøk i bygg A. Kilden er reglene for gjesteparkering, versjon 2 av 20. november 2026. Eiendomsforvalteren godkjenner svaret. Neste gjennomgang er 20. desember 2026.</dd></div>
+          <div><dt>Når resepsjonen overtar</dt><dd>Send forespørsler om unntak samme dag, helgeparkering og spørsmål om pris eller validering av parkeringsbilletter til resepsjonen. Resepsjonen sjekker gjeldende regler og bekrefter hva som er avtalt.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Sjekkliste før publisering eller oppdatering</h2>
+        <ul>
+          <li>La en annen enn den som skrev svaret, sjekke at hvert steg er i tråd med den godkjente kilden.</li>
+          <li>Kontroller at svaret gjelder riktig bygg, type besøk og driftstid.</li>
+          <li>Sjekk at den som overtar en sak som krever særskilt oppfølging, ser spørsmålet, stedet og neste tiltak.</li>
+          <li>Gå gjennom aktuelle svar når rutinene for bygget endres. Bytt ut eller fjern utdaterte svar.</li>
+        </ul>
+        <ul>
+          <li>Leietakerhåndbok for 101 California med rutiner for besøk og parkering i garasjen (engelsk)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Be om en demo på nett</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Se demoen på 27 sekunder med norske undertekster</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Sjekkliste for pilot med KI-assistent i eiendomsdrift | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/</guid>
@@ -143,7 +196,7 @@
         <h2>Ressurser for eiendomsdrift</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Sjekkliste for vaktskifte og Excel-logg</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Veiledning for vanlige spørsmål i bygget og arbeidsark (engelsk)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/">Veiledning og Excel-mal for vanlige spørsmål fra leietakere</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nb/workload-calculator/">Kalkulator for vanlige henvendelser</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nb/resources/">Alle ressursene for eiendomsdrift</a></li>
         </ul>
@@ -182,6 +235,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Sjekkliste for vaktskifte i eiendomsdrift</a></h3>
           <p>Last ned en gratis Excel-logg for vaktskifte i næringsbygg. Bruk sjekklisten og kjøleeksempelet til å overføre åpne leietakerhenvendelser til neste vakt.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/facilities-shift-handover-log.xlsx" download="">Last ned gratis Excel-logg</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/">Excel-mal for vanlige spørsmål fra leietakere</a></h3>
+          <p>Samle godkjente svar fra driftshåndboken, kilder og ansvar for unntak i ett regneark.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/building-faq-worksheet.xlsx" download="">Last ned Excel-malen for spørsmål og svar</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/workload-calculator/">Kalkulator for arbeidsmengde i eiendomsdrift</a></h3>

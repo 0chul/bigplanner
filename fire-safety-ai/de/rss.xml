@@ -69,6 +69,59 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Gebäude-FAQ für Mieteranfragen – kostenlose Excel-Vorlage</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/</guid>
+      <description><![CDATA[<section>
+      <div>
+        <h1>FAQ-Vorlage für Mieterfragen</h1>
+        <p>Formulieren Sie kurze Antworten nach dem aktuellen Gebäudehandbuch. Halten Sie die Quelle, den nächsten Prüftermin und die Zuständigkeit für Ausnahmen fest.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/building-faq-worksheet.xlsx" download="">Excel-Vorlage kostenlos herunterladen</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/de/shift-handover/">Checkliste für die Schichtübergabe öffnen</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>So erstellen Sie eine FAQ-Antwort und lassen sie freigeben</h2>
+        <ol>
+          <li><h3>Eine häufige Frage auswählen</h3><p>Fassen Sie Fragen mit demselben Anliegen zusammen. Beginnen Sie mit einer Routinefrage zu Besucherparkplätzen, Lieferzeiten oder der Meldung einer Störung. Geben Sie an, für welches Gebäude die Antwort gilt.</p></li>
+          <li><h3>Die geltenden Regeln als Grundlage verwenden</h3><p>Formulieren Sie anhand der freigegebenen Unterlagen eine kurze Antwort, aus der der nächste Schritt für den Mieter hervorgeht. Notieren Sie Titel und Version der Quelle, die für die Freigabe zuständige Stelle und den nächsten Prüftermin. Lassen Sie die Antwort von dieser Stelle freigeben.</p></li>
+          <li><h3>Die Übergabe an Mitarbeitende regeln</h3><p>Legen Sie fest, wer bei fehlenden Angaben, genehmigungspflichtigen Anfragen und Ausnahmen übernimmt. Halten Sie fest, welche Informationen das Team dafür braucht, etwa das Gebäude und die genaue Frage. Nutzen Sie bei einem Notfall die vorgesehenen Meldewege des Gebäudes.</p></li>
+          <li><h3>Verschiedene Formulierungen testen</h3><p>Testen Sie die Standardfrage und eine Variante wie „Wo kann mein Gast parken?“. Beide sollten dieselbe freigegebene Antwort ergeben. Prüfen Sie auch eine unklare Frage und eine Ausnahme wie das Parken am Wochenende. Fragt der Helpdesk nach oder leitet er das Anliegen an die zuständige Stelle weiter?</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Fiktives Beispiel für Besucherparkplätze</h2>
+        <p>Gebäude A, die Parkplatzregelung und die genannten Daten sind frei erfunden.</p>
+        <dl>
+          <div><dt>Mieterfrage</dt><dd>Wie melden wir Besucher zum Parken an?</dd></div>
+          <div><dt>Beispielantwort</dt><dd>In Gebäude A meldet der einladende Mieter seinen Gast vor der Ankunft über das Mieterportal beim Empfang an. Der Empfang bestätigt anhand der geltenden Parkplatzregelung, ob ein Platz frei ist und welche Gebühren gegebenenfalls anfallen.</dd></div>
+          <div><dt>Grundlage und Freigabe</dt><dd>Die Antwort gilt für reguläre Besuche in Gebäude A. Grundlage ist die Regelung für Besucherparkplätze, Version 2 vom 20. November 2026. Die Hausverwaltung gibt die Antwort frei. Die nächste Prüfung ist am 20. Dezember 2026 vorgesehen.</dd></div>
+          <div><dt>Übergabe an den Empfang</dt><dd>Leiten Sie kurzfristige Ausnahmen für denselben Tag, Anfragen für das Wochenende und Fragen zu Gebühren oder zur Entwertung von Parktickets an den Empfang weiter. Der Empfang prüft die geltenden Regeln und bestätigt die Einzelheiten.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Vor der Veröffentlichung oder Aktualisierung prüfen</h2>
+        <ul>
+          <li>Lassen Sie eine zweite Person jeden Schritt mit der freigegebenen Quelle abgleichen.</li>
+          <li>Prüfen Sie, ob die Antwort zum Gebäude, zur Art des Besuchs und zu den Betriebszeiten passt.</li>
+          <li>Stellen Sie sicher, dass die zuständigen Mitarbeitenden bei einer Ausnahme die Frage, den Ort und den nächsten Schritt sehen.</li>
+          <li>Prüfen Sie bei einer Änderung der Gebäuderegeln alle betroffenen Einträge. Ersetzen Sie veraltete Antworten oder ziehen Sie sie zurück.</li>
+        </ul>
+        <ul>
+          <li>Mieterhandbuch von 101 California mit Hinweisen zu Besuchen und zur Parkgarage (Englisch)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/de/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de">Online-Demo anfragen</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/de/demo-video/">27-Sekunden-Demo mit deutschen Untertiteln ansehen</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Pilot-Checkliste für einen KI-Assistenten im Gebäudebetrieb | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/de/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/de/adoption-guide/</guid>
@@ -143,7 +196,7 @@
         <h2>Arbeitshilfen für den Gebäudebetrieb</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/de/shift-handover/">Checkliste und Excel-Protokoll für die Schichtübergabe</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Leitfaden und Vorlage für Gebäude-FAQ (Englisch)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/">Leitfaden und Excel-Vorlage für Gebäude-FAQ</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/de/workload-calculator/">Aufwand für wiederkehrende Anfragen berechnen</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/de/resources/">Alle deutschsprachigen Arbeitshilfen</a></li>
         </ul>
@@ -182,6 +235,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/de/shift-handover/">Checkliste für die Schichtübergabe im Gebäudebetrieb</a></h3>
           <p>Kostenloses Excel-Protokoll für Schichtübergaben im Gebäudebetrieb. Checkliste und Beispiel zur Übergabe offener Mietermeldungen in Gewerbeimmobilien.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/de/shift-handover/facilities-shift-handover-log.xlsx" download="">Kostenlose Excel-Vorlage herunterladen</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/">Excel-Vorlage für Gebäude-FAQ</a></h3>
+          <p>Halten Sie für jede Mieterfrage die freigegebene Antwort, die Quelle im Gebäudehandbuch und die Zuständigkeit für Ausnahmen fest.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/building-faq-worksheet.xlsx" download="">FAQ-Vorlage als Excel-Datei herunterladen</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/de/workload-calculator/">Aufwandsrechner für Anfragen im Gebäudebetrieb</a></h3>
