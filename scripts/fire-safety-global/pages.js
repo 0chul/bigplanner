@@ -8,7 +8,7 @@ import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-i
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
-import { demoVideo, demoWorkflowImage, readLocalizedProduct } from './video.js';
+import { captionedDownload, demoVideo, demoWorkflowImage, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy, renderWorkloadCalculatorPages } from './workload-calculator.js';
 import { readWalkthrough, renderWalkthrough } from './walkthrough.js';
 
@@ -214,6 +214,7 @@ function renderVideo(language, content, handover) {
   const { rssHead, rssLink } = resourceFeedTags(language, handover.h1);
   const { code, label, locale, path, videoPath, handoverPath, requestPath, direction = 'ltr' } = language;
   const videoUrl = siteOrigin + videoPath;
+  const download = captionedDownload(code);
   const captionsPath = path + 'demo.vtt';
   const { title, description, timelineTitle } = content.watch;
   const { thumbnail, content: media, uploadDate, duration } = demoVideo;
@@ -268,6 +269,7 @@ ${styles}
     .watch { max-width: 53rem; padding-block: clamp(1.4rem, 4vw, 2.8rem); }
     .watch h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin-block-end: .95rem; }
     .watch .intro { margin-block: 0 .9rem; color: var(--muted); }
+    .watch .video-download { display: inline-block; font-weight: 650; padding-block: .55rem; }
     .watch-header .header-content { position: relative; }
     .watch-language { color: var(--green); font-weight: 650; }
     .watch-language summary { cursor: pointer; }
@@ -314,7 +316,9 @@ ${styles}
         <a href="${media}">${escapeHtml(content.videoFallback)}</a>
       </video>
       <div>
-        <p class="intro" id="video-description">${escapeHtml(description)}</p>
+        <p class="intro"><span id="video-description">${escapeHtml(description)}</span><br>
+          <a class="video-download" href="${download.url}" type="video/mp4" download>${escapeHtml(download.label)}</a>
+        </p>
         <section class="watch-details" aria-labelledby="transcript-title">
           <h2 id="transcript-title">${escapeHtml(timelineTitle)}</h2>
           <ol class="watch-timeline">
