@@ -32,6 +32,7 @@ const releases = [
   ['2026-11-27T11:51:17Z', 'ar da nl sv fi it he es is', 'maintenance-request-form/'], // 45993789194
   ['2026-12-12T07:55:20Z', 'de fr nb', 'faq-manual/'], // 48949453537
   ['2026-12-12T08:39:00Z', 'is da ar nl sv zh-Hant he fi it ja es pt', 'faq-manual/'],
+  ['2026-12-12T09:52:45Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', '#product-demo'], // 48959965532, printable exercise
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

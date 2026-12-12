@@ -25,9 +25,14 @@ const worksheets = {
   pt: [17, 'Ficha de exercício para a passagem de turno em caso de arrefecimento insuficiente em 17 línguas'],
 };
 
-export function worksheetLink(code) {
+export function worksheetFor(code) {
   const [page, label] = worksheets[code];
-  return `<a class="resource-link" href="${worksheetPath}#page=${page}" type="application/pdf">${esc(label)} <bdi>(A4 PDF)</bdi></a>`;
+  return { path: `${worksheetPath}#page=${page}`, label };
+}
+
+export function worksheetLink(code) {
+  const { path, label } = worksheetFor(code);
+  return `<a class="resource-link" href="${path}" type="application/pdf">${esc(label)} <bdi>(A4 PDF)</bdi></a>`;
 }
 
 const examples = [
@@ -39,7 +44,21 @@ const examples = [
 export function readWalkthrough(code) {
   if (code === 'ko') return {
     title: '민원 처리 예시 체험하기',
+    note: '가상 건물의 사례입니다. 실제 민원은 전송되지 않습니다.',
     intro: '입주사의 문의가 다음 근무자도 확인할 수 있는 접수 기록으로 바뀌는 과정을 살펴보세요.',
+    tenant: '입주사',
+    team: '시설관리팀',
+    location: '위치',
+    assigned: '담당자 지정',
+    cooling: {
+      question: '5층 공용 회의실 냉방이 약해요.',
+      answer: '5층 공용 회의실의 냉방 불편을 접수했습니다. 담당자가 확인할 수 있도록 내용을 남기겠습니다.',
+      summary: '회의실 냉방 불편',
+      status: '접수 완료',
+      place: '5층 공용 회의실',
+      next: '관리자가 접수 기록을 확인하고 회의실을 점검할 담당자를 지정합니다.',
+      handoff: '다음 근무자는 같은 접수 기록에서 회의실 위치, 냉방 증상과 담당자를 함께 확인할 수 있습니다.',
+    },
   };
   const copy = JSON.parse(readFileSync(new URL(`./walkthrough/${code.toLowerCase()}.json`, import.meta.url), 'utf8'));
   const fields = ['title', 'note', 'intro', 'tenant', 'team', 'location', 'assign', 'assigned'].map(key => copy[key]);

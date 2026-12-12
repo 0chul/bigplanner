@@ -25,6 +25,53 @@ import { pilotKits } from './pilot-kits.js';
 import { publicationDate } from './publication-dates.js';
 import { readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { readWalkthrough, worksheetFor } from './walkthrough.js';
+
+const practicePrompts = {
+  ko: '교대 전에 한 줄로 남겨 보세요. 누가 몇 시에 회의실을 점검하나요?',
+  en: 'Write one line for the next shift. Who will check the meeting room, and at what time?',
+  de: 'Halten Sie für die nächste Schicht in einem Satz fest, wer den Besprechungsraum um welche Uhrzeit überprüft.',
+  fr: 'Notez en une phrase pour la relève qui ira vérifier la salle de réunion et à quelle heure.',
+  ja: '次の勤務者への引き継ぎとして、誰が何時に会議室を点検するかを一文で書いてみましょう。',
+  'zh-Hant': '試寫一句交更備註，列明由誰在甚麼時間到會議室檢查。',
+  ar: 'اكتبوا سطرًا للمناوبة التالية. من سيتولى فحص غرفة الاجتماعات، وفي أي ساعة؟',
+  nb: 'Skriv én setning til neste vakt. Hvem skal sjekke møterommet, og når?',
+  da: 'Skriv én sætning til næste vagt. Hvem skal tjekke mødelokalet, og hvornår?',
+  nl: 'Noteer in één zin voor de volgende dienst wie de vergaderruimte controleert en hoe laat.',
+  sv: 'Skriv en mening till nästa arbetspass. Vem ska kontrollera mötesrummet och vid vilken tid?',
+  fi: 'Kirjoita seuraavalle vuorolle yhdellä lauseella, kuka tarkistaa kokoushuoneen ja mihin aikaan.',
+  it: 'Scrivete in una riga per il turno successivo chi controllerà la sala riunioni e a che ora.',
+  he: 'כתבו שורה אחת למשמרת הבאה. מי יבדוק את חדר הישיבות ובאיזו שעה?',
+  es: 'Anota en una línea para el siguiente turno quién revisará la sala de reuniones y a qué hora.',
+  is: 'Skrifið eina setningu fyrir næstu vakt. Hver mun athuga fundarherbergið og klukkan hvað?',
+  pt: 'Registe numa linha para o turno seguinte quem vai verificar a sala de reuniões e a que horas.',
+};
+
+function practiceArticle({ language, home }, direction) {
+  const prompt = practicePrompts[language];
+  if (!prompt) throw new Error(`Missing shift exercise for ${language}`);
+  const tour = readWalkthrough(language);
+  const example = tour.cooling;
+  const sheet = worksheetFor(language);
+  const url = siteOrigin + home + '#product-demo';
+  const row = (label, text) => `<p><strong>${escapeHtml(label)}</strong><br>${escapeHtml(text)}</p>`;
+  return {
+    title: sheet.label,
+    url,
+    body: `<div lang="${language}" dir="${direction}">
+      <p>${escapeHtml(tour.intro)} ${escapeHtml(tour.note)}</p>
+      ${row(tour.tenant, example.question)}
+      ${row('AI', example.answer)}
+      <h3>${escapeHtml(tour.team)} · <bdi dir="ltr">DEMO-012</bdi> · ${escapeHtml(example.summary)}</h3>
+      ${row(tour.location, example.place)}
+      ${row(example.status, example.next)}
+      ${row(tour.assigned, example.handoff)}
+      <p><strong>${escapeHtml(prompt)}</strong></p>
+      <p><a href="${siteOrigin + sheet.path}">${escapeHtml(sheet.label)} <bdi dir="ltr">(A4 PDF)</bdi></a></p>
+      <p><a href="${url}">${escapeHtml(tour.title)}</a></p>
+    </div>`,
+  };
+}
 
 const feeds = [
   {
@@ -208,7 +255,7 @@ export async function writeResourceFeeds(browser, distPath) {
         url,
           body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(copy.description)}</p><p>${escapeHtml(copy.capacity.example)}</p><p><a href="${url}">${escapeHtml(copy.open)}</a></p></div>`,
       };
-      const items = [calculator, ...articles];
+      const items = [practiceArticle(feed, direction), calculator, ...articles];
       const kit = pilotKits[feed.language];
       if (kit) {
         items.unshift({
@@ -225,7 +272,9 @@ export async function writeResourceFeeds(browser, distPath) {
           const values = entry.querySelectorAll(':scope > pubDate');
           return values.length === 1 ? Date.parse(values[0].textContent) : NaN;
         });
+        const ids = entries.map(entry => entry.querySelector('guid')?.textContent);
         return document.documentElement.localName === 'rss' && !document.querySelector('parsererror') &&
+          new Set(ids).size === count && ids.every((id, i) => id && id === entries[i].querySelector('link')?.textContent) &&
           entries.length === count && dates.every((date, i) => Number.isFinite(date) && (!i || date <= dates[i - 1]));
       }, xml, items.length);
       if (!valid) throw new Error(`Invalid resource feed XML: ${feed.path}`);
