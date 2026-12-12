@@ -80,7 +80,8 @@ const libraries = [
       { url: fireSafetyKoreanAfterHoursPath, title: '야간·휴일 냉난방 연장 운전 신청서', detail: '요청 구역과 사용 시간, 확인이 필요한 조건을 정리합니다.' },
       { url: fireSafetyKoreanVideoPath, title: '27초 냉방 민원 시연', detail: '가상 냉방 민원의 접수부터 담당자 배정과 교대 인계까지 확인합니다.' },
       { url: fireSafetyKoreanOverviewPdf, title: '방재실 AI 소개서 (PDF)', detail: '업무 흐름과 내부 실증 범위를 담은 한 장의 자료를 동료와 공유하세요.' },
-      { url: fireSafetyAdoptionPath, title: '시설관리 도입 체크리스트', detail: '현재 운영 방식과 승인 역할, 연동 범위 및 시범 적용 항목을 점검합니다.' },
+      { url: fireSafetyAdoptionPath, title: '시설관리 도입 체크리스트와 견적 비교표', detail: '시범 운영과 시스템 연동 범위를 정하고 최대 세 곳의 초기 비용과 월 운영비를 첫 12개월 기준으로 비교하세요.',
+        download: { url: fireSafetyAdoptionPath + 'facilities-quote-comparison.xlsx', label: '도입 견적 비교표 엑셀 다운로드' } },
     ],
   },
   {
