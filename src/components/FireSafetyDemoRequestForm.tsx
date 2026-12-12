@@ -22,6 +22,9 @@ export default function FireSafetyDemoRequestForm({
   const [complete, setComplete] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const optionalRef = useRef<HTMLDetailsElement>(null);
+  const startedRef = useRef(false);
+  const validationTrackedRef = useRef(false);
   const successRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
   const honeypotRef = useRef<HTMLInputElement>(null);
@@ -32,6 +35,10 @@ export default function FireSafetyDemoRequestForm({
   useEffect(() => { if (complete) successRef.current?.focus(); }, [complete]);
 
   function update<K extends keyof DemoFormValues>(key: K, value: DemoFormValues[K]) {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackFireSafetyEvent('demo_form_start');
+    }
     setValues(current => ({ ...current, [key]: value }));
     setErrors(current => ({ ...current, [key]: undefined }));
     setSubmitError('');
@@ -44,6 +51,13 @@ export default function FireSafetyDemoRequestForm({
     setErrors(nextErrors);
     setSubmitError('');
     if (Object.keys(nextErrors).length) {
+      if (!validationTrackedRef.current) {
+        validationTrackedRef.current = true;
+        trackFireSafetyEvent('demo_form_invalid');
+      }
+      if (optionalRef.current && (nextErrors.buildingCount || nextErrors.interests)) {
+        optionalRef.current.open = true;
+      }
       requestAnimationFrame(() => {
         formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       });
@@ -133,6 +147,8 @@ export default function FireSafetyDemoRequestForm({
           <p>{copy.successText}</p>
           <a href="mailto:bigplanner0799@gmail.com"><Mail size={16} aria-hidden="true" /><span>{copy.emailLabel} <bdi>bigplanner0799@gmail.com</bdi></span></a>
           <button className="fa-form-reset" type="button" onClick={() => {
+            startedRef.current = false;
+            validationTrackedRef.current = false;
             setComplete(false);
             requestAnimationFrame(() => formRef.current?.querySelector<HTMLInputElement>('input')?.focus());
           }}>{copy.reset}</button>
@@ -172,19 +188,22 @@ export default function FireSafetyDemoRequestForm({
                   placeholder={copy.emailPlaceholder} value={values.email} onChange={e => update('email', e.target.value)} />
                 {fieldError('email')}
               </div>
-              <div className="fa-form-field">
-                <label htmlFor="fa-demo-buildingCount">{copy.buildingCount} <small>{copy.optional}</small></label>
-                <input {...fieldAttributes('buildingCount')} name="buildingCount" type="number" inputMode="numeric" min={1} max={100000} step={1}
-                  placeholder={copy.buildingCountPlaceholder} value={values.buildingCount} onChange={e => update('buildingCount', e.target.value)} />
-                {fieldError('buildingCount')}
-              </div>
-              <div className="fa-form-field">
-                <label htmlFor="fa-demo-interests">{copy.interests} <small>{copy.optional}</small></label>
-                <textarea {...fieldAttributes('interests')} name="interests" rows={3} maxLength={1000}
-                  placeholder={copy.interestsPlaceholder} value={values.interests} onChange={e => update('interests', e.target.value)} />
-                <p className="fa-form-hint">{copy.interestsHint}</p>
-                {fieldError('interests')}
-              </div>
+              <details ref={optionalRef} className="fa-form-optional">
+                <summary><strong>{copy.optional}</strong> · {copy.buildingCount} / {copy.interests}</summary>
+                <div className="fa-form-field">
+                  <label htmlFor="fa-demo-buildingCount">{copy.buildingCount} <small>{copy.optional}</small></label>
+                  <input {...fieldAttributes('buildingCount')} name="buildingCount" type="number" inputMode="numeric" min={1} max={100000} step={1}
+                    placeholder={copy.buildingCountPlaceholder} value={values.buildingCount} onChange={e => update('buildingCount', e.target.value)} />
+                  {fieldError('buildingCount')}
+                </div>
+                <div className="fa-form-field">
+                  <label htmlFor="fa-demo-interests">{copy.interests} <small>{copy.optional}</small></label>
+                  <textarea {...fieldAttributes('interests')} name="interests" rows={3} maxLength={1000}
+                    placeholder={copy.interestsPlaceholder} value={values.interests} onChange={e => update('interests', e.target.value)} />
+                  <p className="fa-form-hint">{copy.interestsHint}</p>
+                  {fieldError('interests')}
+                </div>
+              </details>
               <div className="fa-form-honeypot" aria-hidden="true">
                 <label htmlFor="fa-demo-website">{copy.website}</label>
                 <input ref={honeypotRef} id="fa-demo-website" name="website" tabIndex={-1} autoComplete="off" />

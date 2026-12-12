@@ -4,6 +4,8 @@ type FireSafetyEvent =
   | 'landing_view'
   | 'demo_cta_click'
   | 'demo_scenario_view'
+  | 'demo_form_start'
+  | 'demo_form_invalid'
   | 'demo_request_success'
   | 'demo_request_error';
 

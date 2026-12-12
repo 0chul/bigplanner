@@ -7,6 +7,11 @@
 .fire-ai .fa-form-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .fire-ai .fa-form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .fire-ai .fa-form-field { margin-bottom: 23px; min-width: 0; }
+.fire-ai .fa-form-optional { margin: 0 0 20px; border-block: 1px solid var(--fa-line); }
+.fire-ai .fa-form-optional summary { padding-block: 13px; min-height: 46px; color: var(--fa-muted); cursor: pointer; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.fire-ai .fa-form-optional summary strong, .fire-ai .fa-form-optional summary::marker { color: var(--fa-ink); }
+.fire-ai .fa-form-optional summary:focus-visible { outline: 2px solid var(--fa-accent); outline-offset: 3px; }
+.fire-ai .fa-form-optional[open] summary { margin-bottom: 7px; }
 .fire-ai .fa-form-field label { display: block; margin: 0 0 10px; font-size: 16px; font-weight: 650; line-height: 1.7; }
 .fire-ai .fa-form-field small { margin-inline-start: 6px; color: var(--fa-muted); font-size: 13px; font-weight: 400; }
 .fire-ai .fa-form-field input, .fire-ai .fa-form-field select, .fire-ai .fa-form-field textarea { box-sizing: border-box; display: block; width: 100%; min-height: 55px; padding: 14px 15px; border: 1px solid var(--fa-control-line); border-radius: 8px; background: #fff; color: var(--fa-ink); font: inherit; font-size: 17px; line-height: 1.6; outline-offset: 3px; transition: border-color .15s, box-shadow .15s; }

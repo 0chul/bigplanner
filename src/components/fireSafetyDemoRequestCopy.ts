@@ -23,7 +23,7 @@ export const demoRequestCopy = {
     introduction: '신청해 주시면 이메일로 온라인 시연 일정을 조율합니다.',
     legend: '데모 신청 정보',
     company: '회사·기관명',
-    companyPlaceholder: '회사 또는 관리 건물명을 입력해 주세요',
+    companyPlaceholder: '회사명 또는 관리 건물명',
     name: '담당자명',
     namePlaceholder: '성함',
     role: '담당 업무',

@@ -420,8 +420,14 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-demo-company');
     assert.equal(await page.$$eval('[aria-invalid="true"]', (items) => items.length), 5);
     await fillValid(page, { company: '   ', email: 'broken@address' });
+    assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
+    await page.focus('.fa-form-optional summary');
+    await page.keyboard.press('Enter');
     await setInput(page, 'fa-demo-buildingCount', '1.5');
+    await page.click('.fa-form-optional summary');
+    assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
     await submit(page);
+    await page.waitForSelector('.fa-form-optional[open]');
     for (const id of ['company', 'email', 'buildingCount']) {
       assert.equal(await page.$eval(`#fa-demo-${id}`, (item) => item.getAttribute('aria-invalid')), 'true');
     }
@@ -449,6 +455,11 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('fa-form-success')), true);
     const events = await page.evaluate(() => (window.dataLayer || []).map((item) => Array.from(item)));
     const eventText = JSON.stringify(events);
+    for (const eventName of ['fire_safety_demo_form_start', 'fire_safety_demo_form_invalid']) {
+      const matches = events.filter(item => item[1] === eventName);
+      assert.equal(matches.length, 1);
+      assert.deepEqual(Object.keys(matches[0][2]), ['page_path']);
+    }
     for (const personalValue of ['qa-demo@example.invalid', 'QA Example Building', 'QA Contact']) assert.equal(eventText.includes(personalValue), false);
     assert.match(eventText, /fire_safety_demo_request_success/);
   });
@@ -571,6 +582,7 @@ try {
     assert.equal(await page.$eval('#fa-demo-company-error', (error) => error.textContent), 'Enter a company or organization name of 120 characters or fewer.');
     assert.equal(state.posts.length, 0);
 
+    await page.click('.fa-form-optional summary');
     const inputValues = [
       ['fa-demo-company', 'QA Example Building'],
       ['fa-demo-name', 'QA Contact'],
@@ -579,6 +591,8 @@ try {
       ['fa-demo-interests', 'Review cooling requests and shift handovers.'],
     ];
     for (const [id, value] of inputValues) await setInput(page, id, value);
+    await page.click('.fa-form-optional summary');
+    assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
     assert.equal(await page.$eval('#fa-demo-role option[value="site"]', (option) => option.textContent), 'On-site management or facilities team');
     await page.select('#fa-demo-role', 'site');
     await submit(page);
