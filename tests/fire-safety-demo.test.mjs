@@ -61,15 +61,28 @@ test('topic insertions are optional, preserve input and never truncate notes', (
   assert.equal(appendDemoTopic('x'.repeat(999 - label.length), label).next.length, 1000);
 });
 
-test('product metadata points to each demo form and describes only embedded videos', () => {
+test('product metadata localizes content and demo links without assuming software languages or sales terms', () => {
   const korean = { code: 'ko', path: fireSafetyPath, videoPath: fireSafetyKoreanVideoPath };
   for (const language of [korean, ...fireSafetyTranslations]) {
     const url = siteOrigin + language.path;
     const videoMeta = { contentUrl: siteOrigin + demoVideo.content, thumbnailUrl: siteOrigin + demoVideo.thumbnail };
-    const graph = JSON.parse(fireSafetyProductStructuredData({ ...language, url, videoMeta }))['@graph'];
+    const graph = JSON.parse(fireSafetyProductStructuredData({
+      ...language, url, videoMeta, faqs: [['Question', 'Answer']], steps: [['Step', 'Instructions']],
+    }))['@graph'];
     const page = graph.find(item => item['@type'] === 'WebPage');
     const service = graph.find(item => item['@type'] === 'Service');
+    const software = graph.find(item => item['@type'] === 'SoftwareApplication');
     const videos = graph.filter(item => item['@type'] === 'VideoObject');
+    for (const type of ['WebPage', 'FAQPage', 'HowTo']) {
+      assert.equal(graph.find(item => item['@type'] === type).inLanguage, language.code);
+    }
+    assert.equal(software.inLanguage, undefined);
+    assert.equal(service.areaServed, undefined);
+    assert.equal(service.offers['@type'], 'Offer');
+    assert.ok(service.offers.description);
+    for (const key of ['availability', 'price', 'priceCurrency']) {
+      assert.equal(service.offers[key], undefined);
+    }
     assert.ok(page.significantLink.includes(siteOrigin + language.videoPath));
     assert.equal(page.dateModified, '2026-12-12');
     if (language.code === 'ko') {

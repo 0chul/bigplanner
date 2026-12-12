@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { previewTags } from './preview.js';
 import {
   facilitiesHandoverPath,
   fireSafetyAdoptionPath,
@@ -253,9 +254,7 @@ ${alternates}
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${siteOrigin}${artworkPath}">
-  <meta property="og:image:alt" content="${escapeHtml(buildingAlt(copy.code))}">
-  <meta name="twitter:card" content="summary_large_image">
+  ${previewTags('library', copy.code, copy.title)}
   ${shareAssets}
   <style>${styles}${libraryStyles}</style>
 </head>

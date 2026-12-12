@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { previewTags } from './preview.js';
 import { fireSafetyAlternates, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishOverviewPdf, fireSafetyEnglishPilotKitPath, fireSafetyHandoverAlternates, fireSafetyLanguages, fireSafetyPath, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { fireSafetyProductStructuredData } from '../../src/utils/fireSafetyStructuredData.js';
 import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
@@ -101,9 +102,7 @@ ${alternates}
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${siteOrigin}${artworkPath}">
-  <meta property="og:image:alt" content="${escapeHtml(buildingAlt(code))}">
-  <meta name="twitter:card" content="summary_large_image">
+  ${previewTags('product', code, content.heading)}
   <script defer src="/fire-safety-ai/product-language.js"></script>
   <script defer src="/fire-safety-ai/walkthrough.js"></script>
   ${shareAssets}
@@ -260,8 +259,7 @@ ${alternates}
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${videoUrl}">
-  <meta property="og:image" content="${siteOrigin}${thumbnail}">
-  <meta name="twitter:card" content="summary">
+  ${previewTags('video', code)}
   ${shareAssets}
   <script type="application/ld+json">${data}</script>
   <style>

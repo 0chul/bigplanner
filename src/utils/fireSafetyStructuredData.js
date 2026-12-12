@@ -70,6 +70,7 @@ export function fireSafetyProductStructuredData({
     ],
   };
 
+  // A translated page does not establish deployment languages or sales terms.
   const service = {
     '@type': 'Service',
     '@id': serviceId,
@@ -82,9 +83,6 @@ export function fireSafetyProductStructuredData({
       ? '상업용 빌딩 방재실·관리사무소 AI 민원 응대 및 접수 관리 구축'
       : 'AI tenant service desk setup and facilities operations support',
     category: 'Facilities Management AI & Tenant Request Automation',
-    areaServed: isKorean
-      ? { '@type': 'Country', name: 'KR' }
-      : 'Worldwide',
     audience: {
       '@type': 'BusinessAudience',
       audienceType: isKorean
@@ -96,8 +94,6 @@ export function fireSafetyProductStructuredData({
     offers: {
       '@type': 'Offer',
       url: isKorean ? `${url}#demo-request` : new URL(requestPath, url).href,
-      priceCurrency: isKorean ? 'KRW' : 'USD',
-      availability: 'https://schema.org/InStock',
       description: isKorean
         ? '건물 수, 매뉴얼 범위, 시스템 연동 및 운영지원 범위에 따라 개별 견적으로 제안합니다.'
         : 'Quoted per project based on building count, operating manuals, integrations, and support scope.',
@@ -110,7 +106,6 @@ export function fireSafetyProductStructuredData({
     name: isKorean ? '방재실 AI 민원 도우미' : 'BigPlanner Partners Facilities AI',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Mobile Web',
-    inLanguage: code,
     url: productUrl,
     image: primaryImage,
     description,
