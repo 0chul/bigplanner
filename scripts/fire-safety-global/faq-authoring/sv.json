@@ -1,0 +1,74 @@
+{
+  "title": "Mall för vanliga frågor från hyresgäster",
+  "description": "Ladda ner en kostnadsfri Excel-mall för hyresgästfrågor. Dokumentera godkända svar, källor och vem som hanterar undantag. Testa olika sätt att ställa frågorna.",
+  "heading": "Mall för vanliga frågor från hyresgäster",
+  "intro": "Utgå från fastighetens aktuella regler och skriv korta svar på hyresgästernas frågor. Ange källan, datum för nästa granskning och vem som hanterar undantag. Se till att svaren är godkända innan ni börjar använda dem.",
+  "download": "Ladda ner Excel-mallen gratis",
+  "request": "Be om en demo online",
+  "watch": "Se demon på 27 sekunder med svensk textning",
+  "handover": "Öppna checklistan för skiftöverlämning",
+  "languageLabel": "Språk för mallen med frågor och svar",
+  "headings": {
+    "steps": "Så skriver ni ett svar och får det godkänt",
+    "example": "Fiktivt exempel på besöksparkering",
+    "review": "Checklista före publicering eller uppdatering"
+  },
+  "steps": [
+    {
+      "title": "Välj en återkommande fråga",
+      "body": "Gruppera frågor som gäller samma behov. Börja med något som hyresgästerna ofta frågar om, till exempel besöksparkering, tider för varuleveranser eller hur man gör en felanmälan. Ange vilken byggnad svaret gäller."
+    },
+    {
+      "title": "Utgå från gällande regler",
+      "body": "Använd en godkänd källa och skriv ett kort svar som visar hyresgästen vad nästa steg är. Anteckna dokumentets titel och version, vilken befattning den som godkänner svaret har och datum för nästa granskning. Be den ansvariga personen att godkänna svaret innan ni använder det."
+    },
+    {
+      "title": "Bestäm när personalen ska ta över",
+      "body": "Ange vem som tar över när uppgifter saknas, när en förfrågan kräver godkännande eller när reglerna inte täcker situationen. Bestäm vilka uppgifter mottagaren behöver, till exempel vilken byggnad det gäller och vad hyresgästen frågar om. Följ fastighetens ordinarie larmrutiner i nödsituationer."
+    },
+    {
+      "title": "Prova olika formuleringar",
+      "body": "Testa både standardfrågan och en variant som ”Var kan min gäst parkera?” Båda ska ge samma godkända svar. Prova också en otydlig fråga och en förfrågan som faller utanför reglerna, till exempel om helgparkering. Kontrollera att chattboten ber om ett förtydligande eller lämnar över ärendet till personalen."
+    }
+  ],
+  "example": {
+    "intro": "Byggnad A, parkeringsreglerna och datumen i exemplet är fiktiva.",
+    "question": "Hur ordnar vi parkering för besökare?",
+    "answer": "I byggnad A anmäler hyresgästen sina besökare till receptionen via hyresgästportalen innan de kommer. Receptionen bekräftar om det finns en ledig plats och vad parkeringen eventuellt kostar enligt gällande regler för besöksparkering.",
+    "rule": "Svaret gäller vanliga besök i byggnad A. Källan är reglerna för besöksparkering, version 2 från den 20 november 2026. Fastighetsförvaltaren godkänner svaret. Nästa granskning sker den 20 december 2026.",
+    "handoff": "Skicka önskemål om undantag för samma dag och om helgparkering till receptionen. Detsamma gäller frågor om avgifter eller validering av parkeringsbiljetter. Receptionen kontrollerar gällande regler och bekräftar vad som gäller för besöket."
+  },
+  "review": [
+    "Låt någon annan än den som skrev svaret kontrollera varje instruktion mot den godkända källan.",
+    "Kontrollera att svaret gäller rätt byggnad, typ av besök och öppettider.",
+    "Se till att den som hanterar ett undantag ser frågan, platsen och nästa åtgärd.",
+    "Gå igenom de svar som berörs när reglerna ändras. Uppdatera eller ta bort inaktuella svar."
+  ],
+  "resources": [
+    {
+      "label": "Hyresgästhandbok för 101 California med rutiner för besök och parkering i garaget (på engelska)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Vanliga frågor från hyresgäster – kostnadsfri Excel-mall",
+  "share": {
+    "summary": "Dela länken",
+    "address": "Sidans webbadress",
+    "native": "Dela via en app",
+    "copy": "Kopiera länken",
+    "email": "Dela via e-post",
+    "copied": "Länken har kopierats.",
+    "manual": "Markera och kopiera webbadressen ovan."
+  },
+  "rssLabel": "RSS med material för fastighetsdrift",
+  "privacy": "Integritetspolicy (på koreanska)",
+  "exampleLabels": [
+    "Hyresgästens fråga",
+    "Exempel på svar",
+    "Källa och godkännande",
+    "När receptionen tar över"
+  ],
+  "materialLabel": "Excel-mall för vanliga frågor från hyresgäster",
+  "libraryDetail": "Samla godkända svar, hänvisningar till fastighetens driftinstruktioner och uppgifter om vem som hanterar undantag i samma kalkylblad.",
+  "libraryDownload": "Ladda ner Excel-mallen för frågor och svar"
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Sniðmát fyrir algengar spurningar leigutaka",
+  "description": "Sæktu ókeypis Excel-sniðmát fyrir spurningar leigutaka. Skráðu samþykkt svör, hvaðan upplýsingarnar koma og hver tekur við beiðnum um undanþágur.",
+  "heading": "Sniðmát fyrir algengar spurningar leigutaka",
+  "intro": "Skrifaðu stutt svör við algengum spurningum út frá gildandi reglum hússins. Skráðu heimildina, hvenær á að yfirfara svarið næst og hver sér um undantekningar. Fáðu svarið samþykkt áður en það er tekið í notkun.",
+  "download": "Sækja ókeypis Excel-sniðmát",
+  "request": "Óska eftir kynningu á netinu",
+  "watch": "Horfa á 27 sekúndna kynningu með íslenskum texta",
+  "handover": "Opna gátlista fyrir vaktaskipti",
+  "languageLabel": "Tungumál sniðmáts fyrir spurningar og svör",
+  "headings": {
+    "steps": "Svona semurðu svar og færð það samþykkt",
+    "example": "Ímyndað dæmi um bílastæði fyrir gesti",
+    "review": "Gátlisti fyrir birtingu eða uppfærslu"
+  },
+  "steps": [
+    {
+      "title": "Veldu eina algenga spurningu",
+      "body": "Flokkaðu saman spurningar sem snúast um sama erindi. Byrjaðu til dæmis á því hvar gestir mega leggja, hvenær tekið er við vörum eða hvert á að tilkynna bilun. Tilgreindu hvaða hús svarið á við um."
+    },
+    {
+      "title": "Notaðu gildandi reglur hússins",
+      "body": "Byggðu svarið á samþykktri heimild og segðu leigutakanum í stuttu máli hvað hann á að gera næst. Skráðu heiti og útgáfu skjalsins, starfsheiti þess sem samþykkir svarið og dagsetningu næstu yfirferðar. Fáðu samþykki viðkomandi fyrir birtingu."
+    },
+    {
+      "title": "Ákveddu hvenær starfsfólk tekur við",
+      "body": "Tilgreindu hver tekur við ef upplýsingar vantar, samþykki þarf eða reglurnar ná ekki til málsins. Skráðu hvað sá sem tekur við þarf að vita, til dæmis um hvaða hús er að ræða og hverju leigutakinn vill fá svar við. Í neyðartilvikum skal fylgja viðbragðsáætlun hússins."
+    },
+    {
+      "title": "Prófaðu ólíkt orðalag",
+      "body": "Prófaðu bæði skráðu spurninguna og aðra útgáfu, til dæmis „Hvar má gesturinn minn leggja?“ Sama samþykkta svar ætti að koma í báðum tilvikum. Prófaðu líka óljósa spurningu og beiðni um helgarstæði sem fellur utan reglnanna. Athugaðu hvort spjallmennið biður um nánari upplýsingar eða vísar málinu til starfsfólks."
+    }
+  ],
+  "example": {
+    "intro": "Hús A, bílastæðareglurnar og dagsetningarnar eru tilbúin fyrir þetta dæmi.",
+    "question": "Hvernig útvegum við gestum bílastæði?",
+    "answer": "Í húsi A skráir leigutakinn gesti sína hjá móttökunni í gegnum þjónustugátt leigutaka áður en þeir koma. Móttakan staðfestir hvort laust stæði sé í boði og hvað afnotin kosta samkvæmt gildandi reglum um gestastæði.",
+    "rule": "Svarið á við um hefðbundnar heimsóknir í húsi A. Heimildin er önnur útgáfa reglna um gestastæði frá 20. nóvember 2026. Umsjónarmaður fasteignarinnar samþykkir svarið. Næsta yfirferð er 20. desember 2026.",
+    "handoff": "Vísaðu beiðnum um undanþágu samdægurs eða um stæði um helgar til móttökunnar. Sama gildir um spurningar um gjöld eða staðfestingu bílastæðamiða. Móttakan fer yfir gildandi reglur og staðfestir fyrirkomulagið."
+  },
+  "review": [
+    "Fáðu annan en höfund svarsins til að bera allar leiðbeiningar saman við samþykktu heimildina.",
+    "Gakktu úr skugga um að svarið eigi við um rétt hús, tegund heimsóknar og opnunartíma.",
+    "Athugaðu hvort starfsfólkið sem tekur við sjái spurninguna, staðsetninguna og hvað gera á næst.",
+    "Þegar reglur hússins breytast skaltu yfirfara viðeigandi svör og uppfæra þau eða taka þau úr birtingu."
+  ],
+  "resources": [
+    {
+      "label": "Handbók leigutaka í 101 California með leiðbeiningum um gesti og bílastæðahús (á ensku)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Algengar spurningar leigutaka – ókeypis Excel-sniðmát fyrir svör",
+  "share": {
+    "summary": "Deila hlekk",
+    "address": "Veffang síðunnar",
+    "native": "Deila í forriti",
+    "copy": "Afrita hlekk",
+    "email": "Deila með tölvupósti",
+    "copied": "Hlekkur afritaður.",
+    "manual": "Veldu og afritaðu veffang síðunnar hér fyrir ofan."
+  },
+  "rssLabel": "Efni um fasteignarekstur í RSS",
+  "privacy": "Persónuverndarstefna (á kóresku)",
+  "exampleLabels": [
+    "Spurning leigutaka",
+    "Dæmi um svar",
+    "Heimild og samþykki",
+    "Hvenær móttakan tekur við"
+  ],
+  "materialLabel": "Excel-sniðmát fyrir algengar spurningar leigutaka",
+  "libraryDetail": "Skráðu samþykkt svör, heimildir í rekstrarhandbók hússins og hver sér um undantekningar á einum stað.",
+  "libraryDownload": "Sækja Excel-sniðmát fyrir spurningar og svör"
+}

@@ -27,13 +27,25 @@ import {
 } from '../../src/utils/fireSafetyLocales.js';
 import { readAdoptionCopy } from './adoption-guide.js';
 import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
-import { faqManualFor, faqWorksheetName } from './faq-authoring.js';
+import { faqBundlePath, faqManualFor, faqWorksheetName } from './faq-authoring.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
+const faqBundleLabels = {
+  ko: '17개 언어 FAQ 가이드와 엑셀 모음', en: 'FAQ guides and Excel templates in 17 languages',
+  de: 'FAQ-Leitfäden und Excel-Vorlagen in 17 Sprachen', fr: 'Guides FAQ et modèles Excel en 17 langues',
+  ja: '17言語のFAQ作成ガイドとExcelテンプレート', 'zh-Hant': '17 種語言的常見問題指南與 Excel 範本',
+  ar: 'أدلة الأسئلة الشائعة ونماذج Excel بـ 17 لغة', nb: 'Veiledninger og Excel-maler for vanlige spørsmål på 17 språk',
+  da: 'FAQ-vejledninger og Excel-skabeloner på 17 sprog', nl: 'FAQ-handleidingen en Excel-sjablonen in 17 talen',
+  sv: 'Guider och Excel-mallar för vanliga frågor på 17 språk', fi: 'UKK-ohjeet ja Excel-pohjat 17 kielellä',
+  it: 'Guide alle FAQ e modelli Excel in 17 lingue', he: 'מדריכים לשאלות נפוצות ותבניות Excel ב־17 שפות',
+  es: 'Guías de preguntas frecuentes y plantillas de Excel en 17 idiomas',
+  is: 'Leiðbeiningar og Excel-sniðmát fyrir algengar spurningar á 17 tungumálum',
+  pt: 'Guias de perguntas frequentes e modelos Excel em 17 idiomas',
+};
 const rssType = 'application/rss+xml';
 const localizedCopy = JSON.parse(readFileSync(new URL('./resource-library-copy.json', import.meta.url), 'utf8'));
 
@@ -52,7 +64,7 @@ const libraries = [
     workloadPath: fireSafetyKoreanWorkloadPath, workloadLabel: '반복 문의 응대 업무량 계산기',
     bundleLabel: '시설보수 요청서·교대 인계대장 17개 언어 다운로드 (ZIP)',
     languagesHeading: '언어별 제품과 자료',
-    languageLinks: ['제품 소개', '시연 영상', '교대 인계', '업무량 계산기', '시연 신청', '도입 체크리스트'],
+    languageLinks: ['제품 소개', '시연 영상', '교대 인계', '업무량 계산기', '시연 신청', '도입 체크리스트', 'FAQ 작성표'],
     privacy: '개인정보 처리방침',
     emailShare: '이메일로 공유',
     shareCopy: {
@@ -80,7 +92,7 @@ const libraries = [
     workloadPath: fireSafetyEnglishWorkloadPath, workloadLabel: 'Routine enquiry workload calculator',
     bundleLabel: 'Download request and handover templates in 17 languages (ZIP)',
     languagesHeading: 'Product and resources by language',
-    languageLinks: ['Product', 'Demo video', 'Handover guide', 'Workload calculator', 'Request a demo', 'Pilot checklist'],
+    languageLinks: ['Product', 'Demo video', 'Handover guide', 'Workload calculator', 'Request a demo', 'Pilot checklist', 'FAQ worksheet'],
     privacy: 'Privacy policy (Korean)',
     emailShare: 'Share by email',
     resources: [
@@ -147,7 +159,7 @@ function renderLanguage(language, labels, requests) {
   const { code, label, path, videoPath, handoverPath, workloadPath, feedPath, resourcesPath, adoptionPath } = language;
   const requestPath = code === 'ko' ? `${path}#demo-request` : requests.get(code);
   if (!requestPath) throw new Error(`Missing resource library request route for ${code}`);
-  const links = [path, videoPath, handoverPath, workloadPath, requestPath, adoptionPath].map((url, index) => {
+  const links = [path, videoPath, handoverPath, workloadPath, requestPath, adoptionPath, faqManualFor(code).faqPath].map((url, index) => {
     const text = labels[index];
     return `<a href="${escapeHtml(url)}" hreflang="${code}" aria-label="${escapeHtml(`${text} (${label})`)}">${escapeHtml(text)}</a>`;
   }).join('\n            ');
@@ -237,6 +249,7 @@ ${alternates}
       <div class="library-file-links">
         ${copy.workloadPath ? `<a class="resource-link" href="${copy.workloadPath}">${escapeHtml(copy.workloadLabel)}</a>` : ''}
         <a class="resource-link" href="${requestHandoverBundleUrl}">${escapeHtml(copy.bundleLabel)}</a>
+        <a class="resource-link" href="${faqBundlePath}" download>${escapeHtml(faqBundleLabels[copy.code])} <bdi>(ZIP)</bdi></a>
       </div>
       <ul class="library-grid${resources.length === 4 ? ' library-grid-four' : ''}" role="list">
         ${cards}

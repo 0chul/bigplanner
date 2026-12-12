@@ -101,6 +101,7 @@ ${alternates}
   <meta property="og:image" content="${siteOrigin}${artworkPath}">
   <meta property="og:image:alt" content="${escapeHtml(buildingAlt(code))}">
   <meta name="twitter:card" content="summary_large_image">
+  <script defer src="/fire-safety-ai/product-language.js"></script>
   ${shareAssets}
   <style>${styles}</style>
 </head>
@@ -108,7 +109,7 @@ ${alternates}
   <header class="site-header">
     <div class="wrap header-content">
       <a class="brand" href="/" lang="en">BigPlanner <span>Partners</span></a>
-      <nav class="languages" aria-label="${escapeHtml(content.navLabel)}">
+      <nav class="languages" data-product-languages aria-label="${escapeHtml(content.navLabel)}">
         ${navigation}
       </nav>
     </div>

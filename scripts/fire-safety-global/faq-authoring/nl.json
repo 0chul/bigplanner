@@ -1,0 +1,74 @@
+{
+  "title": "Sjabloon voor veelgestelde vragen van huurders",
+  "description": "Download het gratis Excel-sjabloon voor huurdersvragen. Leg goedgekeurde antwoorden vast met de bron, de controledatum en de contactpersoon voor uitzonderingen.",
+  "heading": "Sjabloon voor veelgestelde vragen van huurders",
+  "intro": "Schrijf korte antwoorden op basis van de huisregels die nu gelden. Noteer bij elk antwoord de bron, de datum van de volgende controle en wie uitzonderingen afhandelt. Laat de antwoorden goedkeuren voordat u ze gebruikt.",
+  "download": "Download het gratis Excel-sjabloon",
+  "request": "Vraag een online demo aan",
+  "watch": "Bekijk de demo van 27 seconden met Nederlandse ondertiteling",
+  "handover": "Open de checklist voor de dienstoverdracht",
+  "languageLabel": "Talen van het sjabloon voor vragen en antwoorden",
+  "headings": {
+    "steps": "Zo schrijft u een antwoord en laat u het goedkeuren",
+    "example": "Fictief voorbeeld van bezoekersparkeren",
+    "review": "Controle vóór publicatie of aanpassing"
+  },
+  "steps": [
+    {
+      "title": "Kies een vraag die vaak terugkomt",
+      "body": "Groepeer vragen van huurders die hetzelfde willen weten. Begin bijvoorbeeld met bezoekersparkeren, de tijden voor goederenontvangst of de manier waarop huurders een storing melden. Vermeld voor welk gebouw het antwoord geldt."
+    },
+    {
+      "title": "Gebruik de actuele huisregels",
+      "body": "Schrijf op basis van een goedgekeurd document een kort antwoord dat de huurder vertelt wat de volgende stap is. Noteer de titel en versie van het document, de functie van degene die het antwoord mag goedkeuren en de datum van de volgende controle. Vraag die persoon om goedkeuring voordat u het antwoord gebruikt."
+    },
+    {
+      "title": "Spreek af wanneer een medewerker het overneemt",
+      "body": "Leg vast wie de vraag behandelt als er informatie ontbreekt, toestemming nodig is of de huisregels geen uitkomst bieden. Noteer welke gegevens de medewerker nodig heeft, zoals het gebouw en de vraag van de huurder. Volg in noodsituaties de bestaande alarmprocedure van het gebouw."
+    },
+    {
+      "title": "Test verschillende formuleringen",
+      "body": "Test de standaardvraag en een variant zoals ‘Waar kan mijn bezoek parkeren?’ Beide moeten hetzelfde goedgekeurde antwoord opleveren. Probeer ook een onduidelijke vraag en een verzoek dat buiten de regels valt, bijvoorbeeld om in het weekend te parkeren. Controleer of de chatbot om verduidelijking vraagt of de vraag doorstuurt naar een medewerker."
+    }
+  ],
+  "example": {
+    "intro": "Gebouw A, de parkeerregels en de datums in dit voorbeeld zijn fictief.",
+    "question": "Hoe regel ik een parkeerplaats voor mijn bezoek?",
+    "answer": "In gebouw A meldt u uw bezoek vóór aankomst via het huurdersportaal aan bij de receptie. De receptie bevestigt of er een plaats vrij is en welke kosten volgens de geldende regels voor bezoekersparkeren van toepassing zijn.",
+    "rule": "Dit antwoord geldt voor reguliere bezoeken aan gebouw A. De bron is het reglement voor bezoekersparkeren, versie 2 van 20 november 2026. De vastgoedbeheerder keurt het antwoord goed. De volgende controle is op 20 december 2026.",
+    "handoff": "Stuur verzoeken om een uitzondering voor dezelfde dag of om weekendparkeren door naar de receptie. Dat geldt ook voor vragen over tarieven of de validatie van parkeerkaarten. De receptie controleert de actuele regels en bevestigt de afspraken."
+  },
+  "review": [
+    "Laat een collega die het antwoord niet heeft geschreven elke instructie aan de goedgekeurde bron toetsen.",
+    "Controleer of het antwoord geldt voor het juiste gebouw, het soort bezoek en de openingstijden.",
+    "Ga na of de medewerker die een uitzondering behandelt de vraag, de locatie en de vervolgstap kan zien.",
+    "Loop bij gewijzigde huisregels de betreffende antwoorden na. Werk verouderde antwoorden bij of verwijder ze."
+  ],
+  "resources": [
+    {
+      "label": "Huurdershandboek van 101 California met procedures voor bezoek en toegang tot de parkeergarage (Engels)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Veelgestelde vragen van huurders – gratis Excel-sjabloon",
+  "share": {
+    "summary": "Link delen",
+    "address": "Pagina-adres",
+    "native": "Delen via een app",
+    "copy": "Link kopiëren",
+    "email": "Deel per e-mail",
+    "copied": "Link gekopieerd.",
+    "manual": "Selecteer en kopieer het pagina-adres hierboven."
+  },
+  "rssLabel": "RSS voor hulpmiddelen voor facilitair beheer",
+  "privacy": "Privacybeleid (Koreaans)",
+  "exampleLabels": [
+    "Vraag van de huurder",
+    "Voorbeeldantwoord",
+    "Bron en goedkeuring",
+    "Wanneer de receptie het overneemt"
+  ],
+  "materialLabel": "Excel-sjabloon voor veelgestelde vragen van huurders",
+  "libraryDetail": "Verzamel goedgekeurde antwoorden, verwijzingen naar de huisregels en de contactpersonen voor uitzonderingen in één werkblad.",
+  "libraryDownload": "Download het Excel-sjabloon voor vragen en antwoorden"
+}

@@ -1,0 +1,74 @@
+{
+  "title": "FAQ per gli inquilini di un edificio ad uso ufficio",
+  "metaTitle": "FAQ per gli inquilini e modello Excel gratuito per la gestione degli immobili",
+  "description": "Prepara risposte alle domande degli inquilini con un modello Excel gratuito. Registra le fonti, le approvazioni e i casi da inoltrare al personale.",
+  "heading": "Come preparare le FAQ per gli inquilini",
+  "intro": "Parti dalle domande che arrivano più spesso in portineria. Per ciascuna, riporta nel foglio Excel la risposta approvata, il documento di riferimento, la data del prossimo controllo e chi si occupa delle eccezioni.",
+  "download": "Scarica il modello Excel gratuito per le FAQ",
+  "watch": "Guarda la demo di 27 secondi con sottotitoli in italiano",
+  "handover": "Consulta la lista di controllo per il passaggio di consegne",
+  "languageLabel": "Lingue della guida alle FAQ",
+  "headings": {
+    "steps": "Dalla domanda alla risposta approvata",
+    "example": "Esempio fittizio di parcheggio per i visitatori",
+    "review": "Controlli prima di pubblicare o aggiornare le FAQ"
+  },
+  "steps": [
+    {
+      "title": "Scegli una domanda ricorrente",
+      "body": "Raggruppa le richieste che riguardano la stessa esigenza. Inizia, ad esempio, dalla sosta dei visitatori, dagli orari di consegna o da come segnalare un guasto. Specifica a quale edificio si riferisce la risposta."
+    },
+    {
+      "title": "Consulta il regolamento in vigore",
+      "body": "Scrivi una risposta breve che spieghi all’inquilino cosa fare. Annota il titolo e la versione del documento, chi deve approvare la risposta e la data del prossimo controllo. Chiedi l’approvazione prima di utilizzare il testo."
+    },
+    {
+      "title": "Stabilisci quando coinvolgere il personale",
+      "body": "Indica chi gestisce le richieste incomplete, quelle da autorizzare e i casi che il regolamento non contempla. Specifica quali informazioni trasmettere, ad esempio l’edificio e la domanda ricevuta. Per le emergenze segui le procedure previste dall’edificio."
+    },
+    {
+      "title": "Prova formulazioni diverse",
+      "body": "Confronta la domanda iniziale con «Dove può parcheggiare un mio ospite?». La risposta approvata dovrebbe essere la stessa. Prova anche una domanda ambigua e una richiesta di sosta nel fine settimana. Verifica che il servizio chieda chiarimenti o inoltri il caso al personale."
+    }
+  ],
+  "example": {
+    "intro": "L’edificio A, il regolamento e le date sono inventati a scopo illustrativo.",
+    "question": "Come si prenota il parcheggio per un visitatore?",
+    "answer": "Nell’edificio A, l’inquilino che riceve la visita registra l’ospite tramite il portale degli inquilini prima del suo arrivo. La portineria verifica la disponibilità e comunica gli eventuali costi previsti dal regolamento in vigore.",
+    "rule": "La risposta vale per le visite ordinarie nell’edificio A. Si basa sul regolamento per la sosta dei visitatori, versione 2 del 20 novembre 2026. L’approvazione spetta al responsabile della gestione dell’immobile. Il prossimo controllo è previsto per il 20 dicembre 2026.",
+    "handoff": "Inoltra alla portineria le richieste di deroga per il giorno stesso, quelle per il fine settimana e le domande su tariffe o convalida dei biglietti. La portineria consulta il regolamento e conferma le condizioni applicabili."
+  },
+  "review": [
+    "Chiedi a un collega che non ha scritto la risposta di verificarla punto per punto sul documento approvato.",
+    "Controlla che edificio, tipo di visita e orari siano quelli indicati.",
+    "Verifica che chi prende in carico un’eccezione veda la richiesta, il luogo e la prossima azione da svolgere.",
+    "Quando cambia il regolamento, rivedi le risposte interessate. Aggiorna o ritira quelle superate."
+  ],
+  "exampleLabels": [
+    "Domanda dell’inquilino",
+    "Risposta di esempio",
+    "Fonte e approvazione",
+    "Quando rivolgersi alla portineria"
+  ],
+  "materialLabel": "Modello Excel per le FAQ degli inquilini",
+  "libraryDetail": "Raccogli in un unico foglio le risposte approvate, le fonti e i referenti per le eccezioni.",
+  "libraryDownload": "Scarica il modello Excel per le FAQ",
+  "request": "Richiedi una demo online",
+  "share": {
+    "summary": "Condividi il link",
+    "address": "Indirizzo della pagina",
+    "native": "Condividi tramite un’app",
+    "copy": "Copia il link",
+    "email": "Condividi via e-mail",
+    "copied": "Link copiato.",
+    "manual": "Seleziona e copia l’indirizzo della pagina qui sopra."
+  },
+  "privacy": "Informativa sulla privacy (in coreano)",
+  "rssLabel": "Risorse per la gestione degli immobili via RSS",
+  "resources": [
+    {
+      "label": "Manuale per gli inquilini di 101 California con indicazioni su visitatori e autorimessa (in inglese)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ]
+}

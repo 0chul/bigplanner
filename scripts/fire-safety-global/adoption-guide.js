@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import {
   fireSafetyAdoptionAlternates,
-  fireSafetyEnglishFaqPath,
   fireSafetyLanguages,
   fireSafetyTranslations,
   siteOrigin,
@@ -27,7 +26,7 @@ function renderAdoptionGuide(language, copy) {
   const shareDescription = escapeHtml(copy.shareDescription ?? copy.description);
   const localReference = code === 'zh-Hant';
   const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
-  const resources = [handoverPath, faqManualFor(code)?.faqPath ?? fireSafetyEnglishFaqPath, workloadPath, resourcesPath];
+  const resources = [handoverPath, faqManualFor(code).faqPath, workloadPath, resourcesPath];
   if (copy.scope.length !== 6 || copy.example.length !== 3 || copy.metrics.length !== 2 || copy.materials.length !== resources.length) {
     throw new Error(`Invalid facilities pilot checklist structure for ${code}`);
   }
@@ -42,7 +41,7 @@ function renderAdoptionGuide(language, copy) {
   const metrics = copy.metrics.map(({ title, text }) =>
     `<li><strong>${escapeHtml(title)}</strong> ${escapeHtml(text)}</li>`).join('\n          ');
   const materialLinks = resources.map((url, index) =>
-    `<li><a href="${url}"${url === fireSafetyEnglishFaqPath && code !== 'en' ? ' hreflang="en"' : ''}>${escapeHtml(copy.materials[index])}</a></li>`).join('\n          ');
+    `<li><a href="${url}">${escapeHtml(copy.materials[index])}</a></li>`).join('\n          ');
 
   return `<!doctype html>
 <html lang="${code}" dir="${direction}">

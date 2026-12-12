@@ -3,15 +3,15 @@ import { fireSafetyEnglishFaqPath, fireSafetyLanguages, siteOrigin } from '../..
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 
 export const faqWorksheetName = 'building-faq-worksheet.xlsx';
-export const faqManuals = fireSafetyLanguages
-  .filter(({ code }) => ['ko', 'en', 'de', 'fr', 'nb'].includes(code))
-  .map(language => {
-    const copy = JSON.parse(readFileSync(new URL(`./faq-authoring/${language.code}.json`, import.meta.url), 'utf8'));
-    if (copy.exampleLabels.length !== 4 || copy.steps.length !== 4 || !copy.materialLabel) {
-      throw new Error(`Incomplete FAQ manual for ${language.code}`);
-    }
-    return { ...language, faqPath: `${language.path}faq-manual/`, copy };
-  });
+export const faqBundlePath = '/fire-safety-ai/facilities-faq-17-languages.zip';
+export const faqManuals = fireSafetyLanguages.map(language => {
+  const copy = JSON.parse(readFileSync(new URL(`./faq-authoring/${language.code}.json`, import.meta.url), 'utf8'));
+  if (copy.exampleLabels.length !== 4 || copy.steps.length !== 4 || copy.review.length !== 4 || !copy.materialLabel ||
+      (!['ko', 'en'].includes(language.code) && !(copy.libraryDetail && copy.libraryDownload))) {
+    throw new Error(`Incomplete FAQ manual for ${language.code}`);
+  }
+  return { ...language, faqPath: `${language.path}faq-manual/`, copy };
+});
 
 export function faqManualFor(code) {
   return faqManuals.find(language => language.code === code);
@@ -21,7 +21,10 @@ export function renderFaqManualPages(styles) {
   const alternates = faqManuals.map(({ code, faqPath }) =>
     `  <link rel="alternate" hreflang="${code}" href="${siteOrigin + faqPath}">`).join('\n');
   return new Map(faqManuals.map((page) => {
-    const { code, locale, faqPath: path, path: product, feedPath: feed, videoPath: video, handoverPath: handover, copy } = page;
+    const { code, label, locale, direction = 'ltr', faqPath: path, path: product, feedPath: feed,
+      videoPath: video, handoverPath: handover, workloadPath, resourcesPath, copy } = page;
+    const { library } = JSON.parse(readFileSync(new URL(`./maintenance-intake/${code.toLowerCase()}.json`, import.meta.url), 'utf8'));
+    const { open: calculator } = JSON.parse(readFileSync(new URL(`./workload-calculator/${code}.json`, import.meta.url), 'utf8'));
     const { rssLabel, privacy, exampleLabels } = copy;
     const request = code === 'ko' ? product : `${product}request/`;
     const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
@@ -29,10 +32,18 @@ export function renderFaqManualPages(styles) {
     const languages = faqManuals.map(({ code: other, label, faqPath }) =>
       `<a href="${faqPath}" lang="${other}" hreflang="${other}" dir="auto"${other === code ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('\n        ');
     const canonical = siteOrigin + path;
+    const breadcrumbs = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: library, item: siteOrigin + resourcesPath },
+        { '@type': 'ListItem', position: 2, name: copy.materialLabel, item: canonical },
+      ],
+    }).replaceAll('<', '\\u003c');
     const requestUrl = `${request}?utm_source=faq_manual_guide&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code}${fragment}`;
     const exampleValues = [copy.example.question, copy.example.answer, copy.example.rule, copy.example.handoff];
     return [`${path}index.html`, `<!doctype html>
-<html lang="${code}">
+<html lang="${code}" dir="${direction}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,9 +61,16 @@ ${alternates}
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${breadcrumbs}</script>
   ${shareAssets}
   <style>${styles}
     .manual { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
+    .manual-picker summary { cursor: pointer; font-weight: 600; color: var(--green); padding-block: .5rem; }
+    .manual-picker[open] { flex-basis: 100%; }
+    .manual-picker nav { padding-block-start: .4rem; border-block-start: 1px solid var(--rule); }
+    .manual-trail { display: flex; flex-wrap: wrap; gap: .2rem .55rem; font-size: .875rem; color: var(--muted); margin-block-end: 1rem; }
+    .manual-trail [aria-hidden] { margin-inline-end: .55rem; }
+    .manual .manual-title { font-size: clamp(2.1rem, 4.8vw, 3.35rem); }
     html[lang="ko"] .manual { word-break: keep-all; }
     .manual section { padding-block: 1.7rem; border-block-end: 1px solid var(--rule); }
     .manual h2 { margin-block: 0 .7rem; }
@@ -68,6 +86,16 @@ ${alternates}
     .manual-review, .manual-sources { padding-inline-start: 1.35rem; }
     .manual-review li + li { margin-block-start: .45rem; }
     .manual-sources { font-size: .925rem; }
+    @media print {
+      .site-header, footer, .manual .links, .manual-trail, .fs-share { display: none; }
+      .manual { width: 100%; }
+      .manual-body section, .manual.section { padding-block: .7rem; }
+      .manual :is(h1,h2,h3) { break-after: avoid; }
+      .manual :is(li,.manual-example > div) { break-inside: avoid; }
+      .manual .manual-title { font-size: 19pt; }
+      .manual h2 { font-size: 15pt; }
+      .manual, .manual .intro { font-size: 10.5pt; line-height: 1.45; }
+    }
     @media (max-width: 33rem) {
       .manual-example > div { grid-template-columns: 1fr; gap: .12rem; }
       .manual { width: min(52rem, 100% - 2rem); }
@@ -79,14 +107,21 @@ ${alternates}
 <body>
   <header class="site-header">
     <div class="manual header-content">
-      <a class="brand" href="${product}" lang="en">BigPlanner <span>Partners</span></a>
-      <nav class="languages" aria-label="${escapeHtml(copy.languageLabel)}">${languages}</nav>
+      <a class="brand" href="${product}" lang="en" dir="ltr">BigPlanner <span>Partners</span></a>
+      <details class="manual-picker">
+        <summary aria-label="${escapeHtml(copy.languageLabel)} · ${escapeHtml(label)}">${escapeHtml(label)}</summary>
+        <nav class="languages" aria-label="${escapeHtml(copy.languageLabel)}">${languages}</nav>
+      </details>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="page-title">
       <div class="manual section">
-        <h1 id="page-title">${escapeHtml(copy.heading)}</h1>
+        <nav class="manual-trail" aria-label="${escapeHtml(library)}">
+          <a href="${resourcesPath}">${escapeHtml(library)}</a>
+          <span aria-current="page"><span aria-hidden="true">/</span>${escapeHtml(copy.materialLabel)}</span>
+        </nav>
+        <h1 class="manual-title" id="page-title">${escapeHtml(copy.heading)}</h1>
         <p class="intro">${escapeHtml(copy.intro)}</p>
         <div class="links">
           <a class="button" href="${faqWorksheetName}" download>${escapeHtml(copy.download)}</a>
@@ -120,11 +155,12 @@ ${alternates}
         <div class="links">
           <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${video}">${escapeHtml(copy.watch)}</a>
+          <a href="${workloadPath}">${escapeHtml(calculator)}</a>
         </div>
       </section>
     </div>
   </main>
-  <footer><div class="wrap"><span lang="en">BigPlanner Partners</span><a href="${feed}" type="application/rss+xml">${rssLabel}</a><a href="/privacy/" hreflang="ko">${privacy}</a></div></footer>
+  <footer><div class="wrap"><span lang="en" dir="ltr">BigPlanner Partners</span><a href="${feed}" type="application/rss+xml">${escapeHtml(rssLabel)}</a><a href="/privacy/" hreflang="ko">${escapeHtml(privacy)}</a></div></footer>
 </body>
 </html>
 `];

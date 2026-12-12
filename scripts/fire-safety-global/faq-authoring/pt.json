@@ -1,0 +1,74 @@
+{
+  "title": "Perguntas frequentes dos arrendatários de edifícios de escritórios",
+  "metaTitle": "Perguntas frequentes dos arrendatários e modelo Excel gratuito",
+  "description": "Descarregue o modelo Excel gratuito para organizar as respostas aos arrendatários. Registe as normas aplicáveis, as aprovações e as situações que exigem a intervenção da equipa.",
+  "heading": "Como preparar as perguntas frequentes de um edifício",
+  "intro": "Comece pelas dúvidas que chegam com frequência à receção. Na folha de Excel, registe cada resposta aprovada, o documento que a fundamenta, a data da próxima revisão e quem trata das exceções.",
+  "download": "Descarregar o modelo Excel gratuito",
+  "watch": "Ver a demonstração de 27 segundos com legendas em português",
+  "handover": "Consultar a lista de verificação para a passagem de turno",
+  "languageLabel": "Idiomas do guia de perguntas frequentes",
+  "headings": {
+    "steps": "Como redigir e aprovar uma resposta",
+    "example": "Exemplo fictício de estacionamento para visitantes",
+    "review": "O que verificar antes de publicar ou atualizar"
+  },
+  "steps": [
+    {
+      "title": "Escolha uma pergunta frequente",
+      "body": "Agrupe as perguntas que dizem respeito à mesma necessidade. Comece, por exemplo, pelo estacionamento para visitantes, pelo horário das entregas ou pela forma de comunicar uma avaria. Identifique o edifício a que a resposta se aplica."
+    },
+    {
+      "title": "Consulte o regulamento em vigor",
+      "body": "Escreva uma resposta breve que indique ao arrendatário o que fazer a seguir. Registe o título e a versão do documento, a função de quem aprova a resposta e a data da próxima revisão. Obtenha a aprovação antes de usar o texto."
+    },
+    {
+      "title": "Defina quando deve intervir a equipa",
+      "body": "Indique quem trata dos pedidos incompletos, dos que exigem autorização e dos casos que o regulamento não prevê. Identifique a informação a transmitir, como o edifício e a pergunta recebida. Em caso de emergência, siga os procedimentos do edifício."
+    },
+    {
+      "title": "Teste outras formas de fazer a pergunta",
+      "body": "Compare a pergunta inicial com «Onde pode estacionar a pessoa que me vem visitar?». Ambas devem receber a mesma resposta aprovada. Teste também uma pergunta vaga e um pedido de estacionamento ao fim de semana. Confirme se o serviço pede mais informações ou encaminha o caso para a equipa."
+    }
+  ],
+  "example": {
+    "intro": "O edifício A, as regras de estacionamento e as datas deste exemplo são fictícios.",
+    "question": "Como se pede estacionamento para uma visita?",
+    "answer": "No edifício A, o arrendatário que recebe a visita regista o visitante no portal dos arrendatários antes da chegada. A receção confirma se há lugares disponíveis e se há algum valor a pagar de acordo com o regulamento em vigor.",
+    "rule": "A resposta aplica-se a visitas habituais ao edifício A. Baseia-se no regulamento de estacionamento para visitantes, versão 2 de 20 de novembro de 2026. A aprovação cabe ao gestor do imóvel. A próxima revisão está prevista para 20 de dezembro de 2026.",
+    "handoff": "Encaminhe para a receção os pedidos de exceção para o próprio dia, os pedidos para o fim de semana e as dúvidas sobre preços ou validação de bilhetes. A receção consulta o regulamento e confirma as condições."
+  },
+  "review": [
+    "Peça a alguém que não tenha escrito a resposta que confira cada indicação no documento aprovado.",
+    "Verifique se a resposta se aplica ao edifício, ao tipo de visita e ao horário indicados.",
+    "Confirme que a equipa que recebe o pedido de exceção consegue ver a pergunta, o local e a ação seguinte.",
+    "Quando o regulamento mudar, reveja as respostas afetadas. Substitua ou retire as que estiverem desatualizadas."
+  ],
+  "exampleLabels": [
+    "Pergunta do arrendatário",
+    "Exemplo de resposta",
+    "Fonte e aprovação",
+    "Quando recorrer à receção"
+  ],
+  "materialLabel": "Modelo Excel para perguntas frequentes dos arrendatários",
+  "libraryDetail": "Reúna na mesma folha as respostas aprovadas, as respetivas fontes e os responsáveis pelas exceções.",
+  "libraryDownload": "Descarregar o modelo Excel de perguntas frequentes",
+  "request": "Pedir uma demonstração em linha",
+  "share": {
+    "summary": "Partilhar a ligação",
+    "address": "Endereço da página",
+    "native": "Partilhar numa aplicação",
+    "copy": "Copiar a ligação",
+    "email": "Partilhar por correio eletrónico",
+    "copied": "Ligação copiada.",
+    "manual": "Selecione e copie o endereço da página acima."
+  },
+  "privacy": "Política de privacidade (em coreano)",
+  "rssLabel": "Canal RSS",
+  "resources": [
+    {
+      "label": "Manual dos arrendatários do 101 California, com informações sobre visitas e estacionamento (em inglês)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ]
+}

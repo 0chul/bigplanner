@@ -1,0 +1,74 @@
+{
+  "title": "Vastauspohja vuokralaisten usein kysyttyihin kysymyksiin",
+  "description": "Lataa maksuton Excel-pohja vuokralaisten kysymyksiä varten. Kirjaa hyväksytyt vastaukset, niiden lähteet, seuraava tarkistuspäivä ja poikkeustapausten vastuuhenkilöt.",
+  "heading": "Vastauspohja vuokralaisten kysymyksiin",
+  "intro": "Kirjoita lyhyet vastaukset kiinteistön voimassa olevien ohjeiden perusteella. Merkitse jokaisen vastauksen yhteyteen lähde, seuraava tarkistuspäivä ja tieto siitä, kuka käsittelee poikkeukset. Pyydä vastauksille hyväksyntä ennen käyttöönottoa.",
+  "download": "Lataa maksuton Excel-pohja",
+  "request": "Pyydä verkkoesittely",
+  "watch": "Katso 27 sekunnin esittely suomeksi tekstitettynä",
+  "handover": "Avaa vuoronvaihdon tarkistuslista",
+  "languageLabel": "Vastauspohjan kielet",
+  "headings": {
+    "steps": "Näin laadit vastauksen ja pyydät sille hyväksynnän",
+    "example": "Kuvitteellinen esimerkki vieraspysäköinnistä",
+    "review": "Tarkista ennen julkaisua tai päivitystä"
+  },
+  "steps": [
+    {
+      "title": "Valitse yksi toistuva kysymys",
+      "body": "Ryhmittele kysymykset sen mukaan, mitä vuokralaiset haluavat tietää. Aloita esimerkiksi vieraspysäköinnistä, tavarantoimitusten ajankohdista tai siitä, mihin vikailmoitus tehdään. Kerro, mitä rakennusta vastaus koskee."
+    },
+    {
+      "title": "Käytä voimassa olevia ohjeita",
+      "body": "Laadi hyväksytyn ohjeen perusteella lyhyt vastaus, joka kertoo vuokralaiselle, miten toimia seuraavaksi. Kirjaa ohjeen nimi ja versio, hyväksyjän tehtävänimike ja seuraava tarkistuspäivä. Pyydä vastuuhenkilöä hyväksymään vastaus ennen käyttöönottoa."
+    },
+    {
+      "title": "Sovi, milloin asia siirtyy henkilökunnalle",
+      "body": "Nimeä henkilö, joka hoitaa asian, jos tietoja puuttuu, pyyntö edellyttää hyväksyntää tai ohje ei kata tilannetta. Kirjaa, mitä vastaanottajan pitää tietää, esimerkiksi mistä rakennuksesta on kyse ja mitä vuokralainen kysyy. Noudata hätätilanteissa kiinteistön omia hälytysohjeita."
+    },
+    {
+      "title": "Kokeile eri sanamuotoja",
+      "body": "Kokeile peruskysymystä ja sen muunnelmaa, esimerkiksi ”Mihin vieraani voi pysäköidä?” Kumpaankin pitäisi saada sama hyväksytty vastaus. Kokeile myös epäselvää kysymystä ja tavallisista ohjeista poikkeavaa pyyntöä, kuten viikonloppupysäköintiä. Tarkista, että chatbot pyytää lisätietoja tai siirtää asian henkilökunnalle."
+    }
+  ],
+  "example": {
+    "intro": "A-rakennus, sen pysäköintisäännöt ja esimerkin päivämäärät ovat kuvitteellisia.",
+    "question": "Miten järjestämme pysäköinnin vieraille?",
+    "answer": "A-rakennuksessa vuokralainen ilmoittaa vieraansa vastaanottoon vuokralaisportaalin kautta ennen vierailua. Vastaanotto vahvistaa, onko paikkoja vapaana ja mitä pysäköinti mahdollisesti maksaa voimassa olevien vieraspysäköintisääntöjen mukaan.",
+    "rule": "Vastaus koskee tavanomaisia vierailuja A-rakennuksessa. Lähteenä ovat vieraspysäköinnin säännöt, versio 2, päivätty 20.11.2026. Kiinteistöpäällikkö hyväksyy vastauksen. Seuraava tarkistus on 20.12.2026.",
+    "handoff": "Ohjaa samalle päivälle haetut poikkeusluvat, viikonloppupysäköintiä koskevat pyynnöt sekä maksuja tai pysäköintilipun vahvistamista koskevat kysymykset vastaanottoon. Vastaanotto tarkistaa voimassa olevat säännöt ja vahvistaa järjestelyt."
+  },
+  "review": [
+    "Pyydä henkilöä, joka ei ole laatinut vastausta, vertaamaan jokaista toimintaohjetta hyväksyttyyn lähteeseen.",
+    "Tarkista, että vastaus koskee oikeaa rakennusta, vierailutyyppiä ja aukioloaikaa.",
+    "Varmista, että poikkeustapauksen käsittelijä näkee kysymyksen, sijainnin ja seuraavan toimenpiteen.",
+    "Kun kiinteistön ohjeet muuttuvat, tarkista asiaan liittyvät vastaukset. Päivitä tai poista vanhentuneet vastaukset."
+  ],
+  "resources": [
+    {
+      "label": "101 California -rakennuksen vuokralaisopas ja sen ohjeet vierailuista ja pysäköintihallin käytöstä (englanniksi)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Vuokralaisten usein kysytyt kysymykset – maksuton Excel-pohja",
+  "share": {
+    "summary": "Jaa linkki",
+    "address": "Sivun osoite",
+    "native": "Jaa sovellukseen",
+    "copy": "Kopioi linkki",
+    "email": "Jaa sähköpostitse",
+    "copied": "Linkki kopioitu.",
+    "manual": "Valitse yllä oleva sivun osoite ja kopioi se."
+  },
+  "rssLabel": "RSS-syöte",
+  "privacy": "Tietosuojaseloste (koreaksi)",
+  "exampleLabels": [
+    "Vuokralaisen kysymys",
+    "Mallivastaus",
+    "Lähde ja hyväksyntä",
+    "Milloin asia siirretään vastaanottoon"
+  ],
+  "materialLabel": "Excel-pohja vuokralaisten usein kysyttyihin kysymyksiin",
+  "libraryDetail": "Kokoa samaan taulukkoon hyväksytyt vastaukset, viittaukset kiinteistön ohjeisiin ja tiedot siitä, kuka käsittelee poikkeukset.",
+  "libraryDownload": "Lataa kysymysten ja vastausten Excel-pohja"
+}

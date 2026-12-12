@@ -1,0 +1,74 @@
+{
+  "title": "Skabelon til ofte stillede spørgsmål fra lejere",
+  "description": "Hent en gratis Excel-skabelon til spørgsmål fra lejere. Skriv godkendte svar ud fra bygningens driftsvejledning, og aftal, hvem der tager sig af undtagelser.",
+  "heading": "Skabelon til ofte stillede spørgsmål fra lejere",
+  "intro": "Brug bygningens gældende regler til at skrive korte svar på lejernes spørgsmål. Notér kilden, datoen for næste gennemgang og hvem der tager sig af undtagelser. Få svarene godkendt, inden I tager dem i brug.",
+  "download": "Hent gratis Excel-skabelon",
+  "request": "Bed om en onlinedemo",
+  "watch": "Se demoen på 27 sekunder med danske undertekster",
+  "handover": "Åbn tjeklisten til vagtskifte",
+  "languageLabel": "Sprog for skabelonen med spørgsmål og svar",
+  "headings": {
+    "steps": "Sådan skriver I et svar og får det godkendt",
+    "example": "Fiktivt eksempel på gæsteparkering",
+    "review": "Tjekliste før udgivelse eller opdatering"
+  },
+  "steps": [
+    {
+      "title": "Vælg et spørgsmål, der går igen",
+      "body": "Saml de spørgsmål, der handler om samme behov. Begynd med et emne som gæsteparkering, tidspunkter for varelevering eller hvor man kan melde en fejl. Angiv, hvilken bygning svaret gælder for."
+    },
+    {
+      "title": "Tag udgangspunkt i de gældende regler",
+      "body": "Brug en godkendt vejledning til at skrive et kort svar, der fortæller lejeren, hvad næste skridt er. Notér vejledningens titel og version, hvem der har ansvar for at godkende svaret, og datoen for næste gennemgang. Bed den ansvarlige om at godkende svaret inden brug."
+    },
+    {
+      "title": "Aftal, hvornår en medarbejder skal tage over",
+      "body": "Angiv, hvem der tager sig af sager, hvor der mangler oplysninger, kræves godkendelse eller er tale om en undtagelse fra reglerne. Aftal, hvad modtageren skal vide, f.eks. hvilken bygning det drejer sig om, og hvad lejeren spørger om. I nødsituationer skal I følge bygningens faste alarmprocedurer."
+    },
+    {
+      "title": "Afprøv forskellige formuleringer",
+      "body": "Prøv både standardspørgsmålet og en variant som »Hvor kan min gæst parkere?« Begge skal give samme godkendte svar. Prøv også et uklart spørgsmål og en forespørgsel uden for de almindelige regler, f.eks. om weekendparkering. Kontrollér, at chatbotten beder om flere oplysninger eller sender sagen videre til en medarbejder."
+    }
+  ],
+  "example": {
+    "intro": "Bygning A, parkeringsreglerne og datoerne i eksemplet er fiktive.",
+    "question": "Hvordan sørger vi for parkering til gæster?",
+    "answer": "I bygning A registrerer lejeren sine gæster hos receptionen via lejerportalen, inden de ankommer. Receptionen bekræfter, om der er en ledig plads, og hvad parkeringen eventuelt koster efter de gældende regler for gæsteparkering.",
+    "rule": "Svaret gælder almindelige besøg i bygning A. Kilden er reglerne for gæsteparkering, version 2 af 20. november 2026. Ejendomsadministratoren godkender svaret. Næste gennemgang er den 20. december 2026.",
+    "handoff": "Send ønsker om undtagelser på selve dagen og om weekendparkering videre til receptionen. Det gælder også spørgsmål om priser eller validering af parkeringsbilletter. Receptionen tjekker de gældende regler og bekræfter aftalen."
+  },
+  "review": [
+    "Lad en anden end den, der skrev svaret, tjekke hver anvisning i den godkendte vejledning.",
+    "Kontrollér, at svaret gælder den rette bygning, besøgstype og åbningstid.",
+    "Tjek, at den medarbejder, der overtager en sag, kan se spørgsmålet, stedet og næste skridt.",
+    "Gennemgå de berørte svar, når reglerne ændres. Opdatér eller fjern forældede svar."
+  ],
+  "resources": [
+    {
+      "label": "Lejerhåndbog for 101 California med retningslinjer for besøg og parkering i garagen (på engelsk)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Ofte stillede spørgsmål fra lejere – gratis Excel-skabelon",
+  "share": {
+    "summary": "Del linket",
+    "address": "Sidens adresse",
+    "native": "Del via en app",
+    "copy": "Kopiér linket",
+    "email": "Del pr. mail",
+    "copied": "Linket er kopieret.",
+    "manual": "Markér og kopiér sidens adresse ovenfor."
+  },
+  "rssLabel": "RSS med materialer til bygningsdrift",
+  "privacy": "Privatlivspolitik (på koreansk)",
+  "exampleLabels": [
+    "Lejerens spørgsmål",
+    "Eksempel på svar",
+    "Kilde og godkendelse",
+    "Hvornår receptionen tager over"
+  ],
+  "materialLabel": "Excel-skabelon til ofte stillede spørgsmål fra lejere",
+  "libraryDetail": "Saml godkendte svar, henvisninger til driftsvejledningen og ansvaret for undtagelser i ét regneark.",
+  "libraryDownload": "Hent Excel-skabelonen til spørgsmål og svar"
+}

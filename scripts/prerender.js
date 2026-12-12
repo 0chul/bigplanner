@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
 import express from 'express';
 import { fireSafetyAdoptionAlternates, fireSafetyAdoptionPath, fireSafetyAlternates, fireSafetyChecklistPath, fireSafetyEnglishAfterHoursPath, fireSafetyHandoverAlternates, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanVideoPath, fireSafetyKoreanWorkloadPath, fireSafetyLanguages, fireSafetyPath, fireSafetyRequestPages, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../src/utils/fireSafetyLocales.js';
-import { faqManuals, faqWorksheetName } from './fire-safety-global/faq-authoring.js';
+import { faqBundlePath, faqManuals, faqWorksheetName } from './fire-safety-global/faq-authoring.js';
 import { writeResourceFeeds } from './fire-safety-global/feeds.js';
 import { maintenanceRequestLanguages } from './fire-safety-global/maintenance-intake.js';
 import { demoVideo } from './fire-safety-global/video.js';
@@ -188,13 +188,15 @@ async function prerender() {
       throw new Error(`Invalid embedded calculator for ${workloadEmbedPath}`);
     }
   }
-  for (const { code, faqPath: resourcePath, resourcesPath } of faqManuals) {
+  for (const { code, direction = 'ltr', faqPath: resourcePath, resourcesPath, workloadPath } of faqManuals) {
     const directory = path.join(distPath, resourcePath);
     const guide = fs.readFileSync(path.join(directory, 'index.html'), 'utf-8');
     const library = fs.readFileSync(path.join(distPath, resourcesPath, 'index.html'), 'utf-8');
-    if (!guide.includes(`<html lang="${code}">`) ||
+    if (!guide.includes(`<html lang="${code}" dir="${direction}">`) ||
+        !guide.includes(`href="${resourcesPath}"`) || !guide.includes(`href="${workloadPath}"`) ||
         !faqManuals.every(item => guide.includes(`<link rel="alternate" hreflang="${item.code}" href="${siteOrigin}${item.faqPath}">`)) ||
         !fs.existsSync(path.join(directory, faqWorksheetName)) || !guide.includes(`href="${faqWorksheetName}" download`) ||
+        !fs.existsSync(path.join(distPath, faqBundlePath)) || !library.includes(`href="${faqBundlePath}" download`) ||
         !library.includes(`href="${resourcePath}"`) || !library.includes(`href="${resourcePath}${faqWorksheetName}" download`)) {
       throw new Error(`Missing FAQ localization, cross-link or workbook for ${resourcePath}`);
     }

@@ -1,6 +1,7 @@
 import { fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 
-// First successful GitHub Pages deployment of each resource, in UTC.
+// UTC publication timestamps. Backfilled from the first successful GitHub
+// Pages deployment for resources that predate editorial timestamps.
 // Run IDs refer to https://github.com/0chul/bigplanner/actions/runs/{id}.
 // Add new releases explicitly so later translations never inherit an older date.
 const releases = [
@@ -30,6 +31,7 @@ const releases = [
   ['2026-11-27T11:29:48Z', 'ja zh-Hant', 'maintenance-request-form/'], // 45990851180
   ['2026-11-27T11:51:17Z', 'ar da nl sv fi it he es is', 'maintenance-request-form/'], // 45993789194
   ['2026-12-12T07:55:20Z', 'de fr nb', 'faq-manual/'], // 48949453537
+  ['2026-12-12T08:39:00Z', 'is da ar nl sv zh-Hant he fi it ja es pt', 'faq-manual/'],
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

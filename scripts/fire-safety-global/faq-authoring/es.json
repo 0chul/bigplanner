@@ -1,0 +1,74 @@
+{
+  "title": "Preguntas frecuentes de los inquilinos de un edificio de oficinas",
+  "metaTitle": "Plantilla Excel gratuita para preguntas frecuentes de inquilinos",
+  "description": "Descarga una plantilla de Excel para responder a consultas de los inquilinos. Registra la norma vigente, quién aprueba la respuesta y cuándo debe intervenir el personal.",
+  "heading": "Cómo preparar las preguntas frecuentes de un edificio",
+  "intro": "Parte de las consultas que recibe el equipo de gestión de instalaciones. En la plantilla de Excel puedes guardar cada respuesta aprobada junto con la norma que la respalda, la fecha de revisión y el equipo encargado de las excepciones.",
+  "download": "Descargar gratis la plantilla de Excel",
+  "watch": "Ver la demostración de 27 segundos con subtítulos en español",
+  "handover": "Ver la lista de comprobación para el relevo de turno",
+  "languageLabel": "Idiomas de la guía de preguntas frecuentes",
+  "headings": {
+    "steps": "Cómo redactar y aprobar una respuesta",
+    "example": "Ejemplo ficticio de aparcamiento para visitas",
+    "review": "Qué revisar antes de publicar o actualizar"
+  },
+  "steps": [
+    {
+      "title": "Elige una consulta habitual",
+      "body": "Agrupa las preguntas que expresan la misma necesidad. Empieza por el aparcamiento para visitas, los horarios de entrega o el canal para comunicar una avería. Indica a qué edificio se aplica la respuesta."
+    },
+    {
+      "title": "Consulta las normas vigentes del edificio",
+      "body": "Redacta una respuesta breve que indique al inquilino el siguiente paso. Anota el título y la versión del documento, el cargo de quien debe aprobar la respuesta y la fecha de la próxima revisión. Solicita la aprobación antes de usarla."
+    },
+    {
+      "title": "Decide cuándo debe intervenir el personal",
+      "body": "Define quién se encarga de las consultas incompletas, las que requieren autorización y las que quedan fuera de las normas. Indica qué datos necesita ese equipo, como el edificio y la pregunta recibida. Para las emergencias, utiliza los canales establecidos en el edificio."
+    },
+    {
+      "title": "Prueba distintas formas de preguntar",
+      "body": "Compara la pregunta habitual con «¿Dónde puede aparcar mi invitado?». Ambas deberían recibir la misma respuesta aprobada. Prueba también una pregunta imprecisa y una solicitud de aparcamiento para el fin de semana. Comprueba que el servicio pida aclaraciones o derive el caso al personal."
+    }
+  ],
+  "example": {
+    "intro": "El edificio A, sus normas y las fechas de este ejemplo son ficticios.",
+    "question": "¿Cómo se solicita una plaza de aparcamiento para una visita?",
+    "answer": "En el edificio A, el inquilino que recibe la visita registra al visitante en el portal de inquilinos antes de que llegue. Recepción confirma la disponibilidad de plazas y el importe que corresponda según las normas de aparcamiento vigentes.",
+    "rule": "Esta respuesta se aplica a las visitas ordinarias del edificio A. Se basa en las normas de aparcamiento para visitas, versión 2 del 20 de noviembre de 2026. El responsable de la gestión del edificio aprueba la respuesta. La próxima revisión será el 20 de diciembre de 2026.",
+    "handoff": "Deriva a recepción las excepciones para el mismo día, las solicitudes de fin de semana y las dudas sobre tarifas o validación de tiques. Recepción consulta las normas y confirma las condiciones."
+  },
+  "review": [
+    "Pide a una persona distinta de quien redactó la respuesta que compruebe cada indicación en el documento aprobado.",
+    "Confirma que la respuesta corresponda al edificio, al tipo de visita y al horario indicados.",
+    "Comprueba que el personal que recibe una excepción pueda ver la pregunta, el lugar y el siguiente paso.",
+    "Si cambian las normas del edificio, revisa las respuestas afectadas. Actualiza o retira las que hayan quedado obsoletas."
+  ],
+  "exampleLabels": [
+    "Pregunta del inquilino",
+    "Ejemplo de respuesta",
+    "Fuente y aprobación",
+    "Cuándo derivar a recepción"
+  ],
+  "materialLabel": "Plantilla de Excel para preguntas frecuentes de inquilinos",
+  "libraryDetail": "Reúne en una hoja las respuestas aprobadas, las normas del edificio y los responsables de las excepciones.",
+  "libraryDownload": "Descargar la plantilla de preguntas frecuentes",
+  "request": "Solicitar una demostración en línea",
+  "share": {
+    "summary": "Compartir enlace",
+    "address": "Dirección de la página",
+    "native": "Compartir en una aplicación",
+    "copy": "Copiar enlace",
+    "email": "Compartir por correo electrónico",
+    "copied": "Enlace copiado.",
+    "manual": "Selecciona y copia la dirección de la página que aparece arriba."
+  },
+  "privacy": "Política de privacidad (en coreano)",
+  "rssLabel": "Canal RSS",
+  "resources": [
+    {
+      "label": "Manual para inquilinos de 101 California con información sobre visitas y aparcamiento (en inglés)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ]
+}
