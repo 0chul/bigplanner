@@ -19,6 +19,7 @@ The interactive examples cover visitor parking, weak cooling and weekend work. T
 
 - [Try a cooling request and shift handover in English](https://bigplanner.co.kr/fire-safety-ai/en/#product-demo)
 - [방문객 주차, 냉방 불편, 주말 작업 민원 체험](https://bigplanner.co.kr/fire-safety-ai/#product-demo)
+- [Print a cooling request handover exercise in 17 languages (PDF, English on page 6)](https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=6)
 
 ## Official company information
 
