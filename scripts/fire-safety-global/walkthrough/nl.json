@@ -1,0 +1,39 @@
+{
+  "title": "Probeer een voorbeeldmelding",
+  "note": "Kies een voorbeeld uit een fictief gebouw. Er wordt niets verzonden.",
+  "intro": "Bekijk hoe een bericht van een huurder in een dossier terechtkomt waarmee de volgende dienst verder kan.",
+  "tenant": "Huurder",
+  "team": "Facilitair team",
+  "location": "Locatie",
+  "assign": "Wijs een medewerker aan",
+  "assigned": "Medewerker aangewezen",
+  "parking": {
+    "tab": "Bezoekersparkeren",
+    "question": "Waar meld ik me aan voor bezoekersparkeren?",
+    "answer": "In dit gebouw regelt het bedrijf dat u bezoekt de parkeerregistratie. Bij welk bedrijf komt u op bezoek?",
+    "status": "Antwoord op basis van de handleiding van het gebouw",
+    "summary": "Aanmelding voor bezoekersparkeren",
+    "place": "Gedeeld parkeerterrein",
+    "next": "Het facilitaire team houdt de parkeerinstructies actueel. De chatbot gebruikt ze om veelgestelde vragen te beantwoorden."
+  },
+  "cooling": {
+    "tab": "Zwakke koeling",
+    "question": "De gedeelde vergaderruimte op de vijfde verdieping koelt niet af.",
+    "answer": "Ik heb het probleem met de koeling in de gedeelde vergaderruimte op de vijfde verdieping vastgelegd zodat het facilitaire team het kan onderzoeken.",
+    "status": "Ontvangen",
+    "summary": "Onvoldoende koeling",
+    "place": "Gedeelde vergaderruimte, vijfde verdieping",
+    "next": "Een teamleider beoordeelt de melding en wijst een medewerker aan om de ruimte te controleren.",
+    "handoff": "De volgende dienst ziet in hetzelfde dossier om welke ruimte het gaat, wat er mis is met de koeling en wie de melding opvolgt."
+  },
+  "schedule": {
+    "tab": "Weekendwerk",
+    "question": "Mogen we volgend weekend werkzaamheden uitvoeren in ons kantoor?",
+    "answer": "Het facilitaire team moet de planning controleren en de werkzaamheden goedkeuren. Ik heb uw vraag vastgelegd ter beoordeling.",
+    "status": "Wacht op beoordeling",
+    "summary": "Toestemming voor weekendwerk",
+    "place": "Kantoor van de huurder",
+    "next": "Een medewerker moet de voorgestelde data controleren en beslissen of de werkzaamheden mogen doorgaan.",
+    "handoff": "Een medewerker is nu verantwoordelijk voor de aanvraag. Het facilitaire team moet de planning nog bevestigen en de werkzaamheden goedkeuren."
+  }
+}

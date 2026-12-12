@@ -1,0 +1,39 @@
+{
+  "title": "Try a sample request",
+  "note": "Choose an example from a fictional building. Nothing is sent.",
+  "intro": "See how a tenant’s message becomes a record the next shift can pick up.",
+  "tenant": "Tenant",
+  "team": "Facilities team",
+  "location": "Location",
+  "assign": "Assign a team member",
+  "assigned": "Team member assigned",
+  "parking": {
+    "tab": "Visitor parking",
+    "question": "Where do I register for visitor parking?",
+    "answer": "In this building, the company you’re visiting handles parking registration. Which company are you visiting?",
+    "status": "Answered from the building guide",
+    "summary": "Visitor parking registration",
+    "place": "Shared car park",
+    "next": "The team keeps the parking instructions up to date. The chatbot uses them to answer repeat questions."
+  },
+  "cooling": {
+    "tab": "Weak cooling",
+    "question": "The shared meeting room on the fifth floor isn’t cooling down.",
+    "answer": "I’ve logged the cooling issue in the shared meeting room on the fifth floor for the team to check.",
+    "status": "Received",
+    "summary": "Insufficient cooling",
+    "place": "Shared meeting room, fifth floor",
+    "next": "A supervisor reviews the request and assigns someone to check the room.",
+    "handoff": "The next shift can see the room, the cooling issue and who’s responsible in the same record."
+  },
+  "schedule": {
+    "tab": "Weekend work",
+    "question": "Can we do some work in our office next weekend?",
+    "answer": "The facilities team needs to check the schedule and approve the work. I’ve recorded your question for review.",
+    "status": "Awaiting review",
+    "summary": "Permission for weekend work",
+    "place": "Tenant’s office",
+    "next": "A team member needs to check the proposed dates and decide whether to approve the work.",
+    "handoff": "The request now has an owner. The team still needs to confirm the schedule and give approval."
+  }
+}

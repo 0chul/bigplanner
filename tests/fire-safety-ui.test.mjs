@@ -537,6 +537,36 @@ try {
     }
   });
 
+  await check('localized examples separate assignment from approval, preserve referrals and never submit a request', async () => {
+    const { page, state } = await newPage(320, 568);
+    const params = () => page.$eval('[data-tour-request]', link => Object.fromEntries(new URL(link.href).searchParams));
+    try {
+      await page.goto(`${origin}/fire-safety-ai/en/#sample-schedule`, { waitUntil: 'load' });
+      assert.equal(await page.$eval('.tour [aria-selected="true"]', tab => tab.id), 'tab-schedule');
+      assert.equal((await params()).utm_content, 'en_schedule');
+      await page.click('#case-schedule .tour-assign');
+      assert.match(await page.$eval('#case-schedule [role="status"]', status => status.innerText), /still needs to confirm/);
+      await page.focus('#tab-schedule');
+      await page.keyboard.press('Home');
+      assert.equal((await params()).utm_content, 'en_cooling');
+      assert.equal(await page.$eval('#case-cooling .tour-assign', button => button.hasAttribute('aria-disabled')), false);
+      await page.keyboard.press('ArrowRight');
+      assert.equal(new URL(page.url()).hash, '#sample-parking');
+      assert.equal(await page.$('#case-parking button'), null);
+      await page.keyboard.press('End');
+      assert.equal(await page.$eval('#case-schedule .tour-assign', button => button.getAttribute('aria-disabled')), 'true');
+      await page.goto(`${origin}/fire-safety-ai/ar/?ref=opendirs#product-demo`, { waitUntil: 'load' });
+      await page.focus('#tab-cooling');
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(new URL(page.url()).hash, '#sample-parking');
+      assert.equal((await params()).utm_source, 'opendirs');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
+  });
+
   await check('English demo CTA opens an English form with the same consent and retry contract', async () => {
     const { page, state } = await newPage(320, 568);
     await page.goto(`${origin}/fire-safety-ai/en/#contact`, { waitUntil: 'domcontentloaded' });

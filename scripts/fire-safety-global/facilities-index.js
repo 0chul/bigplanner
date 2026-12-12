@@ -55,6 +55,11 @@ export function renderFacilitiesIndex() {
 
 The service uses building manuals to answer routine questions and records requests that need facilities staff to follow up. The 27-second demonstration uses simulated data and a Korean product interface, with captions in the language of each viewing page. Request forms are reachable from the localized product pages.
 
+The interactive examples cover visitor parking, weak cooling and weekend work. The examples are fictional and do not send requests. Confirm live interface languages with the provider.
+
+${officialLink('Try a cooling request and shift handover in English', fireSafetyPath + 'en/#product-demo')}
+${officialLink('방문객 주차, 냉방 불편, 주말 작업 민원 체험', fireSafetyPath + '#product-demo')}
+
 ## Official company information
 
 ${officialLink('BigPlanner Partners official website', '/')}
@@ -102,6 +107,10 @@ export function renderFacilitiesFullIndex() {
 Canonical Korean URL: ${siteOrigin}${fireSafetyPath}
 Canonical English URL: ${siteOrigin}${fireSafetyPath}en/
 Summary Index: ${siteOrigin}/llms.txt
+
+한국어를 포함한 17개 언어별 제품 소개 페이지에서 방문객 주차 안내, 냉방 불편 접수, 주말 작업 승인 문의를 체험할 수 있습니다. 가상 사례로 실제 민원은 전송되지 않습니다. 현장 적용 시 지원 언어는 별도 확인이 필요합니다.
+${officialLink('English interactive examples', fireSafetyPath + 'en/#product-demo')}
+${officialLink('한국어 민원 처리 예시', fireSafetyPath + '#product-demo')}
 
 ## 1. 방재실 AI 민원 도우미란?
 

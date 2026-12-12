@@ -32,6 +32,7 @@ import { maintenanceRequestResource } from './maintenance-intake.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { readWalkthrough } from './walkthrough.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
 const faqBundleLabels = {
@@ -174,6 +175,12 @@ function renderLanguage(language, labels, requests) {
 
 function renderLibrary(copy, styles, requests) {
   const canonical = siteOrigin + copy.path;
+  const tour = readWalkthrough(copy.code);
+  const video = copy.resources.find(item => item.url === copy.product + 'demo-video/');
+  const ko = copy.code === 'ko';
+  const requestPath = ko ? copy.product : requests.get(copy.code);
+  const campaign = ko ? 'fire_safety_launch' : 'fire_safety_global';
+  const requestUrl = `${requestPath}?utm_source=resource_library&utm_medium=referral&utm_campaign=${campaign}&utm_content=${copy.code.toLowerCase()}${ko ? '#demo-request' : ''}`;
   const title = escapeHtml(copy.title);
   const description = escapeHtml(copy.intro);
   const brand = escapeHtml(copy.brand);
@@ -229,7 +236,12 @@ ${alternates}
         <div>
           <h1 id="resources-title">${title}</h1>
           <p class="intro">${description}</p>
-          ${copy.requestPath ? `<div class="links"><a class="button" href="${copy.requestPath}">${escapeHtml(copy.requestLabel)}</a></div>` : ''}
+          <p class="audience">${escapeHtml(tour.intro)}</p>
+          <div class="links">
+            <a class="button" href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
+            <a href="${video.url}">${escapeHtml(video.title)}</a>
+            <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
+          </div>
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}
         </div>
         <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">

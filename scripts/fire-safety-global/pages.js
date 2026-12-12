@@ -10,6 +10,7 @@ import { facilityResourceTitle, renderFacilityResourcePages } from './resource-l
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { demoVideo, demoWorkflowImage, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy, renderWorkloadCalculatorPages } from './workload-calculator.js';
+import { readWalkthrough, renderWalkthrough } from './walkthrough.js';
 
 const pagePaths = new Set([
   ...faqManuals.map(({ faqPath }) => faqPath),
@@ -21,6 +22,7 @@ const pagePaths = new Set([
 const contentTypes = { '.vtt': 'text/vtt', '.txt': 'text/plain', '.html': 'text/html' };
 const artworkPath = '/images/fire-safety-building.webp';
 const styles = readFileSync(new URL('./landing.css', import.meta.url), 'utf8');
+const tourStyles = readFileSync(new URL('./walkthrough.css', import.meta.url), 'utf8');
 const handoverTemplate = readFileSync(new URL('./shift-handover.html', import.meta.url), 'utf8');
 const cueTimes = ['00:00:00.000', '00:00:04.400', '00:00:09.800', '00:00:15.300', '00:00:21.400', '00:00:27.000'];
 const demoEmail = 'bigplanner0799@gmail.com';
@@ -39,6 +41,7 @@ function resourceFeedTags({ code, feedPath }, guideTitle) {
 function renderLanding(language, content, handover) {
   const { code, label, path, handoverPath, requestPath, videoPath, resourcesPath, workloadPath, adoptionPath, locale, direction = 'ltr' } = language;
   const workloadLabel = readWorkloadCopy(code).open;
+  const tour = readWalkthrough(code);
   const manual = faqManualFor(code);
   const adoptionLabel = code === 'en' ? 'Facilities AI pilot checklist' : readAdoptionCopy(code).title;
   const { rssHead, rssLink } = resourceFeedTags(language, handover.h1);
@@ -102,8 +105,9 @@ ${alternates}
   <meta property="og:image:alt" content="${escapeHtml(buildingAlt(code))}">
   <meta name="twitter:card" content="summary_large_image">
   <script defer src="/fire-safety-ai/product-language.js"></script>
+  <script defer src="/fire-safety-ai/walkthrough.js"></script>
   ${shareAssets}
-  <style>${styles}</style>
+  <style>${styles}${tourStyles}</style>
 </head>
 <body>
   <header class="site-header">
@@ -122,7 +126,8 @@ ${alternates}
           <p class="intro">${escapeHtml(content.intro)}</p>
           <p class="audience">${escapeHtml(content.audience)}</p>
           <div class="links">
-            <a class="button" href="#contact">${escapeHtml(content.contactTitle)}</a>
+            <a class="button" href="#product-demo">${escapeHtml(tour.title)}</a>
+            <a href="#contact">${escapeHtml(content.contactTitle)}</a>
             <a href="${videoPath}">${escapeHtml(content.demoTitle)}</a>
             <a href="${resourcesPath}">${escapeHtml(facilityResourceTitle(code))}</a>
           </div>
@@ -131,6 +136,7 @@ ${alternates}
         <img class="building" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(code))}" fetchpriority="high">
       </div>
     </section>
+    ${renderWalkthrough(tour, requestUrl.replace('utm_source=international', 'utm_source=product_demo'), content.formAction)}
     <section class="wrap section" aria-labelledby="workflow-title">
       <h2 id="workflow-title">${escapeHtml(content.workflowTitle)}</h2>
       <ul class="steps">

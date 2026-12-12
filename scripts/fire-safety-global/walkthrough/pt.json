@@ -1,0 +1,39 @@
+{
+  "title": "Experimente um pedido de exemplo",
+  "note": "Escolha um exemplo de um edifício fictício. Não será enviado nenhum dado.",
+  "intro": "Veja como a mensagem de um ocupante fica registada para que a equipa do turno seguinte lhe possa dar seguimento.",
+  "tenant": "Ocupante",
+  "team": "Equipa de gestão e manutenção",
+  "location": "Local",
+  "assign": "Designar responsável",
+  "assigned": "Responsável designado",
+  "parking": {
+    "tab": "Estacionamento de visitantes",
+    "question": "Onde faço o registo para usar o estacionamento de visitantes?",
+    "answer": "Neste edifício, o registo para o estacionamento cabe à empresa que recebe a visita. Que empresa vai visitar?",
+    "status": "Resposta com base no manual do edifício",
+    "summary": "Registo para o estacionamento de visitantes",
+    "place": "Parque de estacionamento comum",
+    "next": "A equipa mantém as instruções de estacionamento atualizadas. O assistente consulta-as para responder a perguntas frequentes."
+  },
+  "cooling": {
+    "tab": "Arrefecimento fraco",
+    "question": "A sala de reuniões partilhada no piso 5 não arrefece.",
+    "answer": "Registei o problema de climatização na sala de reuniões partilhada no piso 5 para a equipa o verificar.",
+    "status": "Recebido",
+    "summary": "Arrefecimento insuficiente",
+    "place": "Sala de reuniões partilhada, piso 5",
+    "next": "Um supervisor analisa o pedido e designa uma pessoa para verificar a sala.",
+    "handoff": "No mesmo registo, a equipa do turno seguinte pode consultar a sala, o problema de climatização e a pessoa responsável."
+  },
+  "schedule": {
+    "tab": "Obras ao fim de semana",
+    "question": "Podemos fazer obras no nosso escritório no próximo fim de semana?",
+    "answer": "A equipa de gestão e manutenção tem de verificar o horário e autorizar as obras. Registei o pedido para análise.",
+    "status": "A aguardar análise",
+    "summary": "Autorização para obras ao fim de semana",
+    "place": "Escritório do ocupante",
+    "next": "Um elemento da equipa tem de verificar as datas propostas e decidir se autoriza as obras.",
+    "handoff": "O pedido já tem um responsável. A equipa ainda tem de confirmar o horário e autorizar as obras."
+  }
+}

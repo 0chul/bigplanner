@@ -1,0 +1,39 @@
+{
+  "title": "Beispielanfrage testen",
+  "note": "Wählen Sie ein Beispiel aus einem fiktiven Gebäude. Es wird nichts versendet.",
+  "intro": "Sehen Sie, wie aus einer Mietermeldung ein Vorgang wird, den die nächste Schicht weiterbearbeiten kann.",
+  "tenant": "Mietpartei",
+  "team": "Gebäudebetrieb",
+  "location": "Ort",
+  "assign": "Teammitglied zuweisen",
+  "assigned": "Teammitglied zugewiesen",
+  "parking": {
+    "tab": "Besucherparkplätze",
+    "question": "Wo melde ich mich für einen Besucherparkplatz an?",
+    "answer": "In diesem Gebäude übernimmt die Firma, die Sie besuchen, die Anmeldung. Welche Firma besuchen Sie?",
+    "status": "Anhand des Gebäudehandbuchs beantwortet",
+    "summary": "Anmeldung für einen Besucherparkplatz",
+    "place": "Gemeinschaftsparkplatz",
+    "next": "Das Team hält die Parkhinweise aktuell. Der Chatbot nutzt sie für Antworten auf häufige Fragen."
+  },
+  "cooling": {
+    "tab": "Zu wenig Kühlung",
+    "question": "Der gemeinsame Sitzungsraum im fünften Stock bleibt trotz Klimaanlage zu warm.",
+    "answer": "Ich habe das Kühlproblem im gemeinsamen Sitzungsraum im fünften Stock erfasst, damit das Team es prüfen kann.",
+    "status": "Eingegangen",
+    "summary": "Unzureichende Kühlung",
+    "place": "Gemeinsamer Sitzungsraum, 5. Stock",
+    "next": "Die Schichtleitung prüft die Meldung und beauftragt ein Teammitglied mit der Kontrolle vor Ort.",
+    "handoff": "Die nächste Schicht sieht im selben Vorgang, welcher Raum zu warm bleibt und wer sich darum kümmert."
+  },
+  "schedule": {
+    "tab": "Wochenendarbeiten",
+    "question": "Dürfen wir nächstes Wochenende in unserem Büro Arbeiten durchführen?",
+    "answer": "Der Gebäudebetrieb muss den Termin prüfen und die Arbeiten genehmigen. Ich habe Ihre Anfrage zur Prüfung erfasst.",
+    "status": "Prüfung steht aus",
+    "summary": "Genehmigung für Wochenendarbeiten",
+    "place": "Büro der Mietpartei",
+    "next": "Ein Teammitglied prüft die vorgeschlagenen Termine und entscheidet über die Genehmigung.",
+    "handoff": "Die Zuständigkeit ist geklärt. Terminbestätigung und Genehmigung durch das Team stehen noch aus."
+  }
+}

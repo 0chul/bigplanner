@@ -1,0 +1,39 @@
+{
+  "title": "Kokeile esimerkkipyyntöä",
+  "note": "Valitse esimerkki kuvitteellisesta kiinteistöstä. Mitään ei lähetetä.",
+  "intro": "Katso, miten vuokralaisen viestistä syntyy palvelupyyntö, jonka käsittelyä seuraava vuoro voi jatkaa.",
+  "tenant": "Vuokralainen",
+  "team": "Kiinteistön ylläpito",
+  "location": "Sijainti",
+  "assign": "Nimeä vastuuhenkilö",
+  "assigned": "Vastuuhenkilö nimetty",
+  "parking": {
+    "tab": "Vieraspysäköinti",
+    "question": "Missä rekisteröin autoni vieraspysäköintiä varten?",
+    "answer": "Tässä kiinteistössä vieraita isännöivä yritys rekisteröi auton. Mihin yritykseen olet menossa?",
+    "status": "Vastaus kiinteistön ohjeiden perusteella",
+    "summary": "Vieraspysäköinnin rekisteröinti",
+    "place": "Yhteinen pysäköintialue",
+    "next": "Ylläpitotiimi pitää pysäköintiohjeet ajan tasalla. Chatbot vastaa niiden avulla usein esitettyihin kysymyksiin."
+  },
+  "cooling": {
+    "tab": "Heikko jäähdytys",
+    "question": "Viidennen kerroksen yhteinen neuvotteluhuone ei viilene.",
+    "answer": "Kirjasin 5. kerroksen yhteisen neuvotteluhuoneen jäähdytysongelman ylläpitotiimin tarkistettavaksi.",
+    "status": "Vastaanotettu",
+    "summary": "Riittämätön jäähdytys",
+    "place": "Yhteinen neuvotteluhuone, 5. kerros",
+    "next": "Vuorovastaava käy pyynnön läpi ja nimeää työntekijän tarkistamaan huoneen jäähdytyksen.",
+    "handoff": "Seuraava vuoro näkee samasta pyynnöstä huoneen, jäähdytysongelman kuvauksen ja vastuuhenkilön."
+  },
+  "schedule": {
+    "tab": "Viikonlopputyöt",
+    "question": "Saammeko tehdä töitä toimistossamme ensi viikonloppuna?",
+    "answer": "Ylläpitotiimin pitää tarkistaa aikataulu ja hyväksyä työ. Kirjasin kysymyksesi tiimin käsiteltäväksi.",
+    "status": "Odottaa käsittelyä",
+    "summary": "Lupa viikonlopputöihin",
+    "place": "Vuokralaisen toimisto",
+    "next": "Työntekijän pitää tarkistaa ehdotetut päivämäärät ja päättää, voidaanko työ hyväksyä.",
+    "handoff": "Pyynnölle on nimetty vastuuhenkilö. Ylläpitotiimin pitää vielä vahvistaa aikataulu ja hyväksyä työ."
+  }
+}

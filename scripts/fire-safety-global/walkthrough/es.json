@@ -1,0 +1,39 @@
+{
+  "title": "Prueba una solicitud de ejemplo",
+  "note": "Elige un caso de un edificio ficticio. No se envía nada.",
+  "intro": "Descubre cómo se registra el mensaje de un inquilino para que el siguiente turno pueda darle seguimiento.",
+  "tenant": "Inquilino",
+  "team": "Equipo de instalaciones",
+  "location": "Ubicación",
+  "assign": "Asignar a alguien del equipo",
+  "assigned": "Responsable asignado",
+  "parking": {
+    "tab": "Estacionamiento de visitas",
+    "question": "¿Dónde me registro para usar el estacionamiento de visitantes?",
+    "answer": "En este edificio, la empresa que visitas se encarga del registro. ¿A qué empresa vas a visitar?",
+    "status": "Respuesta basada en el manual del edificio",
+    "summary": "Registro para el estacionamiento de visitantes",
+    "place": "Estacionamiento compartido",
+    "next": "El equipo mantiene al día las instrucciones de estacionamiento. El chatbot las consulta para responder a las preguntas frecuentes."
+  },
+  "cooling": {
+    "tab": "El aire enfría poco",
+    "question": "El aire acondicionado no enfría la sala de reuniones compartida del quinto piso.",
+    "answer": "He registrado el problema de climatización en la sala de reuniones compartida del quinto piso para que el equipo lo revise.",
+    "status": "Recibida",
+    "summary": "Refrigeración insuficiente",
+    "place": "Sala de reuniones compartida, quinto piso",
+    "next": "Un supervisor revisa la solicitud y asigna a una persona para que inspeccione la sala.",
+    "handoff": "El siguiente turno puede consultar la sala, el problema de climatización y la persona responsable en el mismo registro."
+  },
+  "schedule": {
+    "tab": "Trabajos en fin de semana",
+    "question": "¿Podemos hacer unos trabajos en nuestra oficina el próximo fin de semana?",
+    "answer": "El equipo de instalaciones debe comprobar el horario y autorizar los trabajos. He registrado tu consulta para que la revise.",
+    "status": "Pendiente de revisión",
+    "summary": "Permiso para trabajar en fin de semana",
+    "place": "Oficina del inquilino",
+    "next": "Una persona del equipo debe revisar las fechas propuestas y decidir si autoriza los trabajos.",
+    "handoff": "La solicitud ya tiene responsable. El equipo aún debe confirmar el horario y autorizar los trabajos."
+  }
+}

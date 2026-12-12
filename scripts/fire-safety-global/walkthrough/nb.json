@@ -1,0 +1,39 @@
+{
+  "title": "Prøv en eksempelsak",
+  "note": "Velg et eksempel fra et fiktivt bygg. Ingenting blir sendt.",
+  "intro": "Se hvordan en melding fra en leietaker blir til en sak som neste vakt kan følge opp.",
+  "tenant": "Leietaker",
+  "team": "Driftsteam",
+  "location": "Sted",
+  "assign": "Tildel saken til en medarbeider",
+  "assigned": "Saken er tildelt",
+  "parking": {
+    "tab": "Gjesteparkering",
+    "question": "Hvor registrerer jeg meg for gjesteparkering?",
+    "answer": "I dette bygget er det bedriften du besøker, som registrerer gjesteparkeringen. Hvilken bedrift skal du besøke?",
+    "status": "Svar fra byggets driftshåndbok",
+    "summary": "Registrering av gjesteparkering",
+    "place": "Felles parkeringsplass",
+    "next": "Driftsteamet holder parkeringsreglene oppdatert. Chatboten bruker dem til å svare på vanlige spørsmål."
+  },
+  "cooling": {
+    "tab": "Svak kjøling",
+    "question": "Det blir ikke kjøligere i det felles møterommet i 5. etasje.",
+    "answer": "Jeg har registrert at kjølingen i det felles møterommet i 5. etasje er for svak, slik at driftsteamet kan sjekke det.",
+    "status": "Mottatt",
+    "summary": "Utilstrekkelig kjøling",
+    "place": "Felles møterom i 5. etasje",
+    "next": "En vaktleder går gjennom saken og gir en medarbeider i oppgave å sjekke rommet.",
+    "handoff": "I samme sak ser neste vakt hvilket rom det gjelder, hva som er galt med kjølingen, og hvem som har ansvaret."
+  },
+  "schedule": {
+    "tab": "Helgearbeid",
+    "question": "Kan vi utføre arbeid på kontoret vårt neste helg?",
+    "answer": "Driftsteamet må sjekke tidspunktet og godkjenne arbeidet. Jeg har registrert spørsmålet ditt for vurdering.",
+    "status": "Venter på vurdering",
+    "summary": "Tillatelse til helgearbeid",
+    "place": "Leietakerens kontor",
+    "next": "En medarbeider må sjekke de foreslåtte datoene og avgjøre om arbeidet kan godkjennes.",
+    "handoff": "Saken har nå en ansvarlig medarbeider. Driftsteamet må fortsatt bekrefte tidspunktet og godkjenne arbeidet."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Prófaðu sýnidæmi",
+  "note": "Veldu dæmi úr ímynduðu húsi. Ekkert er sent.",
+  "intro": "Sjáðu hvernig skilaboð frá leigutaka verða að máli sem næsta vakt getur fylgt eftir.",
+  "tenant": "Leigutaki",
+  "team": "Rekstrarteymi hússins",
+  "location": "Staðsetning",
+  "assign": "Velja ábyrgðarmann",
+  "assigned": "Ábyrgðarmaður valinn",
+  "parking": {
+    "tab": "Bílastæði gesta",
+    "question": "Hvar skrái ég bílinn minn í gestastæði?",
+    "answer": "Hér í húsinu sér fyrirtækið sem þú heimsækir um skráninguna. Hvaða fyrirtæki ætlarðu að heimsækja?",
+    "status": "Svar byggt á rekstrarhandbók hússins",
+    "summary": "Skráning í gestastæði",
+    "place": "Sameiginlegt bílastæði",
+    "next": "Rekstrarteymið uppfærir leiðbeiningar um bílastæði. Spjallmennið notar þær til að svara algengum spurningum."
+  },
+  "cooling": {
+    "tab": "Lítil kæling",
+    "question": "Það kólnar ekki í sameiginlega fundarherberginu á 5. hæð.",
+    "answer": "Ég hef skráð vandamálið með kælinguna í sameiginlega fundarherberginu á 5. hæð svo rekstrarteymið geti kannað málið.",
+    "status": "Móttekið",
+    "summary": "Ófullnægjandi kæling",
+    "place": "Sameiginlegt fundarherbergi á 5. hæð",
+    "next": "Vaktstjóri fer yfir beiðnina og felur starfsmanni að athuga kælinguna í herberginu.",
+    "handoff": "Næsta vakt sér í sömu skráningu hvaða herbergi um ræðir, hvað er að kælingunni og hver ber ábyrgð á málinu."
+  },
+  "schedule": {
+    "tab": "Helgarvinna",
+    "question": "Megum við vinna á skrifstofunni okkar um næstu helgi?",
+    "answer": "Rekstrarteymið þarf að athuga tímasetninguna og samþykkja vinnuna. Ég hef skráð spurninguna þína til skoðunar.",
+    "status": "Bíður yfirferðar",
+    "summary": "Leyfi til helgarvinnu",
+    "place": "Skrifstofa leigutaka",
+    "next": "Starfsmaður þarf að fara yfir fyrirhugaðar dagsetningar og ákveða hvort veita megi leyfi fyrir vinnunni.",
+    "handoff": "Starfsmaður hefur tekið við málinu. Rekstrarteymið á enn eftir að staðfesta tímasetninguna og samþykkja vinnuna."
+  }
+}

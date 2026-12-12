@@ -1,0 +1,39 @@
+{
+  "title": "Prøv en eksempelsag",
+  "note": "Vælg et eksempel fra en fiktiv bygning. Der sendes ikke noget.",
+  "intro": "Se, hvordan en besked fra en lejer bliver til en sag, som næste vagt kan arbejde videre med.",
+  "tenant": "Lejer",
+  "team": "Driftsteam",
+  "location": "Placering",
+  "assign": "Tildel sagen til en medarbejder",
+  "assigned": "Sagen er tildelt",
+  "parking": {
+    "tab": "Gæsteparkering",
+    "question": "Hvor tilmelder jeg mig gæsteparkering?",
+    "answer": "I denne bygning står den virksomhed, du besøger, for at registrere din parkering. Hvilken virksomhed skal du besøge?",
+    "status": "Svar fra bygningens driftsvejledning",
+    "summary": "Registrering af gæsteparkering",
+    "place": "Fælles parkeringsplads",
+    "next": "Driftsteamet holder parkeringsvejledningen ajour. Chatbotten bruger den til at besvare ofte stillede spørgsmål."
+  },
+  "cooling": {
+    "tab": "Svag køling",
+    "question": "Det bliver ikke køligere i det fælles mødelokale på 5. sal.",
+    "answer": "Jeg har registreret problemet med kølingen i det fælles mødelokale på 5. sal, så driftsteamet kan undersøge det.",
+    "status": "Modtaget",
+    "summary": "Utilstrækkelig køling",
+    "place": "Fælles mødelokale på 5. sal",
+    "next": "En vagtleder gennemgår sagen og udpeger en medarbejder til at tjekke lokalet.",
+    "handoff": "Næste vagt kan se lokalet, problemet med kølingen og den ansvarlige medarbejder i samme sag."
+  },
+  "schedule": {
+    "tab": "Weekendarbejde",
+    "question": "Må vi udføre arbejde på vores kontor næste weekend?",
+    "answer": "Driftsteamet skal tjekke tidsplanen og godkende arbejdet. Jeg har registreret dit spørgsmål, så teamet kan vurdere det.",
+    "status": "Afventer vurdering",
+    "summary": "Tilladelse til weekendarbejde",
+    "place": "Lejerens kontor",
+    "next": "En medarbejder skal tjekke de foreslåede datoer og afgøre, om arbejdet kan godkendes.",
+    "handoff": "En medarbejder har nu ansvaret for sagen. Driftsteamet skal stadig bekræfte tidsplanen og godkende arbejdet."
+  }
+}

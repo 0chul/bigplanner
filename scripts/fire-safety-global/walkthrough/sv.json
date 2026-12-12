@@ -1,0 +1,39 @@
+{
+  "title": "Prova ett exempelärende",
+  "note": "Välj ett exempel från en fiktiv fastighet. Ingenting skickas.",
+  "intro": "Se hur ett meddelande från en hyresgäst blir ett ärende som nästa skift kan följa upp.",
+  "tenant": "Hyresgäst",
+  "team": "Driftteam",
+  "location": "Plats",
+  "assign": "Utse en ansvarig",
+  "assigned": "Ansvarig utsedd",
+  "parking": {
+    "tab": "Besöksparkering",
+    "question": "Var registrerar jag mig för besöksparkering?",
+    "answer": "I den här fastigheten är det företaget du besöker som registrerar din parkering. Vilket företag ska du besöka?",
+    "status": "Svar utifrån fastighetens driftinstruktioner",
+    "summary": "Registrering av besöksparkering",
+    "place": "Gemensam parkering",
+    "next": "Driftteamet håller parkeringsanvisningarna aktuella. Chattboten använder dem för att svara på vanliga frågor."
+  },
+  "cooling": {
+    "tab": "Dålig kyla",
+    "question": "Det blir inte svalare i det gemensamma mötesrummet på plan 5.",
+    "answer": "Jag har registrerat problemet med kylningen i det gemensamma mötesrummet på plan 5 så att driftteamet kan undersöka det.",
+    "status": "Mottaget",
+    "summary": "Otillräcklig kyla",
+    "place": "Gemensamt mötesrum på plan 5",
+    "next": "En arbetsledare granskar ärendet och utser en medarbetare som ska kontrollera rummet.",
+    "handoff": "I samma ärende ser nästa skift vilket rum det gäller, vad som är fel med kylningen och vem som ansvarar för ärendet."
+  },
+  "schedule": {
+    "tab": "Helgarbete",
+    "question": "Får vi utföra arbete på vårt kontor nästa helg?",
+    "answer": "Driftteamet behöver kontrollera tidsplanen och godkänna arbetet. Jag har registrerat din fråga för granskning.",
+    "status": "Väntar på granskning",
+    "summary": "Tillstånd för helgarbete",
+    "place": "Hyresgästens kontor",
+    "next": "En medarbetare behöver kontrollera de föreslagna datumen och avgöra om arbetet kan godkännas.",
+    "handoff": "Ärendet har nu en ansvarig. Driftteamet behöver fortfarande bekräfta tidsplanen och godkänna arbetet."
+  }
+}

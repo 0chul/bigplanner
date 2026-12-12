@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { readWalkthrough } from './walkthrough.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -28,6 +29,8 @@ const styles = `
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -66,6 +69,7 @@ function renderPage(language, copy, baseStyles) {
   const { code, label, locale, direction = 'ltr', path, maintenancePath, resourcesPath, handoverPath, adoptionPath, videoPath, feedPath } = language;
   const canonical = siteOrigin + maintenancePath;
   const { share, request } = readWorkloadCopy(code);
+  const tour = readWalkthrough(code);
   const requestPath = code === 'ko' ? path : `${path}request/`;
   const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
   const fragment = code === 'ko' ? '#demo-request' : '';
@@ -138,6 +142,14 @@ ${linkTags}
           <a class="button" href="${maintenancePath + downloadName}" download>${escapeHtml(copy.download)}</a>
           <button type="button" class="intake-print" hidden>${escapeHtml(copy.print)}</button>
         </div>
+        <div class="intake-tour">
+          <p>${escapeHtml(tour.intro)}</p>
+          <div class="links">
+            <a href="${path}#product-demo">${escapeHtml(tour.title)}</a>
+            <a href="${videoPath}">${escapeHtml(copy.demo)}</a>
+            <a href="${escapeHtml(demoRequestUrl)}">${escapeHtml(request)}</a>
+          </div>
+        </div>
         ${renderPageShare(code, copy.title, canonical, share.email, share)}
       </div>
       <dl class="intake-fields intake-blank">
@@ -180,6 +192,7 @@ export function renderMaintenanceRequestPages(baseStyles) {
     const copy = readCopy(language.code);
     const plain = [copy.title, copy.intro, copy.emergency,
       ...copy.fields.map(([field]) => `${field}\n_______________________________________________`),
+      `BigPlanner Partners · ${copy.library}\n${siteOrigin + language.maintenancePath}`,
     ].join('\n\n');
     return [
       [`${language.maintenancePath}index.html`, renderPage(language, copy, baseStyles)],

@@ -1,0 +1,39 @@
+{
+  "title": "Prova una richiesta di esempio",
+  "note": "Scegli un caso ambientato in un edificio immaginario. Non viene inviato nulla.",
+  "intro": "Scopri come il messaggio di un locatario diventa una scheda che il turno successivo può riprendere.",
+  "tenant": "Locatario",
+  "team": "Team tecnico",
+  "location": "Luogo",
+  "assign": "Assegna a un addetto",
+  "assigned": "Addetto incaricato",
+  "parking": {
+    "tab": "Parcheggio visitatori",
+    "question": "Dove devo registrarmi per usare il parcheggio visitatori?",
+    "answer": "In questo edificio la registrazione per il parcheggio spetta all’azienda che riceve la visita. Quale azienda vai a trovare?",
+    "status": "Risposta basata sul manuale dell’edificio",
+    "summary": "Registrazione per il parcheggio visitatori",
+    "place": "Parcheggio comune",
+    "next": "Il team aggiorna le istruzioni per il parcheggio. Il chatbot le consulta per rispondere alle domande ricorrenti."
+  },
+  "cooling": {
+    "tab": "Raffrescamento scarso",
+    "question": "La sala riunioni condivisa al quinto piano non si raffresca.",
+    "answer": "Ho registrato il problema di raffrescamento nella sala riunioni condivisa al quinto piano per la verifica del team tecnico.",
+    "status": "Ricevuta",
+    "summary": "Raffrescamento insufficiente",
+    "place": "Sala riunioni condivisa, quinto piano",
+    "next": "Un responsabile esamina la segnalazione e incarica un addetto di controllare la sala.",
+    "handoff": "Chi subentra vede nella stessa scheda di quale sala si tratta, il problema di raffrescamento e chi se ne occupa."
+  },
+  "schedule": {
+    "tab": "Lavori nel fine settimana",
+    "question": "Possiamo fare dei lavori nel nostro ufficio il prossimo fine settimana?",
+    "answer": "Il team tecnico deve verificare gli orari e autorizzare i lavori. Ho registrato la richiesta per la verifica.",
+    "status": "In attesa di verifica",
+    "summary": "Autorizzazione per lavori nel fine settimana",
+    "place": "Ufficio del locatario",
+    "next": "Un membro del team deve verificare le date proposte e decidere se autorizzare i lavori.",
+    "handoff": "La richiesta è stata assegnata. Il team deve ancora confermare gli orari e autorizzare i lavori."
+  }
+}

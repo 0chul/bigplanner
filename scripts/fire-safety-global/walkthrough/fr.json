@@ -1,0 +1,39 @@
+{
+  "title": "Testez le traitement d’une demande",
+  "note": "Choisissez un exemple dans un immeuble fictif. Aucune donnée ne sera envoyée.",
+  "intro": "Découvrez comment le message d’un locataire devient un dossier que l’équipe de relève peut reprendre.",
+  "tenant": "Locataire",
+  "team": "Équipe technique",
+  "location": "Lieu",
+  "assign": "Attribuer le dossier",
+  "assigned": "Dossier attribué",
+  "parking": {
+    "tab": "Stationnement des visiteurs",
+    "question": "Où dois-je enregistrer mon véhicule pour utiliser le stationnement des visiteurs ?",
+    "answer": "Dans cet immeuble, l’entreprise qui vous reçoit se charge de l’enregistrement. Quelle entreprise venez-vous voir ?",
+    "status": "Réponse fondée sur le guide de l’immeuble",
+    "summary": "Enregistrement du véhicule d’un visiteur",
+    "place": "Aire de stationnement commune",
+    "next": "L’équipe tient les consignes de stationnement à jour. Le chatbot s’y réfère pour répondre aux questions fréquentes."
+  },
+  "cooling": {
+    "tab": "Climatisation insuffisante",
+    "question": "Il fait toujours trop chaud dans la salle de réunion commune du cinquième étage, même avec la climatisation.",
+    "answer": "J’ai consigné le problème de climatisation dans la salle de réunion commune du cinquième étage pour que l’équipe puisse le vérifier.",
+    "status": "Demande reçue",
+    "summary": "Climatisation insuffisante",
+    "place": "Salle de réunion commune, cinquième étage",
+    "next": "Le responsable de service examine la demande et désigne une personne pour vérifier la climatisation sur place.",
+    "handoff": "L’équipe de relève retrouve dans le même dossier la salle concernée, le problème de climatisation et le nom de la personne chargée de l’intervention."
+  },
+  "schedule": {
+    "tab": "Travaux le week-end",
+    "question": "Pouvons-nous faire des travaux dans nos bureaux le week-end prochain ?",
+    "answer": "L’équipe technique doit vérifier le calendrier et autoriser les travaux. J’ai enregistré votre demande pour qu’elle puisse l’examiner.",
+    "status": "En attente d’examen",
+    "summary": "Demande d’autorisation de travaux le week-end",
+    "place": "Bureaux du locataire",
+    "next": "Un membre de l’équipe doit vérifier les dates proposées et décider si les travaux peuvent être autorisés.",
+    "handoff": "Le dossier a été attribué. L’équipe doit encore confirmer les dates et autoriser les travaux."
+  }
+}
