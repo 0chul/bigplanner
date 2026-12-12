@@ -16,7 +16,7 @@ import sv from '../components/fireSafetyDemoRequestLocales/sv.json';
 import zhHant from '../components/fireSafetyDemoRequestLocales/zh-hant.json';
 
 type DemoRequestTranslation = DemoRequestFormTranslation & {
-  page: { title: string; description: string; back: string; heading: string; intro: string };
+  page: { title: string; description: string; back: string; example: string; heading: string; intro: string };
 };
 
 export const internationalDemoRequestCopy: Readonly<Record<string, DemoRequestTranslation>> = {
@@ -24,9 +24,10 @@ export const internationalDemoRequestCopy: Readonly<Record<string, DemoRequestTr
     page: {
       title: 'Request a facilities AI demo | BigPlanner Partners',
       description: 'Request an online demonstration of BigPlanner Partners’ AI tenant service desk for commercial facilities teams.',
-      back: 'Watch the product demo',
+      back: 'Watch the 27-second video',
+      example: 'Try an interactive example',
       heading: 'See the AI helpdesk in action',
-      intro: 'See how tenant requests move across shifts and discuss your building’s workflow. The public walkthrough shows Korean screens with English captions.',
+      intro: 'Discuss request handovers with us. We agree on the service language for each site. The video shows a Korean interface with English captions.',
     },
     form: demoRequestCopy.en,
     errors: englishDemoFieldErrors,

@@ -9,6 +9,9 @@
   const panel = form.querySelector('[data-fs-share]');
   const source = form.querySelector('.intake-source');
   const print = form.querySelector('.intake-print');
+  const languages = [...document.querySelectorAll('.site-header .languages a[hreflang]')];
+  const swap = form.querySelector('.intake-swap');
+  const examples = form.querySelector('.intake-examples');
   let file;
 
   function addTranslation(element, text, language) {
@@ -38,6 +41,30 @@
     download.href = file;
   }
 
+  function updateLanguageLinks(key, other) {
+    // Switching to the other reader's language reverses the pair. A third
+    // language replaces the primary one. Never forward arbitrary parameters.
+    const first = primary.lang.toLowerCase();
+    for (const link of languages) {
+      const code = link.hreflang.toLowerCase();
+      link.hash = other ? 'with=' + (code === key ? first : key) : '';
+    }
+    if (!swap || !examples) return;
+    swap.hidden = examples.hidden = !other;
+    if (!other) return;
+    const target = languages.find(link => link.hreflang.toLowerCase() === key);
+    swap.href = target.href;
+    swap.hreflang = other.lang;
+    swap.lang = other.lang;
+    swap.querySelector('bdi').textContent = other.swap || target.textContent;
+    const second = examples.querySelector('.intake-second-example');
+    second.href = other.examplePath;
+    second.hreflang = other.lang;
+    second.lang = other.lang;
+    second.dir = other.dir;
+    second.textContent = other.example;
+  }
+
   function render(key) {
     const other = key ? variants[key] : null;
     const current = other || primary;
@@ -50,6 +77,7 @@
       labels.forEach((label, i) => addTranslation(label, other.fields[i], other));
     }
     form.classList.toggle('is-paired', !!other);
+    updateLanguageLinks(key, other);
     updateDownload(other);
     const address = source.querySelector('a');
     address.href = current.url;

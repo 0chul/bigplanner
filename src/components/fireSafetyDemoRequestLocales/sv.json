@@ -2,9 +2,10 @@
   "page": {
     "title": "Be om en AI-demo för fastighetsdrift | BigPlanner Partners",
     "description": "Be om en demo online av BigPlanner Partners AI-baserade servicedesk för hyresgästärenden i kommersiella fastigheter.",
-    "back": "Se produktdemon",
+    "back": "Se videon (27 sek.)",
+    "example": "Prova ett interaktivt exempel",
     "heading": "Se hur den AI-baserade servicedesken fungerar",
-    "intro": "Se hur hyresgästärenden följs upp mellan skiften och prata med oss om arbetsflödet i din byggnad. Den offentliga demon visar ett koreanskt gränssnitt med svenska undertexter."
+    "intro": "Prata med oss om ärenden vid skiftbyte. Vi kommer överens om språk för varje fastighet. Videon visar ett koreanskt gränssnitt med svensk textning."
   },
   "form": {
     "heading": "Be om en demo online",

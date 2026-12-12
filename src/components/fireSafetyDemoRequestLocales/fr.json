@@ -2,14 +2,15 @@
   "page": {
     "title": "Demander une démonstration de l’assistant IA pour immeubles | BigPlanner Partners",
     "description": "Demandez une démonstration en ligne de l’assistant IA de BigPlanner Partners pour le traitement des demandes des locataires d’immeubles commerciaux.",
-    "back": "Voir la démonstration du produit",
+    "back": "Voir la vidéo (27 s)",
+    "example": "Tester un exemple interactif",
     "heading": "Découvrez l’assistant IA en action",
-    "intro": "Voyez comment les équipes se transmettent les demandes des locataires à la relève et échangez avec nous sur le fonctionnement de votre immeuble. La vidéo publique présente l’interface en coréen avec des sous-titres en français."
+    "intro": "Parlons du suivi des demandes à la relève. Nous convenons de la langue de service pour chaque site. La vidéo montre l’interface en coréen avec des sous-titres en français."
   },
   "form": {
     "heading": "Demander une démonstration en ligne",
     "required": "Champs obligatoires",
-    "introduction": "Une fois votre demande envoyée, nous vous écrirons par courriel pour fixer la date et l’heure de la démonstration en ligne.",
+    "introduction": "Nous vous écrirons par courriel pour convenir d’une démonstration en ligne.",
     "legend": "Renseignements sur la demande de démonstration",
     "company": "Entreprise ou organisation",
     "companyPlaceholder": "Nom de l’entreprise ou de l’immeuble",

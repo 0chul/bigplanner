@@ -688,6 +688,58 @@ try {
     await page.close();
   });
 
+  await check('a bilingual maintenance form switches readers and keeps both examples accessible', async () => {
+    const { page, state } = await newPage(375, 812);
+    try {
+      const visit = async selector => {
+        await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click(selector)]);
+      };
+      await page.goto(origin + '/fire-safety-ai/ar/maintenance-request-form/?private=omit#with=en');
+      assert.equal(await page.$eval('#second-language', field => field.value), 'en');
+      assert.equal(await page.$eval('.intake-second-example', a => a.href), origin + '/fire-safety-ai/en/#product-demo');
+      assert.equal(await page.$eval('.intake-swap', a => a.href), origin + '/fire-safety-ai/en/maintenance-request-form/#with=ar');
+      await visit('.intake-swap');
+      assert.equal(await page.$eval('#second-language', field => field.value), 'ar');
+      assert.equal(await page.$eval('.intake-second-example', a => a.dir), 'rtl');
+      assert.equal(await page.$eval('.intake-source a', a => a.href), 'https://bigplanner.co.kr/fire-safety-ai/en/maintenance-request-form/#with=ar');
+      await visit('.languages a[hreflang="zh-Hant"]');
+      assert.equal(await page.$eval('#second-language', field => field.value), 'ar');
+      assert.equal(await page.$eval('.intake-second-example', a => a.href), origin + '/fire-safety-ai/ar/#product-demo');
+      await page.select('#second-language', '');
+      assert.equal(await page.$eval('.intake-swap', a => a.hidden), true);
+      assert.equal(await page.$$eval('.languages a', links => links.every(a => !a.hash)), true);
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  await check('translated demo pages distinguish video from the chosen example without forwarding query data', async () => {
+    const { page, state } = await newPage(375, 812);
+    try {
+      const root = origin + '/fire-safety-ai/zh-hant/';
+      const open = async selector => {
+        await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click(selector)]);
+      };
+      await page.goto(root + '#sample-schedule');
+      await open('[data-tour-request]');
+      await page.waitForSelector('.fa-request-example');
+      assert.equal(await page.$eval('.fa-request-back', a => a.href), root + 'demo-video/');
+      assert.ok(await page.$eval('#fa-demo-company', field => field.getBoundingClientRect().bottom <= innerHeight));
+      assert.equal(await page.$eval('.fa-request-example', a => a.href), root + '#sample-schedule');
+      await open('.fa-request-example');
+      assert.equal(await page.$eval('.tour [aria-selected=true]', tab => tab.id), 'tab-schedule');
+      for (const [content, hash] of [['ar_parking', '#sample-parking'], ['private_parking', '#product-demo']]) {
+        await page.goto(root + 'request/?utm_source=product_demo&utm_content=' + content + '&email=qa%40example.invalid');
+        await page.waitForSelector('.fa-request-example');
+        assert.equal(await page.$eval('.fa-request-example', a => a.href), root + hash);
+      }
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
+  });
+
   await check('Arabic demo CTA opens an RTL form with localized consent, validation and retry', async () => {
     const copy = JSON.parse(await readFile(new URL('../src/components/fireSafetyDemoRequestLocales/ar.json', import.meta.url), 'utf8'));
     const { page, state } = await newPage(320, 568);
@@ -711,6 +763,7 @@ try {
       await page.waitForFunction(() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl');
       assert.deepEqual(await page.$$eval('head meta[name="robots"]', (tags) => tags.map((tag) => tag.content)), ['noindex, follow']);
       assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), copy.form.submit);
+      assert.ok(await page.$eval('#fa-demo-company', field => field.getBoundingClientRect().bottom <= innerHeight));
       assert.deepEqual(await page.$$eval('#fa-demo-role option:not([value=""])', (options) =>
         options.map((option) => [option.value, option.textContent])), Object.entries(copy.form.roles));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);

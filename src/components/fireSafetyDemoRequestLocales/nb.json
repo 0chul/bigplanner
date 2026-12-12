@@ -2,14 +2,15 @@
   "page": {
     "title": "Be om en KI-demo for eiendomsdrift | BigPlanner Partners",
     "description": "Be om en nettbasert demo av BigPlanner Partners’ KI-baserte løsning for leietakermeldinger i næringsbygg.",
-    "back": "Se produktdemoen",
-    "heading": "Se hvordan den KI-baserte serviceløsningen fungerer",
-    "intro": "Se hvordan leietakermeldinger følges opp på tvers av vaktskifter, og snakk med oss om arbeidsflyten i bygget ditt. Den offentlige demoen viser et koreansk grensesnitt med norsk teksting."
+    "back": "Se videoen (27 sek.)",
+    "example": "Prøv et interaktivt eksempel",
+    "heading": "Se KI-assistenten i bruk",
+    "intro": "Snakk med oss om overføring av saker ved vaktskifte. Vi avtaler språk for hvert bygg. Videoen viser et koreansk grensesnitt med norsk teksting."
   },
   "form": {
     "heading": "Be om en nettbasert demo",
     "required": "Obligatoriske felt",
-    "introduction": "Etter at du har sendt inn forespørselen, kontakter vi deg på e-post for å avtale en nettbasert demo.",
+    "introduction": "Vi kontakter deg på e-post for å avtale en nettbasert demo.",
     "legend": "Opplysninger om demoforespørselen",
     "company": "Bedrift eller organisasjon",
     "companyPlaceholder": "Navn på bedriften eller bygget",

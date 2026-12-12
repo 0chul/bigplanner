@@ -2,14 +2,15 @@
   "page": {
     "title": "Solicita una demostración de IA para instalaciones | BigPlanner Partners",
     "description": "Solicita una demostración en línea del asistente de IA de BigPlanner Partners para gestionar las solicitudes de los inquilinos de edificios comerciales.",
-    "back": "Ver la demostración del producto",
+    "back": "Ver el vídeo (27 s)",
+    "example": "Probar un ejemplo interactivo",
     "heading": "Descubre cómo funciona el asistente de IA",
-    "intro": "Descubre cómo se trasladan las solicitudes de los inquilinos entre turnos y cuéntanos cómo trabaja tu equipo. La demostración pública muestra una interfaz en coreano con subtítulos en español."
+    "intro": "Hablemos del traspaso de solicitudes entre turnos. Acordamos el idioma de atención para cada edificio. El vídeo muestra la interfaz en coreano con subtítulos en español."
   },
   "form": {
     "heading": "Solicita una demostración en línea",
     "required": "Campos obligatorios",
-    "introduction": "Después de enviar la solicitud, nos pondremos en contacto contigo por correo electrónico para coordinar la demostración en línea.",
+    "introduction": "Te escribiremos por correo electrónico para concertar la demostración en línea.",
     "legend": "Datos de la solicitud de demostración",
     "company": "Empresa u organización",
     "companyPlaceholder": "Nombre de la empresa o del edificio",

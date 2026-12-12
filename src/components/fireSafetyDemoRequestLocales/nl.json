@@ -2,14 +2,15 @@
   "page": {
     "title": "Demo aanvragen van de AI-assistent voor gebouwbeheer | BigPlanner Partners",
     "description": "Vraag een online demo aan van de AI-assistent van BigPlanner Partners voor vragen en meldingen van huurders in commercieel vastgoed.",
-    "back": "Bekijk de productdemo",
+    "back": "Bekijk de video (27 sec.)",
+    "example": "Probeer de interactieve demo",
     "heading": "Bekijk de AI-servicedesk in actie",
-    "intro": "Bekijk hoe teams huurdersmeldingen overdragen bij een dienstwissel en bespreek de werkwijze in uw gebouw met ons. De openbare video toont Koreaanse schermen met Nederlandse ondertiteling."
+    "intro": "Bespreek de overdracht van meldingen met ons. We spreken de voertaal per gebouw af. De video toont een Koreaanse interface met Nederlandse ondertiteling."
   },
   "form": {
     "heading": "Vraag een online demo aan",
     "required": "Verplichte velden",
-    "introduction": "Na ontvangst van uw aanvraag nemen we per e-mail contact op om een online demo in te plannen.",
+    "introduction": "We nemen per e-mail contact met u op om de online demo te plannen.",
     "legend": "Gegevens voor de demoaanvraag",
     "company": "Bedrijf of organisatie",
     "companyPlaceholder": "Naam van het bedrijf of gebouw",

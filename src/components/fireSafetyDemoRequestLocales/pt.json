@@ -2,14 +2,15 @@
   "page": {
     "title": "Peça uma demonstração de IA para gestão de edifícios | BigPlanner Partners",
     "description": "Peça uma demonstração online do assistente de IA da BigPlanner Partners para gerir os pedidos dos ocupantes de edifícios comerciais.",
-    "back": "Ver a demonstração do produto",
+    "back": "Ver o vídeo (27 s)",
+    "example": "Testar um exemplo interativo",
     "heading": "Veja o assistente de IA em ação",
-    "intro": "Veja como é dado seguimento aos pedidos dos ocupantes na passagem de turno e diga-nos como trabalha a sua equipa. A demonstração pública apresenta a interface em coreano com legendas em português."
+    "intro": "Fale connosco sobre os pedidos na passagem de turno. Acordamos o idioma do serviço para cada edifício. O vídeo mostra a interface em coreano com legendas em português."
   },
   "form": {
     "heading": "Peça uma demonstração online",
     "required": "Campos obrigatórios",
-    "introduction": "Depois de recebermos o pedido, entraremos em contacto por correio eletrónico para agendar a demonstração online.",
+    "introduction": "Enviaremos um e-mail para agendar a demonstração online.",
     "legend": "Dados do pedido de demonstração",
     "company": "Empresa ou organização",
     "companyPlaceholder": "Nome da empresa ou do edifício",

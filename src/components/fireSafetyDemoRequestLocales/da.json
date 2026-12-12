@@ -2,9 +2,10 @@
   "page": {
     "title": "Bed om en AI-demo til ejendomsdrift | BigPlanner Partners",
     "description": "Bed om en onlinedemo af BigPlanner Partners’ AI-baserede servicedesk til lejerhenvendelser i erhvervsejendomme.",
-    "back": "Se produktdemoen",
+    "back": "Se videoen (27 sek.)",
+    "example": "Prøv et interaktivt eksempel",
     "heading": "Se den AI-baserede servicedesk i brug",
-    "intro": "Se, hvordan lejerhenvendelser følges op på tværs af vagtskifter, og tal med os om arbejdsgangen i din bygning. Den offentlige demo viser en koreansk brugerflade med danske undertekster."
+    "intro": "Tal med os om sager ved vagtskifte. Vi aftaler servicesproget for hver ejendom. Videoen viser en koreansk brugerflade med danske undertekster."
   },
   "form": {
     "heading": "Bed om en onlinedemo",

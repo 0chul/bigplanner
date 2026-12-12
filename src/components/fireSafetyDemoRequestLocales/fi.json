@@ -2,9 +2,10 @@
   "page": {
     "title": "Pyydä kiinteistön ylläpidon tekoälyesittelyä | BigPlanner Partners",
     "description": "Pyydä BigPlanner Partnersin tekoälyavusteisen palvelukanavan etäesittelyä. Kanava on tarkoitettu toimitilojen vuokralaisten palvelupyyntöjen käsittelyyn.",
-    "back": "Katso tuotedemo",
+    "back": "Katso video (27 s)",
+    "example": "Kokeile interaktiivista demoa",
     "heading": "Katso, miten tekoälyavusteinen palvelukanava toimii",
-    "intro": "Katso, miten vuokralaisten palvelupyynnöt etenevät vuorojen välillä, ja keskustele kanssamme kiinteistösi käytännöistä. Julkisessa demossa on koreankielinen käyttöliittymä ja suomenkielinen tekstitys."
+    "intro": "Keskustellaan pyyntöjen siirrosta vuoronvaihdossa. Palvelukielestä sovitaan kohteittain. Videolla on koreankielinen käyttöliittymä ja suomenkielinen tekstitys."
   },
   "form": {
     "heading": "Pyydä etäesittelyä",

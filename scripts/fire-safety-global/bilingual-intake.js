@@ -1,5 +1,6 @@
 import qrcode from 'qrcode-generator';
 import { escapeHtml as esc } from './sharing.js';
+import { readWalkthrough } from './walkthrough.js';
 
 // The second language describes the same eight fields. Only one set of boxes
 // is filled in, so both teams can use the same copy at shift handover.
@@ -21,6 +22,16 @@ const controls = {
   es: ['Segundo idioma del formulario', 'Solo español', 'Crear un formulario bilingüe'],
   is: ['Annað tungumál á eyðublaðinu', 'Aðeins íslenska', 'Búa til tvítyngt eyðublað'],
   pt: ['Segundo idioma do formulário', 'Apenas português', 'Criar um formulário bilingue'],
+};
+
+// Let the second reader recognize the switch in their own language.
+const showFirst = {
+  ko: '한국어 먼저 보기', en: 'Show English first', de: 'Deutsch zuerst anzeigen',
+  fr: 'Afficher le français en premier', ja: '日本語を先に表示', 'zh-Hant': '先顯示繁體中文',
+  ar: 'عرض العربية أولًا', nb: 'Vis norsk bokmål først', da: 'Vis dansk først',
+  nl: 'Nederlands eerst tonen', sv: 'Visa svenska först', fi: 'Näytä suomi ensin',
+  it: 'Mostra prima l’italiano', he: 'הצגת עברית תחילה', es: 'Mostrar español primero',
+  is: 'Sýna íslensku fyrst', pt: 'Mostrar português primeiro',
 };
 
 function sourceQr(url) {
@@ -49,6 +60,7 @@ export function renderIntakeOptions(code, canonical, languages, readCopy) {
     const url = canonical + (primary ? '' : '#with=' + key);
     variants[key] = {
       lang: item.code, dir: item.direction ?? 'ltr', title: copy.title, heading: copy.fieldsTitle,
+      example: readWalkthrough(item.code).title, examplePath: item.path + '#product-demo', swap: showFirst[item.code],
       intro: copy.intro, notice: copy.emergency, fields: copy.fields.map(([field]) => field),
       url, image: sourceQr(url),
     };
@@ -60,6 +72,11 @@ export function renderIntakeOptions(code, canonical, languages, readCopy) {
             <option value="">${esc(single)}</option>
             ${options.join('\n            ')}
           </select>
+          <a class="intake-swap" hidden><span aria-hidden="true">⇄</span> <bdi></bdi></a>
+        </div>
+        <div class="intake-examples" hidden>
+          <a href="${variants[''].examplePath}">${esc(variants[''].example)}</a>
+          <a class="intake-second-example"></a>
         </div>`,
     source: `<footer class="intake-source" dir="ltr">
         <img src="${variants[''].image}" width="108" height="108" alt="">
