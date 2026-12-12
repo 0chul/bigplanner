@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { fireSafetyAlternates, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishFaqPath, fireSafetyEnglishOverviewPdf, fireSafetyEnglishPilotKitPath, fireSafetyHandoverAlternates, fireSafetyKoreanFaqPath, fireSafetyLanguages, fireSafetyPath, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
+import { fireSafetyAlternates, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishOverviewPdf, fireSafetyEnglishPilotKitPath, fireSafetyHandoverAlternates, fireSafetyLanguages, fireSafetyPath, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { fireSafetyProductStructuredData } from '../../src/utils/fireSafetyStructuredData.js';
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
-import { renderFaqManualPages } from './faq-authoring.js';
+import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
@@ -11,7 +11,7 @@ import { demoVideo, demoWorkflowImage, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy, renderWorkloadCalculatorPages } from './workload-calculator.js';
 
 const pagePaths = new Set([
-  fireSafetyKoreanFaqPath, fireSafetyEnglishFaqPath,
+  ...faqManuals.map(({ faqPath }) => faqPath),
   ...maintenanceRequestLanguages.map(({ maintenancePath }) => maintenancePath),
   ...fireSafetyLanguages.flatMap(({ resourcesPath, workloadPath, workloadEmbedPath }) => [resourcesPath, workloadPath, workloadEmbedPath]),
   ...fireSafetyTranslations.flatMap(({ path, handoverPath, videoPath }) => [path, handoverPath, videoPath]),
@@ -38,6 +38,7 @@ function resourceFeedTags({ code, feedPath }, guideTitle) {
 function renderLanding(language, content, handover) {
   const { code, label, path, handoverPath, requestPath, videoPath, resourcesPath, workloadPath, adoptionPath, locale, direction = 'ltr' } = language;
   const workloadLabel = readWorkloadCopy(code).open;
+  const manual = faqManualFor(code);
   const adoptionLabel = code === 'en' ? 'Facilities AI pilot checklist' : readAdoptionCopy(code).title;
   const { rssHead, rssLink } = resourceFeedTags(language, handover.h1);
   const url = `${siteOrigin}${path}`;
@@ -136,8 +137,8 @@ ${alternates}
       <div class="links">
         ${code === 'en' ? `
           <a href="${fireSafetyEnglishAfterHoursPath}">After-hours HVAC request form</a>
-          <a href="${fireSafetyEnglishFaqPath}">Building FAQ worksheet</a>
           <a href="${fireSafetyEnglishPilotKitPath}" download>Facilities AI pilot starter kit (ZIP)</a>` : ''}
+        ${manual ? `<a href="${manual.faqPath}">${escapeHtml(manual.copy.materialLabel)}</a>` : ''}
         <a href="${workloadPath}">${escapeHtml(workloadLabel)}</a>
         <a href="${adoptionPath}">${escapeHtml(adoptionLabel)}</a>
       </div>

@@ -1,0 +1,69 @@
+{
+  "title": "Modèle de FAQ pour les locataires d’un immeuble",
+  "description": "Téléchargez un modèle Excel gratuit pour préparer les réponses aux questions des locataires, préciser les cas à transmettre à l’équipe et tester les formulations.",
+  "heading": "Modèle de FAQ pour les locataires",
+  "intro": "Rédigez des réponses courtes à partir du règlement de l’immeuble et faites-les valider. Notez la source, la date de révision et le responsable des exceptions.",
+  "download": "Télécharger le modèle Excel gratuit",
+  "request": "Demander une démonstration en ligne",
+  "watch": "Voir la démonstration de 27 secondes sous-titrée en français",
+  "handover": "Ouvrir la liste de contrôle pour la relève",
+  "languageLabel": "Langues du modèle de FAQ",
+  "headings": {
+    "steps": "Comment rédiger et faire valider une réponse",
+    "example": "Exemple fictif de stationnement des visiteurs",
+    "review": "Vérifications avant publication ou mise à jour"
+  },
+  "steps": [
+    {
+      "title": "Choisir une question fréquente",
+      "body": "Regroupez les questions qui expriment le même besoin. Commencez par un sujet courant comme le stationnement des visiteurs, les horaires de livraison ou la marche à suivre pour signaler une panne. Précisez à quel immeuble la réponse s’applique."
+    },
+    {
+      "title": "Partir des règles en vigueur dans l’immeuble",
+      "body": "À partir d’un document validé, rédigez une réponse courte qui indique au locataire la prochaine étape. Notez le titre et la version du document, la fonction de la personne habilitée à valider la réponse et la date de la prochaine vérification. Demandez à cette personne de valider la réponse avant sa diffusion."
+    },
+    {
+      "title": "Définir quand passer le relais à l’équipe",
+      "body": "Précisez qui intervient si des informations manquent, si une autorisation est nécessaire ou si le règlement ne couvre pas la situation. Indiquez ce que l’équipe doit savoir pour prendre le relais, par exemple l’immeuble concerné et la question posée. En cas d’urgence, utilisez les voies d’alerte prévues dans l’immeuble."
+    },
+    {
+      "title": "Tester plusieurs formulations",
+      "body": "Testez la question type et une variante comme « Où mon invité peut-il se garer ? ». Les deux doivent donner la même réponse validée. Essayez aussi une question imprécise et une demande hors du cadre habituel, comme le stationnement le week-end. Vérifiez que le service demande des précisions ou transmet le dossier à l’équipe."
+    }
+  ],
+  "example": {
+    "intro": "L’immeuble A, son règlement et les dates de cet exemple sont fictifs.",
+    "question": "Comment organiser le stationnement d’un visiteur ?",
+    "answer": "Dans l’immeuble A, le locataire qui reçoit un visiteur le déclare à l’accueil via le portail des locataires avant son arrivée. L’accueil confirme la disponibilité d’une place et les frais éventuels selon le règlement en vigueur pour le stationnement des visiteurs.",
+    "rule": "Cette réponse vaut pour les visites ordinaires dans l’immeuble A. Elle s’appuie sur le règlement du stationnement des visiteurs, version 2 du 20 novembre 2026. Le gestionnaire de l’immeuble valide la réponse. La prochaine vérification est prévue le 20 décembre 2026.",
+    "handoff": "Transmettez à l’accueil les demandes de dérogation pour le jour même, les demandes de stationnement le week-end et les questions sur les tarifs ou la validation des tickets. L’accueil vérifie le règlement en vigueur et confirme les modalités."
+  },
+  "review": [
+    "Demandez à une personne qui n’a pas rédigé la réponse de vérifier chaque consigne dans le document validé.",
+    "Vérifiez que la réponse s’applique à l’immeuble, au type de visite et aux horaires indiqués.",
+    "Assurez-vous que l’équipe qui traite une exception dispose de la question, du lieu et de la prochaine action à mener.",
+    "Lorsque le règlement de l’immeuble change, revoyez les entrées concernées et remplacez ou retirez les réponses obsolètes."
+  ],
+  "resources": [
+    {
+      "label": "Guide des locataires du 101 California avec les consignes pour les visites et l’accès au garage (en anglais)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "FAQ des locataires d’un immeuble – modèle Excel gratuit",
+  "share": {
+    "summary": "Partager le lien",
+    "address": "Adresse de la page",
+    "native": "Partager dans une application",
+    "copy": "Copier le lien",
+    "email": "Partager par courriel",
+    "copied": "Lien copié.",
+    "manual": "Sélectionnez et copiez l’adresse de la page ci-dessus."
+  },
+  "rssLabel": "Flux RSS des ressources pour l’exploitation des bâtiments",
+  "privacy": "Avis de confidentialité en coréen",
+  "exampleLabels": ["Question du locataire", "Exemple de réponse", "Source et validation", "Quand transmettre à l’accueil"],
+  "materialLabel": "Modèle Excel de FAQ pour les locataires",
+  "libraryDetail": "Consignez dans une même fiche chaque réponse validée, sa source dans le guide de l’immeuble et le service chargé des exceptions.",
+  "libraryDownload": "Télécharger le modèle Excel de FAQ"
+}

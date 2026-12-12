@@ -19,6 +19,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
+import { faqManualFor } from './faq-authoring.js';
 import { escapeHtml } from './sharing.js';
 import { pilotKits } from './pilot-kits.js';
 import { readLocalizedProduct } from './video.js';
@@ -63,7 +64,7 @@ async function localizedFeed({ code, path: home, feedPath, videoPath, handoverPa
     home,
     videoPath,
     watchLabel: demoAction,
-    resources: [adoptionPath, resourcesPath, videoPath, handoverPath],
+    resources: [faqManualFor(code)?.faqPath, adoptionPath, resourcesPath, videoPath, handoverPath].filter(Boolean),
   };
 }
 

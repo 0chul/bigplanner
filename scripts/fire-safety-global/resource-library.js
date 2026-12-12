@@ -26,7 +26,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { readAdoptionCopy } from './adoption-guide.js';
-import { faqWorksheetName } from './faq-authoring.js';
+import { faqManualFor, faqWorksheetName } from './faq-authoring.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
@@ -266,9 +266,12 @@ function localizedLibrary({ language, content, handover }) {
   const { title, intro, resourcesHeading, languagesHeading, bundleLabel } = localizedCopy[code];
   const workload = readWorkloadCopy(code);
   const guide = readAdoptionCopy(code);
+  const faq = faqManualFor(code);
   const resources = [
     { url: handoverPath, title: handover.h1, detail: handover.description,
       download: { url: `${handoverPath}facilities-shift-handover-log.xlsx`, label: handover.download } },
+    ...(faq ? [{ url: faq.faqPath, title: faq.copy.materialLabel, detail: faq.copy.libraryDetail,
+      download: { url: faq.faqPath + faqWorksheetName, label: faq.copy.libraryDownload } }] : []),
     { url: workloadPath, title: workload.pageTitle, detail: workload.description },
     { url: videoPath, title: content.demoTitle, detail: content.watch.description },
     { url: adoptionPath, title: guide.title, detail: guide.description },

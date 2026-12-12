@@ -8,7 +8,10 @@
   "watch": "27초 시연 영상 보기",
   "handover": "교대 인계 체크리스트 보기",
   "languageLabel": "FAQ 매뉴얼 작성 양식 언어",
-  "otherLanguage": "English",
+  "materialLabel": "시설관리 FAQ 매뉴얼 작성 양식",
+  "rssLabel": "시설관리 자료 RSS",
+  "privacy": "개인정보처리방침",
+  "exampleLabels": ["입주사 질문", "답변 예시", "근거 문서", "담당자 전달 조건"],
   "headings": {
     "steps": "FAQ 답변 작성과 현장 승인 절차",
     "example": "방문객 주차 질문 작성 예시",

@@ -1,43 +1,33 @@
 import { readFileSync } from 'node:fs';
-import {
-  facilitiesHandoverPath,
-  fireSafetyChecklistPath,
-  fireSafetyEnglishDemoPath,
-  fireSafetyEnglishFaqPath,
-  fireSafetyEnglishFeedPath,
-  fireSafetyEnglishPath,
-  fireSafetyEnglishVideoPath,
-  fireSafetyKoreanFaqPath,
-  fireSafetyKoreanFeedPath,
-  fireSafetyKoreanVideoPath,
-  fireSafetyPath,
-  siteOrigin,
-} from '../../src/utils/fireSafetyLocales.js';
+import { fireSafetyEnglishFaqPath, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 
-const pages = [
-  {
-    code: 'ko', locale: 'ko_KR', path: fireSafetyKoreanFaqPath, product: fireSafetyPath,
-    feed: fireSafetyKoreanFeedPath, video: fireSafetyKoreanVideoPath, handover: fireSafetyChecklistPath,
-    request: fireSafetyPath, campaign: 'fire_safety_launch', fragment: '#demo-request',
-    rssLabel: '시설관리 자료 RSS', privacy: '개인정보처리방침',
-    exampleLabels: ['입주사 질문', '답변 예시', '근거 문서', '담당자 전달 조건'],
-  },
-  {
-    code: 'en', locale: 'en_US', path: fireSafetyEnglishFaqPath, product: fireSafetyEnglishPath,
-    feed: fireSafetyEnglishFeedPath, video: fireSafetyEnglishVideoPath, handover: facilitiesHandoverPath,
-    request: fireSafetyEnglishDemoPath, campaign: 'fire_safety_global', fragment: '',
-    rssLabel: 'Facilities resources RSS', privacy: 'Privacy policy (Korean)',
-    exampleLabels: ['Tenant question', 'Example answer', 'Policy source', 'When to hand off'],
-  },
-];
 export const faqWorksheetName = 'building-faq-worksheet.xlsx';
+export const faqManuals = fireSafetyLanguages
+  .filter(({ code }) => ['ko', 'en', 'de', 'fr', 'nb'].includes(code))
+  .map(language => {
+    const copy = JSON.parse(readFileSync(new URL(`./faq-authoring/${language.code}.json`, import.meta.url), 'utf8'));
+    if (copy.exampleLabels.length !== 4 || copy.steps.length !== 4 || !copy.materialLabel) {
+      throw new Error(`Incomplete FAQ manual for ${language.code}`);
+    }
+    return { ...language, faqPath: `${language.path}faq-manual/`, copy };
+  });
+
+export function faqManualFor(code) {
+  return faqManuals.find(language => language.code === code);
+}
 
 export function renderFaqManualPages(styles) {
-  return new Map(pages.map((page, index) => {
-    const { code, locale, path, product, feed, video, handover, request, campaign, fragment, rssLabel, privacy, exampleLabels } = page;
-    const copy = JSON.parse(readFileSync(new URL(`./faq-authoring/${code}.json`, import.meta.url), 'utf8'));
-    const other = pages[1 - index];
+  const alternates = faqManuals.map(({ code, faqPath }) =>
+    `  <link rel="alternate" hreflang="${code}" href="${siteOrigin + faqPath}">`).join('\n');
+  return new Map(faqManuals.map((page) => {
+    const { code, locale, faqPath: path, path: product, feedPath: feed, videoPath: video, handoverPath: handover, copy } = page;
+    const { rssLabel, privacy, exampleLabels } = copy;
+    const request = code === 'ko' ? product : `${product}request/`;
+    const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
+    const fragment = code === 'ko' ? '#demo-request' : '';
+    const languages = faqManuals.map(({ code: other, label, faqPath }) =>
+      `<a href="${faqPath}" lang="${other}" hreflang="${other}" dir="auto"${other === code ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('\n        ');
     const canonical = siteOrigin + path;
     const requestUrl = `${request}?utm_source=faq_manual_guide&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code}${fragment}`;
     const exampleValues = [copy.example.question, copy.example.answer, copy.example.rule, copy.example.handoff];
@@ -49,8 +39,7 @@ export function renderFaqManualPages(styles) {
   <title>${escapeHtml(copy.metaTitle)}</title>
   <meta name="description" content="${escapeHtml(copy.description)}">
   <link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="ko" href="${siteOrigin + fireSafetyKoreanFaqPath}">
-  <link rel="alternate" hreflang="en" href="${siteOrigin + fireSafetyEnglishFaqPath}">
+${alternates}
   <link rel="alternate" hreflang="x-default" href="${siteOrigin + fireSafetyEnglishFaqPath}">
   <link rel="alternate" type="application/rss+xml" title="${rssLabel}" href="${siteOrigin + feed}">
   <meta property="og:type" content="article">
@@ -82,7 +71,8 @@ export function renderFaqManualPages(styles) {
     @media (max-width: 33rem) {
       .manual-example > div { grid-template-columns: 1fr; gap: .12rem; }
       .manual { width: min(52rem, 100% - 2rem); }
-      .manual h1 { max-width: 100%; }
+      .manual h1 { max-width: 100%; font-size: clamp(1.85rem, 8vw, 2.35rem); }
+      .manual .button { text-align: center; }
     }
   </style>
 </head>
@@ -90,7 +80,7 @@ export function renderFaqManualPages(styles) {
   <header class="site-header">
     <div class="manual header-content">
       <a class="brand" href="${product}" lang="en">BigPlanner <span>Partners</span></a>
-      <nav class="languages" aria-label="${escapeHtml(copy.languageLabel)}"><a href="${other.path}" lang="${other.code}" hreflang="${other.code}">${escapeHtml(copy.otherLanguage)}</a></nav>
+      <nav class="languages" aria-label="${escapeHtml(copy.languageLabel)}">${languages}</nav>
     </div>
   </header>
   <main>
@@ -116,7 +106,7 @@ export function renderFaqManualPages(styles) {
         <h2 id="example-title">${escapeHtml(copy.headings.example)}</h2>
         <p>${escapeHtml(copy.example.intro)}</p>
         <dl class="manual-example">
-          ${exampleValues.map((entry, i) => `<div><dt>${exampleLabels[i]}</dt><dd>${escapeHtml(entry)}</dd></div>`).join('\n          ')}
+          ${exampleValues.map((entry, i) => `<div><dt>${escapeHtml(exampleLabels[i])}</dt><dd>${escapeHtml(entry)}</dd></div>`).join('\n          ')}
         </dl>
       </section>
       <section aria-labelledby="review-title">

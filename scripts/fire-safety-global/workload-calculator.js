@@ -7,6 +7,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
+import { faqManualFor } from './faq-authoring.js';
 
 const faqPaths = { ko: fireSafetyKoreanFaqPath, en: fireSafetyEnglishFaqPath };
 const embedCopy = JSON.parse(readFileSync(new URL('./workload-calculator/embed-copy.json', import.meta.url), 'utf8'));
@@ -61,6 +62,7 @@ export function renderWorkloadCalculatorPages(styles) {
                 <dd><strong><bdi data-workload-result="${name}">${numberFormat.format(value)}</bdi></strong> ${escapeHtml(copy.result[unit])}</dd>
               </div>`).join('');
     const guidePath = faqPaths[code] ?? handoverPath;
+    const faq = faqManualFor(code);
     const renderPage = (embedded) => `<!doctype html>
 <html lang="${code}" dir="${direction}">
 <head>
@@ -193,6 +195,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <div class="links">
           <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${guidePath}">${escapeHtml(copy.readGuide)}</a>
+          ${faq && faq.faqPath !== guidePath ? `<a href="${faq.faqPath}">${escapeHtml(faq.copy.materialLabel)}</a>` : ''}
           <a href="${videoPath}">${escapeHtml(copy.watch)}</a>
         </div>
         ${renderPageShare(code, copy.pageTitle, canonical, copy.share.email, copy.share)}

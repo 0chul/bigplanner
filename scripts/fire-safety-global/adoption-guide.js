@@ -7,6 +7,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
+import { faqManualFor } from './faq-authoring.js';
 
 const styles = readFileSync(new URL('./adoption-guide/pilot.css', import.meta.url), 'utf8');
 const policyReference = 'https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services';
@@ -26,7 +27,7 @@ function renderAdoptionGuide(language, copy) {
   const shareDescription = escapeHtml(copy.shareDescription ?? copy.description);
   const localReference = code === 'zh-Hant';
   const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
-  const resources = [handoverPath, fireSafetyEnglishFaqPath, workloadPath, resourcesPath];
+  const resources = [handoverPath, faqManualFor(code)?.faqPath ?? fireSafetyEnglishFaqPath, workloadPath, resourcesPath];
   if (copy.scope.length !== 6 || copy.example.length !== 3 || copy.metrics.length !== 2 || copy.materials.length !== resources.length) {
     throw new Error(`Invalid facilities pilot checklist structure for ${code}`);
   }

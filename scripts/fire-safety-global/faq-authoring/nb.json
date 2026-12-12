@@ -1,0 +1,69 @@
+{
+  "title": "Mal for vanlige spørsmål fra leietakere",
+  "description": "Last ned en gratis Excel-mal for spørsmål fra leietakere. Lag svar basert på driftshåndboken, avklar hvem som håndterer unntak, og test ulike formuleringer.",
+  "heading": "Mal for vanlige spørsmål fra leietakere",
+  "intro": "Skriv korte svar ut fra gjeldende rutiner for bygget. Noter kilden, datoen for neste gjennomgang og hvem som håndterer unntak. Få svarene godkjent før bruk.",
+  "download": "Last ned gratis Excel-mal",
+  "request": "Be om en demo på nett",
+  "watch": "Se demoen på 27 sekunder med norske undertekster",
+  "handover": "Åpne sjekklisten for vaktskifte",
+  "languageLabel": "Språk for malen med spørsmål og svar",
+  "headings": {
+    "steps": "Slik lager dere svar og får dem godkjent",
+    "example": "Fiktivt eksempel på gjesteparkering",
+    "review": "Sjekkliste før publisering eller oppdatering"
+  },
+  "steps": [
+    {
+      "title": "Velg ett spørsmål som går igjen",
+      "body": "Samle spørsmål som gjelder samme behov. Begynn med noe leietakerne ofte spør om, for eksempel gjesteparkering, tider for varelevering eller hvor de kan melde fra om en feil. Oppgi hvilket bygg svaret gjelder."
+    },
+    {
+      "title": "Bruk gjeldende rutiner for bygget",
+      "body": "Ta utgangspunkt i en godkjent kilde og skriv et kort svar som viser leietakeren hva neste steg er. Noter kildens tittel og versjon, hvem som har ansvar for å godkjenne svaret, og datoen for neste gjennomgang. Be den ansvarlige godkjenne svaret før dere tar det i bruk."
+    },
+    {
+      "title": "Avklar når en medarbeider må overta",
+      "body": "Avtal hvem som følger opp når opplysninger mangler, en forespørsel krever godkjenning eller saken faller utenfor rutinene. Avklar hva mottakeren trenger å vite, for eksempel hvilket bygg det gjelder og hva leietakeren spør om. I nødsituasjoner følger dere byggets etablerte varslingsrutiner."
+    },
+    {
+      "title": "Prøv ulike måter å stille spørsmålet på",
+      "body": "Test både standardspørsmålet og en variant som «Hvor kan gjesten min parkere?». Begge bør gi samme godkjente svar. Test også et uklart spørsmål og et unntak, for eksempel en forespørsel om helgeparkering. Sjekk at brukerstøtten ber om flere opplysninger eller sender saken videre til en medarbeider."
+    }
+  ],
+  "example": {
+    "intro": "Bygg A, parkeringsreglene og datoene i eksemplet er fiktive.",
+    "question": "Hvordan ordner vi parkering for besøkende?",
+    "answer": "I bygg A bruker leietakeren leietakerportalen til å melde fra til resepsjonen om egne gjester før de kommer. Resepsjonen bekrefter om det er ledig plass og hva parkeringen eventuelt koster etter gjeldende regler for gjesteparkering.",
+    "rule": "Svaret gjelder ordinære besøk i bygg A. Kilden er reglene for gjesteparkering, versjon 2 av 20. november 2026. Eiendomsforvalteren godkjenner svaret. Neste gjennomgang er 20. desember 2026.",
+    "handoff": "Send forespørsler om unntak samme dag, helgeparkering og spørsmål om pris eller validering av parkeringsbilletter til resepsjonen. Resepsjonen sjekker gjeldende regler og bekrefter hva som er avtalt."
+  },
+  "review": [
+    "La en annen enn den som skrev svaret, sjekke at hvert steg er i tråd med den godkjente kilden.",
+    "Kontroller at svaret gjelder riktig bygg, type besøk og driftstid.",
+    "Sjekk at den som overtar en sak som krever særskilt oppfølging, ser spørsmålet, stedet og neste tiltak.",
+    "Gå gjennom aktuelle svar når rutinene for bygget endres. Bytt ut eller fjern utdaterte svar."
+  ],
+  "resources": [
+    {
+      "label": "Leietakerhåndbok for 101 California med rutiner for besøk og parkering i garasjen (engelsk)",
+      "url": "https://101california.com/tenant-manual"
+    }
+  ],
+  "metaTitle": "Vanlige spørsmål fra leietakere – gratis Excel-mal for svar",
+  "share": {
+    "summary": "Del lenken",
+    "address": "Nettadresse",
+    "native": "Del via en app",
+    "copy": "Kopier lenken",
+    "email": "Del på e-post",
+    "copied": "Lenken er kopiert.",
+    "manual": "Marker og kopier nettadressen ovenfor."
+  },
+  "rssLabel": "RSS for ressurser om eiendomsdrift",
+  "privacy": "Personvernerklæring (koreansk)",
+  "exampleLabels": ["Spørsmål fra leietakeren", "Eksempel på svar", "Kilde og godkjenning", "Når resepsjonen overtar"],
+  "materialLabel": "Excel-mal for vanlige spørsmål fra leietakere",
+  "libraryDetail": "Samle godkjente svar fra driftshåndboken, kilder og ansvar for unntak i ett regneark.",
+  "libraryDownload": "Last ned Excel-malen for spørsmål og svar"
+}

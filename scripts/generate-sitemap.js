@@ -1,9 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import { createClient } from '@supabase/supabase-js';
-import { fireSafetyEnglishAfterHoursPath, fireSafetyEnglishFaqPath, fireSafetyEnglishVideoPath, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanVideoPath, fireSafetyLanguages, fireSafetyTranslations } from '../src/utils/fireSafetyLocales.js';
+import { fireSafetyEnglishAfterHoursPath, fireSafetyEnglishVideoPath, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanVideoPath, fireSafetyLanguages, fireSafetyTranslations } from '../src/utils/fireSafetyLocales.js';
 import { demoVideo, demoWorkflowImage, readLocalizedProduct } from './fire-safety-global/video.js';
 import { maintenanceRequestLanguages } from './fire-safety-global/maintenance-intake.js';
+import { faqManuals } from './fire-safety-global/faq-authoring.js';
 
 const supabaseUrl = 'https://injrbniytgtubemniaps.supabase.co';
 const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluanJibml5dGd0dWJlbW5pYXBzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2MzA3NDcsImV4cCI6MjA4OTIwNjc0N30.h3njZ7cRvJblL_MIZJ5qJRD45zjzsdWpPiV-90tDxmg';
@@ -44,8 +45,7 @@ async function generateSitemap() {
       ...maintenanceRequestLanguages.map(({ maintenancePath }) => ({ path: maintenancePath, priority: 0.8, changefreq: 'monthly' })),
       { path: fireSafetyKoreanAfterHoursPath, priority: 0.8, changefreq: 'monthly' },
       { path: fireSafetyEnglishAfterHoursPath, priority: 0.8, changefreq: 'monthly' },
-      { path: fireSafetyKoreanFaqPath, priority: 0.8, changefreq: 'monthly' },
-      { path: fireSafetyEnglishFaqPath, priority: 0.8, changefreq: 'monthly' },
+      ...faqManuals.map(({ faqPath }) => ({ path: faqPath, priority: 0.8, changefreq: 'monthly' })),
       ...fireSafetyLanguages.map(({ resourcesPath }) => ({ path: resourcesPath, priority: 0.8, changefreq: 'monthly' })),
       ...fireSafetyLanguages.map(({ workloadPath }) => ({ path: workloadPath, priority: 0.8, changefreq: 'monthly' })),
       {

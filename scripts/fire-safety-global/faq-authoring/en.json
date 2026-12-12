@@ -8,7 +8,10 @@
   "watch": "Watch the 27-second demo",
   "handover": "Use the shift handover checklist",
   "languageLabel": "FAQ template languages",
-  "otherLanguage": "한국어",
+  "materialLabel": "Building FAQ worksheet",
+  "rssLabel": "Facilities resources RSS",
+  "privacy": "Privacy policy (Korean)",
+  "exampleLabels": ["Tenant question", "Example answer", "Policy source", "When to hand off"],
   "headings": {
     "steps": "How to write an approved FAQ answer",
     "example": "Fictional example for visitor parking",

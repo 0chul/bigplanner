@@ -3,8 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
 import express from 'express';
-import { fireSafetyAdoptionAlternates, fireSafetyAdoptionPath, fireSafetyAlternates, fireSafetyChecklistPath, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishFaqPath, fireSafetyHandoverAlternates, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanVideoPath, fireSafetyKoreanWorkloadPath, fireSafetyLanguages, fireSafetyPath, fireSafetyRequestPages, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../src/utils/fireSafetyLocales.js';
-import { faqWorksheetName } from './fire-safety-global/faq-authoring.js';
+import { fireSafetyAdoptionAlternates, fireSafetyAdoptionPath, fireSafetyAlternates, fireSafetyChecklistPath, fireSafetyEnglishAfterHoursPath, fireSafetyHandoverAlternates, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanVideoPath, fireSafetyKoreanWorkloadPath, fireSafetyLanguages, fireSafetyPath, fireSafetyRequestPages, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../src/utils/fireSafetyLocales.js';
+import { faqManuals, faqWorksheetName } from './fire-safety-global/faq-authoring.js';
 import { writeResourceFeeds } from './fire-safety-global/feeds.js';
 import { maintenanceRequestLanguages } from './fire-safety-global/maintenance-intake.js';
 import { demoVideo } from './fire-safety-global/video.js';
@@ -15,7 +15,8 @@ const distPath = path.resolve(__dirname, '../dist');
 const fireSafetyResourcePaths = [fireSafetyChecklistPath, fireSafetyAdoptionPath, fireSafetyKoreanVideoPath, fireSafetyKoreanAfterHoursPath, fireSafetyKoreanFaqPath, fireSafetyKoreanResourcesPath, fireSafetyKoreanWorkloadPath];
 const fireSafetyKoreanLinks = [...fireSafetyResourcePaths, ...fireSafetyTranslations.map(({ path }) => path)];
 const fireSafetyStaticPaths = [
-  ...fireSafetyKoreanLinks, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishFaqPath,
+  ...fireSafetyKoreanLinks, fireSafetyEnglishAfterHoursPath,
+  ...faqManuals.filter(({ code }) => code !== 'ko').map(({ faqPath }) => faqPath),
   ...maintenanceRequestLanguages.map(({ maintenancePath }) => maintenancePath),
   ...fireSafetyTranslations.map(({ adoptionPath }) => adoptionPath),
   ...fireSafetyTranslations.flatMap(({ handoverPath, videoPath, workloadPath, resourcesPath }) =>
@@ -186,11 +187,15 @@ async function prerender() {
       throw new Error(`Invalid embedded calculator for ${workloadEmbedPath}`);
     }
   }
-  for (const resourcePath of [fireSafetyKoreanFaqPath, fireSafetyEnglishFaqPath]) {
+  for (const { code, faqPath: resourcePath, resourcesPath } of faqManuals) {
     const directory = path.join(distPath, resourcePath);
     const guide = fs.readFileSync(path.join(directory, 'index.html'), 'utf-8');
-    if (!fs.existsSync(path.join(directory, faqWorksheetName)) || !guide.includes(`href="${faqWorksheetName}" download`)) {
-      throw new Error(`Missing FAQ worksheet or download for ${resourcePath}`);
+    const library = fs.readFileSync(path.join(distPath, resourcesPath, 'index.html'), 'utf-8');
+    if (!guide.includes(`<html lang="${code}">`) ||
+        !faqManuals.every(item => guide.includes(`<link rel="alternate" hreflang="${item.code}" href="${siteOrigin}${item.faqPath}">`)) ||
+        !fs.existsSync(path.join(directory, faqWorksheetName)) || !guide.includes(`href="${faqWorksheetName}" download`) ||
+        !library.includes(`href="${resourcePath}"`) || !library.includes(`href="${resourcePath}${faqWorksheetName}" download`)) {
+      throw new Error(`Missing FAQ localization, cross-link or workbook for ${resourcePath}`);
     }
   }
   const workbookName = 'facilities-shift-handover-log.xlsx';
