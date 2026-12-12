@@ -33,6 +33,7 @@ const releases = [
   ['2026-12-12T07:55:20Z', 'de fr nb', 'faq-manual/'], // 48949453537
   ['2026-12-12T08:39:00Z', 'is da ar nl sv zh-Hant he fi it ja es pt', 'faq-manual/'],
   ['2026-12-12T09:52:45Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', '#product-demo'], // 48959965532, printable exercise
+  ['2026-12-12T12:22:30Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', 'demo-video/#captioned-video'], // 48973649889, captioned MP4s
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

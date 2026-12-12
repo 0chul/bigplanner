@@ -4,8 +4,37 @@ import {
   createDemoRequestPayload, DEMO_CONSENT_VERSION, EMPTY_DEMO_FORM, validateDemoForm,
 } from '../src/utils/fireSafetyDemo.ts';
 import { trackFireSafetyEvent } from '../src/utils/fireSafetyAnalytics.ts';
+import { fireSafetyKoreanVideoPath, fireSafetyPath, fireSafetyTranslations, siteOrigin } from '../src/utils/fireSafetyLocales.js';
+import { fireSafetyProductStructuredData } from '../src/utils/fireSafetyStructuredData.js';
 import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-intake.js';
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
+import { demoVideo } from '../scripts/fire-safety-global/video.js';
+
+test('product metadata points to each demo form and describes only embedded videos', () => {
+  const korean = { code: 'ko', path: fireSafetyPath, videoPath: fireSafetyKoreanVideoPath };
+  for (const language of [korean, ...fireSafetyTranslations]) {
+    const url = siteOrigin + language.path;
+    const videoMeta = { contentUrl: siteOrigin + demoVideo.content, thumbnailUrl: siteOrigin + demoVideo.thumbnail };
+    const graph = JSON.parse(fireSafetyProductStructuredData({ ...language, url, videoMeta }))['@graph'];
+    const page = graph.find(item => item['@type'] === 'WebPage');
+    const service = graph.find(item => item['@type'] === 'Service');
+    const videos = graph.filter(item => item['@type'] === 'VideoObject');
+    assert.ok(page.significantLink.includes(siteOrigin + language.videoPath));
+    assert.equal(page.dateModified, '2026-12-12');
+    if (language.code === 'ko') {
+      assert.equal(service.offers.url, url + '#demo-request');
+      assert.equal(videos.length, 0);
+    } else {
+      assert.equal(service.offers.url, siteOrigin + language.requestPath);
+      assert.equal(videos.length, 1);
+      assert.equal(videos[0].contentUrl, videoMeta.contentUrl);
+      assert.equal(videos[0].inLanguage, 'ko');
+      assert.deepEqual(videos[0].caption, {
+        '@type': 'MediaObject', contentUrl: url + 'demo.vtt', encodingFormat: 'text/vtt', inLanguage: language.code,
+      });
+    }
+  }
+});
 
 test('print and share URLs use a fixed public form and one supported second language', () => {
   const canonical = 'https://bigplanner.co.kr/fire-safety-ai/ar/maintenance-request-form/';

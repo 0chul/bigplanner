@@ -25,6 +25,7 @@ export function fireSafetyProductStructuredData({
   url,
   title,
   description,
+  requestPath = 'request/',
   videoPath,
   handoverPath,
   workloadPath,
@@ -94,7 +95,7 @@ export function fireSafetyProductStructuredData({
     sameAs: 'https://saaskr.com/saas/bigplanner-co-kr',
     offers: {
       '@type': 'Offer',
-      url: `${url}#demo-request`,
+      url: isKorean ? `${url}#demo-request` : new URL(requestPath, url).href,
       priceCurrency: isKorean ? 'KRW' : 'USD',
       availability: 'https://schema.org/InStock',
       description: isKorean
@@ -160,7 +161,7 @@ export function fireSafetyProductStructuredData({
     name: title,
     description,
     inLanguage: code,
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-12',
     isPartOf: {
       '@type': 'WebSite',
       '@id': `${siteOrigin}/#website`,
@@ -189,7 +190,8 @@ export function fireSafetyProductStructuredData({
 
   const graph = [organization, service, software, breadcrumb, webPage];
 
-  if (videoMeta?.contentUrl && videoMeta?.thumbnailUrl) {
+  // The Korean landing page links to the watch page without embedding a player.
+  if (!isKorean && videoMeta?.contentUrl && videoMeta?.thumbnailUrl) {
     graph.push({
       '@type': 'VideoObject',
       '@id': `${siteOrigin}${videoPath || '/fire-safety-ai/demo-video/'}#video`,
@@ -200,6 +202,12 @@ export function fireSafetyProductStructuredData({
       uploadDate: videoMeta.uploadDate,
       duration: videoMeta.duration,
       inLanguage: 'ko',
+      caption: {
+        '@type': 'MediaObject',
+        contentUrl: new URL('demo.vtt', url).href,
+        encodingFormat: 'text/vtt',
+        inLanguage: code,
+      },
     });
   }
 

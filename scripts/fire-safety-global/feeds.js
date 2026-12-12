@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   facilitiesHandoverPath,
@@ -23,7 +23,7 @@ import { faqManualFor } from './faq-authoring.js';
 import { escapeHtml } from './sharing.js';
 import { pilotKits } from './pilot-kits.js';
 import { publicationDate } from './publication-dates.js';
-import { readLocalizedProduct } from './video.js';
+import { captionedDownload, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough, worksheetFor } from './walkthrough.js';
 
@@ -69,6 +69,58 @@ function practiceArticle({ language, home }, direction) {
       <p><strong>${escapeHtml(prompt)}</strong></p>
       <p><a href="${siteOrigin + sheet.path}">${escapeHtml(sheet.label)} <bdi dir="ltr">(A4 PDF)</bdi></a></p>
       <p><a href="${url}">${escapeHtml(tour.title)}</a></p>
+    </div>`,
+  };
+}
+
+const clipPrompts = {
+  'ko': '무음 영상입니다. 12초에 잠시 멈추고 다음 근무자에게 어느 공간의 어떤 문제를 누가 맡았는지 설명해 보세요. 끝에 나오는 QR 코드로 온라인 시연을 신청할 수 있습니다.',
+  'en': 'Pause this silent clip at 12 seconds. Tell the next shift which room is affected, what went wrong and who is handling it. The final QR code opens the demo request form.',
+  'de': 'Halten Sie das Video ohne Ton nach 12 Sekunden an. Erklären Sie der nächsten Schicht, welcher Raum betroffen ist, was gemeldet wurde und wer sich darum kümmert. Der QR-Code am Ende führt zur Demo-Anfrage.',
+  'fr': 'Mettez cette vidéo sans son en pause à 12 secondes. Indiquez à l’équipe de relève la salle concernée, le problème signalé et la personne chargée du suivi. Le code QR final ouvre le formulaire de demande de démonstration.',
+  'ja': '音声のない動画です。12秒の時点で一時停止し、どの部屋で何が起き、誰が対応するのかを次の勤務者に伝えてみましょう。最後のQRコードからデモを申し込めます。',
+  'zh-Hant': '這段短片沒有聲音。請在第 12 秒暫停，試向接更同事交代哪個房間出了甚麼問題，以及由誰跟進。掃描片尾的二維碼即可申請示範。',
+  'ar': 'أوقفوا الفيديو الصامت عند الثانية 12. أخبروا زملاء المناوبة التالية بأيّ غرفة يتعلّق البلاغ، وما المشكلة، ومن يتولّى متابعتها. يفتح رمز الاستجابة السريعة في النهاية نموذج طلب عرض توضيحي.',
+  'nb': 'Sett videoen uten lyd på pause etter 12 sekunder. Fortell neste vakt hvilket rom det gjelder, hva problemet er og hvem som følger opp. QR-koden på slutten åpner skjemaet for å bestille en demo.',
+  'da': 'Sæt videoen uden lyd på pause efter 12 sekunder. Fortæl næste vagt, hvilket lokale det drejer sig om, hvad problemet er, og hvem der følger op. QR-koden til sidst åbner formularen til at bestille en demo.',
+  'nl': 'Pauzeer de video zonder geluid na 12 seconden. Vertel de volgende ploeg om welke ruimte het gaat, wat er is gemeld en wie de melding oppakt. De QR-code aan het einde opent het aanvraagformulier voor een demo.',
+  'sv': 'Pausa filmen utan ljud efter 12 sekunder. Berätta för nästa skift vilket rum det gäller, vad problemet är och vem som följer upp. QR-koden i slutet öppnar formuläret för att boka en demo.',
+  'fi': 'Pysäytä äänetön video 12 sekunnin kohdalla. Kerro seuraavalle vuorolle, mitä huonetta ilmoitus koskee, mikä on vikana ja kuka hoitaa asian. Lopun QR-koodi avaa esittelypyyntölomakkeen.',
+  'it': 'Metti in pausa il video senza audio dopo 12 secondi. Spiega a chi subentra di quale sala si tratta, qual è il problema e chi se ne occupa. Il codice QR finale apre il modulo per richiedere una demo.',
+  'he': 'עצרו את הסרטון ללא הקול בשנייה ה־12. ספרו למשמרת הבאה באיזה חדר מדובר, מה התקלה ומי מטפל בה. סריקת קוד ה־QR בסוף הסרטון תפתח טופס לבקשת הדגמה.',
+  'es': 'Pausa el vídeo sin sonido en el segundo 12. Explica al siguiente turno de qué sala se trata, qué problema se ha comunicado y quién se encarga de resolverlo. El código QR del final abre el formulario para solicitar una demostración.',
+  'is': 'Gerið hlé á hljóðlausa myndskeiðinu eftir 12 sekúndur. Segið næstu vakt hvaða herbergi málið varðar, hver vandinn er og hver sér um eftirfylgnina. QR-kóðinn í lokin opnar eyðublað til að óska eftir kynningu.',
+  'pt': 'Faça uma pausa aos 12 segundos do vídeo sem som. Indique ao turno seguinte qual é a sala, que problema foi comunicado e quem está a tratar do assunto. O código QR no fim abre o formulário para pedir uma demonstração.',
+};
+
+async function clipArticle({ language, home, videoPath }, direction, distPath) {
+  const prompt = clipPrompts[language];
+  if (!prompt) throw new Error(`Missing video exercise for ${language}`);
+  const korean = language === 'ko';
+  const { demoTitle, watch, formAction } = korean ? {
+    demoTitle: '냉방 민원 교대 인계 27초 영상 실습',
+    watch: { description: '가상의 5층 회의실 냉방 민원을 AI가 접수하고 관리자가 담당자를 배정합니다. 다음 근무자가 같은 접수번호로 이력을 확인하는 과정을 담았습니다.' },
+    formAction: '온라인 시연 신청',
+  } : readLocalizedProduct(language);
+  const download = captionedDownload(language);
+  const file = await stat(path.join(distPath, download.url));
+  if (!file.isFile() || !file.size) throw new Error(`Invalid video attachment for ${language}`);
+  const mediaUrl = siteOrigin + download.url;
+  const request = new URL(korean ? '#demo-request' : 'request/', siteOrigin + home);
+  request.search = new URLSearchParams({
+    utm_source: 'facilities_feed', utm_medium: 'rss',
+    utm_campaign: korean ? 'fire_safety_launch' : 'fire_safety_global',
+    utm_content: 'mp4_' + language.toLowerCase(),
+  });
+  return {
+    title: `${demoTitle} · MP4`,
+    url: siteOrigin + videoPath + '#captioned-video',
+    enclosure: { url: mediaUrl, length: file.size },
+    body: `<div lang="${language}" dir="${direction}">
+      <p>${escapeHtml(watch.description)}</p>
+      <p><a href="${mediaUrl}">${escapeHtml(download.label)}</a></p>
+      <p>${escapeHtml(prompt)}</p>
+      <p><a href="${escapeHtml(request.href)}">${escapeHtml(formAction)}</a></p>
     </div>`,
   };
 }
@@ -208,11 +260,12 @@ function escapeXml(text) {
 function renderFeed(feed, articles) {
   const dated = articles.map(article => ({ ...article, published: publicationDate(article.url) }));
   dated.sort((a, b) => b.published - a.published);
-  const entries = dated.map(({ title, url, body, published }) => `    <item>
+  const entries = dated.map(({ title, url, body, published, enclosure }) => `    <item>
       <title>${escapeXml(title)}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
-      <pubDate>${published.toUTCString()}</pubDate>
+      <pubDate>${published.toUTCString()}</pubDate>${enclosure ?
+        `\n      <enclosure url="${escapeXml(enclosure.url)}" length="${enclosure.length}" type="video/mp4" />` : ''}
       <description><![CDATA[${body.replaceAll(']]>', ']]]]><![CDATA[>')}]]></description>
     </item>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -255,7 +308,8 @@ export async function writeResourceFeeds(browser, distPath) {
         url,
           body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(copy.description)}</p><p>${escapeHtml(copy.capacity.example)}</p><p><a href="${url}">${escapeHtml(copy.open)}</a></p></div>`,
       };
-      const items = [practiceArticle(feed, direction), calculator, ...articles];
+      const clip = await clipArticle(feed, direction, distPath);
+      const items = [clip, practiceArticle(feed, direction), calculator, ...articles];
       const kit = pilotKits[feed.language];
       if (kit) {
         items.unshift({
@@ -265,7 +319,7 @@ export async function writeResourceFeeds(browser, distPath) {
         });
       }
       const xml = renderFeed(feed, items);
-      const valid = await page.evaluate((content, count) => {
+      const valid = await page.evaluate((content, count, video) => {
         const document = new DOMParser().parseFromString(content, 'application/xml');
         const entries = Array.from(document.querySelectorAll('rss > channel > item'));
         const dates = entries.map((entry) => {
@@ -273,10 +327,15 @@ export async function writeResourceFeeds(browser, distPath) {
           return values.length === 1 ? Date.parse(values[0].textContent) : NaN;
         });
         const ids = entries.map(entry => entry.querySelector('guid')?.textContent);
+        const attachments = document.querySelectorAll('rss > channel > item > enclosure');
+        const media = attachments[0];
+        if (attachments.length !== 1 || media.parentElement.querySelector('guid')?.textContent !== video.url ||
+            media.getAttribute('type') !== 'video/mp4' || media.getAttribute('url') !== video.enclosure.url ||
+            media.getAttribute('length') !== String(video.enclosure.length)) return false;
         return document.documentElement.localName === 'rss' && !document.querySelector('parsererror') &&
           new Set(ids).size === count && ids.every((id, i) => id && id === entries[i].querySelector('link')?.textContent) &&
           entries.length === count && dates.every((date, i) => Number.isFinite(date) && (!i || date <= dates[i - 1]));
-      }, xml, items.length);
+      }, xml, items.length, clip);
       if (!valid) throw new Error(`Invalid resource feed XML: ${feed.path}`);
       await writeFile(path.join(distPath, feed.path), xml, 'utf8');
     }

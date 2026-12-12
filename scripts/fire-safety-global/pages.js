@@ -317,7 +317,7 @@ ${styles}
       </video>
       <div>
         <p class="intro"><span id="video-description">${escapeHtml(description)}</span><br>
-          <a class="video-download" href="${download.url}" type="video/mp4" download>${escapeHtml(download.label)}</a>
+          <a id="captioned-video" class="video-download" href="${download.url}" type="video/mp4" download>${escapeHtml(download.label)}</a>
         </p>
         <section class="watch-details" aria-labelledby="transcript-title">
           <h2 id="transcript-title">${escapeHtml(timelineTitle)}</h2>
