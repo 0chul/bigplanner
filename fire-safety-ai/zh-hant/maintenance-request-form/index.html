@@ -132,6 +132,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -189,6 +191,14 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/zh-hant/maintenance-request-form/maintenance-request-form.txt" download>下載空白表格（TXT）</a>
           <button type="button" class="intake-print" hidden>列印空白表格</button>
+        </div>
+        <div class="intake-tour">
+          <p>看看管理處如何把租戶的訊息整理成個案紀錄，方便接更同事繼續跟進。</p>
+          <div class="links">
+            <a href="/fire-safety-ai/zh-hant/#product-demo">體驗租戶查詢的處理流程</a>
+            <a href="/fire-safety-ai/zh-hant/demo-video/">觀看 27 秒冷氣報修示範（韓文介面、繁體中文字幕）</a>
+            <a href="/fire-safety-ai/zh-hant/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=zh-hant">申請網上示範</a>
+          </div>
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>分享連結</summary>

@@ -132,6 +132,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -189,6 +191,14 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/it/maintenance-request-form/maintenance-request-form.txt" download>Scarica il modulo da compilare (TXT)</a>
           <button type="button" class="intake-print" hidden>Stampa il modulo da compilare</button>
+        </div>
+        <div class="intake-tour">
+          <p>Scopri come il messaggio di un locatario diventa una scheda che il turno successivo può riprendere.</p>
+          <div class="links">
+            <a href="/fire-safety-ai/it/#product-demo">Prova una richiesta di esempio</a>
+            <a href="/fire-safety-ai/it/demo-video/">Guarda la demo di 27 secondi sulla segnalazione di un problema di raffrescamento</a>
+            <a href="/fire-safety-ai/it/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=it">Richiedi una demo online</a>
+          </div>
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>Condividi il link</summary>

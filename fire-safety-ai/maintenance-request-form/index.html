@@ -132,6 +132,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -189,6 +191,14 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/maintenance-request-form/maintenance-request-form.txt" download>빈 요청서 내려받기 (TXT)</a>
           <button type="button" class="intake-print" hidden>빈 요청서 인쇄</button>
+        </div>
+        <div class="intake-tour">
+          <p>입주사의 문의가 다음 근무자도 확인할 수 있는 접수 기록으로 바뀌는 과정을 살펴보세요.</p>
+          <div class="links">
+            <a href="/fire-safety-ai/#product-demo">민원 처리 예시 체험하기</a>
+            <a href="/fire-safety-ai/demo-video/">27초 냉방 민원 시연 보기</a>
+            <a href="/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">온라인 시연 신청</a>
+          </div>
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>링크 공유</summary>

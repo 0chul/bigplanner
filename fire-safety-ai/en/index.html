@@ -39,6 +39,7 @@
   <meta property="og:image:alt" content="Office building with the floor that reported a cooling problem highlighted in blue">
   <meta name="twitter:card" content="summary_large_image">
   <script defer src="/fire-safety-ai/product-language.js"></script>
+  <script defer src="/fire-safety-ai/walkthrough.js"></script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script defer src="/fire-safety-ai/share.js"></script>
   <style>:root {
@@ -119,6 +120,44 @@ footer { color: var(--muted); font-size: .9rem; }
   .building { aspect-ratio: 16 / 9; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: .22rem; }
 }
+.tour { position: relative; border-block-end: 1px solid var(--rule); }
+.tour-anchor { position: absolute; inset-block-start: 0; }
+.tour button { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour :is(button, article):focus-visible { outline: 3px solid #367e71; outline-offset: 3px; }
+.tour [role="tablist"]:not([hidden]) { display: flex; margin-block: 1.5rem 1rem; border-block-end: 1px solid var(--rule); }
+.tour [role="tab"] { display: flex; align-items: center; justify-content: center; gap: .55rem; line-height: 1.35; padding: .8rem 1.15rem; border-block-end: 3px solid transparent; }
+.tour svg { flex-shrink: 0; }
+.tour [role="tab"]:hover { background: var(--paper); }
+.tour [role="tab"][aria-selected="true"] { color: var(--ink); background: #e8f1ed; border-color: var(--green); }
+.tour-case:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .65rem; }
+.tour-fallback { grid-column: 1/-1; padding: 1rem; }
+.tour-chat, .tour-log { padding: clamp(1rem, 3.4vw, 2.6rem); }
+.tour-chat { display: flex; flex-direction: column; gap: 1rem; justify-content: center; background: var(--paper); border-start-start-radius: .65rem; border-end-start-radius: .65rem; }
+.tour-chat > div { max-width: 88%; }
+.tour-chat > div:first-child { align-self: flex-end; }
+.tour-chat b { display: block; color: var(--muted); font-size: .91rem; margin-block-end: .32rem; }
+.tour-chat div:first-child b { text-align: end; }
+.tour-chat p { padding: .72rem 1rem; border-radius: 1.1rem; background: var(--green); color: white; border-start-end-radius: .1rem; }
+.tour-chat div:last-child p { background: white; color: var(--ink); border: 1px solid var(--rule); border-start-end-radius: 1.1rem; border-start-start-radius: .1rem; }
+.tour-ledger, .tour-log dl { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .9rem; }
+.tour-ledger { justify-content: space-between; padding-block-end: .7rem; border-block-end: 2px solid var(--green); }
+.tour-ledger bdi { font-variant-numeric: tabular-nums; font-size: .94rem; color: var(--muted); }
+.tour-log h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); margin-block-start: 1.15rem; }
+.tour-log dl { margin-block: .35rem 1rem; }
+.tour-log dt, .tour-log p { color: var(--muted); }
+.tour-log dd { margin: 0; font-weight: 600; }
+.tour-state:not([hidden]) { display: block; color: var(--green); }
+.tour-log .tour-assign { margin-block-start: 1rem; background: #e8f1ed; padding: .55rem .95rem; border: 1px solid var(--green); border-radius: .4rem; }
+.tour-assign:hover, .tour-log .tour-assign[aria-disabled] { background: var(--green); color: white; }
+.tour-log .tour-assign[aria-disabled] { cursor: default; }
+.tour-assign[aria-disabled]::before { content: '✓ '; }
+@media (max-width: 46rem) {
+  .tour-case:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .tour-chat { border-end-start-radius: 0; border-start-end-radius: .65rem; }
+  .tour-chat > div { max-width: 94%; }
+  .tour [role="tablist"]:not([hidden]) { margin-block: 1rem .65rem; }
+  .tour [role="tab"] { flex: 1 1 0; flex-direction: column; padding: .6rem .22rem; gap: .25rem; font-size: .92rem; min-width: 0; hyphens: auto; }
+}
 </style>
 </head>
 <body>
@@ -154,7 +193,8 @@ footer { color: var(--muted); font-size: .9rem; }
           <p class="intro">Answer routine tenant questions from your building manual. When a request needs a site visit, record what happened and where, then give the next shift the same record to work from.</p>
           <p class="audience">For commercial property managers, facilities teams and managing agents.</p>
           <div class="links">
-            <a class="button" href="#contact">Request an online demo</a>
+            <a class="button" href="#product-demo">Try a sample request</a>
+            <a href="#contact">Request an online demo</a>
             <a href="/fire-safety-ai/en/demo-video/">A cooling request in 27 seconds</a>
             <a href="/fire-safety-ai/en/resources/">Facilities resource library</a>
           </div>
@@ -172,6 +212,79 @@ footer { color: var(--muted); font-size: .9rem; }
   </details>
         </div>
         <img class="building" src="/images/fire-safety-building.webp" width="1672" height="941" alt="Office building with the floor that reported a cooling problem highlighted in blue" fetchpriority="high">
+      </div>
+    </section>
+    <section class="wrap section tour" id="product-demo" aria-labelledby="tour-title">
+      <span class="tour-anchor" id="sample-cooling"></span><span class="tour-anchor" id="sample-parking"></span><span class="tour-anchor" id="sample-schedule"></span>
+      <h2 id="tour-title">Try a sample request</h2>
+      <p class="demo-note">Choose an example from a fictional building. Nothing is sent.</p>
+      <div role="tablist" aria-labelledby="tour-title" hidden>
+      <button id="tab-cooling" type="button" role="tab" aria-controls="case-cooling" data-example="cooling">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-1-1-4M18 18l-1-4 4-1M3 13l4 1-1 4M18 6l-1 4 4 1"/></svg>
+        Weak cooling</button>
+      <button id="tab-parking" type="button" role="tab" aria-controls="case-parking" data-example="parking">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 17V7h3a3 3 0 1 1 0 6h-3"/></svg>
+        Visitor parking</button>
+      <button id="tab-schedule" type="button" role="tab" aria-controls="case-schedule" data-example="schedule">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4M17 3v4M3 10h18M7 15h3M14 15h3"/></svg>
+        Weekend work</button>
+      </div>
+      <article class="tour-case" id="case-cooling">
+        <h3 class="tour-fallback">Weak cooling</h3>
+        <div class="tour-chat">
+          <div><b>Tenant</b><p>The shared meeting room on the fifth floor isn’t cooling down.</p></div>
+          <div><b><bdi dir="ltr">AI</bdi></b><p>I’ve logged the cooling issue in the shared meeting room on the fifth floor for the team to check.</p></div>
+        </div>
+        <div class="tour-log">
+          <div class="tour-ledger"><strong>Facilities team</strong><bdi dir="ltr">DEMO-012</bdi></div>
+          <h3>Insufficient cooling</h3>
+          <dl><dt>Location</dt><dd>Shared meeting room, fifth floor</dd></dl>
+          <div role="status" aria-atomic="true">
+            <strong class="tour-state">Received</strong>
+            <p>A supervisor reviews the request and assigns someone to check the room.</p>
+            <p hidden>The next shift can see the room, the cooling issue and who’s responsible in the same record.</p>
+          </div>
+          <button type="button" class="tour-assign" hidden data-assigned="Team member assigned">Assign a team member</button>
+        </div>
+      </article>
+      <article class="tour-case" id="case-parking">
+        <h3 class="tour-fallback">Visitor parking</h3>
+        <div class="tour-chat">
+          <div><b>Tenant</b><p>Where do I register for visitor parking?</p></div>
+          <div><b><bdi dir="ltr">AI</bdi></b><p>In this building, the company you’re visiting handles parking registration. Which company are you visiting?</p></div>
+        </div>
+        <div class="tour-log">
+          <div class="tour-ledger"><strong>Facilities team</strong><bdi dir="ltr">DEMO-011</bdi></div>
+          <h3>Visitor parking registration</h3>
+          <dl><dt>Location</dt><dd>Shared car park</dd></dl>
+          <div role="status" aria-atomic="true">
+            <strong class="tour-state">Answered from the building guide</strong>
+            <p>The team keeps the parking instructions up to date. The chatbot uses them to answer repeat questions.</p>
+            
+          </div>
+          
+        </div>
+      </article>
+      <article class="tour-case" id="case-schedule">
+        <h3 class="tour-fallback">Weekend work</h3>
+        <div class="tour-chat">
+          <div><b>Tenant</b><p>Can we do some work in our office next weekend?</p></div>
+          <div><b><bdi dir="ltr">AI</bdi></b><p>The facilities team needs to check the schedule and approve the work. I’ve recorded your question for review.</p></div>
+        </div>
+        <div class="tour-log">
+          <div class="tour-ledger"><strong>Facilities team</strong><bdi dir="ltr">DEMO-013</bdi></div>
+          <h3>Permission for weekend work</h3>
+          <dl><dt>Location</dt><dd>Tenant’s office</dd></dl>
+          <div role="status" aria-atomic="true">
+            <strong class="tour-state">Awaiting review</strong>
+            <p>A team member needs to check the proposed dates and decide whether to approve the work.</p>
+            <p hidden>The request now has an owner. The team still needs to confirm the schedule and give approval.</p>
+          </div>
+          <button type="button" class="tour-assign" hidden data-assigned="Team member assigned">Assign a team member</button>
+        </div>
+      </article>
+      <div class="links">
+        <a class="button" data-tour-request href="/fire-safety-ai/en/request/?utm_source=product_demo&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en">Request a demo online</a>
       </div>
     </section>
     <section class="wrap section" aria-labelledby="workflow-title">

@@ -21,8 +21,9 @@
     options.set(link.hreflang, link);
     if (!link.hasAttribute('aria-current')) attribute(link, link.hreflang);
   }
-  const request = document.querySelector('#contact a.button');
-  if (request) attribute(request, document.documentElement.lang);
+  for (const request of document.querySelectorAll('#contact a.button, [data-tour-request]')) {
+    attribute(request, document.documentElement.lang);
+  }
   if (!incoming) return;
   const labels = {
     ko: '한국어로 보기', en: 'View in English', ja: '日本語で見る', 'zh-Hant': '查看繁體中文',

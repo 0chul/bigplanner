@@ -15,6 +15,11 @@
 
 The service uses building manuals to answer routine questions and records requests that need facilities staff to follow up. The 27-second demonstration uses simulated data and a Korean product interface, with captions in the language of each viewing page. Request forms are reachable from the localized product pages.
 
+The interactive examples cover visitor parking, weak cooling and weekend work. The examples are fictional and do not send requests. Confirm live interface languages with the provider.
+
+- [Try a cooling request and shift handover in English](https://bigplanner.co.kr/fire-safety-ai/en/#product-demo)
+- [방문객 주차, 냉방 불편, 주말 작업 민원 체험](https://bigplanner.co.kr/fire-safety-ai/#product-demo)
+
 ## Official company information
 
 - [BigPlanner Partners official website](https://bigplanner.co.kr/)

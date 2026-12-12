@@ -132,6 +132,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -189,6 +191,14 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/pt/maintenance-request-form/maintenance-request-form.txt" download>Descarregar o modelo gratuito</a>
           <button type="button" class="intake-print" hidden>Imprimir o modelo</button>
+        </div>
+        <div class="intake-tour">
+          <p>Veja como a mensagem de um ocupante fica registada para que a equipa do turno seguinte lhe possa dar seguimento.</p>
+          <div class="links">
+            <a href="/fire-safety-ai/pt/#product-demo">Experimente um pedido de exemplo</a>
+            <a href="/fire-safety-ai/pt/demo-video/">Ver a demonstração de 27 segundos</a>
+            <a href="/fire-safety-ai/pt/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=pt">Pedir uma demonstração em linha</a>
+          </div>
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>Partilhar a ligação</summary>

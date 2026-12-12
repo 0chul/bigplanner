@@ -6,6 +6,10 @@ Canonical Korean URL: https://bigplanner.co.kr/fire-safety-ai/
 Canonical English URL: https://bigplanner.co.kr/fire-safety-ai/en/
 Summary Index: https://bigplanner.co.kr/llms.txt
 
+한국어를 포함한 17개 언어별 제품 소개 페이지에서 방문객 주차 안내, 냉방 불편 접수, 주말 작업 승인 문의를 체험할 수 있습니다. 가상 사례로 실제 민원은 전송되지 않습니다. 현장 적용 시 지원 언어는 별도 확인이 필요합니다.
+- [English interactive examples](https://bigplanner.co.kr/fire-safety-ai/en/#product-demo)
+- [한국어 민원 처리 예시](https://bigplanner.co.kr/fire-safety-ai/#product-demo)
+
 ## 1. 방재실 AI 민원 도우미란?
 
 방재실 AI 민원 도우미는 빅플래너파트너스(BIGPLANNER PARTNERS)가 제공하는 상업용 빌딩·오피스·지식산업센터·상업시설 대상 B2B 시설관리 AI 챗봇입니다.

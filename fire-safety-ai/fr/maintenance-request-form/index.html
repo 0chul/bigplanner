@@ -132,6 +132,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
+.intake-tour .links { margin-block-start: .4rem; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -189,6 +191,14 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/fr/maintenance-request-form/maintenance-request-form.txt" download>Télécharger le modèle gratuit</a>
           <button type="button" class="intake-print" hidden>Imprimer le modèle</button>
+        </div>
+        <div class="intake-tour">
+          <p>Découvrez comment le message d’un locataire devient un dossier que l’équipe de relève peut reprendre.</p>
+          <div class="links">
+            <a href="/fire-safety-ai/fr/#product-demo">Testez le traitement d’une demande</a>
+            <a href="/fire-safety-ai/fr/demo-video/">Voir la démonstration sous-titrée en français</a>
+            <a href="/fire-safety-ai/fr/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr">Demander une démonstration en ligne</a>
+          </div>
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>Partager le lien</summary>
