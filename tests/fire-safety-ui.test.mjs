@@ -521,6 +521,38 @@ try {
     assert.equal(state.posts[1].id, state.posts[2].id);
   });
 
+  await check('Naver entry survives Korean guides, video, and translated demo navigation', async () => {
+    const { page, state } = await newPage(375, 812);
+    const root = origin + '/fire-safety-ai/';
+    const tags = '?utm_source=naver_blog&utm_medium=organic_social&utm_campaign=fire_safety_launch&utm_content=blog_header_service';
+    const urlOf = selector => page.$eval(selector, link => link.href);
+    const video = 'a[href*="/fire-safety-ai/demo-video/"]';
+    try {
+      await page.goto(root + tags + '&note=private&price=700');
+      await page.waitForSelector('#fa-demo-company');
+      await page.waitForSelector(video);
+      assert.equal(await urlOf(video), root + 'demo-video/' + tags);
+      assert.equal(await urlOf('.fa-desktop-nav a[href*="/resources/"]'), root + 'resources/' + tags);
+      assert.equal(await page.$$eval('a[download], link[rel="canonical"], link[rel="alternate"]', links => links.some(link => link.href.includes('utm_'))), false);
+      await page.goto(await urlOf(video));
+      assert.equal(await urlOf('a[href$="#demo-request"]'), root + tags + '&topic=cooling#demo-request');
+      await page.goto(root + 'resources/' + tags);
+      assert.equal(await page.$$eval('#field-notes a', links => links.filter(a => a.href.startsWith('https://blog.naver.com/bigplannerpartners/') && !a.search).length), 5);
+      assert.equal(await urlOf('a[href$="#compare-costs"]'), root + 'adoption-guide/' + tags + '#compare-costs');
+      await page.goto(await urlOf('a[href$="#compare-costs"]'));
+      assert.equal(await urlOf('a[href$="#demo-request"]'), root + tags + '&topic=cost#demo-request');
+      const global = tags.replace('launch', 'global').replace('blog_header_service', 'blog_home_widget');
+      await page.goto(root + 'en/' + global + '#sample-schedule');
+      assert.equal(await urlOf('[data-tour-request]'), root + 'en/request/' + global + '&topic=schedule');
+      await page.goto(root + tags + '&utm_content=other');
+      await page.waitForSelector('#fa-demo-company');
+      assert.equal(await urlOf(video), root + 'demo-video/');
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
+  });
+
   await check('mobile demo language picker keeps campaign tags and drops unrelated data across scripts', async () => {
     const { page, state } = await newPage(320, 568);
     const picker = 'details.fa-request-language-picker';

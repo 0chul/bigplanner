@@ -9,7 +9,27 @@ import { fireSafetyProductStructuredData } from '../src/utils/fireSafetyStructur
 import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-intake.js';
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
 import { demoVideo } from '../scripts/fire-safety-global/video.js';
+import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
+
+test('only published Naver routes pass four campaign fields to local guides', () => {
+  for (const [name, medium, contents] of [
+    ['launch', 'organic_social', ['blog_header_service', 'blog_header_video', 'blog_header_guide', 'blog_header_resources', 'blog_header_request', 'blog_home_widget', 'blog_start']],
+    ['global', 'organic_social', ['blog_home_widget', 'blog_start', 'video_watch', 'blog_language_library']],
+    ['launch', 'referral', ['weekend_work', 'quote_mobile']],
+  ]) {
+    for (const content of contents) {
+      const expected = { utm_source: 'naver_blog', utm_medium: medium, utm_campaign: 'fire_safety_' + name, utm_content: content };
+      const query = new URLSearchParams({ ...expected, note: 'private', price: '1000', topic: 'parking' });
+      assert.deepEqual(publishedCampaign(query), expected);
+      query.append('utm_source', 'naver_blog');
+      assert.equal(publishedCampaign(query), undefined);
+      for (const key of Object.keys(expected)) {
+        assert.equal(publishedCampaign(new URLSearchParams({ ...expected, [key]: 'unknown' })), undefined);
+      }
+    }
+  }
+});
 
 test('fixed demo suggestions use only known topics, locales and referral patterns', () => {
   for (const language of ['ko', ...fireSafetyTranslations.map(({ code }) => code)]) {

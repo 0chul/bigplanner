@@ -66,7 +66,7 @@ const copyByLanguage = {
 };
 
 export const shareAssets = `<link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script defer src="/fire-safety-ai/share.js"></script>`;
+  <script type="module" src="/fire-safety-ai/share.js"></script>`;
 
 export function escapeHtml(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

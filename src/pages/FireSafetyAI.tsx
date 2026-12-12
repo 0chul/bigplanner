@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
+import { publishedCampaign } from '../../public/fire-safety-ai/campaign.js';
 import { suggestedTopic, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { ArrowRight, ArrowUpRight, Building2, CheckCheck, ChevronDown, FileText, Headphones, Layers3, Mail, Menu, Phone, X } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -106,6 +107,10 @@ const productData = fireSafetyProductStructuredData({
 
 export default function FireSafetyAI() {
   const { search } = useLocation();
+  const campaign = publishedCampaign(new URLSearchParams(search));
+  const guideLink = (path: string) => campaign && path.startsWith(fireSafetyPath)
+    ? `${path}?${new URLSearchParams(campaign)}`
+    : path;
   const [sceneTopic, setSceneTopic] = useState<DemoTopic>();
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
@@ -155,7 +160,7 @@ export default function FireSafetyAI() {
   };
 
   const languageLinks = fireSafetyTranslations.map(({ code, label, path }) => (
-    <a key={code} href={path} lang={code} hrefLang={code} dir="auto">{label}</a>
+    <a key={code} href={guideLink(path)} lang={code} hrefLang={code} dir="auto">{label}</a>
   ));
 
   return (
@@ -212,11 +217,11 @@ export default function FireSafetyAI() {
             </summary>
             {languageMenuOpen && <nav aria-label="페이지 언어 선택">{languageLinks}</nav>}
           </details>
-          <nav className="fa-desktop-nav" aria-label="서비스 메뉴">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+          <nav className="fa-desktop-nav" aria-label="서비스 메뉴">{navItems.map((item) => <a key={item.href} href={guideLink(item.href)}>{item.label}</a>)}</nav>
           <a className="fa-button fa-button-small fa-header-cta" href="#demo-request" onClick={() => trackCTA('header')}>데모 시연 신청 <ArrowUpRight size={15} /></a>
           <button ref={menuButton} type="button" className="fa-menu-toggle" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="fa-mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button>
         </div>
-        {menuOpen && <nav id="fa-mobile-menu" className="fa-mobile-menu" aria-label="모바일 서비스 메뉴">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<ArrowUpRight size={15} /></a>)}<a href="#demo-request" onClick={() => trackCTA('mobile_menu')}>데모 시연 신청<ArrowRight size={15} /></a><a href="https://bigplanner.co.kr/">BIGPLANNER 홈페이지</a></nav>}
+        {menuOpen && <nav id="fa-mobile-menu" className="fa-mobile-menu" aria-label="모바일 서비스 메뉴">{navItems.map((item) => <a key={item.href} href={guideLink(item.href)} onClick={() => setMenuOpen(false)}>{item.label}<ArrowUpRight size={15} /></a>)}<a href="#demo-request" onClick={() => trackCTA('mobile_menu')}>데모 시연 신청<ArrowRight size={15} /></a><a href="https://bigplanner.co.kr/">BIGPLANNER 홈페이지</a></nav>}
       </header>
 
       <main id="fa-main" tabIndex={-1}>
@@ -228,7 +233,7 @@ export default function FireSafetyAI() {
               <h2 id="fa-product-demo-title">점검도 해야 하고, 일지도 써야 하는데…<br />에어컨 문의만 수십 통</h2>
               <p>주차 안내, 냉방 불편 접수, 작업 승인 요청을 가상 건물에서 체험해 보세요.</p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-x-7">
-                <a className="fa-text-link" href={fireSafetyKoreanVideoPath}>27초 데모 영상 보기 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink(fireSafetyKoreanVideoPath)}>27초 데모 영상 보기 <ArrowRight size={16} aria-hidden="true" /></a>
                 <a className="fa-text-link" href={`${fireSafetyHandoverWorksheetPdf}#page=1`} type="application/pdf">
                   <FileText size={16} aria-hidden="true" /> 냉방 민원 인수인계 실습지 (17개 언어 PDF)
                 </a>
@@ -344,11 +349,11 @@ export default function FireSafetyAI() {
 
         <section className="fa-section fa-faq" id="faq" aria-labelledby="fa-faq-title"><div className="fa-container fa-faq-grid"><div className="fa-section-heading"><p className="fa-eyebrow">자주 묻는 질문</p><h2 id="fa-faq-title">도입 전<br />궁금한 점</h2><p>우리 현장에 어떻게 적용할지,<br />데모에서 함께 확인하세요.</p>
               <div className="mt-3 grid justify-items-start">
-                <a className="fa-text-link" href="/fire-safety-ai/handoff-checklist/">민원 접수·교대 인수인계 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
-                <a className="fa-text-link" href="/fire-safety-ai/adoption-guide/">시설관리 민원 접수 시스템 도입 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
-                <a className="fa-text-link" href={fireSafetyKoreanAfterHoursPath}>야간·휴일 냉난방 연장 운전 신청서 <ArrowRight size={16} aria-hidden="true" /></a>
-                <a className="fa-text-link" href={fireSafetyKoreanFaqPath}>시설관리 FAQ 작성 가이드와 엑셀 <ArrowRight size={16} aria-hidden="true" /></a>
-                <a className="fa-text-link" href={fireSafetyKoreanWorkloadPath}>반복 문의 응대 업무량 계산기 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink(fireSafetyChecklistPath)}>민원 접수·교대 인수인계 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink('/fire-safety-ai/adoption-guide/')}>시설관리 민원 접수 시스템 도입 체크리스트 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink(fireSafetyKoreanAfterHoursPath)}>야간·휴일 냉난방 연장 운전 신청서 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink(fireSafetyKoreanFaqPath)}>시설관리 FAQ 작성 가이드와 엑셀 <ArrowRight size={16} aria-hidden="true" /></a>
+                <a className="fa-text-link" href={guideLink(fireSafetyKoreanWorkloadPath)}>반복 문의 응대 업무량 계산기 <ArrowRight size={16} aria-hidden="true" /></a>
                 <a className="fa-text-link" href={fireSafetyKoreanPilotKitPath} download>시설관리 AI 도입 검토 자료 묶음 (ZIP) <ArrowRight size={16} aria-hidden="true" /></a>
                 <a className="fa-text-link" href="https://blog.naver.com/bigplannerpartners" hrefLang="ko">네이버 블로그의 시설관리 실무 글 <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>

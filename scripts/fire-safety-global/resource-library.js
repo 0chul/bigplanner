@@ -280,6 +280,7 @@ ${alternates}
             <a${plan ? '' : ' class="button"'} href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
             <a href="${video.url}">${escapeHtml(video.title)}</a>
             <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
+            ${copy.code === 'ko' ? '<a href="#field-notes">상황별 작성 예시</a>' : ''}
           </div>
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}
         </div>
@@ -308,6 +309,19 @@ ${alternates}
         ${cards}
       </ul>
     </section>
+    ${copy.code === 'ko' ? `<section id="field-notes" class="wrap library-section library-plan" aria-labelledby="notes-title">
+      <div>
+        <h2 id="notes-title">시설관리 상황별 작성 예시</h2>
+        <p>빅플래너파트너스 네이버 블로그에서 입주사에게 보낼 답장과 교대 근무자에게 남길 기록을 비교해 보세요.</p>
+        <a class="resource-link" href="https://blog.naver.com/bigplannerpartners/224494404338">시설관리 실무 글 모아보기</a>
+      </div>
+      <ol>
+        <li><strong>영어로 조명 고장을 접수했다면</strong><br><a href="https://blog.naver.com/bigplannerpartners/224513752486">회의실 위치를 묻는 한영 답장과 인계 기록</a></li>
+        <li><strong>주말 작업 승인을 기다리고 있다면</strong><br><a href="https://blog.naver.com/bigplannerpartners/224513702638">접수와 승인을 구분하는 문구와 교대 기록 세 줄</a></li>
+        <li><strong>주차 문의가 잦다면</strong><br><a href="https://blog.naver.com/bigplannerpartners/224513634236">방문객 등록과 요금 문의를 나눠 응대 시간 계산하기</a></li>
+        <li><strong>AI 도입 견적을 요청한다면</strong><br><a href="https://blog.naver.com/bigplannerpartners/224494586010">같은 조건으로 비교할 네 가지와 견적 상담 예문</a></li>
+      </ol>
+    </section>` : ''}
     <section class="wrap library-section" aria-labelledby="library-languages">
       <h2 id="library-languages">${escapeHtml(copy.languagesHeading)}</h2>
       <ul class="${copy.languageLinks ? 'library-languages' : 'library-language-list'}" role="list">
