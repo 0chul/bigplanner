@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verktyg för fastighetsdrift | BigPlanner Partners</title>
-  <meta name="description" content="Ladda ner Excel-mallen för skiftöverlämning, beräkna tiden för återkommande hyresgästfrågor och se demon med svensk textning.">
+  <title>Underhållsplan för fastigheter i Excel | BigPlanner Partners</title>
+  <meta name="description" content="Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/sv/resources/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/resources/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/resources/">
@@ -24,12 +24,12 @@
   <link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/resources/">
   <link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/resources/">
   <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/resources/">
-  <link rel="alternate" type="application/rss+xml" title="Verktyg för fastighetsdrift RSS" href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="Underhållsplan för fastigheter i Excel RSS" href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:title" content="Verktyg för fastighetsdrift">
-  <meta property="og:description" content="Ladda ner Excel-mallen för skiftöverlämning, beräkna tiden för återkommande hyresgästfrågor och se demon med svensk textning.">
+  <meta property="og:title" content="Underhållsplan för fastigheter i Excel">
+  <meta property="og:description" content="Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/sv/resources/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-building.webp">
   <meta property="og:image:alt" content="Kontorsbyggnad där våningen som anmält ett problem med kylningen är markerad i blått">
@@ -118,6 +118,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .library-lead { background: var(--paper); border-block-end: 1px solid var(--rule); }
 .library-lead-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr); align-items: center; gap: clamp(1.4rem, 5vw, 4rem); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
 .library-lead h1 { max-width: 20ch; font-size: clamp(2.05rem, 5vw, 3.65rem); }
+.library-lead-inner:lang(da) > div { container-type: inline-size; }
+.library-lead h1:lang(da) { font-size: clamp(1.45rem, 9.5cqi, 3.65rem); }
 .library-lead .intro { color: var(--muted); margin-block: .9rem; }
 .library-lead-image { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .library-section { padding-block: clamp(1.75rem, 4vw, 3.25rem); }
@@ -144,11 +146,18 @@ footer { color: var(--muted); font-size: .9rem; }
 .library-language-list a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .8rem; border: 1px solid var(--rule); border-radius: .4rem; }
 .library-footer { border-block-start: 1px solid var(--rule); }
 .library-footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+.library-plan { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.3rem 3rem; scroll-margin-block: 1rem; }
+.library-plan h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.library-plan p { margin-block-start: .8rem; color: var(--muted); }
+.library-plan ol { margin: 0; padding-inline-start: 1.6rem; }
+.library-plan li { padding-inline-start: .4rem; }
+.library-plan li::marker { color: var(--green); font-weight: 750; }
+.library-plan li + li { padding-block-start: .75rem; border-block-start: 1px solid var(--rule); margin-block-start: .75rem; }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 38rem) {
-  .library-lead-inner, .library-grid, .library-languages { grid-template-columns: minmax(0, 1fr); }
+  .library-lead-inner, .library-grid, .library-languages, .library-plan { grid-template-columns: minmax(0, 1fr); }
   .library-lead-image { display: none; }
 }
 </style>
@@ -164,11 +173,12 @@ footer { color: var(--muted); font-size: .9rem; }
     <section class="library-lead" aria-labelledby="resources-title">
       <div class="wrap library-lead-inner">
         <div>
-          <h1 id="resources-title">Verktyg för fastighetsdrift</h1>
-          <p class="intro">Ladda ner Excel-mallen för skiftöverlämning, beräkna tiden för återkommande hyresgästfrågor och se demon med svensk textning.</p>
+          <h1 id="resources-title">Underhållsplan för fastigheter i Excel</h1>
+          <p class="intro">Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.</p>
           <p class="audience">Se hur ett meddelande från en hyresgäst blir ett ärende som nästa skift kan följa upp.</p>
           <div class="links">
-            <a class="button" href="/fire-safety-ai/sv/#product-demo">Prova ett exempelärende</a>
+            <a class="button" href="/fire-safety-ai/sv/resources/underhallsplan-fastighet.xlsx" download>Ladda ner Excel-mallen (XLSX)</a><a href="#maintenance-plan">Så använder du planen</a>
+            <a href="/fire-safety-ai/sv/#product-demo">Prova ett exempelärende</a>
             <a href="/fire-safety-ai/sv/demo-video/">En felanmälan om kyla på 27 sekunder</a>
             <a href="/fire-safety-ai/sv/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv">Be om en demo online</a>
           </div>
@@ -179,13 +189,27 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="fs-share-actions">
         <button data-fs-share-native type="button" hidden>Dela via en app</button>
         <button data-fs-share-copy type="button" hidden>Kopiera länken</button>
-        <a href="mailto:?subject=Verktyg%20f%C3%B6r%20fastighetsdrift&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fsv%2Fresources%2F">Dela via e-post</a>
+        <a href="mailto:?subject=Underh%C3%A5llsplan%20f%C3%B6r%20fastigheter%20i%20Excel&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fsv%2Fresources%2F">Dela via e-post</a>
       </div>
       <p class="fs-share-status" data-fs-share-status role="status" data-copied="Länken har kopierats." data-manual="Markera och kopiera webbadressen ovan."></p>
     </div>
   </details>
         </div>
         <img class="library-lead-image" src="/images/fire-safety-building.webp" width="1672" height="941" alt="Kontorsbyggnad där våningen som anmält ett problem med kylningen är markerad i blått">
+      </div>
+    </section>
+    <section class="wrap library-section library-plan" id="maintenance-plan" aria-labelledby="plan-title">
+      <div>
+        <h2 id="plan-title">Från felanmälan till planerad åtgärd</h2>
+        <p>Börja på det tomma bladet Plan. De två fiktiva exemplen på bladet Exempel räknas inte in i summorna.</p>
+        <div class="links"><a class="button" href="/fire-safety-ai/sv/resources/underhallsplan-fastighet.xlsx" download>Ladda ner Excel-mallen (XLSX)</a></div>
+      </div>
+      <div>
+        <ol><li>Ange ärendenummer och plats. Om flera hyresgäster anmäler dålig kyla i samma rum, kontrollera först om det gäller samma fel.</li><li>Skriv en åtgärd per rad. Ange datum, ansvarig roll, status och beräknad kostnad i SEK. Fyll i den faktiska kostnaden när den är känd.</li><li>Bestäm när ärendet ska följas upp. Använd samma ärendenummer i överlämningsloggen om ärendet är öppet vid skiftbytet.</li></ol>
+        <div class="links">
+          <a href="/fire-safety-ai/sv/shift-handover/">Öppna checklistan för skiftöverlämning</a>
+          <a href="/fire-safety-ai/sv/#sample-cooling">Se hur AI registrerar en felanmälan om kyla</a>
+        </div>
       </div>
     </section>
     

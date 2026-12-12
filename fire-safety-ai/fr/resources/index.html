@@ -118,6 +118,8 @@ footer { color: var(--muted); font-size: .9rem; }
 .library-lead { background: var(--paper); border-block-end: 1px solid var(--rule); }
 .library-lead-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr); align-items: center; gap: clamp(1.4rem, 5vw, 4rem); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
 .library-lead h1 { max-width: 20ch; font-size: clamp(2.05rem, 5vw, 3.65rem); }
+.library-lead-inner:lang(da) > div { container-type: inline-size; }
+.library-lead h1:lang(da) { font-size: clamp(1.45rem, 9.5cqi, 3.65rem); }
 .library-lead .intro { color: var(--muted); margin-block: .9rem; }
 .library-lead-image { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .library-section { padding-block: clamp(1.75rem, 4vw, 3.25rem); }
@@ -144,11 +146,18 @@ footer { color: var(--muted); font-size: .9rem; }
 .library-language-list a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .8rem; border: 1px solid var(--rule); border-radius: .4rem; }
 .library-footer { border-block-start: 1px solid var(--rule); }
 .library-footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+.library-plan { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.3rem 3rem; scroll-margin-block: 1rem; }
+.library-plan h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.library-plan p { margin-block-start: .8rem; color: var(--muted); }
+.library-plan ol { margin: 0; padding-inline-start: 1.6rem; }
+.library-plan li { padding-inline-start: .4rem; }
+.library-plan li::marker { color: var(--green); font-weight: 750; }
+.library-plan li + li { padding-block-start: .75rem; border-block-start: 1px solid var(--rule); margin-block-start: .75rem; }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 38rem) {
-  .library-lead-inner, .library-grid, .library-languages { grid-template-columns: minmax(0, 1fr); }
+  .library-lead-inner, .library-grid, .library-languages, .library-plan { grid-template-columns: minmax(0, 1fr); }
   .library-lead-image { display: none; }
 }
 </style>
@@ -168,6 +177,7 @@ footer { color: var(--muted); font-size: .9rem; }
           <p class="intro">Téléchargez le modèle de relève, estimez le temps consacré aux demandes courantes et regardez la vidéo de démonstration sous-titrée.</p>
           <p class="audience">Découvrez comment le message d’un locataire devient un dossier que l’équipe de relève peut reprendre.</p>
           <div class="links">
+            
             <a class="button" href="/fire-safety-ai/fr/#product-demo">Testez le traitement d’une demande</a>
             <a href="/fire-safety-ai/fr/demo-video/">Démonstration d’un signalement de climatisation</a>
             <a href="/fire-safety-ai/fr/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr">Demander une démo en ligne</a>
@@ -188,6 +198,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <img class="library-lead-image" src="/images/fire-safety-building.webp" width="1672" height="941" alt="Immeuble de bureaux avec, en bleu, l’étage où un problème de climatisation a été signalé">
       </div>
     </section>
+    
     
     <section class="wrap library-section" aria-labelledby="library-files">
       <h2 id="library-files">Modèles et outils</h2>

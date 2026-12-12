@@ -254,17 +254,18 @@
     </div>]]></description>
     </item>
     <item>
-      <title>Ressourcer til bygningsdrift | BigPlanner Partners</title>
+      <title>Drifts- og vedligeholdelsesplan i Excel | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/resources/</guid>
       <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
-          <h1>Ressourcer til bygningsdrift</h1>
-          <p>Hent en skabelon til vagtskifte, beregn tidsforbruget på tilbagevendende lejerhenvendelser og se en demovideo med undertekster.</p>
+          <h1>Drifts- og vedligeholdelsesplan i Excel</h1>
+          <p>Hent en gratis skabelon til erhvervsejendomme. Hold styr på opgaver, ansvar, frister og omkostninger i DKK, og giv åbne sager videre til næste vagt.</p>
           <p>Se, hvordan en besked fra en lejer bliver til en sag, som næste vagt kan arbejde videre med.</p>
           <div>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx" download="">Hent Excel-skabelonen (XLSX)</a><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#maintenance-plan">Sådan bruger du planen</a>
             <a href="https://bigplanner.co.kr/fire-safety-ai/da/#product-demo">Prøv en eksempelsag</a>
             <a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">En fejlmelding om køling på 27 sekunder</a>
             <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da">Bestil en demo online</a>
@@ -272,6 +273,20 @@
           
         </div>
         
+      </div>
+    </section>
+    <section>
+      <div>
+        <h2>Fra lejerhenvendelse til planlagt opgave</h2>
+        <p>Start med det tomme ark Plan. De to fiktive eksempler på arket Eksempler indgår ikke i totalerne.</p>
+        <div><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx" download="">Hent Excel-skabelonen (XLSX)</a></div>
+      </div>
+      <div>
+        <ol><li>Notér sagsnummer og sted. Hvis flere lejere melder om dårlig køling i samme lokale, så tjek først, om det er den samme sag.</li><li>Aftal én opgave pr. række. Angiv dato, ansvarlig funktion, status og forventet udgift i DKK. Udfyld den faktiske udgift, når den er kendt.</li><li>Aftal næste opfølgning. Er sagen åben ved vagtskiftet, så brug samme sagsnummer i vagtskifteloggen.</li></ol>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Åbn tjeklisten til vagtskifte</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/#sample-cooling">Se, hvordan AI registrerer en sag om køling</a>
+        </div>
       </div>
     </section>
     
