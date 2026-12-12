@@ -37,8 +37,8 @@ export default function FireSafetyHero() {
             >
               데모 시연 신청<ArrowRight size={21} aria-hidden="true" />
             </a>
-            <a className="fa-intro-flow-link" href="#workflow">
-              줄어드는 업무 살펴보기<ArrowDownRight size={19} aria-hidden="true" />
+            <a className="fa-intro-flow-link" href="#product-demo" onClick={() => trackFireSafetyEvent('example_click', { source: 'hero' })}>
+              민원 처리 3가지 체험하기<ArrowDownRight size={19} aria-hidden="true" />
             </a>
           </div>
           <p className="fa-intro-support"><Check size={17} aria-hidden="true" />우리 건물에서 맡길 수 있는 업무부터 확인하세요.</p>
@@ -58,7 +58,7 @@ export default function FireSafetyHero() {
 
         <div className="fa-intro-bottom">
           <span>한 건물의 민원을, 하나의 흐름으로.</span>
-          <a href="#workflow" aria-label="아래로 이동해 민원 업무 흐름 보기"><span>SCROLL TO EXPLORE</span><ArrowDown size={24} aria-hidden="true" /></a>
+          <a href="#product-demo" aria-label="아래로 이동해 민원 처리 예시 보기" onClick={() => trackFireSafetyEvent('example_click', { source: 'scroll' })}><span>SCROLL TO EXPLORE</span><ArrowDown size={24} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

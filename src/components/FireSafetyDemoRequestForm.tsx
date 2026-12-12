@@ -208,7 +208,7 @@ export default function FireSafetyDemoRequestForm({
                 <label htmlFor="fa-demo-website">{copy.website}</label>
                 <input ref={honeypotRef} id="fa-demo-website" name="website" tabIndex={-1} autoComplete="off" />
               </div>
-              {translation && privacyNotice}
+              {privacyNotice}
               <div className="fa-form-consent">
                 <label htmlFor="fa-demo-consent" className="fa-form-check">
                   <input {...fieldAttributes('consent')} name="consent" type="checkbox" required checked={values.consent} onChange={e => update('consent', e.target.checked)} />
@@ -226,7 +226,7 @@ export default function FireSafetyDemoRequestForm({
           </form>
         </>
       )}
-      {(!translation || complete) && privacyNotice}
+      {complete && privacyNotice}
     </div>
   );
 }

@@ -204,6 +204,12 @@ try {
           await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
           await page.waitForNetworkIdle();
           await waitForFragment(id);
+          if (id === 'demo-request') {
+            assert.ok(await page.$eval('#fa-demo-company', (input) => {
+              const { top, bottom } = input.getBoundingClientRect();
+              return top >= 0 && bottom <= innerHeight;
+            }), `First field outside the direct-link viewport at ${width}px`);
+          }
         }
         await page.goBack({ waitUntil: 'domcontentloaded' });
         await page.waitForNetworkIdle();
@@ -215,6 +221,11 @@ try {
         await page.click(homeDemoLink);
         await page.waitForFunction(() => location.pathname === '/fire-safety-ai/' &&
           !location.hash && scrollY <= 1 && document.querySelector('#demo-request'));
+        await page.click('.fa-intro-flow-link');
+        await waitForFragment('product-demo');
+        assert.equal(await page.$eval('.fa-intro-bottom a', (link) => link.hash), '#product-demo');
+        assert.equal(await page.evaluate(() => (window.dataLayer || []).some((item) =>
+          item[1] === 'fire_safety_example_click' && item[2].source === 'hero')), true);
         assert.equal(state.posts.length, 0);
       } finally {
         await page.close();
@@ -410,6 +421,10 @@ try {
     assert.equal(await page.$eval('.fa-faq-list details:nth-child(2)', (item) => item.open), true);
     await page.click('.fa-faq-list details:nth-child(2) summary');
     assert.equal(await page.$eval('.fa-faq-list details:nth-child(2)', (item) => item.open), false);
+    assert.equal(await page.$$eval('#demo-privacy', items => items.length), 1);
+    assert.equal(await page.$eval('#demo-privacy', notice =>
+      Boolean(notice.compareDocumentPosition(document.querySelector('#fa-demo-consent')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+    assert.equal(await page.$eval('#fa-demo-consent', input => input.checked), false);
     await page.click('#demo-privacy summary');
     await page.waitForSelector('#demo-privacy[open] dl', { visible: true });
     assert.equal(await page.$eval('#demo-privacy', (item) => item.open), true);
@@ -830,12 +845,20 @@ try {
     await page.keyboard.press('Escape');
     await page.waitForSelector('#fa-mobile-menu', { hidden: true });
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('fa-menu-toggle')), true);
+    if (await page.$('.fa-form-reset')) {
+      await page.click('.fa-form-reset');
+      await page.waitForSelector('#fa-demo-company');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForSelector('.fa-mobile-cta a');
+    }
     assert.equal(await page.$eval('.fa-mobile-cta a', (link) => link.getAttribute('href')), '#demo-request');
     await page.click('.fa-mobile-cta a');
     await page.waitForFunction(() => location.hash === '#demo-request', { polling: 50 });
-    if (await page.$('.fa-form-reset')) await page.click('.fa-form-reset');
-    await page.waitForSelector('#fa-demo-company');
-    await page.$eval('#fa-demo-company', (input) => input.scrollIntoView({ block: 'center' }));
+    await page.waitForFunction(() => Math.abs(document.querySelector('#demo-request').getBoundingClientRect().top) < 32);
+    assert.ok(await page.$eval('#fa-demo-company', input => {
+      const { top, bottom } = input.getBoundingClientRect();
+      return top >= 0 && bottom <= innerHeight;
+    }), 'First field should be visible immediately after tapping the mobile CTA');
     await page.click('#fa-demo-company');
     const rect = await page.$eval('#fa-demo-company', (input) => {
       const box = input.getBoundingClientRect();

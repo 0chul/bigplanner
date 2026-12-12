@@ -249,6 +249,8 @@
 .fa-demo-footnote { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.9; color:#d1d5db; border-top:1px solid #374151; margin-top:38px; padding-top:25px; }
 .fa-demo-footnote > svg { flex-shrink:0; margin-top:5px; color:#d1d5db; }
 .fa-form-panel { border: 1px solid var(--fa-line); background: white; border-radius: 13px; box-shadow: 0 16px 35px -20px #0000001c; padding: 36px; min-width: 0; }
+.fa-demo-section .fa-form-fields .fa-form-optional { margin-bottom: 0; }
+.fa-demo-section .fa-form-fields .fa-form-privacy { border-top: 0; padding-top: 0; margin: 4px 0 10px; }
 .fa-footer { padding-block:46px 34px; background:var(--fa-brand); color:#fff; }
 .fa-footer-top { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #374151; padding-bottom:29px; gap:24px; }
 .fa-footer-top > div > strong { font-size: 20px; letter-spacing: -.5px; font-weight: 650; display: block; }
@@ -308,6 +310,8 @@
   .fa-faq-grid { grid-template-columns: 1fr; gap: 36px; }
   .fa-faq .fa-section-heading h2 > br { display: none; }
   .fa-demo-grid { grid-template-columns: 1fr; gap: 40px; }
+  .fire-ai .fa-demo-section { padding-block-start: 24px; }
+  .fa-demo-grid > .fa-form-panel { grid-row: 1; }
   .fa-demo-intro { padding-top: 0; }
   .fa-demo-intro h2 > br:nth-of-type(1) { display: block; }
   .fa-demo-intro > p:not(.fa-eyebrow) { max-width: 720px; }

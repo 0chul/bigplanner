@@ -221,8 +221,8 @@ export default function FireSafetyAI() {
           <div className="fa-container">
             <div className="fa-section-heading fa-heading-center">
               <p className="fa-eyebrow">문의에 맞춰 나누는 AI와 담당자의 역할</p>
-              <h2 id="fa-product-demo-title">점검도 해야하고, 일지도 써야하고, 할일은 많은데...<br />에어컨 문의만 수십통..</h2>
-              <p>반복 설명과 접수 정보 정리에 드는 수고를 덜어줍니다.</p>
+              <h2 id="fa-product-demo-title">점검도 해야 하고, 일지도 써야 하는데…<br />에어컨 문의만 수십 통</h2>
+              <p>주차 안내, 냉방 불편 접수, 작업 승인 요청을 가상 건물에서 체험해 보세요.</p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-x-7">
                 <a className="fa-text-link" href={fireSafetyKoreanVideoPath}>27초 데모 영상 보기 <ArrowRight size={16} aria-hidden="true" /></a>
                 <a className="fa-text-link" href={`${fireSafetyHandoverWorksheetPdf}#page=1`} type="application/pdf">

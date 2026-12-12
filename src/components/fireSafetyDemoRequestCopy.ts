@@ -20,7 +20,7 @@ export const demoRequestCopy = {
   ko: {
     heading: '데모 시연 신청',
     required: '필수 입력',
-    introduction: '신청해 주시면 이메일로 온라인 시연 일정을 조율합니다.',
+    introduction: '온라인 시연 일정은 이메일로 조율합니다. 도입 비용은 건물 수와 연동 범위에 따라 개별 견적으로 안내합니다.',
     legend: '데모 신청 정보',
     company: '회사·기관명',
     companyPlaceholder: '회사명 또는 관리 건물명',
