@@ -7,21 +7,10 @@
     <language>en</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/en/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Facilities AI pilot starter kit</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/en/resources/#pilot-kit</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/resources/#pilot-kit</guid>
-      <description><![CDATA[<p>Get the quick-start guide, shift handover workbook, building FAQ worksheet, after-hours HVAC request form and one-page overview in one file.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/facilities-pilot-kit-en.zip">Get the English kit (ZIP)</a></p>]]></description>
-    </item>
-    <item>
-      <title>Facilities service desk workload calculator</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</guid>
-      <description><![CDATA[<div lang="en" dir="ltr"><p>Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">Facilities enquiry workload calculator</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Tenant maintenance request form for commercial buildings | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:13:34 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Tenant maintenance request form for commercial buildings</h1>
@@ -78,6 +67,7 @@
       <title>AI tenant service desk pilot checklist for facilities teams | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:25:36 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Pilot an AI tenant service desk in one building</h1>
       <p>Choose a commercial building with recent request records and staff from both shifts who can take part. Ask the facilities lead to agree the pilot scope with the people who answer questions, assign work and receive open cases.</p>
@@ -157,9 +147,24 @@
     </div>]]></description>
     </item>
     <item>
+      <title>Facilities AI pilot starter kit</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/en/resources/#pilot-kit</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/resources/#pilot-kit</guid>
+      <pubDate>Fri, 27 Nov 2026 08:50:39 GMT</pubDate>
+      <description><![CDATA[<p>Get the quick-start guide, shift handover workbook, building FAQ worksheet, after-hours HVAC request form and one-page overview in one file.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/facilities-pilot-kit-en.zip">Get the English kit (ZIP)</a></p>]]></description>
+    </item>
+    <item>
+      <title>Facilities service desk workload calculator</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:53:42 GMT</pubDate>
+      <description><![CDATA[<div lang="en" dir="ltr"><p>Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">Facilities enquiry workload calculator</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Facilities FAQ template and free Excel worksheet for tenant helpdesks</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:28:44 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Facilities FAQ template for tenant helpdesks</h1>
@@ -213,6 +218,7 @@
       <title>After-hours HVAC request form for commercial buildings | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/after-hours-hvac-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/after-hours-hvac-request/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:54:20 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>After-hours HVAC request form</h1>
@@ -308,6 +314,7 @@
       <title>AI tenant request and shift handover demo | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:12:05 GMT</pubDate>
       <description><![CDATA[<h1>AI tenant request and shift handover demo</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/">Watch the demo on the product site</a></p>
@@ -342,6 +349,7 @@
       <title>Facilities shift handover checklist and free Excel log | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 04:37:01 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Facilities shift handover checklist</h1>

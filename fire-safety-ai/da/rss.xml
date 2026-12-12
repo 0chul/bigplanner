@@ -7,15 +7,10 @@
     <language>da</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/da/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Beregner for tidsforbrug på lejerhenvendelser</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/</guid>
-      <description><![CDATA[<div lang="da" dir="ltr"><p>Beregn det nuværende månedlige tidsforbrug på tilbagevendende lejerhenvendelser og den andel, I vil vurdere til et pilotprojekt i bygningsdriften.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregn tidsforbruget på lejerhenvendelser</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Fejlmeldingsblanket til lejere i erhvervsejendomme | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:51:17 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Fejlmeldingsblanket til lejere i erhvervsejendomme</h1>
@@ -72,6 +67,7 @@
       <title>Tjekliste til afprøvning af AI i bygningsdriften | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:57:53 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Afprøv en AI-helpdesk til lejere i én bygning</h1>
       <p>Vælg en erhvervsbygning med nyere sagsregistreringer og medarbejdere fra begge vagter, som kan deltage. Bed den driftsansvarlige aftale omfanget med dem, der besvarer spørgsmål, fordeler arbejdet og overtager åbne sager.</p>
@@ -154,6 +150,7 @@
       <title>Ressourcer til bygningsdrift | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Beregner for tidsforbrug på lejerhenvendelser</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="da" dir="ltr"><p>Beregn det nuværende månedlige tidsforbrug på tilbagevendende lejerhenvendelser og den andel, I vil vurdere til et pilotprojekt i bygningsdriften.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregn tidsforbruget på lejerhenvendelser</a></p></div>]]></description>
+    </item>
+    <item>
       <title>AI-demo om en kølefejl og vagtskifte i ejendomsdrift | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
       <description><![CDATA[<h1>AI-demo om en kølefejl og vagtskifte i ejendomsdrift</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">Se demoen med danske undertekster</a></p>
@@ -232,6 +237,7 @@
       <title>Tjekliste til vagtskifte i bygningsdriften og gratis Excel-log | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:46:20 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Tjekliste til vagtskifte i bygningsdriften</h1>

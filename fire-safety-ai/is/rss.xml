@@ -7,15 +7,10 @@
     <language>is</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/is/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Reiknivél fyrir vinnuálag í fasteignarekstri</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/</guid>
-      <description><![CDATA[<div lang="is" dir="ltr"><p>Áætlaðu mánaðarlegan tíma sem fer í algengar fyrirspurnir leigutaka og þann hluta núverandi vinnuálags sem á að skoða í tilraunaverkefni.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/">Reikna vinnuálag vegna algengra fyrirspurna</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Beiðni leigutaka um viðhald í atvinnuhúsnæði | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/is/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:51:17 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Beiðni leigutaka um viðhald í atvinnuhúsnæði</h1>
@@ -72,6 +67,7 @@
       <title>Gátlisti fyrir prófun gervigreindar í þjónustu við leigutaka | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/is/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:57:53 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Prófaðu gervigreindaraðstoð við þjónustubeiðnir í einu húsi</h1>
       <p>Veldu atvinnuhúsnæði þar sem nýlegar þjónustubeiðnir eru skráðar og starfsfólk beggja vakta getur tekið þátt. Fáðu rekstrarstjóra fasteignarinnar til að ákveða umfang prófunarinnar með starfsfólkinu sem svarar spurningum, úthlutar verkum og tekur við óloknum málum.</p>
@@ -154,6 +150,7 @@
       <title>Verkfæri fyrir fasteignarekstur | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/is/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Reiknivél fyrir vinnuálag í fasteignarekstri</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="is" dir="ltr"><p>Áætlaðu mánaðarlegan tíma sem fer í algengar fyrirspurnir leigutaka og þann hluta núverandi vinnuálags sem á að skoða í tilraunaverkefni.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/is/workload-calculator/">Reikna vinnuálag vegna algengra fyrirspurna</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Gervigreind, þjónustubeiðnir og vaktaskipti í fasteignarekstri | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/is/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:37:11 GMT</pubDate>
       <description><![CDATA[<h1>Gervigreind, þjónustubeiðnir og vaktaskipti í fasteignarekstri</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/is/demo-video/">Horfa á myndbandið með íslenskum skjátexta</a></p>
@@ -232,6 +237,7 @@
       <title>Gátlisti fyrir vaktaskipti og ókeypis Excel-vaktaskrá | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/is/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/is/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:37:11 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Gátlisti fyrir vaktaskipti í fasteignarekstri</h1>

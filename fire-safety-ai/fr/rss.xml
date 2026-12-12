@@ -7,15 +7,64 @@
     <language>fr</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fr/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Calculateur de charge de travail pour la gestion des immeubles</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/</guid>
-      <description><![CDATA[<div lang="fr" dir="ltr"><p>Estimez le temps consacré aux demandes courantes des locataires et la part de cette charge à examiner pour un projet pilote.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/">Calculer la charge des demandes courantes</a></p></div>]]></description>
+      <title>FAQ des locataires d’un immeuble – modèle Excel gratuit</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 07:55:20 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        <h1>Modèle de FAQ pour les locataires</h1>
+        <p>Rédigez des réponses courtes à partir du règlement de l’immeuble et faites-les valider. Notez la source, la date de révision et le responsable des exceptions.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/building-faq-worksheet.xlsx" download="">Télécharger le modèle Excel gratuit</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/shift-handover/">Ouvrir la liste de contrôle pour la relève</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Comment rédiger et faire valider une réponse</h2>
+        <ol>
+          <li><h3>Choisir une question fréquente</h3><p>Regroupez les questions qui expriment le même besoin. Commencez par un sujet courant comme le stationnement des visiteurs, les horaires de livraison ou la marche à suivre pour signaler une panne. Précisez à quel immeuble la réponse s’applique.</p></li>
+          <li><h3>Partir des règles en vigueur dans l’immeuble</h3><p>À partir d’un document validé, rédigez une réponse courte qui indique au locataire la prochaine étape. Notez le titre et la version du document, la fonction de la personne habilitée à valider la réponse et la date de la prochaine vérification. Demandez à cette personne de valider la réponse avant sa diffusion.</p></li>
+          <li><h3>Définir quand passer le relais à l’équipe</h3><p>Précisez qui intervient si des informations manquent, si une autorisation est nécessaire ou si le règlement ne couvre pas la situation. Indiquez ce que l’équipe doit savoir pour prendre le relais, par exemple l’immeuble concerné et la question posée. En cas d’urgence, utilisez les voies d’alerte prévues dans l’immeuble.</p></li>
+          <li><h3>Tester plusieurs formulations</h3><p>Testez la question type et une variante comme « Où mon invité peut-il se garer ? ». Les deux doivent donner la même réponse validée. Essayez aussi une question imprécise et une demande hors du cadre habituel, comme le stationnement le week-end. Vérifiez que le service demande des précisions ou transmet le dossier à l’équipe.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Exemple fictif de stationnement des visiteurs</h2>
+        <p>L’immeuble A, son règlement et les dates de cet exemple sont fictifs.</p>
+        <dl>
+          <div><dt>Question du locataire</dt><dd>Comment organiser le stationnement d’un visiteur ?</dd></div>
+          <div><dt>Exemple de réponse</dt><dd>Dans l’immeuble A, le locataire qui reçoit un visiteur le déclare à l’accueil via le portail des locataires avant son arrivée. L’accueil confirme la disponibilité d’une place et les frais éventuels selon le règlement en vigueur pour le stationnement des visiteurs.</dd></div>
+          <div><dt>Source et validation</dt><dd>Cette réponse vaut pour les visites ordinaires dans l’immeuble A. Elle s’appuie sur le règlement du stationnement des visiteurs, version 2 du 20 novembre 2026. Le gestionnaire de l’immeuble valide la réponse. La prochaine vérification est prévue le 20 décembre 2026.</dd></div>
+          <div><dt>Quand transmettre à l’accueil</dt><dd>Transmettez à l’accueil les demandes de dérogation pour le jour même, les demandes de stationnement le week-end et les questions sur les tarifs ou la validation des tickets. L’accueil vérifie le règlement en vigueur et confirme les modalités.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Vérifications avant publication ou mise à jour</h2>
+        <ul>
+          <li>Demandez à une personne qui n’a pas rédigé la réponse de vérifier chaque consigne dans le document validé.</li>
+          <li>Vérifiez que la réponse s’applique à l’immeuble, au type de visite et aux horaires indiqués.</li>
+          <li>Assurez-vous que l’équipe qui traite une exception dispose de la question, du lieu et de la prochaine action à mener.</li>
+          <li>Lorsque le règlement de l’immeuble change, revoyez les entrées concernées et remplacez ou retirez les réponses obsolètes.</li>
+        </ul>
+        <ul>
+          <li>Guide des locataires du 101 California avec les consignes pour les visites et l’accès au garage (en anglais)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr">Demander une démonstration en ligne</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">Voir la démonstration de 27 secondes sous-titrée en français</a>
+        </div>
+      </section>
+    </div>]]></description>
     </item>
     <item>
       <title>Modèle gratuit de demande d’intervention pour les occupants | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:13:34 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Modèle gratuit de demande d’intervention pour les occupants</h1>
@@ -69,62 +118,10 @@
     </section>]]></description>
     </item>
     <item>
-      <title>FAQ des locataires d’un immeuble – modèle Excel gratuit</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/</guid>
-      <description><![CDATA[<section>
-      <div>
-        <h1>Modèle de FAQ pour les locataires</h1>
-        <p>Rédigez des réponses courtes à partir du règlement de l’immeuble et faites-les valider. Notez la source, la date de révision et le responsable des exceptions.</p>
-        <div>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/building-faq-worksheet.xlsx" download="">Télécharger le modèle Excel gratuit</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/shift-handover/">Ouvrir la liste de contrôle pour la relève</a>
-        </div>
-        
-      </div>
-    </section>
-    <div>
-      <section>
-        <h2>Comment rédiger et faire valider une réponse</h2>
-        <ol>
-          <li><h3>Choisir une question fréquente</h3><p>Regroupez les questions qui expriment le même besoin. Commencez par un sujet courant comme le stationnement des visiteurs, les horaires de livraison ou la marche à suivre pour signaler une panne. Précisez à quel immeuble la réponse s’applique.</p></li>
-          <li><h3>Partir des règles en vigueur dans l’immeuble</h3><p>À partir d’un document validé, rédigez une réponse courte qui indique au locataire la prochaine étape. Notez le titre et la version du document, la fonction de la personne habilitée à valider la réponse et la date de la prochaine vérification. Demandez à cette personne de valider la réponse avant sa diffusion.</p></li>
-          <li><h3>Définir quand passer le relais à l’équipe</h3><p>Précisez qui intervient si des informations manquent, si une autorisation est nécessaire ou si le règlement ne couvre pas la situation. Indiquez ce que l’équipe doit savoir pour prendre le relais, par exemple l’immeuble concerné et la question posée. En cas d’urgence, utilisez les voies d’alerte prévues dans l’immeuble.</p></li>
-          <li><h3>Tester plusieurs formulations</h3><p>Testez la question type et une variante comme « Où mon invité peut-il se garer ? ». Les deux doivent donner la même réponse validée. Essayez aussi une question imprécise et une demande hors du cadre habituel, comme le stationnement le week-end. Vérifiez que le service demande des précisions ou transmet le dossier à l’équipe.</p></li>
-        </ol>
-      </section>
-      <section>
-        <h2>Exemple fictif de stationnement des visiteurs</h2>
-        <p>L’immeuble A, son règlement et les dates de cet exemple sont fictifs.</p>
-        <dl>
-          <div><dt>Question du locataire</dt><dd>Comment organiser le stationnement d’un visiteur ?</dd></div>
-          <div><dt>Exemple de réponse</dt><dd>Dans l’immeuble A, le locataire qui reçoit un visiteur le déclare à l’accueil via le portail des locataires avant son arrivée. L’accueil confirme la disponibilité d’une place et les frais éventuels selon le règlement en vigueur pour le stationnement des visiteurs.</dd></div>
-          <div><dt>Source et validation</dt><dd>Cette réponse vaut pour les visites ordinaires dans l’immeuble A. Elle s’appuie sur le règlement du stationnement des visiteurs, version 2 du 20 novembre 2026. Le gestionnaire de l’immeuble valide la réponse. La prochaine vérification est prévue le 20 décembre 2026.</dd></div>
-          <div><dt>Quand transmettre à l’accueil</dt><dd>Transmettez à l’accueil les demandes de dérogation pour le jour même, les demandes de stationnement le week-end et les questions sur les tarifs ou la validation des tickets. L’accueil vérifie le règlement en vigueur et confirme les modalités.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h2>Vérifications avant publication ou mise à jour</h2>
-        <ul>
-          <li>Demandez à une personne qui n’a pas rédigé la réponse de vérifier chaque consigne dans le document validé.</li>
-          <li>Vérifiez que la réponse s’applique à l’immeuble, au type de visite et aux horaires indiqués.</li>
-          <li>Assurez-vous que l’équipe qui traite une exception dispose de la question, du lieu et de la prochaine action à mener.</li>
-          <li>Lorsque le règlement de l’immeuble change, revoyez les entrées concernées et remplacez ou retirez les réponses obsolètes.</li>
-        </ul>
-        <ul>
-          <li>Guide des locataires du 101 California avec les consignes pour les visites et l’accès au garage (en anglais)</li>
-        </ul>
-        <div>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr">Demander une démonstration en ligne</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">Voir la démonstration de 27 secondes sous-titrée en français</a>
-        </div>
-      </section>
-    </div>]]></description>
-    </item>
-    <item>
       <title>Liste de contrôle pour tester un assistant IA en gestion d’immeubles | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:35:03 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Tester un assistant IA pour les demandes des occupants</h1>
       <p>Choisissez un immeuble commercial dont vous pouvez consulter les demandes récentes et où les équipes de jour et de nuit peuvent participer. Le responsable de l’exploitation définit le périmètre du pilote avec les personnes qui répondent aux demandes, attribuent les interventions et reprennent les dossiers en cours.</p>
@@ -207,6 +204,7 @@
       <title>Ressources pour l’exploitation des bâtiments | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -260,9 +258,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Calculateur de charge de travail pour la gestion des immeubles</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="fr" dir="ltr"><p>Estimez le temps consacré aux demandes courantes des locataires et la part de cette charge à examiner pour un projet pilote.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/workload-calculator/">Calculer la charge des demandes courantes</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Assistant IA pour les signalements de climatisation et la relève | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
       <description><![CDATA[<h1>Assistant IA pour les signalements de climatisation et la relève</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">Voir la démonstration sous-titrée en français</a></p>
@@ -290,6 +296,7 @@
       <title>Relève des équipes techniques et modèle Excel gratuit | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:39:05 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Liste de contrôle pour la relève des équipes techniques</h1>

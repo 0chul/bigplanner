@@ -7,15 +7,10 @@
     <language>pt</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/pt/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Calculadora da carga de trabalho na gestão de edifícios</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/</guid>
-      <description><![CDATA[<div lang="pt" dir="ltr"><p>Estime o tempo mensal gasto a responder às consultas de rotina dos ocupantes e a parte dessa carga de trabalho atual a avaliar num teste-piloto do serviço de assistência do edifício.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/">Abrir a calculadora da carga de trabalho</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Modelo de pedido de intervenção para a manutenção de edifícios | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:13:34 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Modelo de pedido de intervenção para a manutenção de edifícios</h1>
@@ -69,9 +64,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Calculadora da carga de trabalho na gestão de edifícios</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 10:51:21 GMT</pubDate>
+      <description><![CDATA[<div lang="pt" dir="ltr"><p>Estime o tempo mensal gasto a responder às consultas de rotina dos ocupantes e a parte dessa carga de trabalho atual a avaliar num teste-piloto do serviço de assistência do edifício.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/pt/workload-calculator/">Abrir a calculadora da carga de trabalho</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Lista de verificação para testar um assistente de IA na gestão de edifícios | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 10:51:21 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Teste um serviço de assistência aos ocupantes com IA num edifício</h1>
       <p>Escolha um edifício comercial com registos de pedidos recentes e com pessoal dos dois turnos disponível para participar. Peça ao responsável pela exploração do edifício que acorde o âmbito do teste com quem responde às consultas, atribui as intervenções e recebe os pedidos em aberto.</p>
@@ -154,6 +157,7 @@
       <title>Recursos para a gestão de instalações | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 10:51:21 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -205,6 +209,7 @@
       <title>Demonstração de IA para pedidos de climatização e passagem de turno | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 10:51:21 GMT</pubDate>
       <description><![CDATA[<h1>Demonstração de IA para pedidos de climatização e passagem de turno</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/">Ver a demonstração com legendas em português</a></p>
@@ -232,6 +237,7 @@
       <title>Lista de verificação para a passagem de turno e registo Excel gratuito | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 10:51:21 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Lista de verificação para a passagem de turno em instalações</h1>

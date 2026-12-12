@@ -7,15 +7,10 @@
     <language>fi</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fi/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Kiinteistön ylläpidon työmäärälaskuri</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/</guid>
-      <description><![CDATA[<div lang="fi" dir="ltr"><p>Arvioi vuokralaisten toistuviin kysymyksiin vastaamiseen kuluva kuukausittainen työaika ja se, mikä osa nykyisestä työmäärästä otetaan tarkasteluun kiinteistön palvelukanavan pilotissa.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Avaa työmäärälaskuri</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Liikekiinteistön vuokralaisen vikailmoituslomake | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:51:17 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Liikekiinteistön vuokralaisen vikailmoituslomake</h1>
@@ -72,6 +67,7 @@
       <title>Tarkistuslista tekoälyavusteisen vuokralaispalvelun pilotointiin | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:57:53 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Kokeile tekoälyavusteista vuokralaispalvelua yhdessä kiinteistössä</h1>
       <p>Valitse liikekiinteistö, josta on tallessa viimeaikaisia palvelupyyntöjä ja jonka kummankin vuoron työntekijöitä voi osallistua. Pyydä kiinteistön ylläpidosta vastaavaa henkilöä sopimaan pilotin rajauksesta kysymyksiin vastaavien, töitä osoittavien ja avoimia pyyntöjä vastaanottavien työntekijöiden kanssa.</p>
@@ -154,6 +150,7 @@
       <title>Työkalut kiinteistön ylläpitoon | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Kiinteistön ylläpidon työmäärälaskuri</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="fi" dir="ltr"><p>Arvioi vuokralaisten toistuviin kysymyksiin vastaamiseen kuluva kuukausittainen työaika ja se, mikä osa nykyisestä työmäärästä otetaan tarkasteluun kiinteistön palvelukanavan pilotissa.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Avaa työmäärälaskuri</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Tekoälyavusteinen palvelupyyntö ja vuoronvaihto | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:01:12 GMT</pubDate>
       <description><![CDATA[<h1>Tekoälyavusteinen palvelupyyntö ja vuoronvaihto</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso demo suomenkielisellä tekstityksellä</a></p>
@@ -232,6 +237,7 @@
       <title>Vuoronvaihdon tarkistuslista ja maksuton Excel-pohja | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:01:12 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Kiinteistön ylläpidon tarkistuslista vuoronvaihtoon</h1>

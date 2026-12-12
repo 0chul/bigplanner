@@ -7,15 +7,10 @@
     <language>ja</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ja/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>ビル設備管理の問い合わせ対応工数計算ツール</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/</guid>
-      <description><![CDATA[<div lang="ja" dir="ltr"><p>定型的なテナント問い合わせに現在かかっている月間対応時間と、ビル設備管理窓口への試験導入に向けて検討する範囲を試算します。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/">問い合わせ対応工数を試算する</a></p></div>]]></description>
-    </item>
-    <item>
       <title>商業ビル向けテナント設備修繕依頼書 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:29:48 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>商業ビル向けテナント設備修繕依頼書</h1>
@@ -72,6 +67,7 @@
       <title>ビル設備管理向け テナント問い合わせ対応AIの試験導入チェックリスト | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:35:03 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>テナント問い合わせ対応AIをビル1棟で試験導入する</h1>
       <p>直近の問い合わせ記録があり、日勤と夜勤のスタッフが参加できる商業ビルを1棟選びます。設備管理責任者は、案内、担当者の指定、未完了案件の引き継ぎに関わるスタッフと、試験導入の範囲を決めます。</p>
@@ -154,6 +150,7 @@
       <title>ビル設備管理の実務資料 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>ビル設備管理の問い合わせ対応工数計算ツール</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="ja" dir="ltr"><p>定型的なテナント問い合わせに現在かかっている月間対応時間と、ビル設備管理窓口への試験導入に向けて検討する範囲を試算します。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/">問い合わせ対応工数を試算する</a></p></div>]]></description>
+    </item>
+    <item>
       <title>ビル設備管理AIの27秒デモ｜冷房の問い合わせ受付と引き継ぎ | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
       <description><![CDATA[<h1>ビル設備管理AIの27秒デモ｜冷房の問い合わせ受付と引き継ぎ</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/">日本語字幕付きのデモを見る</a></p>
@@ -232,6 +237,7 @@
       <title>ビル設備管理のシフト引き継ぎチェックリストと無料Excel台帳 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:39:05 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>ビル設備管理の引き継ぎチェックリスト</h1>

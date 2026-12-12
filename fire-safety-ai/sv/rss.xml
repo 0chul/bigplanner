@@ -7,15 +7,10 @@
     <language>sv</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Kalkylator för arbetsbelastning i fastighetsdriften</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/</guid>
-      <description><![CDATA[<div lang="sv" dir="ltr"><p>Uppskatta den nuvarande tiden för återkommande hyresgästfrågor per månad och vilken andel ni vill granska inför en pilot i fastighetsdriften.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/">Beräkna tiden för återkommande frågor</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Blankett för hyresgästers felanmälan i kommersiella fastigheter | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:51:17 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Blankett för hyresgästers felanmälan i kommersiella fastigheter</h1>
@@ -72,6 +67,7 @@
       <title>Checklista för att testa AI för hyresgästärenden i fastighetsdriften | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:57:53 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Testa en AI-assistent för hyresgästärenden i en byggnad</h1>
       <p>Välj en kommersiell byggnad med aktuella ärenderegistreringar och personal från båda skiften som kan delta. Be driftansvarig avgränsa piloten tillsammans med dem som svarar på frågor, fördelar arbetet och tar över öppna ärenden.</p>
@@ -154,6 +150,7 @@
       <title>Verktyg för fastighetsdrift | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Kalkylator för arbetsbelastning i fastighetsdriften</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="sv" dir="ltr"><p>Uppskatta den nuvarande tiden för återkommande hyresgästfrågor per månad och vilken andel ni vill granska inför en pilot i fastighetsdriften.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/">Beräkna tiden för återkommande frågor</a></p></div>]]></description>
+    </item>
+    <item>
       <title>AI-demo för fastighetsdrift med felanmälan om kyla och skiftöverlämning | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
       <description><![CDATA[<h1>AI-demo för fastighetsdrift med felanmälan om kyla och skiftöverlämning</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/">Se demon med svensk textning</a></p>
@@ -232,6 +237,7 @@
       <title>Checklista för skiftöverlämning i fastighetsdrift och gratis Excel-mall | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:46:20 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Checklista för skiftöverlämning i fastighetsdrift</h1>

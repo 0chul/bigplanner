@@ -7,15 +7,10 @@
     <language>es</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/es/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Calculadora de carga de trabajo para la gestión de instalaciones</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/</guid>
-      <description><![CDATA[<div lang="es" dir="ltr"><p>Estima el tiempo mensual dedicado a responder consultas habituales de los inquilinos y qué parte de esa carga actual puedes revisar para una prueba piloto del servicio de atención de instalaciones.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Abrir la calculadora de carga de trabajo</a></p></div>]]></description>
-    </item>
-    <item>
       <title>Formulario de solicitud de mantenimiento para inquilinos de edificios comerciales | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:51:17 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>Formulario de solicitud de mantenimiento para inquilinos de edificios comerciales</h1>
@@ -72,6 +67,7 @@
       <title>Lista de comprobación para probar un asistente de IA en instalaciones | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:57:53 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>Prueba un asistente de IA para inquilinos en un edificio</h1>
       <p>Elige un edificio comercial cuyo equipo pueda consultar solicitudes recientes y en el que puedan participar los turnos de día y de noche. La persona responsable de instalaciones debe acordar el alcance de la prueba con quienes responden a las consultas, asignan las intervenciones y reciben los casos abiertos.</p>
@@ -154,6 +150,7 @@
       <title>Recursos para la gestión de instalaciones | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>Calculadora de carga de trabajo para la gestión de instalaciones</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="es" dir="ltr"><p>Estima el tiempo mensual dedicado a responder consultas habituales de los inquilinos y qué parte de esa carga actual puedes revisar para una prueba piloto del servicio de atención de instalaciones.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Abrir la calculadora de carga de trabajo</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Demo de IA para incidencias de climatización y relevo de turno | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:18:57 GMT</pubDate>
       <description><![CDATA[<h1>Demo de IA para incidencias de climatización y relevo de turno</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/es/demo-video/">Ver la demostración con subtítulos en español</a></p>
@@ -232,6 +237,7 @@
       <title>Lista para el relevo de turno y registro gratuito en Excel | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 07:18:57 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>Lista de comprobación para el relevo en instalaciones</h1>

@@ -7,15 +7,10 @@
     <language>zh-Hant</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>物業管理租戶查詢工作量計算器</title>
-      <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/</link>
-      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/</guid>
-      <description><![CDATA[<div lang="zh-Hant" dir="ltr"><p>估算物業管理團隊目前每月處理常見租戶查詢所需的時間，以及擬納入服務試行評估的工作量。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/">計算常見查詢的處理時間</a></p></div>]]></description>
-    </item>
-    <item>
       <title>商用大樓租戶設備報修表 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/maintenance-request-form/</guid>
+      <pubDate>Fri, 27 Nov 2026 11:29:48 GMT</pubDate>
       <description><![CDATA[<section>
       
       <h1>商用大樓租戶設備報修表</h1>
@@ -72,6 +67,7 @@
       <title>設施管理 AI 助手試行清單｜租戶查詢與交更 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/adoption-guide/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/adoption-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:47:31 GMT</pubDate>
       <description><![CDATA[<section><div>
       <h1>在一幢商廈試行租戶查詢 AI 助手</h1>
       <p>選擇一幢有近期個案紀錄的商廈，並確認日更及夜更同事都能參與。請設施管理主管與負責回答查詢、指派工作及接更的同事商定試行範圍。</p>
@@ -154,6 +150,7 @@
       <title>物業管理實務資源 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/resources/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/resources/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:08:55 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <div>
@@ -202,9 +199,17 @@
     </section>]]></description>
     </item>
     <item>
+      <title>物業管理租戶查詢工作量計算器</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/</guid>
+      <pubDate>Fri, 27 Nov 2026 08:04:24 GMT</pubDate>
+      <description><![CDATA[<div lang="zh-Hant" dir="ltr"><p>估算物業管理團隊目前每月處理常見租戶查詢所需的時間，以及擬納入服務試行評估的工作量。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/workload-calculator/">計算常見查詢的處理時間</a></p></div>]]></description>
+    </item>
+    <item>
       <title>物業管理 AI 27 秒示範｜冷氣個案由接報到交更 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/demo-video/</guid>
+      <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
       <description><![CDATA[<h1>物業管理 AI 27 秒示範｜冷氣個案由接報到交更</h1>
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/demo-video/">觀看附繁體中文字幕的示範</a></p>
@@ -232,6 +237,7 @@
       <title>物業管理交更清單及免費 Excel 紀錄表 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/shift-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/shift-handover/</guid>
+      <pubDate>Fri, 27 Nov 2026 05:39:05 GMT</pubDate>
       <description><![CDATA[<section>
       <div>
         <h1>設施管理交更清單</h1>
