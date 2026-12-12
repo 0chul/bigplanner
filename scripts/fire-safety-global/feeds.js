@@ -22,6 +22,7 @@ import { maintenanceRequestResource } from './maintenance-intake.js';
 import { faqManualFor } from './faq-authoring.js';
 import { escapeHtml } from './sharing.js';
 import { pilotKits } from './pilot-kits.js';
+import { publicationDate } from './publication-dates.js';
 import { readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 
@@ -158,10 +159,13 @@ function escapeXml(text) {
 }
 
 function renderFeed(feed, articles) {
-  const entries = articles.map(({ title, url, body }) => `    <item>
+  const dated = articles.map(article => ({ ...article, published: publicationDate(article.url) }));
+  dated.sort((a, b) => b.published - a.published);
+  const entries = dated.map(({ title, url, body, published }) => `    <item>
       <title>${escapeXml(title)}</title>
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
+      <pubDate>${published.toUTCString()}</pubDate>
       <description><![CDATA[${body.replaceAll(']]>', ']]]]><![CDATA[>')}]]></description>
     </item>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -216,8 +220,13 @@ export async function writeResourceFeeds(browser, distPath) {
       const xml = renderFeed(feed, items);
       const valid = await page.evaluate((content, count) => {
         const document = new DOMParser().parseFromString(content, 'application/xml');
+        const entries = Array.from(document.querySelectorAll('rss > channel > item'));
+        const dates = entries.map((entry) => {
+          const values = entry.querySelectorAll(':scope > pubDate');
+          return values.length === 1 ? Date.parse(values[0].textContent) : NaN;
+        });
         return document.documentElement.localName === 'rss' && !document.querySelector('parsererror') &&
-          document.querySelectorAll('rss > channel > item').length === count;
+          entries.length === count && dates.every((date, i) => Number.isFinite(date) && (!i || date <= dates[i - 1]));
       }, xml, items.length);
       if (!valid) throw new Error(`Invalid resource feed XML: ${feed.path}`);
       await writeFile(path.join(distPath, feed.path), xml, 'utf8');
