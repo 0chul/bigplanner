@@ -14,6 +14,13 @@
   // Some Chromium builds omit Icelandic. German uses the same numeric separators.
   const numberLocales = locale === 'is-IS' ? [locale, 'de-DE'] : locale;
   const formatter = new Intl.NumberFormat(numberLocales, { maximumFractionDigits: 1 });
+  // The compact embed keeps its original four fields. The full page also
+  // compares the entire workload with one person's available monthly hours.
+  const hours = form.elements.namedItem('staffHours');
+  const capacity = document.querySelector('[data-capacity-percent]');
+  const capacityInvalid = document.querySelector('#capacity-invalid');
+  const percent = new Intl.NumberFormat(numberLocales, { style: 'percent', maximumFractionDigits: 1 });
+  const smallPercent = new Intl.NumberFormat(numberLocales, { style: 'percent', maximumSignificantDigits: 2 });
 
   function readInput(input) {
     const text = input.value.trim().normalize('NFKC')
@@ -21,7 +28,7 @@
       .replace(/[,٫]/g, '.');
     const pattern = input.inputMode === 'decimal' ? /^-?(?:\d+(?:\.\d)?|\.\d)$/ : /^-?\d+$/;
     const value = pattern.test(text) ? Number(text) : NaN;
-    const valid = value >= 0 && value <= Number(input.dataset.workloadMax);
+    const valid = value >= Number(input.dataset.workloadMin || 0) && value <= Number(input.dataset.workloadMax);
     if (valid) input.removeAttribute('aria-invalid');
     else input.setAttribute('aria-invalid', 'true');
     return valid ? value || 0 : NaN;
@@ -31,15 +38,21 @@
     const values = inputs.map(readInput);
     const valid = values.every(Number.isFinite);
     invalid.hidden = valid;
+    const totalTenthsOfMinutes = values[0] * Math.round(values[1] * 10) * values[2];
+    if (hours && capacity && capacityInvalid) {
+      const staffHours = readInput(hours);
+      capacityInvalid.hidden = Number.isFinite(staffHours);
+      const fraction = totalTenthsOfMinutes / (Math.round(staffHours * 10) * 60);
+      const format = fraction > 0 && fraction < 0.001 ? smallPercent : percent;
+      capacity.textContent = valid && Number.isFinite(fraction) ? format.format(fraction) : '—';
+    }
     if (!valid) {
       outputs.forEach(output => { output.textContent = '—'; });
       progress.value = 0;
       return;
     }
 
-    const [requests, minutes, days, eligible] = values;
-    // Keep the one-decimal minute input exact until converting to hours for display.
-    const totalTenthsOfMinutes = requests * Math.round(minutes * 10) * days;
+    const [requests, , days, eligible] = values;
     const results = [totalTenthsOfMinutes / 600, totalTenthsOfMinutes * eligible / 60_000, requests * days * eligible / 100];
     outputs.forEach((output, index) => { output.textContent = formatter.format(results[index]); });
     progress.value = eligible;
@@ -50,6 +63,10 @@
     render();
   });
   form.addEventListener('input', render);
+  if (hours) {
+    hours.disabled = false;
+    hours.addEventListener('input', render);
+  }
   reset.addEventListener('click', () => {
     form.reset();
     render();

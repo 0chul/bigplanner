@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Facilities service desk workload calculator | BigPlanner Partners</title>
-  <meta name="description" content="Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.">
+  <title>Facilities workload and staffing calculator for tenant enquiries | BigPlanner Partners</title>
+  <meta name="description" content="Calculate monthly staff hours for routine tenant enquiries, compare them with one person’s working hours and choose which requests to review for an AI pilot.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
@@ -28,8 +28,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Facilities service desk workload calculator | BigPlanner Partners">
-  <meta property="og:description" content="Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.">
+  <meta property="og:title" content="Facilities workload and staffing calculator for tenant enquiries | BigPlanner Partners">
+  <meta property="og:description" content="Calculate monthly staff hours for routine tenant enquiries, compare them with one person’s working hours and choose which requests to review for an AI pilot.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -204,13 +210,13 @@ footer { color: var(--muted); font-size: .9rem; }
   <main>
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
-        <h1 id="calculator-title">Estimate your routine facilities enquiry workload</h1>
+        <h1 id="calculator-title">How much staff time goes to tenant enquiries?</h1>
         <p class="intro">Estimate the time your team currently spends answering routine enquiries each month. Choose the share of enquiries to review for a pilot. Your inputs stay in this browser.</p>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="en-US" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="en-US" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>Monthly workload inputs</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">At 20 routine enquiries per operating day, 2 minutes per enquiry and 22 operating days, the monthly workload is about 14.7 hours. Reviewing 60% of those enquiries covers 264 enquiries and about 8.8 hours of that current workload.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">What share of one person’s month does that take?</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>Monthly working hours per person</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0.1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>Share of one person’s monthly hours</span>
+            <strong><bdi data-capacity-percent>9.2%</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Enter a number within the range shown for each field.</p>
+        <p>The calculator divides total monthly enquiry time by the hours you enter here. Above 100%, the workload exceeds those hours. Plan shift coverage, maintenance visits and urgent work separately.</p>
+        <p class="calculator-example">For example, 14.7 hours of enquiries in a 160-hour month take up about 9.2% of one person’s time.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Choose inputs for a pilot review</h2>
         <ol>
@@ -284,7 +308,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="fs-share-actions">
         <button data-fs-share-native type="button" hidden>Share to an app</button>
         <button data-fs-share-copy type="button" hidden>Copy link</button>
-        <a href="mailto:?subject=Facilities%20service%20desk%20workload%20calculator&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fen%2Fworkload-calculator%2F">Share by email</a>
+        <a href="mailto:?subject=Facilities%20workload%20and%20staffing%20calculator%20for%20tenant%20enquiries&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fen%2Fworkload-calculator%2F">Share by email</a>
       </div>
       <p class="fs-share-status" data-fs-share-status role="status" data-copied="Link copied." data-manual="Select and copy the page address above."></p>
     </div>
@@ -292,7 +316,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <details class="calculator-embedding" id="embed-calculator">
           <summary>Embed this calculator</summary>
           <label>Copy this HTML into a page that accepts iframes.
-            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/embed/&quot; title=&quot;Facilities service desk workload calculator&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
+            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/embed/&quot; title=&quot;Facilities workload and staffing calculator for tenant enquiries&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
 &lt;a href=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/?utm_source=workload_embed&amp;amp;utm_medium=referral&amp;amp;utm_campaign=fire_safety_global&amp;amp;utm_content=en&quot;&gt;Facilities enquiry workload calculator · BigPlanner Partners&lt;/a&gt;</textarea>
           </label>
         </details>

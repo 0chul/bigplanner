@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="da-DK" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="da-DK" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>Tal for den nuværende drift</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">Med 20 tilbagevendende henvendelser pr. driftsdag, 2 minutter pr. henvendelse og 22 driftsdage om måneden er tidsforbruget ca. 14,7 timer. En andel på 60 % svarer til 264 henvendelser og ca. 8,8 timer af det nuværende tidsforbrug.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">Hvor stor en del af én persons arbejdstid går til tilbagevendende henvendelser hver måned?</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>Arbejdstimer pr. person pr. måned</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0,1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>Andel af én persons månedlige arbejdstid</span>
+            <strong><bdi data-capacity-percent>9,2 %</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Indtast et tal inden for det viste interval for hvert felt.</p>
+        <p>Divider det samlede tidsforbrug på månedens tilbagevendende henvendelser med det antal arbejdstimer, I har angivet. Et resultat over 100 % betyder, at arbejdet kræver flere timer end angivet. Planlæg vagtbemanding og tid til akutte opgaver særskilt.</p>
+        <p class="calculator-example">Hvis én person arbejder 160 timer om måneden, svarer 14,7 timers arbejde med henvendelser til ca. 9,2 % af arbejdstiden.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Vælg tal til vurdering af et pilotprojekt</h2>
         <ol>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners</title>
-  <meta name="description" content="일평균 문의 건수와 건당 응대 시간으로 월간 현재 업무량을 계산합니다. 그중 FAQ 매뉴얼 답변 적용을 검토할 범위를 확인하세요.">
+  <meta name="description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta name="robots" content="noindex, follow">
   <link rel="alternate" type="application/rss+xml" title="시설관리 자료 RSS" href="https://bigplanner.co.kr/fire-safety-ai/rss.xml">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners">
-  <meta property="og:description" content="일평균 문의 건수와 건당 응대 시간으로 월간 현재 업무량을 계산합니다. 그중 FAQ 매뉴얼 답변 적용을 검토할 범위를 확인하세요.">
+  <meta property="og:description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -131,6 +131,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -166,7 +172,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="ko-KR" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="ko-KR" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>우리 건물의 응대 현황</legend>
             <div class="calculator-fields">

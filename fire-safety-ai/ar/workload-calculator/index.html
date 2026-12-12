@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="ar-QA" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="ar-QA" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>بيانات العمل الشهرية</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">إذا كان متوسط الاستفسارات المتكررة ٢٠ استفساراً في يوم التشغيل، بواقع دقيقتين لكل استفسار و٢٢ يوم تشغيل شهرياً، فإن العمل الحالي يستغرق نحو ١٤٫٧ ساعة شهرياً. وتشمل مراجعة ٦٠٪ منها ٢٦٤ استفساراً، أي نحو ٨٫٨ ساعة من وقت العمل الحالي.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">ما نسبة ساعات عمل موظف واحد شهرياً التي يستغرقها الرد على الاستفسارات المتكررة؟</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>ساعات العمل الشهرية لكل موظف</span>
+            <input type="text" form="workload" name="staffHours" value="١٦٠" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>٠٫١–٧٤٤</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>النسبة من ساعات العمل الشهرية لموظف واحد</span>
+            <strong><bdi data-capacity-percent>٩٫٢٪؜</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>أدخلوا رقماً ضمن النطاق الموضّح لكل حقل.</p>
+        <p>اقسموا إجمالي وقت الرد على جميع الاستفسارات المتكررة خلال الشهر على عدد ساعات العمل الذي أدخلتموه. إذا تجاوزت النتيجة ١٠٠٪، فالوقت المطلوب يتجاوز ساعات عمل موظف واحد. خطّطوا لتغطية المناوبات والمهام العاجلة بشكل منفصل.</p>
+        <p class="calculator-example">على سبيل المثال، إذا كان الموظف يعمل ١٦٠ ساعة شهرياً، فإن تخصيص ١٤٫٧ ساعة للرد على الاستفسارات يعادل نحو ٩٫٢٪ من وقت عمله.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">اختيار الأرقام لدراسة تطبيق تجريبي</h2>
         <ol>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Facilities service desk workload calculator | BigPlanner Partners</title>
-  <meta name="description" content="Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.">
+  <title>Facilities workload and staffing calculator for tenant enquiries | BigPlanner Partners</title>
+  <meta name="description" content="Calculate monthly staff hours for routine tenant enquiries, compare them with one person’s working hours and choose which requests to review for an AI pilot.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta name="robots" content="noindex, follow">
   <link rel="alternate" type="application/rss+xml" title="Facilities resources RSS" href="https://bigplanner.co.kr/fire-safety-ai/en/rss.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Facilities service desk workload calculator | BigPlanner Partners">
-  <meta property="og:description" content="Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.">
+  <meta property="og:title" content="Facilities workload and staffing calculator for tenant enquiries | BigPlanner Partners">
+  <meta property="og:description" content="Calculate monthly staff hours for routine tenant enquiries, compare them with one person’s working hours and choose which requests to review for an AI pilot.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -131,6 +131,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -160,13 +166,13 @@ footer { color: var(--muted); font-size: .9rem; }
   <main>
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
-        <h1 id="calculator-title">Estimate your routine facilities enquiry workload</h1>
+        <h1 id="calculator-title">How much staff time goes to tenant enquiries?</h1>
         <p class="intro">Estimate the time your team currently spends answering routine enquiries each month. Choose the share of enquiries to review for a pilot. Your inputs stay in this browser.</p>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="en-US" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="en-US" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>Monthly workload inputs</legend>
             <div class="calculator-fields">

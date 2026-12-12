@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="zh-HK" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="zh-HK" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>每月工作量資料</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">每個營運日有 20 宗常見查詢，每宗需時 2 分鐘，每月營運 22 日，現時每月約用 14.7 小時。若評估其中 60%，該範圍包括 264 宗查詢，佔現時約 8.8 小時的處理時間。</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">處理常見查詢佔一名員工每月工時的百分之幾？</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>每名員工每月工時</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0.1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>佔一名員工每月工時的百分比</span>
+            <strong><bdi data-capacity-percent>9.2%</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>請按各欄位顯示的範圍輸入數值。</p>
+        <p>將每月處理所有常見查詢的總時數除以你輸入的每月工時。若結果超過 100%，即表示所需時間已超出一名員工的每月工時。各更次的人手和處理緊急工作的時間須另行安排。</p>
+        <p class="calculator-example">例如，一名員工每月工作 160 小時，處理查詢所需的 14.7 小時約佔其每月工時的 9.2%。</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">為試行評估選擇合適的數值</h2>
         <ol>

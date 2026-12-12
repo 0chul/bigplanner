@@ -192,6 +192,7 @@ The service uses building manuals to answer routine questions and records reques
 - [Facilities AI pilot starter kit (ZIP)](https://bigplanner.co.kr/fire-safety-ai/en/facilities-pilot-kit-en.zip)
 - [시설관리 FAQ 매뉴얼 작성 양식](https://bigplanner.co.kr/fire-safety-ai/faq-manual/)
 - [Building FAQ guide and Excel template](https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/)
+- [Download offline building FAQ guides and Excel templates in 17 languages (ZIP)](https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip)
 - [Excel-Vorlage für Gebäude-FAQ](https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/)
 - [Modèle Excel de FAQ pour les locataires](https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/)
 - [テナント向けFAQのExcelテンプレート](https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/)

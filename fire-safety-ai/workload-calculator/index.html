@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners</title>
-  <meta name="description" content="일평균 문의 건수와 건당 응대 시간으로 월간 현재 업무량을 계산합니다. 그중 FAQ 매뉴얼 답변 적용을 검토할 범위를 확인하세요.">
+  <meta name="description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners">
-  <meta property="og:description" content="일평균 문의 건수와 건당 응대 시간으로 월간 현재 업무량을 계산합니다. 그중 FAQ 매뉴얼 답변 적용을 검토할 범위를 확인하세요.">
+  <meta property="og:description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="ko-KR" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="ko-KR" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>우리 건물의 응대 현황</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">일평균 반복 문의 20건, 건당 응대 2분, 월 22일, 검토 대상 60%라면 월간 현재 응대 시간은 약 14.7시간입니다. 그중 적용 검토 대상은 8.8시간에 해당하는 264건입니다.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">직원 한 명의 근무시간 중 반복 문의 응대가 얼마나 차지할까요?</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>직원 한 명의 월 근무시간</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0.1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>월 근무시간 대비 전체 응대 시간</span>
+            <strong><bdi data-capacity-percent>9.2%</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>입력한 숫자가 각 항목의 범위에 맞는지 확인해 주세요.</p>
+        <p>전체 반복 문의에 드는 월간 응대 시간을 입력한 근무시간으로 나눕니다. 100%를 넘으면 응대에만 한 사람의 월 근무시간보다 더 많은 시간이 듭니다. 교대 배치와 현장 점검, 긴급 업무는 따로 고려하세요.</p>
+        <p class="calculator-example">예를 들어 한 달에 160시간을 근무하고 약 14.7시간을 반복 문의에 쓴다면 근무시간의 약 9.2%를 응대에 쓰는 셈입니다.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">현장에서 입력값을 정하는 방법</h2>
         <ol>

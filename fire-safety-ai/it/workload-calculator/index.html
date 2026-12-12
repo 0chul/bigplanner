@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="it-IT" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="it-IT" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>Dati sul carico mensile</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">Con 20 richieste ricorrenti per giorno operativo, 2 minuti a richiesta e 22 giorni operativi, il carico mensile è di circa 14,7 ore. Valutare il 60% delle richieste significa esaminare 264 richieste e circa 8,8 ore del carico attuale.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">Quanto incidono le richieste ricorrenti sulle ore di lavoro mensili di una persona?</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>Ore di lavoro mensili per persona</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0,1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>Percentuale delle ore di lavoro mensili di una persona</span>
+            <strong><bdi data-capacity-percent>9,2%</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Inserisci per ogni campo un valore compreso nell’intervallo indicato.</p>
+        <p>Dividi il tempo totale dedicato alle richieste ricorrenti nel mese per il numero di ore di lavoro che hai inserito. Se il risultato supera il 100%, le ore indicate non bastano per gestire tutte le richieste. Pianifica a parte la copertura dei turni e gli interventi urgenti.</p>
+        <p class="calculator-example">Se una persona lavora 160 ore al mese, 14,7 ore dedicate alle richieste rappresentano circa il 9,2% del suo tempo di lavoro.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Scegli i dati per un progetto pilota</h2>
         <ol>

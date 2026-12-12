@@ -149,6 +149,12 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -210,7 +216,7 @@ footer { color: var(--muted); font-size: .9rem; }
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="nl-NL" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="nl-NL" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>Invoer voor de maandelijkse werklast</legend>
             <div class="calculator-fields">
@@ -263,6 +269,24 @@ footer { color: var(--muted); font-size: .9rem; }
         </section>
       </div>
       <p class="calculator-example">Bij 20 terugkerende vragen per operationele dag, 2 minuten per vraag en 22 operationele dagen per maand is de huidige werklast ongeveer 14,7 uur per maand. Als u 60% beoordeelt, gaat het om 264 vragen en ongeveer 8,8 uur van die huidige werklast.</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">Welk deel van de werktijd van één medewerker gaat elke maand op aan terugkerende huurdersvragen?</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>Werkuren per medewerker per maand</span>
+            <input type="text" form="workload" name="staffHours" value="160" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>0,1–744</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>Aandeel van de maandelijkse werktijd van één medewerker</span>
+            <strong><bdi data-capacity-percent>9,2%</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Vul voor elk veld een getal in binnen het aangegeven bereik.</p>
+        <p>Deel de totale tijd voor terugkerende vragen per maand door het aantal werkuren dat u hebt ingevuld. Bij een uitkomst boven 100% kost het werk meer tijd dan het opgegeven aantal uren. Plan de bezetting per dienst en de tijd voor spoedmeldingen apart.</p>
+        <p class="calculator-example">Als een medewerker 160 uur per maand werkt, komt 14,7 uur aan huurdersvragen overeen met ongeveer 9,2% van de werktijd.</p>
+      </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Kies invoerwaarden voor een proeftraject</h2>
         <ol>
