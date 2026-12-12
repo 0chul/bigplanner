@@ -165,6 +165,7 @@
       <p>Escolha um edifício comercial com registos de pedidos recentes e com pessoal dos dois turnos disponível para participar. Peça ao responsável pela exploração do edifício que acorde o âmbito do teste com quem responde às consultas, atribui as intervenções e recebe os pedidos em aberto.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/#checklist">Abrir a lista de verificação</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/#compare-costs">Comparar propostas</a>
         
       </div>
       
@@ -219,6 +220,12 @@
         </ul>
         <p>Registe o numerador e o denominador de cada indicador. Se o denominador for zero, registe «0 de 0» e deixe a taxa em branco. Analise com os dois turnos os registos em falta e as atribuições tardias antes de decidir se alarga o teste.</p>
         <p>Mais informações para planear o teste e definir o âmbito do serviço de assistência. Norma de gestão de instalações do Governo britânico (em inglês)</p>
+      </section>
+      <section>
+        <h2>Compare os custos de um serviço de assistência com IA no primeiro ano</h2>
+        <p>Compare propostas para os mesmos edifícios e o mesmo número previsto de pedidos. Utilize uma única moeda e introduza todos os montantes com impostos incluídos ou todos sem impostos. Introduza 0 apenas se não houver cobrança ou se o valor já estiver incluído noutra rubrica.</p>
+        <p>Total do primeiro ano = custo de implementação + 12 × custo mensal</p>
+        
       </section>
       <section>
         <h2>Proposta e demonstração</h2>
@@ -302,7 +309,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/">Lista de verificação para testar um assistente de IA na gestão de edifícios</a></h3>
           <p>Planeie um teste-piloto num edifício. Escolha os pedidos de assistência dos ocupantes a tratar, combine como os rever e passar ao turno seguinte e compare os registos.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/#compare-costs">Comparar propostas</a><br>
           
         </article></li>
       </ul>

@@ -158,6 +158,7 @@
       <p>Scegli un edificio commerciale con segnalazioni recenti consultabili e personale dei turni diurni e notturni che possa partecipare. Chi è responsabile della gestione dell’immobile concorda il perimetro della prova con chi risponde alle richieste, assegna gli interventi e riceve le segnalazioni ancora aperte.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/it/adoption-guide/#checklist">Apri la checklist</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/it/adoption-guide/#compare-costs">Confronta i preventivi</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Annota numeratore e denominatore per ciascun indicatore. Se il denominatore è zero, indica «0 su 0» e lascia vuota la percentuale. Esamina le schede incomplete e le assegnazioni tardive con entrambi i turni prima di decidere se ampliare la prova.</p>
         <p>Approfondimenti per pianificare la prova e definire l’ambito dell’help desk. Standard del governo britannico per il facility management (in inglese)</p>
+      </section>
+      <section>
+        <h2>Confronta i costi di un help desk IA per il primo anno</h2>
+        <p>Confronta preventivi per gli stessi edifici e lo stesso numero previsto di richieste. Usa un’unica valuta e inserisci tutti gli importi al netto o al lordo delle imposte. Inserisci 0 solo se la voce è gratuita o già inclusa in un altro importo.</p>
+        <p>Totale del primo anno = costo di configurazione + 12 × costo mensile</p>
+        
       </section>
       <section>
         <h2>Preventivo e demo</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/adoption-guide/">Checklist per provare un help desk IA per i locatari</a></h3>
           <p>Pianifica una prova pilota in un edificio. Scegli quali richieste gestire, concorda come verificarle e passarle al turno successivo e confronta le schede.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/it/adoption-guide/#compare-costs">Confronta i preventivi</a><br>
           
         </article></li>
       </ul>

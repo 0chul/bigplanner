@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>直近の問い合わせ記録があり、日勤と夜勤のスタッフが参加できる商業ビルを1棟選びます。設備管理責任者は、案内、担当者の指定、未完了案件の引き継ぎに関わるスタッフと、試験導入の範囲を決めます。</p>
       <div class="actions">
         <a class="button" href="#checklist">チェックリストを見る</a>
+        <a href="#compare-costs">見積もりを比較する</a>
         <button class="print" id="print-checklist" type="button" hidden>チェックリストを印刷</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>指標ごとに分子と分母の件数を記録します。対象案件がない場合は0件中0件と記録し、割合欄は空欄にします。試験範囲を広げるか決める前に、日勤・夜勤のスタッフと記録漏れや担当者の指定が遅れた案件を確認します。</p>
         <p class="reference">試験導入の設計と施設管理窓口で扱う業務の範囲を検討する際の参考資料です。 <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">英国政府の施設管理基準（英語）</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">テナント問い合わせ対応AIの初年度費用を比較する</h2>
+        <p>すべての見積もりで、通貨、税込・税抜の区分、対象のビル、想定する問い合わせ件数をそろえてください。費用が免除されている場合や、別の項目に含まれている場合に限り、0を入力してください。</p>
+        <p class="quote-formula">初年度の合計額 ＝ 構築費 ＋ 12 × 月額費用</p>
+        <div class="quote-comparison" hidden data-one-time="構築費（初回のみ）" data-monthly="月額費用" data-total="最初の12か月の合計" data-option="見積もり" data-missing="両方の金額を入力してください" data-invalid="金額を確認してください" data-gap="初年度費用の最高額と最低額の差" data-notice="ご自身で入力した金額は、このタブ内にのみ保持されます。BigPlannerの料金を示すものではありません。" data-reset="金額をクリア" data-format="金額は桁区切り記号や通貨記号を付けずに入力してください。小数点以下は3桁まで入力できます。"></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">お見積もりとオンラインデモ</h2>

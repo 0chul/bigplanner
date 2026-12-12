@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Välj en kommersiell byggnad med aktuella ärenderegistreringar och personal från båda skiften som kan delta. Be driftansvarig avgränsa piloten tillsammans med dem som svarar på frågor, fördelar arbetet och tar över öppna ärenden.</p>
       <div class="actions">
         <a class="button" href="#checklist">Öppna checklistan</a>
+        <a href="#compare-costs">Jämför offerter</a>
         <button class="print" id="print-checklist" type="button" hidden>Skriv ut checklistan</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Anteckna täljare och nämnare för varje mått. Om inga ärenden kvalificerar, skriv 0 av 0 och lämna andelen tom. Gå igenom saknade uppgifter och försenade tilldelningar med båda skiften innan ni avgör om piloten ska utökas.</p>
         <p class="reference">Läs mer om att planera en pilot och avgränsa servicedeskens uppgifter. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Den brittiska regeringens standard för facility management (engelska)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Jämför vad en AI-assistent för hyresgästärenden kostar första året</h2>
+        <p>Använd samma valuta och hantera skatter och avgifter på samma sätt i alla offerter. Utgå från samma byggnader och samma förväntade antal ärenden. Ange 0 bara om en avgift har strukits eller ingår i en annan post.</p>
+        <p class="quote-formula">Totalt första året = införande + 12 × månadskostnad</p>
+        <div class="quote-comparison" hidden data-one-time="Införande (engångskostnad)" data-monthly="Månadskostnad" data-total="De första 12 månaderna" data-option="Offert" data-missing="Fyll i båda beloppen" data-invalid="Kontrollera beloppet" data-gap="Skillnad mellan högsta och lägsta totalsumma" data-notice="Du anger själv beloppen. De finns bara i den här fliken och visar inte BigPlanners priser." data-reset="Rensa beloppen" data-format="Ange beloppen utan tusentalsavgränsare eller valutasymboler. Använd högst tre decimaler."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Pris och demo</h2>

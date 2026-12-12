@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Valitse liikekiinteistö, josta on tallessa viimeaikaisia palvelupyyntöjä ja jonka kummankin vuoron työntekijöitä voi osallistua. Pyydä kiinteistön ylläpidosta vastaavaa henkilöä sopimaan pilotin rajauksesta kysymyksiin vastaavien, töitä osoittavien ja avoimia pyyntöjä vastaanottavien työntekijöiden kanssa.</p>
       <div class="actions">
         <a class="button" href="#checklist">Avaa tarkistuslista</a>
+        <a href="#compare-costs">Vertaa tarjouksia</a>
         <button class="print" id="print-checklist" type="button" hidden>Tulosta tarkistuslista</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Kirjaa kullekin mittarille sekä osoittajan että nimittäjän lukumäärä. Kun nimittäjä on nolla, kirjaa 0/0 ja jätä osuus tyhjäksi. Käy puuttuvat kirjaukset ja viiveet vastuun osoittamisessa läpi kummankin vuoron kanssa ennen laajentamispäätöstä.</p>
         <p class="reference">Lisätietoa pilotin suunnittelusta ja palvelupisteen tehtävistä. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Yhdistyneen kuningaskunnan hallinnon kiinteistönpidon standardi (englanniksi)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Vertaa tekoälyavusteisen vuokralaispalvelun ensimmäisen vuoden kustannuksia</h2>
+        <p>Käytä kaikissa tarjouksissa samaa valuuttaa ja käsittele verot samalla tavalla. Vertaa tarjouksia samoista kiinteistöistä ja käytä samaa arviota palvelupyyntöjen määrästä. Syötä 0 vain, jos maksua ei peritä tai se sisältyy toiseen erään.</p>
+        <p class="quote-formula">Ensimmäisen vuoden kustannukset = käyttöönottomaksu + 12 × kuukausikustannus</p>
+        <div class="quote-comparison" hidden data-one-time="Käyttöönoton kertamaksu" data-monthly="Kuukausikustannus" data-total="Ensimmäiset 12 kuukautta" data-option="Tarjous" data-missing="Syötä molemmat summat" data-invalid="Tarkista summa" data-gap="Suurimman ja pienimmän kokonaissumman erotus" data-notice="Syötät summat itse. Ne säilyvät vain tässä välilehdessä eivätkä kuvaa BigPlannerin hintoja." data-reset="Tyhjennä summat" data-format="Syötä summat ilman tuhaterottimia tai valuuttatunnuksia. Käytä enintään kolmea desimaalia."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Tarjous ja esittely</h2>

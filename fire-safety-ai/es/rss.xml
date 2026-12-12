@@ -158,6 +158,7 @@
       <p>Elige un edificio comercial cuyo equipo pueda consultar solicitudes recientes y en el que puedan participar los turnos de día y de noche. La persona responsable de instalaciones debe acordar el alcance de la prueba con quienes responden a las consultas, asignan las intervenciones y reciben los casos abiertos.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/#checklist">Abrir la lista de comprobación</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/#compare-costs">Comparar presupuestos</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Anota el numerador y el denominador de cada indicador. Si el denominador es cero, registra «0 de 0» y deja la tasa en blanco. Revisa con ambos turnos los registros incompletos y las asignaciones tardías antes de decidir si amplías la prueba.</p>
         <p>Más información para planificar la prueba y definir el alcance del servicio de atención. Norma de gestión de instalaciones del Gobierno británico (en inglés)</p>
+      </section>
+      <section>
+        <h2>Compara el coste del primer año de un asistente de IA para inquilinos</h2>
+        <p>Usa la misma moneda y el mismo tratamiento fiscal en todos los presupuestos. Comprueba que cubran los mismos edificios y el mismo volumen previsto de solicitudes. Introduce 0 solo si se ha suprimido el cargo o ya está incluido en otra partida.</p>
+        <p>Total del primer año = coste de implantación + 12 × coste mensual</p>
+        
       </section>
       <section>
         <h2>Presupuesto y demostración</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/">Lista de comprobación para probar un asistente de IA en instalaciones</a></h3>
           <p>Planifica una prueba piloto en un solo edificio. Elige qué solicitudes atender, acuerda cómo revisarlas y pasarlas al siguiente turno y compara los registros.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/#compare-costs">Comparar presupuestos</a><br>
           
         </article></li>
       </ul>

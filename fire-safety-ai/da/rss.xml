@@ -158,6 +158,7 @@
       <p>Vælg en erhvervsbygning med nyere sagsregistreringer og medarbejdere fra begge vagter, som kan deltage. Bed den driftsansvarlige aftale omfanget med dem, der besvarer spørgsmål, fordeler arbejdet og overtager åbne sager.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/#checklist">Åbn tjeklisten</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/#compare-costs">Sammenlign tilbud</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Notér tæller og nævner for hvert mål. Hvis ingen sager opfylder kriterierne, noterer I 0 af 0 og lader andelen stå tom. Gennemgå manglende registreringer og forsinkede tildelinger med begge vagter, før I afgør, om afprøvningen skal udvides.</p>
         <p>Læs mere om at planlægge afprøvningen og afgrænse helpdeskens opgaver. Den britiske regerings standard for facility management (engelsk)</p>
+      </section>
+      <section>
+        <h2>Sammenlign udgifterne til en AI-helpdesk det første år</h2>
+        <p>Brug samme valuta, og beregn skatter og afgifter på samme måde i alle tilbud. Tag udgangspunkt i de samme bygninger og det samme forventede antal henvendelser. Angiv kun 0, hvis et gebyr er bortfaldet eller indgår i en anden post.</p>
+        <p>I alt det første år = opsætning + 12 × månedlig udgift</p>
+        
       </section>
       <section>
         <h2>Pris og demo</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/">Tjekliste til afprøvning af AI i bygningsdriften</a></h3>
           <p>Planlæg en afprøvning i én bygning. Vælg, hvilke lejerhenvendelser der skal håndteres, aftal gennemgang og vagtskifte, og sammenlign sagsregistreringer før og under forsøget.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/#compare-costs">Sammenlign tilbud</a><br>
           
         </article></li>
       </ul>

@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>בחרו מבנה מסחרי שבו אפשר לעיין בקריאות שירות מהתקופה האחרונה ולשתף את צוותי היום והלילה בניסוי. האחראי על ניהול המבנה יגדיר את היקף הניסוי עם מי שעונים לפניות, מקצים את משימות הטיפול ומקבלים את הקריאות הפתוחות בחפיפה.</p>
       <div class="actions">
         <a class="button" href="#checklist">פתיחת רשימת הבדיקה</a>
+        <a href="#compare-costs">השוואת הצעות מחיר</a>
         <button class="print" id="print-checklist" type="button" hidden>הדפסת הרשימה</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>רשמו את המונה והמכנה של כל מדד. אם המכנה הוא אפס, רשמו ״0 מתוך 0״ והשאירו את השיעור ריק. בדקו עם שתי המשמרות אילו רשומות חסרות ואילו קריאות הוקצו באיחור לפני שתחליטו אם להרחיב את הניסוי.</p>
         <p class="reference">לקריאה נוספת על תכנון הניסוי והגדרת היקף הפעילות של מוקד השירות. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">תקן ניהול המבנים של ממשלת בריטניה (באנגלית)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">השוואת עלויות של מוקד שירות מבוסס AI בשנה הראשונה</h2>
+        <p>השתמשו באותו מטבע ובאותה שיטת חישוב מס בכל ההצעות. ודאו שכולן מתייחסות לאותם מבנים ולאותו היקף פניות צפוי. הזינו 0 רק אם קיבלתם פטור מהתשלום או אם הוא כלול בסעיף אחר.</p>
+        <p class="quote-formula">לחישוב העלות הכוללת בשנה הראשונה, הכפילו את העלות החודשית ב־12 והוסיפו את עלות ההקמה.</p>
+        <div class="quote-comparison" hidden data-one-time="עלות הקמה חד־פעמית" data-monthly="עלות חודשית" data-total="סך הכול ל־12 החודשים הראשונים" data-option="הצעת מחיר" data-missing="הזינו את שני הסכומים" data-invalid="בדקו את הסכום" data-gap="ההפרש בין הסכום הכולל הגבוה ביותר לנמוך ביותר" data-notice="הסכומים שאתם מזינים נשארים בכרטיסייה הזו בלבד ואינם משקפים את המחירים של BigPlanner." data-reset="ניקוי הסכומים" data-format="הזינו סכומים ללא מפרידי אלפים או סמלי מטבע. אפשר להזין עד שלוש ספרות אחרי הנקודה העשרונית."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">הצעת מחיר והדגמה</h2>

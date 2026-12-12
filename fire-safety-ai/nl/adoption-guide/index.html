@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Kies een bedrijfsgebouw met recente meldingen en medewerkers uit beide diensten die kunnen meedoen. Laat de facilitair verantwoordelijke de reikwijdte van de pilot afstemmen met de medewerkers die vragen beantwoorden, werk toewijzen en openstaande meldingen overnemen.</p>
       <div class="actions">
         <a class="button" href="#checklist">Open de checklist</a>
+        <a href="#compare-costs">Offertes vergelijken</a>
         <button class="print" id="print-checklist" type="button" hidden>Print de checklist</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Noteer bij elke maatstaf zowel de teller als de noemer. Als de noemer nul is, noteert u 0 van 0 en laat u het percentage leeg. Bespreek ontbrekende registraties en te late toewijzingen met beide diensten voordat u over uitbreiding beslist.</p>
         <p class="reference">Verder lezen over de opzet van de pilot en de taken van de servicedesk. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Norm voor facilitair beheer van de Britse overheid (Engels)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Vergelijk de kosten van een AI-servicedesk in het eerste jaar</h2>
+        <p>Gebruik voor alle offertes dezelfde valuta en verwerk belastingen op dezelfde manier. Ga uit van dezelfde gebouwen en hetzelfde verwachte aantal meldingen. Vul alleen 0 in als de kosten vervallen of al in een andere post zijn opgenomen.</p>
+        <p class="quote-formula">Totaal eerste jaar = inrichtingskosten + 12 × maandelijkse kosten</p>
+        <div class="quote-comparison" hidden data-one-time="Eenmalige inrichtingskosten" data-monthly="Maandelijkse kosten" data-total="Eerste 12 maanden" data-option="Offerte" data-missing="Vul beide bedragen in" data-invalid="Controleer het bedrag" data-gap="Verschil tussen het hoogste en het laagste totaalbedrag" data-notice="U vult de bedragen zelf in. Ze blijven binnen dit tabblad en geven geen prijzen van BigPlanner weer." data-reset="Bedragen wissen" data-format="Voer bedragen in zonder scheidingstekens voor duizendtallen of valutasymbolen. Gebruik maximaal drie decimalen."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Offerte en demo</h2>

@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Velg et næringsbygg med nyere saksregistreringer og deltakere fra begge vakter. Be den driftsansvarlige avgrense piloten sammen med dem som svarer på spørsmål, fordeler oppgaver og overtar åpne saker.</p>
       <div class="actions">
         <a class="button" href="#checklist">Åpne sjekklisten</a>
+        <a href="#compare-costs">Sammenlign tilbud</a>
         <button class="print" id="print-checklist" type="button" hidden>Skriv ut sjekklisten</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Noter telleren og nevneren for hvert mål. Hvis ingen saker inngår, skriv 0 av 0 og la andelen stå tom. Gå gjennom manglende registreringer og forsinkede tildelinger med begge vakter før dere avgjør om piloten skal utvides.</p>
         <p class="reference">Les mer om å planlegge en pilot og avgrense brukerstøtten. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Britiske myndigheters standard for eiendomsdrift (engelsk)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Sammenlign hva en KI-assistent for leietakere koster det første året</h2>
+        <p>Bruk samme valuta og beregn skatter og avgifter på samme måte i alle tilbudene. Legg de samme byggene og samme forventede antall henvendelser til grunn. Oppgi 0 bare hvis en kostnad er frafalt eller inngår i en annen post.</p>
+        <p class="quote-formula">Totalt første år = oppsett + 12 × månedlig kostnad</p>
+        <div class="quote-comparison" hidden data-one-time="Oppsett (engangsbeløp)" data-monthly="Månedlig kostnad" data-total="De første 12 månedene" data-option="Tilbud" data-missing="Fyll inn begge beløpene" data-invalid="Kontroller beløpet" data-gap="Forskjell mellom høyeste og laveste totalbeløp" data-notice="Du oppgir beløpene selv. De lagres bare i denne fanen og viser ikke BigPlanners priser." data-reset="Tøm beløpsfeltene" data-format="Oppgi beløp uten tusenskilletegn eller valutasymboler. Bruk opptil tre desimaler."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Pris og demonstrasjon</h2>

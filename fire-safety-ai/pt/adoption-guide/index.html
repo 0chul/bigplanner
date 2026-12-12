@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Escolha um edifício comercial com registos de pedidos recentes e com pessoal dos dois turnos disponível para participar. Peça ao responsável pela exploração do edifício que acorde o âmbito do teste com quem responde às consultas, atribui as intervenções e recebe os pedidos em aberto.</p>
       <div class="actions">
         <a class="button" href="#checklist">Abrir a lista de verificação</a>
+        <a href="#compare-costs">Comparar propostas</a>
         <button class="print" id="print-checklist" type="button" hidden>Imprimir a lista de verificação</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Registe o numerador e o denominador de cada indicador. Se o denominador for zero, registe «0 de 0» e deixe a taxa em branco. Analise com os dois turnos os registos em falta e as atribuições tardias antes de decidir se alarga o teste.</p>
         <p class="reference">Mais informações para planear o teste e definir o âmbito do serviço de assistência. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Norma de gestão de instalações do Governo britânico (em inglês)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare os custos de um serviço de assistência com IA no primeiro ano</h2>
+        <p>Compare propostas para os mesmos edifícios e o mesmo número previsto de pedidos. Utilize uma única moeda e introduza todos os montantes com impostos incluídos ou todos sem impostos. Introduza 0 apenas se não houver cobrança ou se o valor já estiver incluído noutra rubrica.</p>
+        <p class="quote-formula">Total do primeiro ano = custo de implementação + 12 × custo mensal</p>
+        <div class="quote-comparison" hidden data-one-time="Custo inicial de implementação" data-monthly="Custo mensal" data-total="Primeiros 12 meses" data-option="Proposta" data-missing="Introduza os dois montantes" data-invalid="Verifique o montante" data-gap="Diferença entre o total mais alto e o mais baixo" data-notice="Os montantes que introduzir ficam neste separador. Não representam os preços da BigPlanner." data-reset="Limpar montantes" data-format="Introduza os montantes sem separadores de milhares nem símbolos de moeda. Utilize até três casas decimais."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Proposta e demonstração</h2>

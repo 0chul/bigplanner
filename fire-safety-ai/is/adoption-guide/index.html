@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Veldu atvinnuhúsnæði þar sem nýlegar þjónustubeiðnir eru skráðar og starfsfólk beggja vakta getur tekið þátt. Fáðu rekstrarstjóra fasteignarinnar til að ákveða umfang prófunarinnar með starfsfólkinu sem svarar spurningum, úthlutar verkum og tekur við óloknum málum.</p>
       <div class="actions">
         <a class="button" href="#checklist">Opna gátlista</a>
+        <a href="#compare-costs">Bera saman tilboð</a>
         <button class="print" id="print-checklist" type="button" hidden>Prenta gátlista</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Skráðu bæði teljara og nefnara fyrir hvorn mælikvarða. Ef nefnarinn er núll skaltu skrá 0 af 0 og skilja hlutfallið eftir autt. Farðu yfir hvaða skráningar vantaði og hvar úthlutun tafðist með starfsfólki beggja vakta áður en þú ákveður hvort prófunin verði útvíkkuð.</p>
         <p class="reference">Nánar um skipulag prófunar og hlutverk þjónustuborðs. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Staðall breskra stjórnvalda um fasteignarekstur (á ensku)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Berðu saman kostnað við gervigreindaraðstoð fyrir leigutaka fyrsta árið</h2>
+        <p>Miðaðu öll tilboð við sömu hús og sama áætlaða fjölda þjónustubeiðna. Notaðu sama gjaldmiðil og reiknaðu skatta og gjöld á sama hátt. Sláðu aðeins inn 0 ef gjaldið fellur niður eða er innifalið í öðrum lið.</p>
+        <p class="quote-formula">Heildarkostnaður fyrsta árs = uppsetning + 12 × mánaðarlegur kostnaður</p>
+        <div class="quote-comparison" hidden data-one-time="Uppsetning (eingreiðsla)" data-monthly="Mánaðarlegur kostnaður" data-total="Fyrstu 12 mánuðirnir" data-option="Tilboð" data-missing="Sláðu inn báðar fjárhæðirnar" data-invalid="Athugaðu fjárhæðina" data-gap="Munur á hæstu og lægstu heildarfjárhæð" data-notice="Þú slærð inn fjárhæðirnar. Þær eru aðeins geymdar í þessum flipa og endurspegla ekki verð BigPlanner." data-reset="Hreinsa fjárhæðir" data-format="Sláðu inn fjárhæðir án þúsundaskilja eða gjaldmiðilstákna. Notaðu að hámarki þrjá aukastafi."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Tilboð og kynning</h2>

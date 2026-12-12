@@ -102,6 +102,7 @@
       <p>Choose a commercial building with recent request records and staff from both shifts who can take part. Ask the facilities lead to agree the pilot scope with the people who answer questions, assign work and receive open cases.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/en/adoption-guide/#checklist">Open the checklist</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/en/adoption-guide/#compare-costs">Compare quotes</a>
         
       </div>
       
@@ -156,6 +157,12 @@
         </ul>
         <p>Record both counts for each measure. If no cases qualify, record 0 of 0 and leave the rate blank. Review missing records and delayed assignments with both shifts before deciding whether to expand.</p>
         <p>Further reading for pilot design and helpdesk scope. UK government facilities management standard</p>
+      </section>
+      <section>
+        <h2>Compare first-year AI helpdesk costs</h2>
+        <p>Compare quotes for the same buildings and expected number of requests. Use one currency and either include tax in all amounts or exclude it from all amounts. Enter 0 only if a fee is waived or included elsewhere.</p>
+        <p>First-year total = setup + 12 × monthly cost</p>
+        
       </section>
       <section>
         <h2>Pricing and demo</h2>

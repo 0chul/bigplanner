@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>選擇一幢有近期個案紀錄的商廈，並確認日更及夜更同事都能參與。請設施管理主管與負責回答查詢、指派工作及接更的同事商定試行範圍。</p>
       <div class="actions">
         <a class="button" href="#checklist">查看試行清單</a>
+        <a href="#compare-costs">比較報價</a>
         <button class="print" id="print-checklist" type="button" hidden>列印清單</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>記下每項指標的分子及分母。如沒有符合條件的個案，記為 0/0，百分比留空。在決定是否擴大試行前，與兩個班次的同事檢視紀錄遺漏及指派延誤的個案。</p>
         <p class="reference">如需了解香港物業管理服務的範圍及相關用語，可參閱監管局的說明。 <a href="https://www.pmsa.org.hk/tc/licensing-regime/property-management-services" hreflang="zh-Hant">香港物業管理業監管局的服務分類</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">比較租戶查詢 AI 助手的首年費用</h2>
+        <p>請確保各份報價採用相同的貨幣和計稅方式，涵蓋相同的大廈，並以相同的預計查詢宗數計算。只有在費用獲豁免或已計入其他項目時，才輸入 0。</p>
+        <p class="quote-formula">首年總費用 = 一次性部署費 + 12 × 每月費用</p>
+        <div class="quote-comparison" hidden data-one-time="一次性部署費" data-monthly="每月費用" data-total="首 12 個月總費用" data-option="報價" data-missing="請輸入兩項金額" data-invalid="請核對金額" data-gap="最高與最低總費用的差額" data-notice="金額由你輸入，只會保留在此分頁，並不代表 BigPlanner 的收費。" data-reset="清除金額" data-format="輸入金額時，請勿使用千位分隔符號或貨幣符號。小數點後最多可輸入三位數字。"></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">報價及網上示範</h2>

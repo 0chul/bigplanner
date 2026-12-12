@@ -158,6 +158,7 @@
       <p>Välj en kommersiell byggnad med aktuella ärenderegistreringar och personal från båda skiften som kan delta. Be driftansvarig avgränsa piloten tillsammans med dem som svarar på frågor, fördelar arbetet och tar över öppna ärenden.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/#checklist">Öppna checklistan</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/#compare-costs">Jämför offerter</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Anteckna täljare och nämnare för varje mått. Om inga ärenden kvalificerar, skriv 0 av 0 och lämna andelen tom. Gå igenom saknade uppgifter och försenade tilldelningar med båda skiften innan ni avgör om piloten ska utökas.</p>
         <p>Läs mer om att planera en pilot och avgränsa servicedeskens uppgifter. Den brittiska regeringens standard för facility management (engelska)</p>
+      </section>
+      <section>
+        <h2>Jämför vad en AI-assistent för hyresgästärenden kostar första året</h2>
+        <p>Använd samma valuta och hantera skatter och avgifter på samma sätt i alla offerter. Utgå från samma byggnader och samma förväntade antal ärenden. Ange 0 bara om en avgift har strukits eller ingår i en annan post.</p>
+        <p>Totalt första året = införande + 12 × månadskostnad</p>
+        
       </section>
       <section>
         <h2>Pris och demo</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/">Checklista för att testa AI för hyresgästärenden i fastighetsdriften</a></h3>
           <p>Planera ett pilottest i en byggnad. Välj vilka hyresgästärenden som ska ingå, kom överens om granskning och skiftöverlämning och jämför ärenderegistreringar före och under piloten.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/#compare-costs">Jämför offerter</a><br>
           
         </article></li>
       </ul>

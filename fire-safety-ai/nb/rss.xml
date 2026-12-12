@@ -158,6 +158,7 @@
       <p>Velg et næringsbygg med nyere saksregistreringer og deltakere fra begge vakter. Be den driftsansvarlige avgrense piloten sammen med dem som svarer på spørsmål, fordeler oppgaver og overtar åpne saker.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/#checklist">Åpne sjekklisten</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/#compare-costs">Sammenlign tilbud</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Noter telleren og nevneren for hvert mål. Hvis ingen saker inngår, skriv 0 av 0 og la andelen stå tom. Gå gjennom manglende registreringer og forsinkede tildelinger med begge vakter før dere avgjør om piloten skal utvides.</p>
         <p>Les mer om å planlegge en pilot og avgrense brukerstøtten. Britiske myndigheters standard for eiendomsdrift (engelsk)</p>
+      </section>
+      <section>
+        <h2>Sammenlign hva en KI-assistent for leietakere koster det første året</h2>
+        <p>Bruk samme valuta og beregn skatter og avgifter på samme måte i alle tilbudene. Legg de samme byggene og samme forventede antall henvendelser til grunn. Oppgi 0 bare hvis en kostnad er frafalt eller inngår i en annen post.</p>
+        <p>Totalt første år = oppsett + 12 × månedlig kostnad</p>
+        
       </section>
       <section>
         <h2>Pris og demonstrasjon</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/">Sjekkliste for pilot med KI-assistent i eiendomsdrift</a></h3>
           <p>Planlegg en pilot i ett bygg. Velg hvilke leietakerhenvendelser som skal håndteres, avtal saksbehandling og vaktskifte, og sammenlign registreringer før og under piloten.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/#compare-costs">Sammenlign tilbud</a><br>
           
         </article></li>
       </ul>

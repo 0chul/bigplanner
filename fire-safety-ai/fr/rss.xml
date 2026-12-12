@@ -158,6 +158,7 @@
       <p>Choisissez un immeuble commercial dont vous pouvez consulter les demandes récentes et où les équipes de jour et de nuit peuvent participer. Le responsable de l’exploitation définit le périmètre du pilote avec les personnes qui répondent aux demandes, attribuent les interventions et reprennent les dossiers en cours.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/#checklist">Ouvrir la liste de contrôle</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/#compare-costs">Comparer les devis</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Pour chaque indicateur, notez le numérateur et le dénominateur. Si le dénominateur est nul, notez « 0 sur 0 » et laissez le taux vide. Examinez avec les équipes de jour et de nuit les informations manquantes et les attributions tardives avant de décider d’étendre le pilote.</p>
         <p>Pour approfondir la préparation du pilote et définir le périmètre du service de traitement des demandes. Référentiel du gouvernement britannique pour la gestion des installations (en anglais)</p>
+      </section>
+      <section>
+        <h2>Comparer les coûts d’un assistant IA sur la première année</h2>
+        <p>Comparez des devis portant sur les mêmes immeubles et le même nombre prévisionnel de demandes. Utilisez une seule devise et saisissez tous les montants hors taxes ou tous les montants TTC. Saisissez 0 uniquement si les frais sont offerts ou déjà inclus dans un autre montant.</p>
+        <p>Total de la première année = frais de mise en place + 12 × coût mensuel</p>
+        
       </section>
       <section>
         <h2>Devis et démonstration</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/">Liste de contrôle pour tester un assistant IA en gestion d’immeubles</a></h3>
           <p>Préparez un essai dans un seul immeuble. Choisissez les demandes à traiter, organisez la relève et comparez les dossiers avant et pendant le pilote.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/#compare-costs">Comparer les devis</a><br>
           
         </article></li>
       </ul>

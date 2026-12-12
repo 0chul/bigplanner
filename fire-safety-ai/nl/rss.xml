@@ -158,6 +158,7 @@
       <p>Kies een bedrijfsgebouw met recente meldingen en medewerkers uit beide diensten die kunnen meedoen. Laat de facilitair verantwoordelijke de reikwijdte van de pilot afstemmen met de medewerkers die vragen beantwoorden, werk toewijzen en openstaande meldingen overnemen.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/nl/adoption-guide/#checklist">Open de checklist</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/nl/adoption-guide/#compare-costs">Offertes vergelijken</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Noteer bij elke maatstaf zowel de teller als de noemer. Als de noemer nul is, noteert u 0 van 0 en laat u het percentage leeg. Bespreek ontbrekende registraties en te late toewijzingen met beide diensten voordat u over uitbreiding beslist.</p>
         <p>Verder lezen over de opzet van de pilot en de taken van de servicedesk. Norm voor facilitair beheer van de Britse overheid (Engels)</p>
+      </section>
+      <section>
+        <h2>Vergelijk de kosten van een AI-servicedesk in het eerste jaar</h2>
+        <p>Gebruik voor alle offertes dezelfde valuta en verwerk belastingen op dezelfde manier. Ga uit van dezelfde gebouwen en hetzelfde verwachte aantal meldingen. Vul alleen 0 in als de kosten vervallen of al in een andere post zijn opgenomen.</p>
+        <p>Totaal eerste jaar = inrichtingskosten + 12 × maandelijkse kosten</p>
+        
       </section>
       <section>
         <h2>Offerte en demo</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nl/adoption-guide/">Pilotchecklist voor een AI-servicedesk in facilitair beheer</a></h3>
           <p>Plan een pilot in één gebouw. Kies welke huurdersmeldingen u behandelt, maak afspraken over controle en overdracht en vergelijk de dossiers van vóór en tijdens de pilot.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/adoption-guide/#compare-costs">Offertes vergelijken</a><br>
           
         </article></li>
       </ul>

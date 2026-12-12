@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시설관리 민원 접수 시스템 도입 체크리스트 | 빅플래너파트너스</title>
-  <meta name="description" content="시설관리 AI 챗봇 도입 전 한 건물에서 시작할 업무와 연동 범위를 정해 보세요. 무료 엑셀 견적 비교표로 초기 구축비와 월 운영비를 구분하고 첫 12개월 비용을 비교할 수 있습니다.">
+  <meta name="description" content="시설관리 AI 챗봇 도입 전 한 건물에서 시작할 업무와 연동 범위를 정해 보세요. 웹 계산기와 무료 엑셀 견적 비교표로 최대 세 곳의 초기 구축비와 월 운영비를 입력해 첫 12개월 비용을 비교하세요.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/adoption-guide/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/adoption-guide/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/adoption-guide/">
@@ -89,6 +89,8 @@
   </style>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script defer src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -123,6 +125,7 @@
           <div class="buttons">
             <a class="button" href="/fire-safety-ai/?utm_source=adoption_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch#demo-request">온라인 시연 신청</a>
             <a class="jump" href="#pilot">첫 적용 범위 확인하기</a>
+            <a class="jump" href="#compare-costs">첫해 비용 바로 계산하기</a>
             <a class="jump" href="#quote">도입 견적 비교표 받기</a>
           </div>
           <details class="fs-share share" data-fs-share>
@@ -208,16 +211,28 @@
 
       <section id="quote" aria-labelledby="quote-heading">
         <h2 id="quote-heading">시설관리 AI 챗봇 견적, 첫 12개월에 얼마가 들까요?</h2>
-        <p>건물 수와 업무 범위, 한 달 예상 문의량을 정해 두고 같은 조건으로 받은 견적을 비교하세요. 엑셀에 최대 세 곳의 견적을 입력하면 초기 비용에 월 예상액 12개월분을 더해 첫해 비용을 계산합니다.</p>
+        <p>건물 수와 업무 범위, 한 달 예상 문의량이 같은 견적을 최대 세 곳까지 비교하세요. 세부 항목을 나눠 계산하거나 결과를 보관하려면 엑셀 비교표를 이용하세요.</p>
         <div class="buttons">
           <a class="button" href="/fire-safety-ai/adoption-guide/facilities-quote-comparison.xlsx" download>무료 견적 비교표 받기 (엑셀)</a>
+          <a class="jump" href="#compare-costs">웹에서 바로 비교하기</a>
           <a class="jump" href="https://blog.naver.com/bigplannerpartners/224494586010">견적 전에 확인할 네 가지</a>
         </div>
-        <p class="note">부가세를 포함한 원 단위로 적으세요. 다른 항목에 포함된 비용은 0을 입력하고, 확인하지 못한 비용은 빈칸으로 두세요. 금액은 파일 안에서만 계산합니다.</p>
+        <p class="note">엑셀에는 부가세를 포함한 원 단위로 적으세요. 입력한 금액은 파일 안에서만 계산합니다.</p>
         <ul class="questions">
           <li><strong>민원 한 건을 어떻게 과금하나요?</strong> 예를 들어 냉방 문의에 입주사 메시지 3회와 담당자 알림 2회가 오갔다면 각각 몇 건으로 계산할까요? 기본 제공량을 넘을 때 단가도 확인하세요.</li>
           <li><strong>시범 운영 후에도 기록을 이어 쓸 수 있나요?</strong> 시범 기간에 정리한 FAQ와 미처리 민원 기록을 옮기거나 다시 설정하는 데 비용이 드는지 물어보세요.</li>
         </ul>
+      </section>
+
+      <section id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">시설관리 AI 챗봇 첫해 비용 계산기</h2>
+        <p>건물 수와 월 예상 문의량, 통화와 부가세 기준을 맞춰 주세요. 면제되거나 다른 항목에 포함된 비용만 0을 입력하고, 아직 모르는 비용은 비워 두세요.</p>
+        <p class="quote-formula">첫해 비용 = 초기 구축비 + 월 운영비 × 12개월</p>
+        <div class="quote-comparison" hidden data-option="견적" data-one-time="초기 구축비" data-monthly="월 운영비"
+          data-total="첫 12개월 합계" data-missing="두 금액을 입력하세요" data-invalid="금액을 확인하세요"
+          data-gap="가장 높은 견적과 낮은 견적의 첫해 비용 차이" data-reset="입력한 금액 지우기"
+          data-notice="입력한 금액은 이 탭에서만 계산합니다. 빅플래너파트너스의 실제 요금과는 무관합니다."
+          data-format="쉼표와 통화 기호 없이 숫자만 입력하세요. 소수점 아래 세 자리까지 쓸 수 있습니다."></div>
       </section>
 
       <section aria-labelledby="demo-heading">

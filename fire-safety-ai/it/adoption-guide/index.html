@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Scegli un edificio commerciale con segnalazioni recenti consultabili e personale dei turni diurni e notturni che possa partecipare. Chi è responsabile della gestione dell’immobile concorda il perimetro della prova con chi risponde alle richieste, assegna gli interventi e riceve le segnalazioni ancora aperte.</p>
       <div class="actions">
         <a class="button" href="#checklist">Apri la checklist</a>
+        <a href="#compare-costs">Confronta i preventivi</a>
         <button class="print" id="print-checklist" type="button" hidden>Stampa la checklist</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Annota numeratore e denominatore per ciascun indicatore. Se il denominatore è zero, indica «0 su 0» e lascia vuota la percentuale. Esamina le schede incomplete e le assegnazioni tardive con entrambi i turni prima di decidere se ampliare la prova.</p>
         <p class="reference">Approfondimenti per pianificare la prova e definire l’ambito dell’help desk. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Standard del governo britannico per il facility management (in inglese)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Confronta i costi di un help desk IA per il primo anno</h2>
+        <p>Confronta preventivi per gli stessi edifici e lo stesso numero previsto di richieste. Usa un’unica valuta e inserisci tutti gli importi al netto o al lordo delle imposte. Inserisci 0 solo se la voce è gratuita o già inclusa in un altro importo.</p>
+        <p class="quote-formula">Totale del primo anno = costo di configurazione + 12 × costo mensile</p>
+        <div class="quote-comparison" hidden data-one-time="Configurazione una tantum" data-monthly="Costo mensile" data-total="Primi 12 mesi" data-option="Preventivo" data-missing="Inserisci entrambi gli importi" data-invalid="Controlla l’importo" data-gap="Differenza tra il totale più alto e quello più basso" data-notice="Gli importi che inserisci rimangono in questa scheda. Non rappresentano i prezzi di BigPlanner." data-reset="Cancella gli importi" data-format="Inserisci gli importi senza separatori delle migliaia né simboli di valuta. Usa al massimo tre cifre decimali."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Preventivo e demo</h2>

@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Wählen Sie ein Gewerbegebäude mit aktuellen Meldungen aus, in dem Mitarbeitende aus beiden Schichten mitmachen können. Die Leitung des Gebäudebetriebs stimmt den Pilotumfang mit den Personen ab, die Fragen beantworten, Aufgaben zuweisen und offene Vorgänge übernehmen.</p>
       <div class="actions">
         <a class="button" href="#checklist">Checkliste öffnen</a>
+        <a href="#compare-costs">Angebote vergleichen</a>
         <button class="print" id="print-checklist" type="button" hidden>Checkliste drucken</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Halten Sie für jede Kennzahl die Anzahl im Zähler und im Nenner fest. Wenn der Nenner 0 ist, notieren Sie 0 von 0 und lassen Sie die Quote leer. Gehen Sie fehlende Einträge und verspätete Zuweisungen mit beiden Schichten durch, bevor Sie über eine Ausweitung entscheiden.</p>
         <p class="reference">Weitere Hinweise zur Planung des Piloten und zum Aufgabenbereich des Helpdesks. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Facility-Management-Standard der britischen Regierung (Englisch)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Kosten für einen KI-Assistenten im ersten Jahr vergleichen</h2>
+        <p>Vergleichen Sie Angebote für dieselben Gebäude und dieselbe erwartete Anzahl an Anfragen. Verwenden Sie eine einheitliche Währung und geben Sie alle Beträge entweder brutto oder netto an. Geben Sie nur dann 0 ein, wenn die Gebühr entfällt oder bereits in einem anderen Betrag enthalten ist.</p>
+        <p class="quote-formula">Gesamtkosten im ersten Jahr = Einrichtungskosten + 12 × monatliche Kosten</p>
+        <div class="quote-comparison" hidden data-one-time="Einmalige Einrichtung" data-monthly="Monatliche Kosten" data-total="Erste 12 Monate" data-option="Angebot" data-missing="Beide Beträge eingeben" data-invalid="Betrag prüfen" data-gap="Differenz zwischen der höchsten und der niedrigsten Gesamtsumme" data-notice="Ihre Eingaben bleiben in diesem Tab. Die Beträge sind keine Preisangaben von BigPlanner." data-reset="Beträge löschen" data-format="Geben Sie Beträge ohne Tausendertrennzeichen oder Währungssymbole ein. Verwenden Sie höchstens drei Nachkommastellen."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Angebot und Demo</h2>

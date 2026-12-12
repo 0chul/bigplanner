@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Choose a commercial building with recent request records and staff from both shifts who can take part. Ask the facilities lead to agree the pilot scope with the people who answer questions, assign work and receive open cases.</p>
       <div class="actions">
         <a class="button" href="#checklist">Open the checklist</a>
+        <a href="#compare-costs">Compare quotes</a>
         <button class="print" id="print-checklist" type="button" hidden>Print checklist</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Record both counts for each measure. If no cases qualify, record 0 of 0 and leave the rate blank. Review missing records and delayed assignments with both shifts before deciding whether to expand.</p>
         <p class="reference">Further reading for pilot design and helpdesk scope. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">UK government facilities management standard</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare first-year AI helpdesk costs</h2>
+        <p>Compare quotes for the same buildings and expected number of requests. Use one currency and either include tax in all amounts or exclude it from all amounts. Enter 0 only if a fee is waived or included elsewhere.</p>
+        <p class="quote-formula">First-year total = setup + 12 × monthly cost</p>
+        <div class="quote-comparison" hidden data-one-time="One-time setup" data-monthly="Monthly cost" data-total="First 12 months" data-option="Quote" data-missing="Enter both amounts" data-invalid="Check the amount" data-gap="Difference between highest and lowest totals" data-notice="The amounts you enter stay in this tab. They do not represent BigPlanner prices." data-reset="Clear amounts" data-format="Enter amounts without thousands separators or currency symbols. Use up to three decimal places."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Pricing and demo</h2>

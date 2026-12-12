@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Elige un edificio comercial cuyo equipo pueda consultar solicitudes recientes y en el que puedan participar los turnos de día y de noche. La persona responsable de instalaciones debe acordar el alcance de la prueba con quienes responden a las consultas, asignan las intervenciones y reciben los casos abiertos.</p>
       <div class="actions">
         <a class="button" href="#checklist">Abrir la lista de comprobación</a>
+        <a href="#compare-costs">Comparar presupuestos</a>
         <button class="print" id="print-checklist" type="button" hidden>Imprimir la lista</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Anota el numerador y el denominador de cada indicador. Si el denominador es cero, registra «0 de 0» y deja la tasa en blanco. Revisa con ambos turnos los registros incompletos y las asignaciones tardías antes de decidir si amplías la prueba.</p>
         <p class="reference">Más información para planificar la prueba y definir el alcance del servicio de atención. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Norma de gestión de instalaciones del Gobierno británico (en inglés)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compara el coste del primer año de un asistente de IA para inquilinos</h2>
+        <p>Usa la misma moneda y el mismo tratamiento fiscal en todos los presupuestos. Comprueba que cubran los mismos edificios y el mismo volumen previsto de solicitudes. Introduce 0 solo si se ha suprimido el cargo o ya está incluido en otra partida.</p>
+        <p class="quote-formula">Total del primer año = coste de implantación + 12 × coste mensual</p>
+        <div class="quote-comparison" hidden data-one-time="Implantación (pago único)" data-monthly="Coste mensual" data-total="Total de los primeros 12 meses" data-option="Presupuesto" data-missing="Introduce ambos importes" data-invalid="Revisa el importe" data-gap="Diferencia entre el total más alto y el más bajo" data-notice="Los importes que introduces se quedan en esta pestaña y no representan los precios de BigPlanner." data-reset="Borrar importes" data-format="Introduce los importes sin separadores de miles ni símbolos de moneda. Puedes usar hasta tres decimales."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Presupuesto y demostración</h2>

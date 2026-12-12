@@ -158,6 +158,7 @@
       <p>Valitse liikekiinteistö, josta on tallessa viimeaikaisia palvelupyyntöjä ja jonka kummankin vuoron työntekijöitä voi osallistua. Pyydä kiinteistön ylläpidosta vastaavaa henkilöä sopimaan pilotin rajauksesta kysymyksiin vastaavien, töitä osoittavien ja avoimia pyyntöjä vastaanottavien työntekijöiden kanssa.</p>
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/#checklist">Avaa tarkistuslista</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/#compare-costs">Vertaa tarjouksia</a>
         
       </div>
       
@@ -212,6 +213,12 @@
         </ul>
         <p>Kirjaa kullekin mittarille sekä osoittajan että nimittäjän lukumäärä. Kun nimittäjä on nolla, kirjaa 0/0 ja jätä osuus tyhjäksi. Käy puuttuvat kirjaukset ja viiveet vastuun osoittamisessa läpi kummankin vuoron kanssa ennen laajentamispäätöstä.</p>
         <p>Lisätietoa pilotin suunnittelusta ja palvelupisteen tehtävistä. Yhdistyneen kuningaskunnan hallinnon kiinteistönpidon standardi (englanniksi)</p>
+      </section>
+      <section>
+        <h2>Vertaa tekoälyavusteisen vuokralaispalvelun ensimmäisen vuoden kustannuksia</h2>
+        <p>Käytä kaikissa tarjouksissa samaa valuuttaa ja käsittele verot samalla tavalla. Vertaa tarjouksia samoista kiinteistöistä ja käytä samaa arviota palvelupyyntöjen määrästä. Syötä 0 vain, jos maksua ei peritä tai se sisältyy toiseen erään.</p>
+        <p>Ensimmäisen vuoden kustannukset = käyttöönottomaksu + 12 × kuukausikustannus</p>
+        
       </section>
       <section>
         <h2>Tarjous ja esittely</h2>
@@ -295,7 +302,7 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/">Tarkistuslista tekoälyavusteisen vuokralaispalvelun pilotointiin</a></h3>
           <p>Suunnittele yhden kiinteistön pilotti. Valitse käsiteltävät vuokralaisten palvelupyynnöt, sovi niiden tarkistamisesta ja siirtämisestä vuorolta toiselle ja vertaa kirjauksia ennen pilottia ja sen aikana.</p>
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/#compare-costs">Vertaa tarjouksia</a><br>
           
         </article></li>
       </ul>

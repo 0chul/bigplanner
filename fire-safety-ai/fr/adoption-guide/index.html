@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Choisissez un immeuble commercial dont vous pouvez consulter les demandes récentes et où les équipes de jour et de nuit peuvent participer. Le responsable de l’exploitation définit le périmètre du pilote avec les personnes qui répondent aux demandes, attribuent les interventions et reprennent les dossiers en cours.</p>
       <div class="actions">
         <a class="button" href="#checklist">Ouvrir la liste de contrôle</a>
+        <a href="#compare-costs">Comparer les devis</a>
         <button class="print" id="print-checklist" type="button" hidden>Imprimer la liste de contrôle</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Pour chaque indicateur, notez le numérateur et le dénominateur. Si le dénominateur est nul, notez « 0 sur 0 » et laissez le taux vide. Examinez avec les équipes de jour et de nuit les informations manquantes et les attributions tardives avant de décider d’étendre le pilote.</p>
         <p class="reference">Pour approfondir la préparation du pilote et définir le périmètre du service de traitement des demandes. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Référentiel du gouvernement britannique pour la gestion des installations (en anglais)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Comparer les coûts d’un assistant IA sur la première année</h2>
+        <p>Comparez des devis portant sur les mêmes immeubles et le même nombre prévisionnel de demandes. Utilisez une seule devise et saisissez tous les montants hors taxes ou tous les montants TTC. Saisissez 0 uniquement si les frais sont offerts ou déjà inclus dans un autre montant.</p>
+        <p class="quote-formula">Total de la première année = frais de mise en place + 12 × coût mensuel</p>
+        <div class="quote-comparison" hidden data-one-time="Frais uniques de mise en place" data-monthly="Coût mensuel" data-total="12 premiers mois" data-option="Devis" data-missing="Saisissez les deux montants" data-invalid="Vérifiez le montant" data-gap="Écart entre le total le plus élevé et le plus bas" data-notice="Les montants que vous saisissez restent dans cet onglet. Ils ne correspondent pas aux tarifs de BigPlanner." data-reset="Effacer les montants" data-format="Saisissez les montants sans séparateur de milliers ni symbole monétaire, avec trois décimales au maximum."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Devis et démonstration</h2>

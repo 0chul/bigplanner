@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>اختاروا مبنى تجارياً لديه سجلات حديثة للبلاغات وموظفون من المناوبتين يمكنهم المشاركة. اتفقوا مع مسؤول إدارة المرافق والموظفين الذين يجيبون عن الاستفسارات ويسندون الأعمال ويتسلّمون البلاغات المفتوحة على نطاق التجربة.</p>
       <div class="actions">
         <a class="button" href="#checklist">عرض قائمة التحقق</a>
+        <a href="#compare-costs">مقارنة عروض الأسعار</a>
         <button class="print" id="print-checklist" type="button" hidden>طباعة قائمة التحقق</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>دوّنوا العددين اللذين تُحسب منهما كل نسبة. إذا لم تنطبق الشروط على أي بلاغ، سجّلوا 0 من 0 واتركوا النسبة فارغة. راجعوا مع موظفي المناوبتين السجلات الناقصة وحالات تأخّر الإسناد قبل اتخاذ قرار التوسّع.</p>
         <p class="reference">مرجع إضافي لتصميم التجربة وتحديد نطاق مكتب خدمة المستأجرين. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">معيار الحكومة البريطانية لإدارة المرافق (بالإنجليزية)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">قارنوا تكاليف السنة الأولى لمساعد بلاغات المستأجرين بالذكاء الاصطناعي</h2>
+        <p>استخدموا العملة نفسها والمعاملة الضريبية نفسها في جميع عروض الأسعار. تأكّدوا من أن العروض تشمل المباني نفسها والعدد المتوقّع نفسه من البلاغات. أدخلوا 0 فقط إذا أُعفيتم من الرسوم أو كانت مشمولة في بند آخر.</p>
+        <p class="quote-formula">لحساب إجمالي السنة الأولى، اضربوا التكلفة الشهرية في 12 ثم أضيفوا رسوم الإعداد.</p>
+        <div class="quote-comparison" hidden data-one-time="رسوم الإعداد لمرة واحدة" data-monthly="التكلفة الشهرية" data-total="إجمالي أول 12 شهراً" data-option="عرض سعر" data-missing="أدخلوا المبلغين" data-invalid="تحقّقوا من المبلغ" data-gap="الفرق بين أعلى إجمالي وأدنى إجمالي" data-notice="تُدخلون المبالغ بأنفسكم وتبقى في علامة التبويب هذه فقط. ولا تمثّل أسعار BigPlanner." data-reset="مسح المبالغ" data-format="أدخلوا المبالغ من دون فواصل الآلاف أو رموز العملات. يمكنكم استخدام ثلاث منازل عشرية كحد أقصى."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">التسعير والعرض التوضيحي</h2>

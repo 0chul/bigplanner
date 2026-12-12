@@ -106,6 +106,8 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
   .example > div, li { break-inside: avoid; }
 }
 </style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -135,6 +137,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
       <p>Vælg en erhvervsbygning med nyere sagsregistreringer og medarbejdere fra begge vagter, som kan deltage. Bed den driftsansvarlige aftale omfanget med dem, der besvarer spørgsmål, fordeler arbejdet og overtager åbne sager.</p>
       <div class="actions">
         <a class="button" href="#checklist">Åbn tjeklisten</a>
+        <a href="#compare-costs">Sammenlign tilbud</a>
         <button class="print" id="print-checklist" type="button" hidden>Udskriv tjeklisten</button>
       </div>
       <details class="fs-share share" data-fs-share>
@@ -200,6 +203,12 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
         </ul>
         <p>Notér tæller og nævner for hvert mål. Hvis ingen sager opfylder kriterierne, noterer I 0 af 0 og lader andelen stå tom. Gennemgå manglende registreringer og forsinkede tildelinger med begge vagter, før I afgør, om afprøvningen skal udvides.</p>
         <p class="reference">Læs mere om at planlægge afprøvningen og afgrænse helpdeskens opgaver. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Den britiske regerings standard for facility management (engelsk)</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Sammenlign udgifterne til en AI-helpdesk det første år</h2>
+        <p>Brug samme valuta, og beregn skatter og afgifter på samme måde i alle tilbud. Tag udgangspunkt i de samme bygninger og det samme forventede antal henvendelser. Angiv kun 0, hvis et gebyr er bortfaldet eller indgår i en anden post.</p>
+        <p class="quote-formula">I alt det første år = opsætning + 12 × månedlig udgift</p>
+        <div class="quote-comparison" hidden data-one-time="Opsætning (engangsbeløb)" data-monthly="Månedlig udgift" data-total="De første 12 måneder" data-option="Tilbud" data-missing="Indtast begge beløb" data-invalid="Tjek beløbet" data-gap="Forskel mellem højeste og laveste samlede pris" data-notice="Du angiver selv beløbene. De bliver i denne fane og viser ikke BigPlanners priser." data-reset="Ryd beløbsfelterne" data-format="Angiv beløbene uden tusindtalsseparatorer eller valutasymboler. Brug højst tre decimaler."></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Pris og demo</h2>
