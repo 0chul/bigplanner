@@ -1,6 +1,9 @@
 .tour { position: relative; border-block-end: 1px solid var(--rule); }
 .tour-anchor { position: absolute; inset-block-start: 0; }
-.tour button { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour :where([role="tab"], .tour-assign) { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour [data-tour-share] { min-width: 0; max-width: 100%; }
+.tour [data-tour-share] .fs-share { margin-block-start: 0; }
+.tour [data-tour-share] .fs-share[open] { width: min(28rem, 100%); }
 .tour :is(button, article):focus-visible { outline: 3px solid #367e71; outline-offset: 3px; }
 .tour [role="tablist"]:not([hidden]) { display: flex; margin-block: 1.5rem 1rem; border-block-end: 1px solid var(--rule); }
 .tour [role="tab"] { display: flex; align-items: center; justify-content: center; gap: .55rem; line-height: 1.35; padding: .8rem 1.15rem; border-block-end: 3px solid transparent; }

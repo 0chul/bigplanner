@@ -148,18 +148,21 @@ const libraryStyles = `
 }
 `;
 
-function renderResource({ url, title, detail, download, language }) {
+function renderResource({ url, title, detail, download, language, pair }) {
   return `<li><article class="library-card">
           <h3><a href="${escapeHtml(url)}"${language ? ` hreflang="${language}"` : ''}>${escapeHtml(title)}</a></h3>
           <p>${escapeHtml(detail)}</p>
+          ${pair ? `<a class="resource-link" href="${escapeHtml(pair.url)}">${escapeHtml(pair.label)}</a><br>` : ''}
           ${download ? `<a href="${escapeHtml(download.url)}" download>${escapeHtml(download.label)}</a>` : ''}
         </article></li>`;
 }
 
-function renderLanguage(language, labels, requests) {
+function renderLanguage(language, labels, requests, sourceCode) {
   const { code, label, path, videoPath, handoverPath, workloadPath, feedPath, resourcesPath, adoptionPath } = language;
-  const requestPath = code === 'ko' ? `${path}#demo-request` : requests.get(code);
-  if (!requestPath) throw new Error(`Missing resource library request route for ${code}`);
+  const base = code === 'ko' ? path : requests.get(code);
+  if (!base) throw new Error(`Missing resource library request route for ${code}`);
+  const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
+  const requestPath = `${base}?utm_source=resource_library&utm_medium=referral&utm_campaign=${campaign}&utm_content=${sourceCode}_list_${code.toLowerCase()}${code === 'ko' ? '#demo-request' : ''}`;
   const links = [path, videoPath, handoverPath, workloadPath, requestPath, adoptionPath, faqManualFor(code).faqPath].map((url, index) => {
     const text = labels[index];
     return `<a href="${escapeHtml(url)}" hreflang="${code}" aria-label="${escapeHtml(`${text} (${label})`)}">${escapeHtml(text)}</a>`;
@@ -190,7 +193,7 @@ function renderLibrary(copy, styles, requests) {
   const resources = maintenance ? [maintenance, ...copy.resources] : copy.resources;
   const cards = resources.map(renderResource).join('\n        ');
   const languages = copy.languageLinks
-    ? fireSafetyLanguages.map((language) => renderLanguage(language, copy.languageLinks, requests)).join('\n        ')
+    ? fireSafetyLanguages.map((language) => renderLanguage(language, copy.languageLinks, requests, copy.code)).join('\n        ')
     : fireSafetyLanguages.filter(({ code }) => code !== copy.code).map(({ code, label, resourcesPath }) =>
       `<li><a href="${resourcesPath}" lang="${code}" hreflang="${code}" dir="auto">${escapeHtml(label)}</a></li>`).join('\n        ');
   const kit = pilotKits[copy.code];

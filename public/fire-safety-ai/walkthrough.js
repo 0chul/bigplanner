@@ -5,6 +5,7 @@
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const request = tour.querySelector('[data-tour-request]');
+  const share = tour.querySelector('[data-tour-share]');
   const rtl = document.documentElement.dir === 'rtl';
 
   function select(index) {
@@ -18,6 +19,17 @@
     if (url.searchParams.get('utm_source') === 'product_demo') {
       url.searchParams.set('utm_content', document.documentElement.lang.toLowerCase() + '_' + active.dataset.example);
       request.href = url.href;
+    }
+    // Only share the publisher's canonical URL and a known example. Never
+    // forward the visitor's query string, fragment or assignment state.
+    if (share && ['cooling', 'parking', 'schedule'].includes(active.dataset.example)) {
+      const link = share.dataset.tourShare + '#sample-' + active.dataset.example;
+      const field = share.querySelector('[data-fs-share-url]');
+      field.value = link;
+      share.querySelector('[data-fs-share-status]').textContent = '';
+      const subject = tour.querySelector('h2').textContent + ' · ' + active.textContent.trim();
+      share.querySelector('a[href^="mailto:"]').href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(link);
+      share.hidden = false;
     }
   }
 

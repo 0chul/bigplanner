@@ -3,6 +3,7 @@ import { fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocal
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough } from './walkthrough.js';
+import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -31,16 +32,34 @@ const styles = `
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 .intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
 .intake-tour .links { margin-block-start: .4rem; }
+.intake-pair:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin-block-start: 1.2rem; }
+.intake-pair label { font-weight: 650; }
+.intake-pair select { font: inherit; padding: .45rem .6rem; min-height: 2.75rem; max-width: 100%; border: 1px solid var(--green); border-radius: .35rem; background: #fff; color: var(--ink); }
+.intake-pair select:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-translation { display: block; margin-block-start: .25rem; color: var(--muted); text-align: start; font-weight: 500; }
+.intake-info .intake-translation, .intake-notice .intake-translation { margin-block-start: .55rem; }
+.intake-source { display: none; }
 @media screen and (max-width: 38rem) {
   .intake-fields { grid-template-columns: minmax(0, 1fr); }
 }
-@page { margin: 13mm; }
+@page { size: A4; margin: 12mm; }
 @media print {
-  .site-header, .intake-intro, .intake-example, .intake-next, .intake-actions, footer { display: none; }
-  .intake-page { width: 100%; font-size: 11pt; }
+  .site-header, .intake-intro, .intake-example, .intake-next, .intake-actions, body > footer { display: none; }
+  .intake-page { width: 100%; color: #000; font-size: 10pt; line-height: 1.3; }
   .intake-page .intake-form { padding: 0; border: 0; }
-  .intake-fields { gap: 4mm; }
-  .intake-blank dd { min-height: 16mm; }
+  .intake-form .intake-pair:not([hidden]) { display: none; }
+  .intake-form h2 { font-size: 16pt; }
+  .intake-form h2 .intake-translation { font-size: 13pt; }
+  .intake-page section > p { max-width: none; margin-block-start: 2mm; }
+  .intake-notice { padding: 1.5mm 2mm; }
+  .intake-form .intake-translation { color: #203b35; margin-block-start: .6mm; }
+  .intake-fields { gap: 3mm 6mm; margin-block: 4mm 3mm; }
+  .intake-fields > div { padding: 2mm 2.5mm; display: flex; flex-direction: column; }
+  .intake-blank dd { min-height: 23mm; flex: 1; border-block-end-color: #65786f; }
+  .is-paired .intake-blank dd { min-height: 17mm; }
+  .intake-source { display: flex; gap: 4mm; align-items: center; break-inside: avoid; font-size: 9pt; }
+  .intake-source img { width: 24mm; height: 24mm; image-rendering: pixelated; }
+  .intake-source a { color: inherit; }
 }
 `;
 
@@ -62,12 +81,14 @@ export function maintenanceRequestResource(code) {
     title: copy.title,
     detail: copy.description,
     download: { url: language.maintenancePath + downloadName, label: copy.download },
+    pair: bilingualExample(code, language.maintenancePath),
   };
 }
 
 function renderPage(language, copy, baseStyles) {
   const { code, label, locale, direction = 'ltr', path, maintenancePath, resourcesPath, handoverPath, adoptionPath, videoPath, feedPath } = language;
   const canonical = siteOrigin + maintenancePath;
+  const pair = renderIntakeOptions(code, canonical, maintenanceRequestLanguages, readCopy);
   const { share, request } = readWorkloadCopy(code);
   const tour = readWalkthrough(code);
   const requestPath = code === 'ko' ? path : `${path}request/`;
@@ -135,7 +156,8 @@ ${linkTags}
     </section>
     <section class="intake-form" id="blank-form" aria-labelledby="fields-title">
       <h2 id="fields-title">${escapeHtml(copy.fieldsTitle)}</h2>
-      <p>${escapeHtml(copy.intro)}</p>
+      ${pair.picker}
+      <p class="intake-info">${escapeHtml(copy.intro)}</p>
       <p class="intake-notice">${escapeHtml(copy.emergency)}</p>
       <div class="intake-actions">
         <div class="links">
@@ -155,6 +177,7 @@ ${linkTags}
       <dl class="intake-fields intake-blank">
         ${renderFields(true)}
       </dl>
+      ${pair.source}
     </section>
     <section class="intake-example" aria-labelledby="example-title">
       <h2 id="example-title">${escapeHtml(copy.exampleTitle)}</h2>
@@ -177,11 +200,8 @@ ${linkTags}
   <footer><div class="wrap">
     <span lang="en" dir="ltr">BigPlanner Partners</span><a href="${resourcesPath}">${library}</a>
   </div></footer>
-  <script>
-    const button = document.querySelector('.intake-print');
-    button.addEventListener('click', () => window.print());
-    button.hidden = false;
-  </script>
+  ${pair.data}
+  <script src="/fire-safety-ai/maintenance-languages.js"></script>
 </body>
 </html>
 `;

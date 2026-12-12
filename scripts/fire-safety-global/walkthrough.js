@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyHandoverWorksheetPdf } from '../../src/utils/fireSafetyLocales.js';
-import { escapeHtml as esc } from './sharing.js';
+import { escapeHtml as esc, renderPageShare } from './sharing.js';
 
 export const worksheetPath = fireSafetyHandoverWorksheetPdf;
 
@@ -71,7 +71,28 @@ export function readWalkthrough(code) {
   return copy;
 }
 
-export function renderWalkthrough(code, copy, requestUrl, requestLabel) {
+const shareExample = {
+  en: 'Share this example',
+  de: 'Dieses Beispiel teilen',
+  fr: 'Partager cet exemple',
+  ja: 'この事例を共有',
+  'zh-Hant': '分享此個案',
+  ar: 'مشاركة هذا المثال',
+  nb: 'Del dette eksemplet',
+  da: 'Del dette eksempel',
+  nl: 'Dit voorbeeld delen',
+  sv: 'Dela det här exemplet',
+  fi: 'Jaa tämä esimerkki',
+  it: 'Condividi questo esempio',
+  he: 'שיתוף הדוגמה הזו',
+  es: 'Compartir este ejemplo',
+  is: 'Deila þessu dæmi',
+  pt: 'Partilhar este exemplo',
+};
+
+export function renderWalkthrough(code, copy, requestUrl, requestLabel, { canonical, share }) {
+  const disclosure = renderPageShare(code, copy.title, canonical + '#sample-cooling', share.email,
+    { ...share, summary: shareExample[code] });
   const tabs = examples.map(([id, , icon]) => `<button id="tab-${id}" type="button" role="tab" aria-controls="case-${id}" data-example="${id}">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg>
         ${esc(copy[id].tab)}</button>`).join('\n      ');
@@ -107,6 +128,7 @@ export function renderWalkthrough(code, copy, requestUrl, requestLabel) {
       ${panels}
       <div class="links">
         <a class="button" data-tour-request href="${requestUrl}">${esc(requestLabel)}</a>
+        <div data-tour-share="${esc(canonical)}" hidden>${disclosure}</div>
       </div>
     </section>`;
 }

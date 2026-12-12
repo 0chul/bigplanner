@@ -4,6 +4,24 @@ import {
   createDemoRequestPayload, DEMO_CONSENT_VERSION, EMPTY_DEMO_FORM, validateDemoForm,
 } from '../src/utils/fireSafetyDemo.ts';
 import { trackFireSafetyEvent } from '../src/utils/fireSafetyAnalytics.ts';
+import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-intake.js';
+import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
+
+test('print and share URLs use a fixed public form and one supported second language', () => {
+  const canonical = 'https://bigplanner.co.kr/fire-safety-ai/ar/maintenance-request-form/';
+  const { data, picker } = renderIntakeOptions('ar', canonical, maintenanceRequestLanguages,
+    code => ({ title: code, fields: [['Location', 'Unpublished example']] }));
+  const variants = JSON.parse(data.slice(data.indexOf('>') + 1, data.lastIndexOf('<')));
+  assert.equal(Object.keys(variants).length, 17);
+  assert.equal(variants[''].url, canonical);
+  assert.equal(variants[''].dir, 'rtl');
+  assert.equal(variants['zh-hant'].url, canonical + '#with=zh-hant');
+  assert.equal(variants.en.dir, 'ltr');
+  assert.equal(variants.he.dir, 'rtl');
+  assert.ok(!variants.ar && !picker.includes('value="ar"'));
+  assert.ok(!data.includes('Unpublished example'));
+  for (const item of Object.values(variants)) assert.match(item.image, /^data:image\/gif;base64,/);
+});
 
 const validApplication = {
   ...EMPTY_DEMO_FORM,
