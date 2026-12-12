@@ -7,6 +7,13 @@
   "example": "Com 20 consultas de rotina por dia de funcionamento, 2 minutos por consulta e 22 dias de funcionamento por mês, a carga de trabalho mensal é de cerca de 14,7 horas. Avaliar 60 % dessas consultas abrange 264 consultas e cerca de 8,8 horas do trabalho atual.",
   "inputsHeading": "Dados para calcular a carga de trabalho mensal",
   "resultsHeading": "Estimativa da carga de trabalho mensal",
+  "capacity": {
+    "heading": "Que parte do tempo de trabalho mensal de uma pessoa ocupam as consultas de rotina?",
+    "label": "Horas de trabalho por pessoa e por mês",
+    "result": "Percentagem das horas de trabalho mensais de uma pessoa",
+    "note": "Divida o tempo total dedicado às consultas de rotina no mês pelo número de horas de trabalho que introduziu. Se o resultado ultrapassar 100 %, responder a essas consultas exige mais horas do que as indicadas. Planeie separadamente a cobertura dos turnos e as intervenções urgentes.",
+    "example": "Por exemplo, para uma pessoa que trabalha 160 horas por mês, 14,7 horas dedicadas a consultas representam cerca de 9,2 % do seu tempo de trabalho."
+  },
   "fields": {
     "requests": "Consultas de rotina por dia de funcionamento",
     "minutes": "Tempo médio por consulta de rotina (minutos)",

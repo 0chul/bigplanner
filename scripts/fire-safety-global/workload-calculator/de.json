@@ -7,6 +7,13 @@
   "example": "Bei 20 Routineanfragen pro Betriebstag, 2 Minuten pro Anfrage und 22 Betriebstagen beträgt der monatliche Aufwand rund 14,7 Stunden. Wenn Sie 60 % prüfen, umfasst die Auswahl 264 Anfragen und rund 8,8 Stunden des heutigen Aufwands.",
   "inputsHeading": "Angaben zum monatlichen Aufwand",
   "resultsHeading": "Geschätzter monatlicher Aufwand",
+  "capacity": {
+    "heading": "Wie viel der monatlichen Arbeitszeit einer Person entfällt auf Routineanfragen?",
+    "label": "Arbeitsstunden pro Person und Monat",
+    "result": "Anteil an der monatlichen Arbeitszeit einer Person",
+    "note": "Teilen Sie den gesamten monatlichen Zeitaufwand für Routineanfragen durch die eingegebenen Arbeitsstunden. Ein Wert über 100 % bedeutet, dass der Aufwand die angegebene Arbeitszeit übersteigt. Planen Sie die Schichtbesetzung und dringende Einsätze gesondert.",
+    "example": "Bei 160 Arbeitsstunden im Monat entsprechen 14,7 Stunden für Anfragen etwa 9,2 % der Arbeitszeit einer Person."
+  },
   "fields": {
     "requests": "Routineanfragen pro Betriebstag",
     "minutes": "Durchschnittliche Minuten pro Routineanfrage",

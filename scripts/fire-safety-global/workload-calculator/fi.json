@@ -44,5 +44,12 @@
   "open": "Avaa työmäärälaskuri",
   "rssLabel": "RSS-syöte",
   "privacy": "Tietosuojaseloste (koreaksi)",
-  "enableScripts": "Ota JavaScript käyttöön selaimessasi, jotta voit käyttää laskuria. Voit lukea sivun esimerkkilaskelman myös ilman JavaScriptiä."
+  "enableScripts": "Ota JavaScript käyttöön selaimessasi, jotta voit käyttää laskuria. Voit lukea sivun esimerkkilaskelman myös ilman JavaScriptiä.",
+  "capacity": {
+    "heading": "Kuinka suuri osa yhden työntekijän kuukausittaisesta työajasta kuluu toistuviin kysymyksiin?",
+    "label": "Työtunnit työntekijää kohden kuukaudessa",
+    "result": "Osuus yhden työntekijän kuukausittaisesta työajasta",
+    "note": "Jaa toistuviin kysymyksiin kuukaudessa kuluva kokonaisaika syöttämälläsi työtuntien määrällä. Jos tulos ylittää 100 %, työ vaatii enemmän tunteja kuin olet ilmoittanut. Suunnittele työvuorojen henkilöstötarve ja kiireellisiin tehtäviin tarvittava aika erikseen.",
+    "example": "Jos työntekijän työaika on 160 tuntia kuukaudessa ja kysymyksiin kuluu 14,7 tuntia, osuus on noin 9,2 % työajasta."
+  }
 }

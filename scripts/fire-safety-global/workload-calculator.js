@@ -35,11 +35,16 @@ export function renderWorkloadCalculatorPages(styles) {
   return new Map(fireSafetyLanguages.flatMap((language) => {
     const { code, label, locale, direction = 'ltr', path: product, workloadPath, workloadEmbedPath, videoPath, feedPath, handoverPath } = language;
     const copy = readWorkloadCopy(code);
+    const { capacity } = copy;
+    if (!['heading', 'label', 'result', 'note', 'example'].every(key => capacity?.[key]?.trim())) {
+      throw new Error(`Incomplete working-hours comparison for ${code}`);
+    }
     const canonical = siteOrigin + workloadPath;
     const title = escapeHtml(`${copy.pageTitle} | BigPlanner Partners`);
     const description = escapeHtml(copy.description);
     const numberLocale = locale.replace('_', '-');
     const numberFormat = new Intl.NumberFormat(numberLocale);
+    const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 1 });
     const request = code === 'ko' ? product : `${product}request/`;
     const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
     const fragment = code === 'ko' ? '#demo-request' : '';
@@ -118,6 +123,12 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
     .calculator-share-label { display: block; font-size: .85rem; color: var(--muted); }
     .calculator-results progress { display: block; width: 100%; margin-block-start: .25rem; accent-color: var(--green); }
     .calculator-example { color: var(--muted); font-size: .93rem; margin: .85rem 0 1.5rem; }
+    .calculator-capacity { margin-bottom: 1.8rem; }
+    .calculator-capacity .calculator-fields { align-items: center; margin-block-end: .8rem; }
+    .calculator-capacity p { margin: .55rem 0 0; max-width: 82ch; }
+    .capacity-result { padding: .85rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .capacity-result strong { display: block; font-size: 1.8rem; line-height: 1.35; color: var(--green); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) { .calculator-capacity .calculator-fields { grid-template-columns: minmax(0, 1fr); } }
     .calculator-method { border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
     .calculator-method h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
     .calculator-method ol { margin-block: .65rem; padding-inline-start: 1.4rem; max-width: 72ch; }
@@ -163,7 +174,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
     </section>
     <div class="calculator-wrap calculator-body">
       <div class="calculator-grid">
-        <form class="calculator-panel" data-workload-form data-number-locale="${numberLocale}" novalidate>
+        <form class="calculator-panel" id="workload" data-workload-form data-number-locale="${numberLocale}" novalidate>
           <fieldset data-workload-fields disabled>
             <legend>${escapeHtml(copy.inputsHeading)}</legend>
             <div class="calculator-fields">${fields}
@@ -183,7 +194,25 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
         </section>
       </div>
-      ${embedded ? '' : `<p class="calculator-example">${escapeHtml(copy.example)}</p>`}
+      ${embedded ? '' : `<p class="calculator-example">${escapeHtml(copy.example)}</p>
+      <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
+        <h2 id="capacity-title">${escapeHtml(capacity.heading)}</h2>
+        <div class="calculator-fields">
+          <label>
+            <span>${escapeHtml(capacity.label)}</span>
+            <input type="text" form="workload" name="staffHours" value="${numberFormat.format(160)}" inputmode="decimal" dir="auto" disabled
+              data-workload-max="744" data-workload-min="0.1" required autocomplete="off" aria-describedby="staff-hours-range capacity-invalid">
+            <small id="staff-hours-range"><bdi>${numberFormat.format(0.1)}–${numberFormat.format(744)}</bdi></small>
+          </label>
+          <div class="capacity-result" aria-live="polite" aria-atomic="true">
+            <span>${escapeHtml(capacity.result)}</span>
+            <strong><bdi data-capacity-percent>${percent.format(20 * 2 * 22 / 60 / 160)}</bdi></strong>
+          </div>
+        </div>
+        <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>${escapeHtml(copy.invalid)}</p>
+        <p>${escapeHtml(capacity.note)}</p>
+        <p class="calculator-example">${escapeHtml(capacity.example)}</p>
+      </section>`}
       ${embedded ? `<div class="links">
         <a class="button" href="${escapeHtml(embeddedRequestUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.request)}</a>
         <a href="${escapeHtml(embeddedCalculatorUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.open)} · <span lang="en">BigPlanner Partners</span></a>

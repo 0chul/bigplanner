@@ -7,6 +7,13 @@
   "example": "Con 20 richieste ricorrenti per giorno operativo, 2 minuti a richiesta e 22 giorni operativi, il carico mensile è di circa 14,7 ore. Valutare il 60% delle richieste significa esaminare 264 richieste e circa 8,8 ore del carico attuale.",
   "inputsHeading": "Dati sul carico mensile",
   "resultsHeading": "Stima del carico mensile",
+  "capacity": {
+    "heading": "Quanto incidono le richieste ricorrenti sulle ore di lavoro mensili di una persona?",
+    "label": "Ore di lavoro mensili per persona",
+    "result": "Percentuale delle ore di lavoro mensili di una persona",
+    "note": "Dividi il tempo totale dedicato alle richieste ricorrenti nel mese per il numero di ore di lavoro che hai inserito. Se il risultato supera il 100%, le ore indicate non bastano per gestire tutte le richieste. Pianifica a parte la copertura dei turni e gli interventi urgenti.",
+    "example": "Se una persona lavora 160 ore al mese, 14,7 ore dedicate alle richieste rappresentano circa il 9,2% del suo tempo di lavoro."
+  },
   "fields": {
     "requests": "Richieste ricorrenti per giorno operativo",
     "minutes": "Minuti medi per richiesta ricorrente",

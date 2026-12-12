@@ -1,7 +1,7 @@
 {
-  "pageTitle": "Facilities service desk workload calculator",
-  "heading": "Estimate your routine facilities enquiry workload",
-  "description": "Estimate monthly time spent on routine tenant enquiries and the share of that current workload to review for a facilities service desk pilot.",
+  "pageTitle": "Facilities workload and staffing calculator for tenant enquiries",
+  "heading": "How much staff time goes to tenant enquiries?",
+  "description": "Calculate monthly staff hours for routine tenant enquiries, compare them with one person’s working hours and choose which requests to review for an AI pilot.",
   "intro": "Estimate the time your team currently spends answering routine enquiries each month. Choose the share of enquiries to review for a pilot. Your inputs stay in this browser.",
   "languageLabel": "Calculator languages",
   "example": "At 20 routine enquiries per operating day, 2 minutes per enquiry and 22 operating days, the monthly workload is about 14.7 hours. Reviewing 60% of those enquiries covers 264 enquiries and about 8.8 hours of that current workload.",
@@ -36,6 +36,13 @@
   "rssLabel": "Facilities resources RSS",
   "privacy": "Privacy policy (Korean)",
   "enableScripts": "Enable JavaScript to calculate with your own figures.",
+  "capacity": {
+    "heading": "What share of one person’s month does that take?",
+    "label": "Monthly working hours per person",
+    "result": "Share of one person’s monthly hours",
+    "note": "The calculator divides total monthly enquiry time by the hours you enter here. Above 100%, the workload exceeds those hours. Plan shift coverage, maintenance visits and urgent work separately.",
+    "example": "For example, 14.7 hours of enquiries in a 160-hour month take up about 9.2% of one person’s time."
+  },
   "share": {
     "summary": "Share link",
     "address": "Page address",

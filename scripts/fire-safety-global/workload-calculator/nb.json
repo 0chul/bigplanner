@@ -44,5 +44,12 @@
   "open": "Beregn arbeidsmengden for vanlige henvendelser",
   "rssLabel": "Ressurser for eiendomsdrift via RSS",
   "privacy": "Personvernerklæring (koreansk)",
-  "enableScripts": "Slå på JavaScript for å beregne med dine egne tall."
+  "enableScripts": "Slå på JavaScript for å beregne med dine egne tall.",
+  "capacity": {
+    "heading": "Hvor mye av arbeidstiden til én person går med til vanlige henvendelser hver måned?",
+    "label": "Arbeidstimer per person per måned",
+    "result": "Andel av én persons arbeidstid per måned",
+    "note": "Del den samlede tidsbruken på vanlige henvendelser i måneden på antall arbeidstimer du har oppgitt. Et resultat over 100 % betyr at arbeidet krever flere timer enn dette. Planlegg bemanning på hvert skift og tid til hastesaker separat.",
+    "example": "Hvis en ansatt jobber 160 timer i måneden og bruker 14,7 timer på henvendelser, tilsvarer det omtrent 9,2 % av arbeidstiden."
+  }
 }

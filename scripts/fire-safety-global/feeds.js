@@ -206,7 +206,7 @@ export async function writeResourceFeeds(browser, distPath) {
       const calculator = {
         title: copy.pageTitle,
         url,
-        body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(copy.description)}</p><p><a href="${url}">${escapeHtml(copy.open)}</a></p></div>`,
+          body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(copy.description)}</p><p>${escapeHtml(copy.capacity.example)}</p><p><a href="${url}">${escapeHtml(copy.open)}</a></p></div>`,
       };
       const items = [calculator, ...articles];
       const kit = pilotKits[feed.language];

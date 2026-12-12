@@ -44,5 +44,12 @@
   "open": "Beregn tidsforbruget på lejerhenvendelser",
   "rssLabel": "RSS med materialer til bygningsdrift",
   "privacy": "Privatlivspolitik (på koreansk)",
-  "enableScripts": "Aktivér JavaScript i browseren for at bruge beregneren."
+  "enableScripts": "Aktivér JavaScript i browseren for at bruge beregneren.",
+  "capacity": {
+    "heading": "Hvor stor en del af én persons arbejdstid går til tilbagevendende henvendelser hver måned?",
+    "label": "Arbejdstimer pr. person pr. måned",
+    "result": "Andel af én persons månedlige arbejdstid",
+    "note": "Divider det samlede tidsforbrug på månedens tilbagevendende henvendelser med det antal arbejdstimer, I har angivet. Et resultat over 100 % betyder, at arbejdet kræver flere timer end angivet. Planlæg vagtbemanding og tid til akutte opgaver særskilt.",
+    "example": "Hvis én person arbejder 160 timer om måneden, svarer 14,7 timers arbejde med henvendelser til ca. 9,2 % af arbejdstiden."
+  }
 }

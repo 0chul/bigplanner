@@ -44,5 +44,12 @@
   "open": "Bereken de werklast voor huurdersvragen",
   "rssLabel": "RSS voor hulpmiddelen voor facilitair beheer",
   "privacy": "Privacybeleid (Koreaans)",
-  "enableScripts": "Schakel JavaScript in uw browser in om de calculator te gebruiken."
+  "enableScripts": "Schakel JavaScript in uw browser in om de calculator te gebruiken.",
+  "capacity": {
+    "heading": "Welk deel van de werktijd van één medewerker gaat elke maand op aan terugkerende huurdersvragen?",
+    "label": "Werkuren per medewerker per maand",
+    "result": "Aandeel van de maandelijkse werktijd van één medewerker",
+    "note": "Deel de totale tijd voor terugkerende vragen per maand door het aantal werkuren dat u hebt ingevuld. Bij een uitkomst boven 100% kost het werk meer tijd dan het opgegeven aantal uren. Plan de bezetting per dienst en de tijd voor spoedmeldingen apart.",
+    "example": "Als een medewerker 160 uur per maand werkt, komt 14,7 uur aan huurdersvragen overeen met ongeveer 9,2% van de werktijd."
+  }
 }

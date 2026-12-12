@@ -15,7 +15,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestLanguages } from './maintenance-intake.js';
-import { faqManuals } from './faq-authoring.js';
+import { faqBundlePath, faqManuals } from './faq-authoring.js';
 import { requestHandoverBundleUrl } from './pilot-kits.js';
 
 const languageSections = [
@@ -78,6 +78,7 @@ ${officialLink('시설관리 AI 도입 검토 자료 묶음 (ZIP)', fireSafetyKo
 ${officialLink('Facilities AI pilot starter kit (ZIP)', fireSafetyEnglishPilotKitPath)}
 ${officialLink('시설관리 FAQ 매뉴얼 작성 양식', fireSafetyKoreanFaqPath)}
 ${officialLink('Building FAQ guide and Excel template', fireSafetyEnglishFaqPath)}
+${officialLink('Download offline building FAQ guides and Excel templates in 17 languages (ZIP)', faqBundlePath)}
 ${faqManuals.filter(({ code }) => code !== 'ko' && code !== 'en').map(({ copy, faqPath }) => officialLink(copy.materialLabel, faqPath)).join('\n')}
 ${officialLink('냉난방 연장 운전 신청서', fireSafetyKoreanAfterHoursPath)}
 ${officialLink('After-hours HVAC request form', fireSafetyEnglishAfterHoursPath)}

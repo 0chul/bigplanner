@@ -7,6 +7,13 @@
   "example": "À raison de 20 demandes courantes par jour d’activité, 2 minutes par demande et 22 jours d’activité, la charge mensuelle est d’environ 14,7 heures. En examinant 60 % des demandes, vous couvrez 264 demandes et environ 8,8 heures de la charge actuelle.",
   "inputsHeading": "Données sur la charge mensuelle",
   "resultsHeading": "Estimation de la charge mensuelle",
+  "capacity": {
+    "heading": "Quelle part du temps de travail mensuel d’une personne les demandes courantes représentent-elles ?",
+    "label": "Heures de travail par mois et par personne",
+    "result": "Part du temps de travail mensuel d’une personne",
+    "note": "Divisez le temps total consacré aux demandes courantes dans le mois par le nombre d’heures de travail saisi. Au-delà de 100 %, le traitement de ces demandes dépasse ce volume horaire. Prévoyez séparément les effectifs de chaque équipe et les interventions urgentes.",
+    "example": "Par exemple, pour une personne qui travaille 160 heures par mois, 14,7 heures consacrées aux demandes représentent environ 9,2 % de son temps de travail."
+  },
   "fields": {
     "requests": "Demandes courantes par jour d’activité",
     "minutes": "Durée moyenne par demande courante (minutes)",

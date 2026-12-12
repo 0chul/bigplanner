@@ -44,5 +44,12 @@
   "open": "Beräkna tiden för återkommande frågor",
   "rssLabel": "RSS med material för fastighetsdrift",
   "privacy": "Integritetspolicy (på koreanska)",
-  "enableScripts": "Aktivera JavaScript i webbläsaren för att använda kalkylatorn."
+  "enableScripts": "Aktivera JavaScript i webbläsaren för att använda kalkylatorn.",
+  "capacity": {
+    "heading": "Hur stor del av en persons arbetstid per månad går åt till återkommande frågor?",
+    "label": "Arbetstimmar per person och månad",
+    "result": "Andel av en persons arbetstid per månad",
+    "note": "Dela den totala tiden för månadens återkommande frågor med antalet arbetstimmar ni har angett. Ett resultat över 100 % betyder att arbetet kräver fler timmar än så. Planera bemanningen för varje skift och avsätt tid för akuta ärenden separat.",
+    "example": "Om en person arbetar 160 timmar i månaden och lägger 14,7 timmar på frågor går cirka 9,2 % av arbetstiden åt till att besvara dem."
+  }
 }

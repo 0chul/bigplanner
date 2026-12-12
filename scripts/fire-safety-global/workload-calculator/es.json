@@ -7,6 +7,13 @@
   "example": "Con 20 consultas habituales por día de funcionamiento, 2 minutos por consulta y 22 días de funcionamiento al mes, la carga mensual actual es de unas 14,7 horas. Revisar el 60 % de esas consultas abarca 264 consultas y unas 8,8 horas del trabajo actual.",
   "inputsHeading": "Datos para calcular la carga mensual",
   "resultsHeading": "Estimación de la carga de trabajo mensual",
+  "capacity": {
+    "heading": "¿Qué parte del tiempo de trabajo mensual de una persona ocupan las consultas habituales?",
+    "label": "Horas de trabajo al mes por persona",
+    "result": "Porcentaje de las horas mensuales de trabajo de una persona",
+    "note": "Divide el tiempo total dedicado a las consultas habituales en el mes entre las horas de trabajo que has introducido. Si el resultado supera el 100 %, atender esas consultas requiere más horas de las indicadas. Planifica por separado la cobertura de los turnos y las tareas urgentes.",
+    "example": "Por ejemplo, si una persona trabaja 160 horas al mes, dedicar 14,7 horas a atender consultas supone aproximadamente el 9,2 % de su tiempo de trabajo."
+  },
   "fields": {
     "requests": "Consultas habituales por día de funcionamiento",
     "minutes": "Tiempo promedio de atención por consulta habitual (minutos)",

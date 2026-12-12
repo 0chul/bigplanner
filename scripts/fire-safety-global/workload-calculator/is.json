@@ -44,5 +44,12 @@
   "open": "Reikna vinnuálag vegna algengra fyrirspurna",
   "rssLabel": "Efni um fasteignarekstur í RSS",
   "privacy": "Persónuverndarstefna (á kóresku)",
-  "enableScripts": "Virkjaðu JavaScript til að reikna með eigin tölum."
+  "enableScripts": "Virkjaðu JavaScript til að reikna með eigin tölum.",
+  "capacity": {
+    "heading": "Hve stór hluti af vinnutíma eins starfsmanns á mánuði fer í algengar fyrirspurnir?",
+    "label": "Vinnustundir á mann á mánuði",
+    "result": "Hlutfall af mánaðarlegum vinnutíma eins starfsmanns",
+    "note": "Deildu heildartímanum sem fer í algengar fyrirspurnir á mánuði með fjölda vinnustunda sem þú skráðir. Sé niðurstaðan yfir 100% þarf fleiri vinnustundir en þú skráðir. Skipuleggðu mönnun vakta og tíma fyrir brýn verkefni sérstaklega.",
+    "example": "Ef 14,7 klst. fara í að svara fyrirspurnum jafngildir það um 9,2% af vinnutíma starfsmanns sem vinnur 160 klst. á mánuði."
+  }
 }
