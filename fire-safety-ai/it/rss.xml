@@ -92,6 +92,7 @@
     </section>
     <section>
       <h2>Modulo di richiesta di manutenzione da compilare</h2>
+      
       <p>Scarica o stampa il modulo, compilalo e invialo tramite il canale di manutenzione previsto dall’edificio. Indica la fascia oraria disponibile e se serve un accompagnatore per accedere al locale.</p>
       <p>In caso di incendio o pericolo immediato, segui le procedure di emergenza dell’edificio e usa i recapiti designati per le emergenze.</p>
       <div>
@@ -119,6 +120,7 @@
         <div><dt>Gruppo del locatario e canale autorizzato per la risposta</dt></div>
         <div><dt>Numero della richiesta, squadra incaricata e prossima azione (a cura del personale addetto alla gestione dell’immobile)</dt></div>
       </dl>
+      
     </section>
     <section>
       <h2>Esempio compilato</h2>
@@ -262,31 +264,37 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/maintenance-request-form/">Modulo di richiesta di manutenzione per locatari di immobili commerciali</a></h3>
           <p>Un modello gratuito per segnalare problemi ordinari di climatizzazione, illuminazione o impianti idraulici in un immobile commerciale. Indica il punto esatto, che cosa hai notato e quando il personale può effettuare una verifica.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/it/maintenance-request-form/#with=en">Crea un modulo bilingue</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/it/maintenance-request-form/maintenance-request-form.txt" download="">Scarica il modulo da compilare (TXT)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/shift-handover/">Checklist per il passaggio di consegne nella gestione degli immobili</a></h3>
           <p>Scarica il registro Excel gratuito per il passaggio di consegne nella gestione degli immobili commerciali. Usa la checklist e l’esempio sul raffrescamento per trasmettere al turno successivo le segnalazioni dei locatari ancora aperte.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/it/shift-handover/facilities-shift-handover-log.xlsx" download="">Scarica il registro Excel gratuito</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/faq-manual/">Modello Excel per le FAQ degli inquilini</a></h3>
           <p>Raccogli in un unico foglio le risposte approvate, le fonti e i referenti per le eccezioni.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/it/faq-manual/building-faq-worksheet.xlsx" download="">Scarica il modello Excel per le FAQ</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/workload-calculator/">Calcolatore del carico di lavoro per la gestione degli immobili</a></h3>
           <p>Stima il tempo dedicato ogni mese alle richieste ricorrenti dei locatari e la quota del carico attuale da valutare per un progetto pilota.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/demo-video/">Una segnalazione sul raffrescamento in 27 secondi</a></h3>
           <p>In 27 secondi, l’IA registra una segnalazione simulata sul raffrescamento, il responsabile la assegna e chi subentra consulta la stessa scheda. Interfaccia in coreano e sottotitoli in italiano.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/adoption-guide/">Checklist per provare un help desk IA per i locatari</a></h3>
           <p>Pianifica una prova pilota in un edificio. Scegli quali richieste gestire, concorda come verificarle e passarle al turno successivo e confronta le schede.</p>
+          
           
         </article></li>
       </ul>

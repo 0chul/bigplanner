@@ -92,6 +92,7 @@
     </section>
     <section>
       <h2>Formulario de solicitud de mantenimiento en blanco</h2>
+      
       <p>Descarga o imprime el formulario, complétalo y envíalo por el canal de mantenimiento autorizado del edificio. Indica el horario de acceso al lugar y si alguien debe acompañar al personal.</p>
       <p>En caso de incendio o peligro inmediato, sigue los procedimientos de emergencia del edificio y utiliza sus contactos de emergencia designados.</p>
       <div>
@@ -119,6 +120,7 @@
         <div><dt>Equipo del inquilino y canal autorizado para responder</dt></div>
         <div><dt>Referencia de la solicitud, equipo asignado y próxima acción (solo para el personal de instalaciones)</dt></div>
       </dl>
+      
     </section>
     <section>
       <h2>Ejemplo de formulario completado</h2>
@@ -262,31 +264,37 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/">Formulario de solicitud de mantenimiento para inquilinos de edificios comerciales</a></h3>
           <p>Plantilla gratuita para comunicar incidencias habituales de climatización, iluminación o tuberías en un edificio comercial. Registra la ubicación exacta, lo que has observado y cuándo puede revisarlo el personal.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/#with=en">Crear un formulario bilingüe</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/maintenance-request-form.txt" download="">Descargar el formulario en blanco (TXT)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/">Lista de comprobación para el relevo en instalaciones</a></h3>
           <p>Descarga un registro gratuito en Excel para el relevo en instalaciones comerciales. Usa la lista y el ejemplo de climatización para trasladar las solicitudes abiertas al siguiente turno.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/facilities-shift-handover-log.xlsx" download="">Descargar el registro gratuito en Excel</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/">Plantilla de Excel para preguntas frecuentes de inquilinos</a></h3>
           <p>Reúne en una hoja las respuestas aprobadas, las normas del edificio y los responsables de las excepciones.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/building-faq-worksheet.xlsx" download="">Descargar la plantilla de preguntas frecuentes</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Calculadora de carga de trabajo para la gestión de instalaciones</a></h3>
           <p>Estima el tiempo mensual dedicado a responder consultas habituales de los inquilinos y qué parte de esa carga actual puedes revisar para una prueba piloto del servicio de atención de instalaciones.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/demo-video/">Una incidencia de climatización en 27 segundos</a></h3>
           <p>En 27 segundos, una incidencia simulada de climatización pasa por el registro, la asignación y el relevo de turno. La interfaz está en coreano y los subtítulos están en español.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/adoption-guide/">Lista de comprobación para probar un asistente de IA en instalaciones</a></h3>
           <p>Planifica una prueba piloto en un solo edificio. Elige qué solicitudes atender, acuerda cómo revisarlas y pasarlas al siguiente turno y compara los registros.</p>
+          
           
         </article></li>
       </ul>

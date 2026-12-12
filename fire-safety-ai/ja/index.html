@@ -122,7 +122,10 @@ footer { color: var(--muted); font-size: .9rem; }
 }
 .tour { position: relative; border-block-end: 1px solid var(--rule); }
 .tour-anchor { position: absolute; inset-block-start: 0; }
-.tour button { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour :where([role="tab"], .tour-assign) { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour [data-tour-share] { min-width: 0; max-width: 100%; }
+.tour [data-tour-share] .fs-share { margin-block-start: 0; }
+.tour [data-tour-share] .fs-share[open] { width: min(28rem, 100%); }
 .tour :is(button, article):focus-visible { outline: 3px solid #367e71; outline-offset: 3px; }
 .tour [role="tablist"]:not([hidden]) { display: flex; margin-block: 1.5rem 1rem; border-block-end: 1px solid var(--rule); }
 .tour [role="tab"] { display: flex; align-items: center; justify-content: center; gap: .55rem; line-height: 1.35; padding: .8rem 1.15rem; border-block-end: 3px solid transparent; }
@@ -286,6 +289,18 @@ footer { color: var(--muted); font-size: .9rem; }
       </article>
       <div class="links">
         <a class="button" data-tour-request href="/fire-safety-ai/ja/request/?utm_source=product_demo&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja">オンラインでデモを申し込む</a>
+        <div data-tour-share="https://bigplanner.co.kr/fire-safety-ai/ja/" hidden><details class="fs-share share" data-fs-share>
+    <summary>この事例を共有</summary>
+    <div class="fs-share-panel">
+      <label class="fs-share-address">ページのURL<input data-fs-share-url dir="ltr" type="url" readonly value="https://bigplanner.co.kr/fire-safety-ai/ja/#sample-cooling"></label>
+      <div class="fs-share-actions">
+        <button data-fs-share-native type="button" hidden>アプリで共有</button>
+        <button data-fs-share-copy type="button" hidden>リンクをコピー</button>
+        <a href="mailto:?subject=%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%AF%BE%E5%BF%9C%E3%82%92%E4%BD%93%E9%A8%93%E3%81%99%E3%82%8B&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fja%2F%23sample-cooling">メールで共有</a>
+      </div>
+      <p class="fs-share-status" data-fs-share-status role="status" data-copied="リンクをコピーしました。" data-manual="上に表示されているページのURLを選択してコピーしてください。"></p>
+    </div>
+  </details></div>
       </div>
     </section>
     <section class="wrap section" aria-labelledby="workflow-title">

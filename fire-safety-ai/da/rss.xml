@@ -92,6 +92,7 @@
     </section>
     <section>
       <h2>Tom fejlmeldingsblanket</h2>
+      
       <p>Download eller print blanketten, udfyld den, og send den via ejendommens godkendte kanal til fejlmeldinger. Angiv, hvornår der er adgang, og hvem der kan ledsage driftspersonalet.</p>
       <p>Ved brand eller akut fare skal du følge ejendommens beredskabsprocedurer og bruge dens anviste nødkontakter.</p>
       <div>
@@ -119,6 +120,7 @@
         <div><dt>Lejerens team og godkendt svarkanal</dt></div>
         <div><dt>Kun til driftspersonalet. Sagsnummer, ansvarligt team og næste skridt</dt></div>
       </dl>
+      
     </section>
     <section>
       <h2>Udfyldt eksempel</h2>
@@ -262,31 +264,37 @@
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/">Fejlmeldingsblanket til lejere i erhvervsejendomme</a></h3>
           <p>En gratis skabelon til at melde almindelige fejl på varme, ventilation, køling, belysning eller VVS i en erhvervsejendom. Notér det nøjagtige sted, hvad du har bemærket, og hvornår driftspersonalet kan se på det.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/#with=en">Lav en tosproget blanket</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/maintenance-request-form.txt" download="">Download den tomme blanket (TXT)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Tjekliste til vagtskifte i bygningsdriften</a></h3>
           <p>Download en gratis Excel-log til vagtskifte i erhvervsejendomme. Brug tjeklisten og eksemplet om utilstrækkelig køling til at overdrage åbne sager fra lejere til næste vagt.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/facilities-shift-handover-log.xlsx" download="">Download den gratis Excel-log</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/">Excel-skabelon til ofte stillede spørgsmål fra lejere</a></h3>
           <p>Saml godkendte svar, henvisninger til driftsvejledningen og ansvaret for undtagelser i ét regneark.</p>
+          
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/building-faq-worksheet.xlsx" download="">Hent Excel-skabelonen til spørgsmål og svar</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregner for tidsforbrug på lejerhenvendelser</a></h3>
           <p>Beregn det nuværende månedlige tidsforbrug på tilbagevendende lejerhenvendelser og den andel, I vil vurdere til et pilotprojekt i bygningsdriften.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">En fejlmelding om køling på 27 sekunder</a></h3>
           <p>AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.</p>
           
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/">Tjekliste til afprøvning af AI i bygningsdriften</a></h3>
           <p>Planlæg en afprøvning i én bygning. Vælg, hvilke lejerhenvendelser der skal håndteres, aftal gennemgang og vagtskifte, og sammenlign sagsregistreringer før og under forsøget.</p>
+          
           
         </article></li>
       </ul>

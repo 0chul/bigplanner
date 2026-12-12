@@ -122,7 +122,10 @@ footer { color: var(--muted); font-size: .9rem; }
 }
 .tour { position: relative; border-block-end: 1px solid var(--rule); }
 .tour-anchor { position: absolute; inset-block-start: 0; }
-.tour button { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour :where([role="tab"], .tour-assign) { font: inherit; font-weight: 650; cursor: pointer; color: var(--green); background: none; border: 0; }
+.tour [data-tour-share] { min-width: 0; max-width: 100%; }
+.tour [data-tour-share] .fs-share { margin-block-start: 0; }
+.tour [data-tour-share] .fs-share[open] { width: min(28rem, 100%); }
 .tour :is(button, article):focus-visible { outline: 3px solid #367e71; outline-offset: 3px; }
 .tour [role="tablist"]:not([hidden]) { display: flex; margin-block: 1.5rem 1rem; border-block-end: 1px solid var(--rule); }
 .tour [role="tab"] { display: flex; align-items: center; justify-content: center; gap: .55rem; line-height: 1.35; padding: .8rem 1.15rem; border-block-end: 3px solid transparent; }
@@ -286,6 +289,18 @@ footer { color: var(--muted); font-size: .9rem; }
       </article>
       <div class="links">
         <a class="button" data-tour-request href="/fire-safety-ai/ar/request/?utm_source=product_demo&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar">طلب عرض توضيحي عبر الإنترنت</a>
+        <div data-tour-share="https://bigplanner.co.kr/fire-safety-ai/ar/" hidden><details class="fs-share share" data-fs-share>
+    <summary>مشاركة هذا المثال</summary>
+    <div class="fs-share-panel">
+      <label class="fs-share-address">عنوان الصفحة<input data-fs-share-url dir="ltr" type="url" readonly value="https://bigplanner.co.kr/fire-safety-ai/ar/#sample-cooling"></label>
+      <div class="fs-share-actions">
+        <button data-fs-share-native type="button" hidden>المشاركة عبر تطبيق</button>
+        <button data-fs-share-copy type="button" hidden>نسخ الرابط</button>
+        <a href="mailto:?subject=%D8%AC%D8%B1%D9%91%D8%A8%D9%88%D8%A7%20%D8%B7%D9%84%D8%A8%D9%8B%D8%A7%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%D9%8A%D9%8B%D8%A7&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Far%2F%23sample-cooling">المشاركة عبر البريد الإلكتروني</a>
+      </div>
+      <p class="fs-share-status" data-fs-share-status role="status" data-copied="تم نسخ الرابط." data-manual="حدّدوا عنوان الصفحة أعلاه وانسخوه."></p>
+    </div>
+  </details></div>
       </div>
     </section>
     <section class="wrap section" aria-labelledby="workflow-title">
