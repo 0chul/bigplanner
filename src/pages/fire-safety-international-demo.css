@@ -12,7 +12,6 @@
 .fa-request-header { border-block-end: 1px solid #cdd9d2; background: white; }
 .fa-request-header > div, .fa-international-request { width: min(70rem, 100% - 2.25rem); margin-inline: auto; }
 .fa-request-header > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; padding-block: 1rem; }
-.fa-request-languages { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 .fa-request-header a, .fa-request-back { color: #195646; font-size: .9rem; }
 .fa-request-header .fa-request-company { font-size: 1.2rem; font-weight: 750; }
 .fa-international-request { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2rem, 6vw, 4.65rem); }
@@ -27,6 +26,10 @@
 }
 
 @media (max-width: 26rem) {
+  .fa-request-header > div { gap: .5rem; padding-block: .65rem; }
+  .fa-request-header .fa-request-company { font-size: 1rem; }
+  .fa-request-header .fa-request-language-label { display: none; }
+  .fa-request-header .fa-request-language-picker summary { gap: .3rem; padding-inline: .5rem; }
   .fa-international-request { gap: 1.35rem; padding-block-start: 1.35rem; }
   .fa-international-demo .fa-request-intro h1 { font-size: 2rem; }
 }

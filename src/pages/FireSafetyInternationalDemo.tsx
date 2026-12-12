@@ -1,7 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { ArrowLeft } from 'lucide-react';
 import FireSafetyDemoRequestForm from '../components/FireSafetyDemoRequestForm';
-import { fireSafetyEnglishDemoPath, fireSafetyPath, fireSafetyTranslations, siteOrigin } from '../utils/fireSafetyLocales.js';
+import FireSafetyRequestLanguages from '../components/FireSafetyRequestLanguages';
+import { fireSafetyTranslations, siteOrigin } from '../utils/fireSafetyLocales.js';
 import { internationalDemoRequestCopy } from './fireSafetyInternationalRequestCopy';
 import './fire-safety-ai.css';
 import './fire-safety-international-demo.css';
@@ -21,10 +22,7 @@ export default function FireSafetyInternationalDemo({ language }: { language: (t
       <header className="fa-request-header">
         <div>
           <a className="fa-request-company" href={path} lang="en" dir="ltr">BigPlanner Partners</a>
-          <div className="fa-request-languages">
-            {code !== 'en' && <a href={fireSafetyEnglishDemoPath} lang="en" hrefLang="en">English</a>}
-            <a href={`${fireSafetyPath}#demo-request`} lang="ko" hrefLang="ko">한국어 신청</a>
-          </div>
+          <FireSafetyRequestLanguages locale={code} />
         </div>
       </header>
       <main className="fa-international-request" id="demo-request">

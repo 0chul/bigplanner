@@ -407,6 +407,7 @@ try {
     await page.click('.fa-faq-list details:nth-child(2) summary');
     assert.equal(await page.$eval('.fa-faq-list details:nth-child(2)', (item) => item.open), false);
     await page.click('#demo-privacy summary');
+    await page.waitForSelector('#demo-privacy[open] dl', { visible: true });
     assert.equal(await page.$eval('#demo-privacy', (item) => item.open), true);
     assert.match(await page.$eval('#demo-privacy', (item) => item.textContent), /최대 90일/);
   });
@@ -488,6 +489,41 @@ try {
     await submit(page);
     await page.waitForSelector('.fa-form-success');
     assert.equal(state.posts[1].id, state.posts[2].id);
+  });
+
+  await check('mobile demo language picker keeps campaign tags and drops unrelated data across scripts', async () => {
+    const { page, state } = await newPage(320, 568);
+    const picker = 'details.fa-request-language-picker';
+    const campaign = { utm_source: 'international', utm_medium: 'referral', utm_campaign: 'fire_safety_global', utm_content: 'en' };
+    try {
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await page.goto(`${origin}/fire-safety-ai/en/request/?${new URLSearchParams(campaign)}&email=qa%40example.invalid`);
+      await page.waitForSelector('#fa-demo-company');
+      await setInput(page, 'fa-demo-company', 'QA Example Building');
+      for (const [code, label, next] of [['en', 'English', 'ar'], ['ar', 'العربية', 'ko'], ['ko', '한국어', null]]) {
+        await page.waitForSelector(`${picker} > summary`, { visible: true });
+        await page.focus(`${picker} > summary`);
+        await page.keyboard.press('Enter');
+        await page.waitForSelector(`${picker}[open] nav`, { visible: true });
+        assert.equal(await page.$eval('html', (element) => element.lang), code);
+        assert.ok((await page.$eval(`${picker} span[aria-current="page"]`, (item) => item.textContent)).includes(label));
+        assert.equal(await page.$$eval(`${picker} nav a[hreflang]`, (links) => new Set(links.map((link) => link.hreflang)).size), 16);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+        if (!next) break;
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: 'load' }),
+          page.click(`${picker} nav a[hreflang="${next}"]`),
+        ]);
+        const url = new URL(page.url());
+        assert.equal(url.pathname + url.hash, next === 'ko' ? '/fire-safety-ai/#demo-request' : '/fire-safety-ai/ar/request/');
+        assert.deepEqual(Object.fromEntries(url.searchParams), campaign);
+        await page.waitForSelector('#fa-demo-company');
+        assert.equal(await page.$eval('#fa-demo-company', (input) => input.value), '');
+      }
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
   });
 
   await check('English demo CTA opens an English form with the same consent and retry contract', async () => {
