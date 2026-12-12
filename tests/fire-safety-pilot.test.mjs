@@ -34,6 +34,9 @@ try {
   for (const { code, adoptionPath } of fireSafetyLanguages) {
     await page.goto(origin + adoptionPath + '#pilot-results', { waitUntil: 'load' });
     await page.waitForSelector('#pilot-results', { visible: true, timeout: 5000 });
+    const file = '/fire-safety-ai/pilot-sheets/' + code.toLowerCase() + '.pdf';
+    assert.ok(existsSync('dist' + file), code + ' missing pilot PDF');
+    assert.equal(await page.$eval('a[download][href*="/pilot-sheets/"]', a => a.pathname), file);
     await page.$eval('#pilot-results', async (sheet, lang) => {
       await document.fonts.ready;
       const check = (ok, reason) => { if (!ok) throw new Error(lang + ' pilot worksheet: ' + reason); };

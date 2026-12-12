@@ -12,6 +12,24 @@ import { faqManualFor } from './faq-authoring.js';
 const styles = readFileSync(new URL('./adoption-guide/pilot.css', import.meta.url), 'utf8');
 const policyReference = 'https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services';
 const hongKongPolicyReference = 'https://www.pmsa.org.hk/tc/licensing-regime/property-management-services';
+const pilotSheetLinks = {
+  en: 'Download the blank pilot results worksheet',
+  de: 'Leeres Auswertungsblatt für den Pilotbetrieb herunterladen',
+  fr: 'Télécharger la fiche vierge de bilan du pilote',
+  ja: '試験運用の結果比較表（記入用）をダウンロード',
+  'zh-Hant': '下載空白試行成效比較表',
+  ar: 'تنزيل نموذج فارغ لنتائج التشغيل التجريبي',
+  nb: 'Last ned et tomt skjema for pilotresultatene',
+  da: 'Hent et tomt skema til resultaterne af afprøvningen',
+  nl: 'Download het lege werkblad voor de pilotresultaten',
+  sv: 'Ladda ner ett tomt formulär för pilotresultaten',
+  fi: 'Lataa pilotin tulosten tyhjä vertailulomake',
+  it: 'Scarica la scheda vuota per i risultati della prova',
+  he: 'הורדת טופס ריק להשוואת תוצאות הניסוי',
+  es: 'Descargar la ficha en blanco para evaluar la prueba piloto',
+  is: 'Sækja autt eyðublað fyrir niðurstöður prófunar',
+  pt: 'Descarregar a ficha em branco para avaliar os resultados do teste',
+};
 const alternates = fireSafetyAdoptionAlternates.map(({ code, path }) =>
   `  <link rel="alternate" hreflang="${code}" href="${siteOrigin + path}">`).join('\n');
 
@@ -35,6 +53,7 @@ function renderAdoptionGuide(language, copy) {
   const shareDescription = escapeHtml(copy.shareDescription ?? copy.description);
   const localReference = code === 'zh-Hant';
   const { title: compareTitle, lead, calc, link, ...labels } = readQuoteCopy(code);
+  if (!pilotSheetLinks[code]) throw new Error(`Missing pilot sheet link for ${code}`);
   const inputCopy = Object.entries(labels).map(([key, value]) =>
     `data-${key === 'oneTime' ? 'one-time' : key}="${escapeHtml(value)}"`).join(' ');
   const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
@@ -123,6 +142,7 @@ ${alternates}
         </ul>
         <p>${escapeHtml(copy.review)}</p>
         <div id="pilot-results" hidden></div>
+        <p><a href="/fire-safety-ai/pilot-sheets/${code.toLowerCase()}.pdf" download="facilities-pilot-results-${code.toLowerCase()}.pdf">${escapeHtml(pilotSheetLinks[code])} <bdi dir="ltr">(A4 PDF)</bdi></a></p>
         <p class="reference">${escapeHtml(copy.referenceIntro)} <a href="${localReference ? hongKongPolicyReference : policyReference}" hreflang="${localReference ? code : 'en'}">${escapeHtml(copy.referenceLabel)}</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">
