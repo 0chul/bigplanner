@@ -32,7 +32,7 @@ import { maintenanceRequestResource } from './maintenance-intake.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
-import { readWalkthrough } from './walkthrough.js';
+import { readWalkthrough, worksheetLink } from './walkthrough.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
 const faqBundleLabels = {
@@ -259,6 +259,7 @@ ${alternates}
     <section class="wrap library-section" aria-labelledby="library-files">
       <h2 id="library-files">${escapeHtml(copy.cardsHeading)}</h2>
       <div class="library-file-links">
+        ${worksheetLink(copy.code)}
         ${copy.workloadPath ? `<a class="resource-link" href="${copy.workloadPath}">${escapeHtml(copy.workloadLabel)}</a>` : ''}
         <a class="resource-link" href="${requestHandoverBundleUrl}">${escapeHtml(copy.bundleLabel)}</a>
         <a class="resource-link" href="${faqBundlePath}" download>${escapeHtml(faqBundleLabels[copy.code])} <bdi>(ZIP)</bdi></a>

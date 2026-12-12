@@ -17,6 +17,7 @@ import {
 import { maintenanceRequestLanguages } from './maintenance-intake.js';
 import { faqBundlePath, faqManuals } from './faq-authoring.js';
 import { requestHandoverBundleUrl } from './pilot-kits.js';
+import { worksheetPath } from './walkthrough.js';
 
 const languageSections = [
   ['Facilities operations resource libraries', 'resourcesPath'],
@@ -59,6 +60,7 @@ The interactive examples cover visitor parking, weak cooling and weekend work. T
 
 ${officialLink('Try a cooling request and shift handover in English', fireSafetyPath + 'en/#product-demo')}
 ${officialLink('방문객 주차, 냉방 불편, 주말 작업 민원 체험', fireSafetyPath + '#product-demo')}
+${officialLink('Print a cooling request handover exercise in 17 languages (PDF, English on page 6)', worksheetPath + '#page=6')}
 
 ## Official company information
 

@@ -1,6 +1,35 @@
 import { readFileSync } from 'node:fs';
 import { escapeHtml as esc } from './sharing.js';
 
+export const worksheetPath = '/fire-safety-ai/facilities-tenant-request-17-languages.pdf';
+
+// Link to the appropriate page of the same printable document. Its bookmarks
+// provide a fallback when the PDF viewer does not understand page fragments.
+const worksheets = {
+  ko: [1, '냉방 민원 인수인계 실습지 · 17개 언어'],
+  de: [2, 'Übungsblatt zur Übergabe einer Kühlungsstörung in 17 Sprachen'],
+  nb: [3, 'Øvingsark for vaktskifte ved kjøleproblemer på 17 språk'],
+  fr: [4, 'Fiche d’exercice sur la relève en cas de climatisation insuffisante en 17 langues'],
+  is: [5, 'Æfingablað um vaktaskipti vegna ófullnægjandi kælingar á 17 tungumálum'],
+  en: [6, 'Cooling request handover worksheet in 17 languages'],
+  da: [7, 'Øvelsesark til vagtskifte ved køleproblemer på 17 sprog'],
+  ar: [8, 'ورقة تدريب على تسليم بلاغات التبريد بين المناوبات بـ 17 لغة'],
+  nl: [9, 'Oefenblad voor de overdracht van een koelprobleem in 17 talen'],
+  sv: [10, 'Övningsblad för överlämning av kylärenden på 17 språk'],
+  'zh-Hant': [11, '冷氣不足個案交更練習表（17 種語言）'],
+  he: [12, 'דף תרגול להעברת פנייה על בעיית קירור בין משמרות ב־17 שפות'],
+  fi: [13, 'Harjoituslomake jäähdytysongelman siirrosta seuraavalle vuorolle 17 kielellä'],
+  it: [14, 'Scheda pratica per il passaggio di consegne su un problema di raffrescamento in 17 lingue'],
+  ja: [15, '冷房不調の申し出を引き継ぐ練習シート（17言語）'],
+  es: [16, 'Ficha de práctica para el relevo de turno ante una incidencia de climatización en 17 idiomas'],
+  pt: [17, 'Ficha de exercício para a passagem de turno em caso de arrefecimento insuficiente em 17 línguas'],
+};
+
+export function worksheetLink(code) {
+  const [page, label] = worksheets[code];
+  return `<a class="resource-link" href="${worksheetPath}#page=${page}" type="application/pdf">${esc(label)} <bdi>(A4 PDF)</bdi></a>`;
+}
+
 const examples = [
   ['cooling', 'DEMO-012', 'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-1-1-4M18 18l-1-4 4-1M3 13l4 1-1 4M18 6l-1 4 4 1'],
   ['parking', 'DEMO-011', 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 17V7h3a3 3 0 1 1 0 6h-3'],

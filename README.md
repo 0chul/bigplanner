@@ -8,6 +8,8 @@ BigPlanner Partners' AI tenant service desk uses building manuals to answer rout
 
 [공식 자료 텍스트 안내 · Plain-text resource index](https://bigplanner.co.kr/llms.txt)
 
+[냉방 민원 인수인계 실습지 · 17개 언어](https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=1) · [Printable cooling request exercise (English, page 6)](https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=6)
+
 **예시 체험**에서 방문객 주차 안내, 냉방 불편 접수, 주말 작업 승인 문의를 살펴보세요. 가상 민원은 전송되지 않습니다. 영상은 한국어 화면에 현지어 자막을 제공합니다.
 
 Choose **Try a sample request** for a simulated parking enquiry, cooling request or weekend work review. Nothing is sent. The video uses Korean screens with local captions. Confirm live system languages before deployment.
