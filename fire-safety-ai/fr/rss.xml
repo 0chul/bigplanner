@@ -297,7 +297,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">Démonstration d’un signalement de climatisation</a></h3>
           <p>Dans ce cas simulé de 27 secondes, l’IA consigne un problème de climatisation, le responsable attribue le dossier et l’équipe de relève consulte le même dossier. Interface en coréen et sous-titres en français.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fr.mp4" download="">Télécharger la vidéo sous-titrée en français (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fr/adoption-guide/">Liste de contrôle pour tester un assistant IA en gestion d’immeubles</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">Voir la démonstration sous-titrée en français</a></p>
       <div>
-        <p>Dans ce cas simulé de 27 secondes, l’IA consigne un problème de climatisation, le responsable attribue le dossier et l’équipe de relève consulte le même dossier. Interface en coréen et sous-titres en français.</p>
+        <p><span>Dans ce cas simulé de 27 secondes, l’IA consigne un problème de climatisation, le responsable attribue le dossier et l’équipe de relève consulte le même dossier. Interface en coréen et sous-titres en français.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fr.mp4" download="">Télécharger la vidéo sous-titrée en français (MP4)</a>
+        </p>
         <section>
           <h2>Du signalement à la relève</h2>
           <ol>

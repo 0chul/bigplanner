@@ -357,7 +357,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/">Watch the demo on the product site</a></p>
       <div>
-        <p>Watch a 27-second simulated cooling request move from intake and staff assignment through shift handover. The walkthrough shows Korean screens with English captions.</p>
+        <p><span>Watch a 27-second simulated cooling request move from intake and staff assignment through shift handover. The walkthrough shows Korean screens with English captions.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-en.mp4" download="">Download with English captions (MP4)</a>
+        </p>
         <section>
           <h2>What happens in the demo</h2>
           <ol>

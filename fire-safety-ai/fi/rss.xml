@@ -297,7 +297,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Jäähdytysongelman käsittely 27 sekunnissa</a></h3>
           <p>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" download="">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/adoption-guide/">Tarkistuslista tekoälyavusteisen vuokralaispalvelun pilotointiin</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso demo suomenkielisellä tekstityksellä</a></p>
       <div>
-        <p>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</p>
+        <p><span>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" download="">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a>
+        </p>
         <section>
           <h2>Mitä demossa tapahtuu</h2>
           <ol>

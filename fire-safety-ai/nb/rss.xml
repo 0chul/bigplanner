@@ -297,7 +297,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">En kjølemelding på 27 sekunder</a></h3>
           <p>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" download="">Last ned med innebygde norske undertekster (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/adoption-guide/">Sjekkliste for pilot med KI-assistent i eiendomsdrift</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Se demoen med norske undertekster</a></p>
       <div>
-        <p>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</p>
+        <p><span>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" download="">Last ned med innebygde norske undertekster (MP4)</a>
+        </p>
         <section>
           <h2>Fra kjølemelding til vaktskifte</h2>
           <ol>

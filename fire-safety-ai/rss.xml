@@ -239,7 +239,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">공식 페이지에서 데모 영상 보기</a></p>
       <div>
-        <p>가상 자료로 재구성한 냉방 민원 접수와 교대 인계</p>
+        <p><span>가상 자료로 재구성한 냉방 민원 접수와 교대 인계</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-ko.mp4" download="">한국어 자막 포함 영상 받기 (MP4)</a>
+        </p>
         <section>
           <h2>영상 속 민원 처리 순서</h2>
           <ol>

@@ -297,7 +297,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/">En felanmälan om kyla på 27 sekunder</a></h3>
           <p>AI registrerar hyresgästens felanmälan om kyla. En arbetsledare tilldelar ärendet och nästa skift läser det. Fiktivt ärende på 27 sekunder med koreanskt gränssnitt och svensk textning.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-sv.mp4" download="">Ladda ner med inbränd svensk text (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/adoption-guide/">Checklista för att testa AI för hyresgästärenden i fastighetsdriften</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/">Se demon med svensk textning</a></p>
       <div>
-        <p>AI registrerar hyresgästens felanmälan om kyla. En arbetsledare tilldelar ärendet och nästa skift läser det. Fiktivt ärende på 27 sekunder med koreanskt gränssnitt och svensk textning.</p>
+        <p><span>AI registrerar hyresgästens felanmälan om kyla. En arbetsledare tilldelar ärendet och nästa skift läser det. Fiktivt ärende på 27 sekunder med koreanskt gränssnitt och svensk textning.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-sv.mp4" download="">Ladda ner med inbränd svensk text (MP4)</a>
+        </p>
         <section>
           <h2>Från felanmälan till skiftöverlämning</h2>
           <ol>

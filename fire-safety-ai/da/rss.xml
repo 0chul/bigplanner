@@ -297,7 +297,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">En fejlmelding om køling på 27 sekunder</a></h3>
           <p>AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-da.mp4" download="">Download med indbyggede danske undertekster (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/adoption-guide/">Tjekliste til afprøvning af AI i bygningsdriften</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">Se demoen med danske undertekster</a></p>
       <div>
-        <p>AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.</p>
+        <p><span>AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-da.mp4" download="">Download med indbyggede danske undertekster (MP4)</a>
+        </p>
         <section>
           <h2>Fra fejlmelding til vagtskifte</h2>
           <ol>

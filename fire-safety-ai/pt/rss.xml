@@ -304,7 +304,7 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/">Um pedido sobre climatização em 27 segundos</a></h3>
           <p>Veja em 27 segundos como um pedido simulado de climatização é registado, encaminhado e passado à equipa seguinte. A interface está em coreano e as legendas estão em português.</p>
           
-          
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-pt.mp4" download="">Descarregar o vídeo com legendas em português (MP4)</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/pt/adoption-guide/">Lista de verificação para testar um assistente de IA na gestão de edifícios</a></h3>
@@ -324,7 +324,9 @@
     <div>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/">Ver a demonstração com legendas em português</a></p>
       <div>
-        <p>Veja em 27 segundos como um pedido simulado de climatização é registado, encaminhado e passado à equipa seguinte. A interface está em coreano e as legendas estão em português.</p>
+        <p><span>Veja em 27 segundos como um pedido simulado de climatização é registado, encaminhado e passado à equipa seguinte. A interface está em coreano e as legendas estão em português.</span><br>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-pt.mp4" download="">Descarregar o vídeo com legendas em português (MP4)</a>
+        </p>
         <section>
           <h2>O que acontece na demonstração</h2>
           <ol>

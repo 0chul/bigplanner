@@ -119,6 +119,7 @@ footer { color: var(--muted); font-size: .9rem; }
     .watch { max-width: 53rem; padding-block: clamp(1.4rem, 4vw, 2.8rem); }
     .watch h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin-block-end: .95rem; }
     .watch .intro { margin-block: 0 .9rem; color: var(--muted); }
+    .watch .video-download { display: inline-block; font-weight: 650; padding-block: .55rem; }
     .watch-header .header-content { position: relative; }
     .watch-language { color: var(--green); font-weight: 650; }
     .watch-language summary { cursor: pointer; }
@@ -177,7 +178,9 @@ footer { color: var(--muted); font-size: .9rem; }
         <a href="/fire-safety-ai/handoff-checklist/handoff-demo.mp4">Open het demovideobestand</a>
       </video>
       <div>
-        <p class="intro" id="video-description">Bekijk in 27 seconden hoe AI in een gesimuleerde situatie een melding over koeling vastlegt, een leidinggevende de melding toewijst en de volgende dienst hetzelfde dossier raadpleegt. Koreaanse interface met Nederlandse ondertiteling.</p>
+        <p class="intro"><span id="video-description">Bekijk in 27 seconden hoe AI in een gesimuleerde situatie een melding over koeling vastlegt, een leidinggevende de melding toewijst en de volgende dienst hetzelfde dossier raadpleegt. Koreaanse interface met Nederlandse ondertiteling.</span><br>
+          <a class="video-download" href="/fire-safety-ai/demo-captions/tenant-handover-nl.mp4" type="video/mp4" download>Downloaden met vaste Nederlandse ondertiteling (MP4)</a>
+        </p>
         <section class="watch-details" aria-labelledby="transcript-title">
           <h2 id="transcript-title">Van melding tot dienstoverdracht</h2>
           <ol class="watch-timeline">

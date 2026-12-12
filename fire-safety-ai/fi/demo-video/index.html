@@ -119,6 +119,7 @@ footer { color: var(--muted); font-size: .9rem; }
     .watch { max-width: 53rem; padding-block: clamp(1.4rem, 4vw, 2.8rem); }
     .watch h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin-block-end: .95rem; }
     .watch .intro { margin-block: 0 .9rem; color: var(--muted); }
+    .watch .video-download { display: inline-block; font-weight: 650; padding-block: .55rem; }
     .watch-header .header-content { position: relative; }
     .watch-language { color: var(--green); font-weight: 650; }
     .watch-language summary { cursor: pointer; }
@@ -177,7 +178,9 @@ footer { color: var(--muted); font-size: .9rem; }
         <a href="/fire-safety-ai/handoff-checklist/handoff-demo.mp4">Avaa demovideo</a>
       </video>
       <div>
-        <p class="intro" id="video-description">Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</p>
+        <p class="intro"><span id="video-description">Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</span><br>
+          <a class="video-download" href="/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" type="video/mp4" download>Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a>
+        </p>
         <section class="watch-details" aria-labelledby="transcript-title">
           <h2 id="transcript-title">Mitä demossa tapahtuu</h2>
           <ol class="watch-timeline">
