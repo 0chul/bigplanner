@@ -42,8 +42,22 @@
     "bundleLabel": "Last ned maler for vedlikeholdsmeldinger og vaktskifte på 17 språk (ZIP)"
   },
   "da": {
-    "title": "Ressourcer til bygningsdrift",
-    "intro": "Hent en skabelon til vagtskifte, beregn tidsforbruget på tilbagevendende lejerhenvendelser og se en demovideo med undertekster.",
+    "title": "Drifts- og vedligeholdelsesplan i Excel",
+    "intro": "Hent en gratis skabelon til erhvervsejendomme. Hold styr på opgaver, ansvar, frister og omkostninger i DKK, og giv åbne sager videre til næste vagt.",
+    "plan": {
+      "file": "drifts-og-vedligeholdelsesplan.xlsx",
+      "jump": "Sådan bruger du planen",
+      "heading": "Fra lejerhenvendelse til planlagt opgave",
+      "download": "Hent Excel-skabelonen",
+      "intro": "Start med det tomme ark Plan. De to fiktive eksempler på arket Eksempler indgår ikke i totalerne.",
+      "steps": [
+        "Notér sagsnummer og sted. Hvis flere lejere melder om dårlig køling i samme lokale, så tjek først, om det er den samme sag.",
+        "Aftal én opgave pr. række. Angiv dato, ansvarlig funktion, status og forventet udgift i DKK. Udfyld den faktiske udgift, når den er kendt.",
+        "Aftal næste opfølgning. Er sagen åben ved vagtskiftet, så brug samme sagsnummer i vagtskifteloggen."
+      ],
+      "handover": "Åbn tjeklisten til vagtskifte",
+      "demo": "Se, hvordan AI registrerer en sag om køling"
+    },
     "resourcesHeading": "Skabeloner og værktøjer",
     "languagesHeading": "Andre sprog",
     "bundleLabel": "Hent skabeloner til vedligeholdelsesanmodninger og vagtskifte på 17 sprog (ZIP)"
@@ -56,8 +70,22 @@
     "bundleLabel": "Download sjablonen voor onderhoudsmeldingen en dienstoverdracht in 17 talen (ZIP)"
   },
   "sv": {
-    "title": "Verktyg för fastighetsdrift",
-    "intro": "Ladda ner Excel-mallen för skiftöverlämning, beräkna tiden för återkommande hyresgästfrågor och se demon med svensk textning.",
+    "title": "Underhållsplan för fastigheter i Excel",
+    "intro": "Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.",
+    "plan": {
+      "file": "underhallsplan-fastighet.xlsx",
+      "jump": "Så använder du planen",
+      "heading": "Från felanmälan till planerad åtgärd",
+      "download": "Ladda ner Excel-mallen",
+      "intro": "Börja på det tomma bladet Plan. De två fiktiva exemplen på bladet Exempel räknas inte in i summorna.",
+      "steps": [
+        "Ange ärendenummer och plats. Om flera hyresgäster anmäler dålig kyla i samma rum, kontrollera först om det gäller samma fel.",
+        "Skriv en åtgärd per rad. Ange datum, ansvarig roll, status och beräknad kostnad i SEK. Fyll i den faktiska kostnaden när den är känd.",
+        "Bestäm när ärendet ska följas upp. Använd samma ärendenummer i överlämningsloggen om ärendet är öppet vid skiftbytet."
+      ],
+      "handover": "Öppna checklistan för skiftöverlämning",
+      "demo": "Se hur AI registrerar en felanmälan om kyla"
+    },
     "resourcesHeading": "Tillgängliga verktyg",
     "languagesHeading": "Verktyg på andra språk",
     "bundleLabel": "Ladda ner mallar för felanmälan och skiftöverlämning på 17 språk (ZIP)"

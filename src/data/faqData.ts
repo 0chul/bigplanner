@@ -1,4 +1,9 @@
-export type FAQCategory = 'all' | 'consulting' | 'management' | 'credit' | 'general';
+import {
+  facilitiesHandoverPath, fireSafetyAdoptionPath, fireSafetyChecklistPath,
+  fireSafetyEnglishAdoptionPath, fireSafetyEnglishDemoPath, fireSafetyPath,
+} from '../utils/fireSafetyLocales.js';
+
+export type FAQCategory = 'all' | 'consulting' | 'management' | 'credit' | 'general' | 'facilities';
 
 export interface FAQItem {
   id: string;
@@ -12,6 +17,7 @@ export interface FAQItem {
   keyTakeawayKo: string;
   keyTakeawayEn: string;
   relatedPath?: string;
+  relatedPathEn?: string;
   relatedLabelKo?: string;
   relatedLabelEn?: string;
   displayOrder: number;
@@ -19,11 +25,28 @@ export interface FAQItem {
 
 export const faqCategories: { id: FAQCategory; labelKo: string; labelEn: string }[] = [
   { id: 'all', labelKo: '전체', labelEn: 'All' },
+  { id: 'facilities', labelKo: '방재실 AI', labelEn: 'Facilities AI' },
   { id: 'consulting', labelKo: 'BIG Consulting', labelEn: 'BIG Consulting' },
   { id: 'management', labelKo: 'BIG Management', labelEn: 'BIG Management' },
   { id: 'credit', labelKo: 'BIG Credit', labelEn: 'BIG Credit' },
   { id: 'general', labelKo: '계약 · 비용', labelEn: 'Contracts & Fees' },
 ];
+
+export function filterFaqs(language: 'ko' | 'en', category: FAQCategory, search: string) {
+  const terms = search.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return propTechFaqs.filter(item => {
+    if (category !== 'all' && item.category !== category) return false;
+    if (!terms.length) return true;
+    const fields = language === 'ko'
+      ? [item.categoryLabelKo, item.questionKo, item.answerKo, item.keyTakeawayKo]
+      : [item.categoryLabelEn, item.questionEn, item.answerEn, item.keyTakeawayEn];
+    const text = fields.join(' ').normalize('NFKC').toLowerCase();
+    // Match short abbreviations such as AI and PM without matching "paid" or "development".
+    return terms.every(term => /^[a-z]{2}$/.test(term)
+      ? new RegExp(`\\b${term}\\b`).test(text)
+      : text.includes(term));
+  });
+}
 
 export const propTechFaqs: FAQItem[] = [
   {
@@ -196,5 +219,56 @@ export const propTechFaqs: FAQItem[] = [
     relatedLabelKo: '무료 초기 상담 신청하기',
     relatedLabelEn: 'Book Initial Consultation',
     displayOrder: 10,
+  },
+  {
+    id: 'facilities-intake',
+    category: 'facilities',
+    categoryLabelKo: '방재실 AI',
+    categoryLabelEn: 'Facilities AI',
+    questionKo: '방재실 AI 챗봇은 입주사의 주차 문의와 냉방 민원을 어떻게 처리하나요?',
+    questionEn: 'How does the AI chatbot handle tenant parking questions and cooling requests?',
+    answerKo: '방문객 주차 등록 방법은 건물 매뉴얼에 따라 안내합니다. 회의실 냉방이 약하다는 민원은 위치와 증상을 접수 카드에 남깁니다. 관리자가 카드를 확인하고 현장을 점검할 담당자를 지정합니다.',
+    answerEn: 'The chatbot uses the building manual to explain visitor parking registration. If a tenant reports weak cooling in a meeting room, it records the location and symptoms on a ticket. A manager reviews the ticket and assigns a technician to check the room.',
+    keyTakeawayKo: '시연은 가상 사례로 진행할 수 있어 실제 입주사 연락처가 필요 없습니다.',
+    keyTakeawayEn: 'The demo can use fictional cases. No tenant contact details are needed.',
+    relatedPath: fireSafetyPath + '?topic=cooling#demo-request',
+    relatedPathEn: fireSafetyEnglishDemoPath + '?topic=cooling',
+    relatedLabelKo: '냉방 민원 시연 문의',
+    relatedLabelEn: 'Request a cooling demo',
+    displayOrder: 11,
+  },
+  {
+    id: 'facilities-handover',
+    category: 'facilities',
+    categoryLabelKo: '방재실 AI',
+    categoryLabelEn: 'Facilities AI',
+    questionKo: '교대할 때 미처리 민원은 어떻게 인수인계하나요?',
+    questionEn: 'How can facilities staff track open tenant requests at shift handover?',
+    answerKo: '다음 근무자는 같은 접수번호로 민원 내용과 담당자 지정 이력을 확인합니다. 예를 들어 야간에 접수한 냉방 민원이라면 아침 근무자가 회의실 위치와 점검 담당자, 다음 조치 시각을 확인하고 인계대장에 기록합니다.',
+    answerEn: 'The incoming shift uses the ticket ID to find the request and assignment history. For an overnight cooling request, the morning team can record the room, the assigned technician and the next scheduled check in the handover log.',
+    keyTakeawayKo: '무료 엑셀 인계대장으로 교대 전에 확인할 항목을 정할 수 있습니다.',
+    keyTakeawayEn: 'Use the free Excel log to agree on what each shift should check.',
+    relatedPath: fireSafetyChecklistPath,
+    relatedPathEn: facilitiesHandoverPath,
+    relatedLabelKo: '교대 인계대장 보기',
+    relatedLabelEn: 'Open the handover log',
+    displayOrder: 12,
+  },
+  {
+    id: 'facilities-pilot',
+    category: 'facilities',
+    categoryLabelKo: '방재실 AI',
+    categoryLabelEn: 'Facilities AI',
+    questionKo: '시설관리 AI 도입 비용과 시범 운영 결과를 어떻게 검토하나요?',
+    questionEn: 'How do we review facility management AI costs and pilot results?',
+    answerKo: '건물 수, 매뉴얼 정리와 시스템 연동 범위, 운영 지원 조건에 따라 견적이 달라집니다. 같은 조건에서 초기 구축비와 12개월 운영비를 더해 비교하세요. 시범 운영 전과 운영 중에는 같은 유형의 민원을 대상으로 기록 완결률과 교대 인계 확인률을 비교할 수 있습니다.',
+    answerEn: 'Quotes depend on the number of buildings, manual preparation, integrations and support. Compare setup costs plus 12 months of operating fees for the same scope. Before and during a pilot, compare record completeness and handover acknowledgement rates for the same types of requests.',
+    keyTakeawayKo: '시범 운영 결과표에 두 기간의 건수를 입력하면 비율의 차이를 확인할 수 있습니다.',
+    keyTakeawayEn: 'Enter counts for both periods in the pilot worksheet to see how the rates changed.',
+    relatedPath: fireSafetyAdoptionPath + '#pilot-results',
+    relatedPathEn: fireSafetyEnglishAdoptionPath + '#pilot-results',
+    relatedLabelKo: '시범 운영 결과표 열기',
+    relatedLabelEn: 'Open the pilot worksheet',
+    displayOrder: 13,
   },
 ];

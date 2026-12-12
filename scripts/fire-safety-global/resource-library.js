@@ -117,6 +117,8 @@ const libraryStyles = `
 .library-lead { background: var(--paper); border-block-end: 1px solid var(--rule); }
 .library-lead-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr); align-items: center; gap: clamp(1.4rem, 5vw, 4rem); padding-block: clamp(1.8rem, 5vw, 3.5rem); }
 .library-lead h1 { max-width: 20ch; font-size: clamp(2.05rem, 5vw, 3.65rem); }
+.library-lead-inner:lang(da) > div { container-type: inline-size; }
+.library-lead h1:lang(da) { font-size: clamp(1.45rem, 9.5cqi, 3.65rem); }
 .library-lead .intro { color: var(--muted); margin-block: .9rem; }
 .library-lead-image { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .library-section { padding-block: clamp(1.75rem, 4vw, 3.25rem); }
@@ -143,11 +145,18 @@ const libraryStyles = `
 .library-language-list a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .8rem; border: 1px solid var(--rule); border-radius: .4rem; }
 .library-footer { border-block-start: 1px solid var(--rule); }
 .library-footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+.library-plan { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.3rem 3rem; scroll-margin-block: 1rem; }
+.library-plan h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.library-plan p { margin-block-start: .8rem; color: var(--muted); }
+.library-plan ol { margin: 0; padding-inline-start: 1.6rem; }
+.library-plan li { padding-inline-start: .4rem; }
+.library-plan li::marker { color: var(--green); font-weight: 750; }
+.library-plan li + li { padding-block-start: .75rem; border-block-start: 1px solid var(--rule); margin-block-start: .75rem; }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 38rem) {
-  .library-lead-inner, .library-grid, .library-languages { grid-template-columns: minmax(0, 1fr); }
+  .library-lead-inner, .library-grid, .library-languages, .library-plan { grid-template-columns: minmax(0, 1fr); }
   .library-lead-image { display: none; }
 }
 `;
@@ -180,8 +189,30 @@ function renderLanguage(language, labels, requests, sourceCode) {
         </li>`;
 }
 
+function renderMaintenancePlan(plan, product, download) {
+  if (!plan) return '';
+  return `<section class="wrap library-section library-plan" id="maintenance-plan" aria-labelledby="plan-title">
+      <div>
+        <h2 id="plan-title">${escapeHtml(plan.heading)}</h2>
+        <p>${escapeHtml(plan.intro)}</p>
+        <div class="links">${download}</div>
+      </div>
+      <div>
+        <ol>${plan.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+        <div class="links">
+          <a href="${product}shift-handover/">${escapeHtml(plan.handover)}</a>
+          <a href="${product}#sample-cooling">${escapeHtml(plan.demo)}</a>
+        </div>
+      </div>
+    </section>`;
+}
+
 function renderLibrary(copy, styles, requests) {
   const canonical = siteOrigin + copy.path;
+  const plan = localizedCopy[copy.code]?.plan;
+  const download = plan
+    ? `<a class="button" href="${copy.path}${escapeHtml(plan.file)}" download>${escapeHtml(plan.download)} (XLSX)</a>`
+    : '';
   const tour = readWalkthrough(copy.code);
   const video = copy.resources.find(item => item.url === copy.product + 'demo-video/');
   const ko = copy.code === 'ko';
@@ -245,7 +276,8 @@ ${alternates}
           <p class="intro">${description}</p>
           <p class="audience">${escapeHtml(tour.intro)}</p>
           <div class="links">
-            <a class="button" href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
+            ${plan ? `${download}<a href="#maintenance-plan">${escapeHtml(plan.jump)}</a>` : ''}
+            <a${plan ? '' : ' class="button"'} href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
             <a href="${video.url}">${escapeHtml(video.title)}</a>
             <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
           </div>
@@ -254,6 +286,7 @@ ${alternates}
         <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">
       </div>
     </section>
+    ${renderMaintenancePlan(plan, copy.product, download)}
     ${kit ? `<section id="pilot-kit" class="wrap library-section" aria-labelledby="pilot-kit-title">
       <div class="library-pilot">
         <div>

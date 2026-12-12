@@ -98,6 +98,29 @@ function verifyVideoPage(sitemap, videoPath, code, captionsPath) {
   return html;
 }
 
+async function verifyCorporateFaq(page) {
+  await page.waitForSelector('#faq-trigger-facilities-pilot');
+  await page.evaluate(() => {
+    const questions = [...document.querySelectorAll('#faq [data-faq-question]')];
+    const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .filter(node => node.textContent.includes('"FAQPage"'))
+      .map(node => JSON.parse(node.textContent));
+    const entries = schemas[0]?.mainEntity;
+    if (schemas.length !== 1 || schemas[0]['@type'] !== 'FAQPage' || schemas[0].inLanguage !== 'ko' ||
+        entries?.length !== questions.length || !questions.every((question, i) => {
+          const panel = document.getElementById(question.closest('button').getAttribute('aria-controls'));
+          return entries[i].name === question.textContent.trim() &&
+            entries[i].acceptedAnswer?.text === panel?.querySelector('p')?.textContent.trim();
+        })) {
+      throw new Error('Corporate FAQ structured data does not match the rendered answers.');
+    }
+    for (const topic of ['intake', 'handover', 'pilot']) {
+      const link = document.querySelector(`#faq-panel-facilities-${topic} a[href]`);
+      if (!link?.pathname.startsWith('/fire-safety-ai/')) throw new Error(`Missing corporate FAQ link: ${topic}`);
+    }
+  });
+}
+
 async function verifyServicePage(page) {
   await page.waitForSelector('#service-fire-safety a[href]');
   await page.evaluate((servicePath, fireSafetyPath, resourcesPath) => {
@@ -303,6 +326,7 @@ async function prerender() {
           else if (url === servicePath) await verifyServicePage(page);
           else if (url === '/') await page.waitForSelector('#services-overview a[href="' + fireSafetyPath + '"]');
           else await new Promise(r => setTimeout(r, 50));
+          if (url === '/' || url === servicePath) await verifyCorporateFaq(page);
           if (url === fireSafetyPath || requestLanguage) {
             // The saved form must not accept input before React attaches the submit handler.
             await page.$eval('#demo-request form fieldset', (fieldset) => { fieldset.disabled = true; });
