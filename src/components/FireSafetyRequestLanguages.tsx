@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Check, ChevronDown, Languages } from 'lucide-react';
 import { fireSafetyLanguages, fireSafetyTranslations } from '../utils/fireSafetyLocales.js';
+import { directTopic, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import './fire-safety-request-languages.css';
 
 const labels: Record<string, string> = {
@@ -16,19 +17,20 @@ const requestLanguages = fireSafetyLanguages.map(({ code, label, path }) => ({
   code, label, requestPath: fireSafetyTranslations.find(item => item.code === code)?.requestPath ?? path,
 }));
 
-function campaignQuery(search: string) {
+function campaignQuery(search: string, topic = directTopic(search)) {
   const source = new URLSearchParams(search);
   const campaign = new URLSearchParams();
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
     const value = source.get(key);
     if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) campaign.set(key, value);
   }
+  if (topic) campaign.set('topic', topic);
   return campaign.size ? `?${campaign}` : '';
 }
 
-export default function FireSafetyRequestLanguages({ locale }: { locale: string }) {
+export default function FireSafetyRequestLanguages({ locale, topic }: { locale: string; topic?: DemoTopic }) {
   const { search } = useLocation();
-  const query = campaignQuery(search);
+  const query = campaignQuery(search, topic);
   const summary = useRef<HTMLElement>(null);
   const current = requestLanguages.find(({ code }) => code === locale);
   return (

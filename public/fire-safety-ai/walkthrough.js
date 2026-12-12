@@ -19,6 +19,11 @@
     if (url.searchParams.get('utm_source') === 'product_demo') {
       url.searchParams.set('utm_content', document.documentElement.lang.toLowerCase() + '_' + active.dataset.example);
       request.href = url.href;
+    } else if ((url.searchParams.get('utm_source') === 'opendirs' || request.hasAttribute('data-campaign-topic')) &&
+               ['cooling', 'parking', 'schedule'].includes(active.dataset.example)) {
+      // The original campaign owns utm_content. Only the selected example changes.
+      url.searchParams.set('topic', active.dataset.example);
+      request.href = url.href;
     }
     // Only share the publisher's canonical URL and a known example. Never
     // forward the visitor's query string, fragment or assignment state.

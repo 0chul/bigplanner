@@ -9,6 +9,37 @@ import { fireSafetyProductStructuredData } from '../src/utils/fireSafetyStructur
 import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-intake.js';
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
 import { demoVideo } from '../scripts/fire-safety-global/video.js';
+import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
+
+test('fixed demo suggestions use only known topics, locales and referral patterns', () => {
+  for (const language of ['ko', ...fireSafetyTranslations.map(({ code }) => code)]) {
+    const labels = topicCopy(language);
+    for (const id of demoTopics) {
+      assert.ok(labels[id].length);
+      if (language !== 'ko') assert.notEqual(labels[id], topicCopy('ko')[id]);
+      assert.equal(directTopic('?topic=' + id), id);
+      if (id !== 'cost') {
+        assert.equal(suggestedTopic('?utm_source=product_demo&utm_content=' + language.toLowerCase() + '_' + id), id);
+      }
+    }
+  }
+  assert.equal(suggestedTopic('?utm_source=adoption_guide&price=65500'), 'cost');
+  assert.equal(suggestedTopic('?utm_source=demo_video'), 'cooling');
+  assert.equal(suggestedTopic('?utm_source=opendirs&topic=schedule&email=private'), 'schedule');
+  for (const query of ['?utm_source=product_demo&utm_content=customer_cooling', '?topic=constructor', '?topic=private', '?topic=parking%0Afoo']) {
+    assert.equal(suggestedTopic(query), undefined);
+  }
+});
+
+test('topic insertions are optional, preserve input and never truncate notes', () => {
+  const label = topicCopy('en').parking;
+  const text = 'Existing note\n';
+  assert.deepEqual(appendDemoTopic(text, label), { included: false, next: text + label });
+  assert.deepEqual(appendDemoTopic(text + label, label), { included: true, next: text + label });
+  const full = 'x'.repeat(1000);
+  assert.equal(appendDemoTopic(full, label).next, full);
+  assert.equal(appendDemoTopic('x'.repeat(999 - label.length), label).next.length, 1000);
+});
 
 test('product metadata points to each demo form and describes only embedded videos', () => {
   const korean = { code: 'ko', path: fireSafetyPath, videoPath: fireSafetyKoreanVideoPath };

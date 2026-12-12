@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Bell, BookOpen, Check, CheckCheck, ChevronDown, ClipboardList, MessageSquare, Send, ShieldCheck, UserRound } from 'lucide-react';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import './fire-safety-product-scroll.css';
+import './fire-safety-scene-link.css';
 
 const scenarios = [
   {
     id: 'guide', label: '반복 문의', number: '01', type: '이용 안내', title: '방문객 주차는 어떻게 하나요?',
+    topic: 'parking', action: '주차 안내 시연 문의',
     question: '방문객 주차 등록은 어디서 하나요?',
     answer: '이 건물에서는 방문한 입주사를 통해 주차 등록을 안내하고 있어요. 방문하실 입주사를 확인해 주세요.',
     followup: '매뉴얼로 답할 수 있는 문의는 AI가 먼저 안내해, 같은 설명을 반복하는 수고를 덜어줍니다.',
@@ -15,6 +17,7 @@ const scenarios = [
   },
   {
     id: 'request', label: '현장 확인 민원', number: '02', type: '시설 민원', title: '사무실 냉방이 약해요',
+    topic: 'cooling', action: '냉방 민원 시연 문의',
     question: '5층 공용 회의실 냉방이 약해요.',
     answer: '가상 빌딩 5층 공용 회의실의 냉방 불편을 접수했어요. 담당자가 확인할 수 있도록 내용을 남기겠습니다.',
     followup: '위치와 내용을 다시 옮기지 않고, 관리자가 같은 접수 내역에서 담당자를 지정합니다.',
@@ -24,6 +27,7 @@ const scenarios = [
   },
   {
     id: 'handoff', label: '담당자 확인', number: '03', type: '확인 요청', title: '추가 확인이 필요한 문의',
+    topic: 'schedule', action: '작업 승인 시연 문의',
     question: '다음 주말에 별도 작업을 진행해도 되나요?',
     answer: '작업 일정과 승인 여부는 담당자의 확인이 필요해요. 문의 내용을 접수해 담당자 확인으로 이어드리겠습니다.',
     followup: 'AI가 확인할 내용을 정리하고, 일정 승인과 최종 판단은 담당자가 맡습니다.',
@@ -33,7 +37,11 @@ const scenarios = [
   },
 ] as const;
 
-function ProductScene({ index, assigned, onAssign, sceneId, measure = false, showHeading = true }: {
+type ProductDemoProps = {
+  onDemoTopic?: (topic: (typeof scenarios)[number]['topic']) => void;
+};
+
+function ProductScene({ index, assigned, onAssign, onDemoTopic, sceneId, measure = false, showHeading = true }: ProductDemoProps & {
   index: number;
   assigned: boolean;
   onAssign: () => void;
@@ -42,6 +50,7 @@ function ProductScene({ index, assigned, onAssign, sceneId, measure = false, sho
   showHeading?: boolean;
 }) {
   const scenario = scenarios[index];
+  const action = <>{scenario.action}<ArrowDown size={15} aria-hidden="true" /></>;
   const chat = useRef<HTMLDivElement>(null);
   const [chatStarted, setChatStarted] = useState(measure);
 
@@ -114,7 +123,19 @@ function ProductScene({ index, assigned, onAssign, sceneId, measure = false, sho
           <p className="fa-admin-note"><UserRound size={15} /><span><strong>담당자</strong>{scenario.humanRole}</span></p>
         </div>
       </div>
-      <p className="fa-product-explanation">{scenario.followup}</p>
+      <p className="fa-product-explanation">
+        <span>{scenario.followup}</span>
+        {measure ? <span className="fa-scene-link">{action}</span> : (
+          <a className="fa-scene-link" href="#demo-request" data-demo-topic={scenario.topic}
+            onClick={event => {
+              if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              onDemoTopic?.(scenario.topic);
+              trackFireSafetyEvent('demo_cta_click', { source: 'product_demo', scenario: scenario.id });
+            }}>
+            {action}
+          </a>
+        )}
+      </p>
     </article>
   );
 }
@@ -126,7 +147,7 @@ function getStickyTop(element: HTMLElement | null) {
   return Number.isFinite(inset) ? inset : 12;
 }
 
-export default function FireSafetyProductDemo() {
+export default function FireSafetyProductDemo({ onDemoTopic }: ProductDemoProps) {
   const [active, setActive] = useState(0);
   const [viewportEligible, setViewportEligible] = useState(() => typeof window !== 'undefined' && window.matchMedia(stickyQuery).matches);
   const [tooTall, setTooTall] = useState(false);
@@ -271,7 +292,10 @@ export default function FireSafetyProductDemo() {
       <div ref={viewer} className="fa-product-scroll-sticky">
         <div className="fa-product">
           {header}{navigation}
-          <div key={scenarios[active].id} className="fa-product-scene-transition"><ProductScene index={active} assigned={assigned[active]} onAssign={() => toggleAssigned(active)} sceneId="fa-scenario-panel" showHeading={false} /></div>
+          <div key={scenarios[active].id} className="fa-product-scene-transition">
+            <ProductScene index={active} assigned={assigned[active]} onAssign={() => toggleAssigned(active)}
+              onDemoTopic={onDemoTopic} sceneId="fa-scenario-panel" showHeading={false} />
+          </div>
           {caption}
         </div>
         <div ref={measurement} className="fa-product-scroll-measure" aria-hidden="true" inert>
@@ -285,7 +309,8 @@ export default function FireSafetyProductDemo() {
       <div className="fa-product-scroll-natural">
         {scenarios.map((scenario, index) => <div className="fa-product fa-product-chapter" key={scenario.id}
           ref={element => { chapters.current[index] = element; }}>
-          <ProductScene index={index} assigned={assigned[index]} onAssign={() => toggleAssigned(index)} sceneId={`fa-product-scene-${index}`} />
+          <ProductScene index={index} assigned={assigned[index]} onAssign={() => toggleAssigned(index)}
+            onDemoTopic={onDemoTopic} sceneId={`fa-product-scene-${index}`} />
         </div>)}
       </div>
     </>}

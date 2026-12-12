@@ -1,0 +1,31 @@
+.fire-ai .fa-product-scroll .fa-product-explanation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 24px;
+}
+
+.fire-ai .fa-product-scroll .fa-scene-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--fa-navy);
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Use the existing vertical padding for the hit area on short sticky stages. */
+.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-scene-link {
+  margin-block: -8px;
+}
+
+.fire-ai .fa-product-scroll a.fa-scene-link:focus-visible { outline-offset: 1px; }
+.fire-ai .fa-product-scroll a.fa-scene-link:hover { color: var(--fa-accent); }
+
+@media (max-width: 480px) {
+  .fire-ai .fa-product-scroll .fa-product-explanation { justify-content: flex-start; }
+}

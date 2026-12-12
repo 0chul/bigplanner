@@ -12,6 +12,15 @@
 .fire-ai .fa-form-optional summary strong, .fire-ai .fa-form-optional summary::marker { color: var(--fa-ink); }
 .fire-ai .fa-form-optional summary:focus-visible { outline: 2px solid var(--fa-accent); outline-offset: 3px; }
 .fire-ai .fa-form-optional[open] summary { margin-bottom: 7px; }
+.fire-ai .fa-topic-choices { display: flex; flex-wrap: wrap; gap: 7px; margin-block-end: 12px; }
+.fire-ai .fa-topic-choice { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; max-width: 100%; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 550; line-height: 1.5; text-align: start; border-radius: 9px; border: 1px solid var(--fa-line); color: var(--fa-ink); background: white; cursor: pointer; overflow-wrap: anywhere; }
+.fire-ai .fa-topic-choice svg { flex: none; color: var(--fa-accent); }
+.fire-ai .fa-topic-choice:enabled:hover, .fire-ai .fa-topic-choice:focus-visible { border-color: var(--fa-accent); }
+.fire-ai .fa-topic-choice:disabled { color: var(--fa-muted); cursor: default; }
+.fire-ai .fa-topic-choice[aria-pressed="true"] { background: var(--fa-tint); border-color: var(--fa-control-line); }
+.fire-ai .fa-topic-suggestion { margin-block: -4px 16px; }
+.fire-ai .fa-topic-suggestion .fa-topic-choice { width: 100%; background: var(--fa-tint); padding: 10px 13px; font-size: 16px; }
+.fire-ai .fa-topic-suggestion small { display: block; color: var(--fa-muted); font-size: 13px; font-weight: 400; }
 .fire-ai .fa-form-field label { display: block; margin: 0 0 10px; font-size: 16px; font-weight: 650; line-height: 1.7; }
 .fire-ai .fa-form-field small { margin-inline-start: 6px; color: var(--fa-muted); font-size: 13px; font-weight: 400; }
 .fire-ai .fa-form-field input, .fire-ai .fa-form-field select, .fire-ai .fa-form-field textarea { box-sizing: border-box; display: block; width: 100%; min-height: 55px; padding: 14px 15px; border: 1px solid var(--fa-control-line); border-radius: 8px; background: #fff; color: var(--fa-ink); font: inherit; font-size: 17px; line-height: 1.6; outline-offset: 3px; transition: border-color .15s, box-shadow .15s; }

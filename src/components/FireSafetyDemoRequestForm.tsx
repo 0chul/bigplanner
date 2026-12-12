@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Check, CheckCircle2, LoaderCircle, Mail } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, LoaderCircle, Mail, Plus } from 'lucide-react';
+import { appendDemoTopic, demoTopics, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { supabase } from '../supabase';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { trackLeadConversion } from '../utils/leadAnalytics';
@@ -11,9 +12,10 @@ import { demoRequestCopy, type DemoRequestFormTranslation } from './fireSafetyDe
 import './fire-safety-demo-form.css';
 
 export default function FireSafetyDemoRequestForm({
-  locale = 'ko', translation,
-}: { locale?: string; translation?: DemoRequestFormTranslation } = {}) {
+  locale = 'ko', translation, topic,
+}: { locale?: string; translation?: DemoRequestFormTranslation; topic?: DemoTopic } = {}) {
   const copy = translation?.form ?? demoRequestCopy.ko;
+  const topics = topicCopy(locale);
   const Heading = translation ? 'h2' : 'h3';
   const [values, setValues] = useState<DemoFormValues>({ ...EMPTY_DEMO_FORM });
   const [errors, setErrors] = useState<DemoFormErrors>({});
@@ -112,6 +114,29 @@ export default function FireSafetyDemoRequestForm({
     }
   }
 
+  function topicButton(id: DemoTopic, suggested = false) {
+    const label = topics[id];
+    const { included, next } = appendDemoTopic(values.interests, label);
+    return (
+      <button key={id} type="button" className="fa-topic-choice" data-topic={id}
+        aria-label={included ? label : `${topics.add} · ${label}`}
+        aria-controls="fa-demo-interests" aria-pressed={included}
+        disabled={next === values.interests}
+        onClick={() => {
+          update('interests', next);
+          if (optionalRef.current) optionalRef.current.open = true;
+          const field = formRef.current?.querySelector<HTMLTextAreaElement>('#fa-demo-interests');
+          if (field) requestAnimationFrame(() => {
+            field.scrollTop = field.scrollHeight;
+            field.scrollIntoView({ block: 'nearest' });
+          });
+        }}>
+        {included ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+        <span>{suggested && !included && <small>{topics.add} · {copy.optional}</small>}{label}</span>
+      </button>
+    );
+  }
+
   function fieldError(key: keyof DemoFormValues) {
     const error = errors[key];
     return error ? <p className="fa-form-error" id={`fa-demo-${key}-error`}>{translation?.errors[key] ?? error}</p> : null;
@@ -188,20 +213,24 @@ export default function FireSafetyDemoRequestForm({
                   placeholder={copy.emailPlaceholder} value={values.email} onChange={e => update('email', e.target.value)} />
                 {fieldError('email')}
               </div>
+              {topic && <div className="fa-topic-suggestion">{topicButton(topic, true)}</div>}
               <details ref={optionalRef} className="fa-form-optional">
                 <summary><strong>{copy.optional}</strong> · {copy.buildingCount} / {copy.interests}</summary>
+                <div className="fa-form-field">
+                  <label htmlFor="fa-demo-interests">{copy.interests} <small>{copy.optional}</small></label>
+                  <div className="fa-topic-choices" role="group" aria-label={topics.add}>
+                    {demoTopics.filter(id => id !== topic).map(id => topicButton(id))}
+                  </div>
+                  <textarea {...fieldAttributes('interests')} name="interests" rows={3} maxLength={1000}
+                    placeholder={copy.interestsPlaceholder} value={values.interests} onChange={e => update('interests', e.target.value)} />
+                  <p className="fa-form-hint">{copy.interestsHint}</p>
+                  {fieldError('interests')}
+                </div>
                 <div className="fa-form-field">
                   <label htmlFor="fa-demo-buildingCount">{copy.buildingCount} <small>{copy.optional}</small></label>
                   <input {...fieldAttributes('buildingCount')} name="buildingCount" type="number" inputMode="numeric" min={1} max={100000} step={1}
                     placeholder={copy.buildingCountPlaceholder} value={values.buildingCount} onChange={e => update('buildingCount', e.target.value)} />
                   {fieldError('buildingCount')}
-                </div>
-                <div className="fa-form-field">
-                  <label htmlFor="fa-demo-interests">{copy.interests} <small>{copy.optional}</small></label>
-                  <textarea {...fieldAttributes('interests')} name="interests" rows={3} maxLength={1000}
-                    placeholder={copy.interestsPlaceholder} value={values.interests} onChange={e => update('interests', e.target.value)} />
-                  <p className="fa-form-hint">{copy.interestsHint}</p>
-                  {fieldError('interests')}
                 </div>
               </details>
               <div className="fa-form-honeypot" aria-hidden="true">

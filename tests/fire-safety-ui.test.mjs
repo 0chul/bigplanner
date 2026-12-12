@@ -581,6 +581,14 @@ try {
       await page.keyboard.press('ArrowLeft');
       assert.equal(new URL(page.url()).hash, '#sample-parking');
       assert.equal((await params()).utm_source, 'opendirs');
+      assert.equal((await params()).topic, 'parking');
+      await page.goto(`${origin}/fire-safety-ai/ar/?utm_source=opendirs&utm_content=ignore#sample-cooling`, { waitUntil: 'load' });
+      assert.deepEqual(await params(), {
+        utm_source: 'opendirs', utm_medium: 'referral', utm_campaign: 'fire_safety_global',
+        utm_content: 'ar', topic: 'cooling',
+      });
+      await page.click('#tab-schedule');
+      assert.equal((await params()).topic, 'schedule');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
       assert.equal(state.posts.length, 0);
     } finally {
@@ -735,6 +743,37 @@ try {
         assert.equal(await page.$eval('.fa-request-example', a => a.href), root + hash);
       }
       assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  await check('suggested demo topics require a click and can be edited before sending', async () => {
+    const { page, state } = await newPage(375, 812);
+    try {
+      await page.goto(origin + '/fire-safety-ai/en/request/?utm_source=product_demo&utm_content=en_schedule&price=34345');
+      const choice = '.fa-topic-suggestion [data-topic="schedule"]';
+      const interests = '#fa-demo-interests';
+      await page.waitForSelector(choice);
+      assert.equal(await page.$eval(interests, field => field.value), '');
+      assert.equal(await page.$eval('#fa-demo-consent', field => field.checked), false);
+      await page.click(choice);
+      await page.waitForSelector('.fa-form-optional[open]');
+      assert.equal(await page.$eval(interests, field => field.value), 'Weekend work approvals');
+      assert.equal(await page.$eval(choice, button => button.disabled), true);
+      await setInput(page, 'fa-demo-interests', 'See weekend work requests');
+      await page.click('.fa-topic-choices [data-topic="cost"]');
+      assert.equal(await page.$eval(interests, field => field.value), 'See weekend work requests\nSetup costs and integrations');
+      assert.equal(state.posts.length, 0);
+      await fillValid(page);
+      await submit(page);
+      await waitForPosts(state, 1);
+      assert.equal(state.posts[0].interests, 'See weekend work requests\nSetup costs and integrations');
+      await page.waitForSelector('.fa-form-reset');
+      await page.click('.fa-form-reset');
+      await page.waitForSelector(choice);
+      assert.equal(await page.$eval(interests, field => field.value), '');
+      assert.equal(await page.$eval('#fa-demo-consent', field => field.checked), false);
     } finally {
       await page.close();
     }
