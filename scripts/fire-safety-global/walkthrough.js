@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
+import { fireSafetyHandoverWorksheetPdf } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml as esc } from './sharing.js';
 
-export const worksheetPath = '/fire-safety-ai/facilities-tenant-request-17-languages.pdf';
+export const worksheetPath = fireSafetyHandoverWorksheetPdf;
 
 // Link to the appropriate page of the same printable document. Its bookmarks
 // provide a fallback when the PDF viewer does not understand page fragments.
@@ -70,7 +71,7 @@ export function readWalkthrough(code) {
   return copy;
 }
 
-export function renderWalkthrough(copy, requestUrl, requestLabel) {
+export function renderWalkthrough(code, copy, requestUrl, requestLabel) {
   const tabs = examples.map(([id, , icon]) => `<button id="tab-${id}" type="button" role="tab" aria-controls="case-${id}" data-example="${id}">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg>
         ${esc(copy[id].tab)}</button>`).join('\n      ');
@@ -99,6 +100,7 @@ export function renderWalkthrough(copy, requestUrl, requestLabel) {
       ${examples.map(([id]) => `<span class="tour-anchor" id="sample-${id}"></span>`).join('')}
       <h2 id="tour-title">${esc(copy.title)}</h2>
       <p class="demo-note">${esc(copy.note)}</p>
+      ${worksheetLink(code)}
       <div role="tablist" aria-labelledby="tour-title" hidden>
       ${tabs}
       </div>

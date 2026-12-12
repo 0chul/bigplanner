@@ -136,7 +136,7 @@ ${alternates}
         <img class="building" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(code))}" fetchpriority="high">
       </div>
     </section>
-    ${renderWalkthrough(tour, requestUrl.replace('utm_source=international', 'utm_source=product_demo'), content.formAction)}
+    ${renderWalkthrough(code, tour, requestUrl.replace('utm_source=international', 'utm_source=product_demo'), content.formAction)}
     <section class="wrap section" aria-labelledby="workflow-title">
       <h2 id="workflow-title">${escapeHtml(content.workflowTitle)}</h2>
       <ul class="steps">

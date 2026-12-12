@@ -152,6 +152,8 @@ try {
     assert.match(await page.$eval('meta[name="description"]', (item) => item.content), /방재실/);
     for (const id of ['workflow', 'benefits', 'case-study', 'process', 'demo-request']) assert.ok(await page.$(`#${id}`), id);
     assert.equal(await page.$$eval('a[href="#demo-request"]', (items) => items.length >= 4), true);
+    assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.getAttribute('href')),
+      '/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=1');
     assert.match(await page.$eval('.fa-case-evidence', (item) => item.textContent), /59.*0.*2026.*9.*23.*10.*22/s);
     assert.match(await page.$eval('.fa-product-caption', (item) => item.textContent), /가상 데이터.*실제 알림 미발송/);
   });
@@ -388,6 +390,8 @@ try {
         assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-scenario-0');
         assert.equal(await page.$$eval('.fa-product-scene', (items) => items.length), 3);
         const assignment = '.fa-product-scene[data-scenario="1"] .fa-record-assignment button';
+        // Finish the Home key's smooth scroll before clicking a different scene.
+        await page.$eval(assignment, button => button.scrollIntoView({ behavior: 'instant', block: 'center' }));
         await page.click(assignment);
         assert.equal(await page.$eval(assignment, (item) => item.getAttribute('aria-pressed')), 'true');
         assert.equal(await page.$eval('.fa-product-scene[data-scenario="2"] .fa-record-assignment button', (item) => item.getAttribute('aria-pressed')), 'false');
@@ -542,6 +546,7 @@ try {
     const params = () => page.$eval('[data-tour-request]', link => Object.fromEntries(new URL(link.href).searchParams));
     try {
       await page.goto(`${origin}/fire-safety-ai/en/#sample-schedule`, { waitUntil: 'load' });
+      assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.hash), '#page=6');
       assert.equal(await page.$eval('.tour [aria-selected="true"]', tab => tab.id), 'tab-schedule');
       assert.equal((await params()).utm_content, 'en_schedule');
       await page.click('#case-schedule .tour-assign');
@@ -556,6 +561,7 @@ try {
       await page.keyboard.press('End');
       assert.equal(await page.$eval('#case-schedule .tour-assign', button => button.getAttribute('aria-disabled')), 'true');
       await page.goto(`${origin}/fire-safety-ai/ar/?ref=opendirs#product-demo`, { waitUntil: 'load' });
+      assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.hash), '#page=8');
       await page.focus('#tab-cooling');
       await page.keyboard.press('ArrowLeft');
       assert.equal(new URL(page.url()).hash, '#sample-parking');

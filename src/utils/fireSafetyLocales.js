@@ -12,6 +12,7 @@ export const fireSafetyEnglishAdoptionPath = `${fireSafetyEnglishPath}adoption-g
 export const fireSafetyKoreanAfterHoursPath = `${fireSafetyPath}after-hours-hvac-request/`;
 export const fireSafetyEnglishAfterHoursPath = `${fireSafetyEnglishPath}after-hours-hvac-request/`;
 export const fireSafetyKoreanOverviewPdf = `${fireSafetyPath}facilities-ai-overview.pdf`;
+export const fireSafetyHandoverWorksheetPdf = `${fireSafetyPath}facilities-tenant-request-17-languages.pdf`;
 export const fireSafetyEnglishOverviewPdf = `${fireSafetyEnglishPath}facilities-ai-overview.pdf`;
 export const fireSafetyKoreanPilotKitPath = `${fireSafetyPath}facilities-pilot-kit-ko.zip`;
 export const fireSafetyEnglishPilotKitPath = `${fireSafetyEnglishPath}facilities-pilot-kit-en.zip`;
