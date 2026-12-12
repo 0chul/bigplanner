@@ -7,6 +7,62 @@
     <language>fi</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fi/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Vuokralaisten usein kysytyt kysymykset – maksuton Excel-pohja</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>Vastauspohja vuokralaisten kysymyksiin</h1>
+        <p>Kirjoita lyhyet vastaukset kiinteistön voimassa olevien ohjeiden perusteella. Merkitse jokaisen vastauksen yhteyteen lähde, seuraava tarkistuspäivä ja tieto siitä, kuka käsittelee poikkeukset. Pyydä vastauksille hyväksyntä ennen käyttöönottoa.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/building-faq-worksheet.xlsx" download="">Lataa maksuton Excel-pohja</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Avaa vuoronvaihdon tarkistuslista</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Näin laadit vastauksen ja pyydät sille hyväksynnän</h2>
+        <ol>
+          <li><h3>Valitse yksi toistuva kysymys</h3><p>Ryhmittele kysymykset sen mukaan, mitä vuokralaiset haluavat tietää. Aloita esimerkiksi vieraspysäköinnistä, tavarantoimitusten ajankohdista tai siitä, mihin vikailmoitus tehdään. Kerro, mitä rakennusta vastaus koskee.</p></li>
+          <li><h3>Käytä voimassa olevia ohjeita</h3><p>Laadi hyväksytyn ohjeen perusteella lyhyt vastaus, joka kertoo vuokralaiselle, miten toimia seuraavaksi. Kirjaa ohjeen nimi ja versio, hyväksyjän tehtävänimike ja seuraava tarkistuspäivä. Pyydä vastuuhenkilöä hyväksymään vastaus ennen käyttöönottoa.</p></li>
+          <li><h3>Sovi, milloin asia siirtyy henkilökunnalle</h3><p>Nimeä henkilö, joka hoitaa asian, jos tietoja puuttuu, pyyntö edellyttää hyväksyntää tai ohje ei kata tilannetta. Kirjaa, mitä vastaanottajan pitää tietää, esimerkiksi mistä rakennuksesta on kyse ja mitä vuokralainen kysyy. Noudata hätätilanteissa kiinteistön omia hälytysohjeita.</p></li>
+          <li><h3>Kokeile eri sanamuotoja</h3><p>Kokeile peruskysymystä ja sen muunnelmaa, esimerkiksi ”Mihin vieraani voi pysäköidä?” Kumpaankin pitäisi saada sama hyväksytty vastaus. Kokeile myös epäselvää kysymystä ja tavallisista ohjeista poikkeavaa pyyntöä, kuten viikonloppupysäköintiä. Tarkista, että chatbot pyytää lisätietoja tai siirtää asian henkilökunnalle.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Kuvitteellinen esimerkki vieraspysäköinnistä</h2>
+        <p>A-rakennus, sen pysäköintisäännöt ja esimerkin päivämäärät ovat kuvitteellisia.</p>
+        <dl>
+          <div><dt>Vuokralaisen kysymys</dt><dd>Miten järjestämme pysäköinnin vieraille?</dd></div>
+          <div><dt>Mallivastaus</dt><dd>A-rakennuksessa vuokralainen ilmoittaa vieraansa vastaanottoon vuokralaisportaalin kautta ennen vierailua. Vastaanotto vahvistaa, onko paikkoja vapaana ja mitä pysäköinti mahdollisesti maksaa voimassa olevien vieraspysäköintisääntöjen mukaan.</dd></div>
+          <div><dt>Lähde ja hyväksyntä</dt><dd>Vastaus koskee tavanomaisia vierailuja A-rakennuksessa. Lähteenä ovat vieraspysäköinnin säännöt, versio 2, päivätty 20.11.2026. Kiinteistöpäällikkö hyväksyy vastauksen. Seuraava tarkistus on 20.12.2026.</dd></div>
+          <div><dt>Milloin asia siirretään vastaanottoon</dt><dd>Ohjaa samalle päivälle haetut poikkeusluvat, viikonloppupysäköintiä koskevat pyynnöt sekä maksuja tai pysäköintilipun vahvistamista koskevat kysymykset vastaanottoon. Vastaanotto tarkistaa voimassa olevat säännöt ja vahvistaa järjestelyt.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Tarkista ennen julkaisua tai päivitystä</h2>
+        <ul>
+          <li>Pyydä henkilöä, joka ei ole laatinut vastausta, vertaamaan jokaista toimintaohjetta hyväksyttyyn lähteeseen.</li>
+          <li>Tarkista, että vastaus koskee oikeaa rakennusta, vierailutyyppiä ja aukioloaikaa.</li>
+          <li>Varmista, että poikkeustapauksen käsittelijä näkee kysymyksen, sijainnin ja seuraavan toimenpiteen.</li>
+          <li>Kun kiinteistön ohjeet muuttuvat, tarkista asiaan liittyvät vastaukset. Päivitä tai poista vanhentuneet vastaukset.</li>
+        </ul>
+        <ul>
+          <li>101 California -rakennuksen vuokralaisopas ja sen ohjeet vierailuista ja pysäköintihallin käytöstä (englanniksi)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä verkkoesittely</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso 27 sekunnin esittely suomeksi tekstitettynä</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Avaa työmäärälaskuri</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Liikekiinteistön vuokralaisen vikailmoituslomake | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>Työkalut kiinteistön ylläpitoon</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Vuoronvaihdon tarkistuslista ja Excel-lomake</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Ohje ja lomake kiinteistön usein kysytyille kysymyksille (englanniksi)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/">Ohje ja lomake kiinteistön usein kysytyille kysymyksille</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Arvioi toistuviin vuokralaiskysymyksiin kuluva työaika</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/fi/resources/">Kaikki suomenkieliset työkalut</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         Lataa vikailmoituksen ja vuoronvaihdon lomakkeet 17 kielellä (ZIP)
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">UKK-ohjeet ja Excel-pohjat 17 kielellä <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Kiinteistön ylläpidon tarkistuslista vuoronvaihtoon</a></h3>
           <p>Lataa kiinteistön ylläpidon maksuton Excel-pohja vuoronvaihtoon. Tarkistuslista ja jäähdytysesimerkki auttavat siirtämään avoimet palvelupyynnöt seuraavalle vuorolle.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/facilities-shift-handover-log.xlsx" download="">Lataa maksuton Excel-pohja</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/">Excel-pohja vuokralaisten usein kysyttyihin kysymyksiin</a></h3>
+          <p>Kokoa samaan taulukkoon hyväksytyt vastaukset, viittaukset kiinteistön ohjeisiin ja tiedot siitä, kuka käsittelee poikkeukset.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/building-faq-worksheet.xlsx" download="">Lataa kysymysten ja vastausten Excel-pohja</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Kiinteistön ylläpidon työmäärälaskuri</a></h3>

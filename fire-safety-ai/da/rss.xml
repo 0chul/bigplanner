@@ -7,6 +7,62 @@
     <language>da</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/da/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Ofte stillede spørgsmål fra lejere – gratis Excel-skabelon</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>Skabelon til ofte stillede spørgsmål fra lejere</h1>
+        <p>Brug bygningens gældende regler til at skrive korte svar på lejernes spørgsmål. Notér kilden, datoen for næste gennemgang og hvem der tager sig af undtagelser. Få svarene godkendt, inden I tager dem i brug.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/building-faq-worksheet.xlsx" download="">Hent gratis Excel-skabelon</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Åbn tjeklisten til vagtskifte</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Sådan skriver I et svar og får det godkendt</h2>
+        <ol>
+          <li><h3>Vælg et spørgsmål, der går igen</h3><p>Saml de spørgsmål, der handler om samme behov. Begynd med et emne som gæsteparkering, tidspunkter for varelevering eller hvor man kan melde en fejl. Angiv, hvilken bygning svaret gælder for.</p></li>
+          <li><h3>Tag udgangspunkt i de gældende regler</h3><p>Brug en godkendt vejledning til at skrive et kort svar, der fortæller lejeren, hvad næste skridt er. Notér vejledningens titel og version, hvem der har ansvar for at godkende svaret, og datoen for næste gennemgang. Bed den ansvarlige om at godkende svaret inden brug.</p></li>
+          <li><h3>Aftal, hvornår en medarbejder skal tage over</h3><p>Angiv, hvem der tager sig af sager, hvor der mangler oplysninger, kræves godkendelse eller er tale om en undtagelse fra reglerne. Aftal, hvad modtageren skal vide, f.eks. hvilken bygning det drejer sig om, og hvad lejeren spørger om. I nødsituationer skal I følge bygningens faste alarmprocedurer.</p></li>
+          <li><h3>Afprøv forskellige formuleringer</h3><p>Prøv både standardspørgsmålet og en variant som »Hvor kan min gæst parkere?« Begge skal give samme godkendte svar. Prøv også et uklart spørgsmål og en forespørgsel uden for de almindelige regler, f.eks. om weekendparkering. Kontrollér, at chatbotten beder om flere oplysninger eller sender sagen videre til en medarbejder.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Fiktivt eksempel på gæsteparkering</h2>
+        <p>Bygning A, parkeringsreglerne og datoerne i eksemplet er fiktive.</p>
+        <dl>
+          <div><dt>Lejerens spørgsmål</dt><dd>Hvordan sørger vi for parkering til gæster?</dd></div>
+          <div><dt>Eksempel på svar</dt><dd>I bygning A registrerer lejeren sine gæster hos receptionen via lejerportalen, inden de ankommer. Receptionen bekræfter, om der er en ledig plads, og hvad parkeringen eventuelt koster efter de gældende regler for gæsteparkering.</dd></div>
+          <div><dt>Kilde og godkendelse</dt><dd>Svaret gælder almindelige besøg i bygning A. Kilden er reglerne for gæsteparkering, version 2 af 20. november 2026. Ejendomsadministratoren godkender svaret. Næste gennemgang er den 20. december 2026.</dd></div>
+          <div><dt>Hvornår receptionen tager over</dt><dd>Send ønsker om undtagelser på selve dagen og om weekendparkering videre til receptionen. Det gælder også spørgsmål om priser eller validering af parkeringsbilletter. Receptionen tjekker de gældende regler og bekræfter aftalen.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Tjekliste før udgivelse eller opdatering</h2>
+        <ul>
+          <li>Lad en anden end den, der skrev svaret, tjekke hver anvisning i den godkendte vejledning.</li>
+          <li>Kontrollér, at svaret gælder den rette bygning, besøgstype og åbningstid.</li>
+          <li>Tjek, at den medarbejder, der overtager en sag, kan se spørgsmålet, stedet og næste skridt.</li>
+          <li>Gennemgå de berørte svar, når reglerne ændres. Opdatér eller fjern forældede svar.</li>
+        </ul>
+        <ul>
+          <li>Lejerhåndbog for 101 California med retningslinjer for besøg og parkering i garagen (på engelsk)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da">Bed om en onlinedemo</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">Se demoen på 27 sekunder med danske undertekster</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregn tidsforbruget på lejerhenvendelser</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Fejlmeldingsblanket til lejere i erhvervsejendomme | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>Ressourcer til bygningsdrift</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Tjekliste til vagtskifte og Excel-log</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Vejledning til ofte stillede spørgsmål og arbejdsark (engelsk)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/">Vejledning til ofte stillede spørgsmål og arbejdsark</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregn tidsforbruget på tilbagevendende lejerhenvendelser</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/">Alle ressourcer til bygningsdrift</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         Hent skabeloner til vedligeholdelsesanmodninger og vagtskifte på 17 sprog (ZIP)
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">FAQ-vejledninger og Excel-skabeloner på 17 sprog <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Tjekliste til vagtskifte i bygningsdriften</a></h3>
           <p>Download en gratis Excel-log til vagtskifte i erhvervsejendomme. Brug tjeklisten og eksemplet om utilstrækkelig køling til at overdrage åbne sager fra lejere til næste vagt.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/facilities-shift-handover-log.xlsx" download="">Download den gratis Excel-log</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/">Excel-skabelon til ofte stillede spørgsmål fra lejere</a></h3>
+          <p>Saml godkendte svar, henvisninger til driftsvejledningen og ansvaret for undtagelser i ét regneark.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/building-faq-worksheet.xlsx" download="">Hent Excel-skabelonen til spørgsmål og svar</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/workload-calculator/">Beregner for tidsforbrug på lejerhenvendelser</a></h3>

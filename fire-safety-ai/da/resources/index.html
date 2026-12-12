@@ -54,6 +54,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui
 .languages { display: flex; gap: .2rem; flex-wrap: wrap; }
 .languages a { padding: .34rem .55rem; border-radius: .38rem; color: var(--muted); font-size: .875rem; text-decoration: none; }
 .languages a[aria-current="page"], .languages a:hover { background: #e9f0ec; color: var(--green); }
+.languages a.preferred-language { background: var(--green); color: #fff; font-weight: 650; }
+.languages a.preferred-language:hover { text-decoration: underline; background: var(--ink); }
 a { color: var(--green); text-underline-offset: .17em; }
 a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 h1, h2, h3, p { margin-block: 0; }
@@ -187,6 +189,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="library-file-links">
         
         <a class="resource-link" href="https://github.com/0chul/bigplanner/releases/download/facilities-pilot-kit-2026-11-27/facilities-request-handover-17-languages.zip">Hent skabeloner til vedligeholdelsesanmodninger og vagtskifte på 17 sprog (ZIP)</a>
+        <a class="resource-link" href="/fire-safety-ai/facilities-faq-17-languages.zip" download>FAQ-vejledninger og Excel-skabeloner på 17 sprog <bdi>(ZIP)</bdi></a>
       </div>
       <ul class="library-grid" role="list">
         <li><article class="library-card">
@@ -198,6 +201,11 @@ footer { color: var(--muted); font-size: .9rem; }
           <h3><a href="/fire-safety-ai/da/shift-handover/">Tjekliste til vagtskifte i bygningsdriften</a></h3>
           <p>Download en gratis Excel-log til vagtskifte i erhvervsejendomme. Brug tjeklisten og eksemplet om utilstrækkelig køling til at overdrage åbne sager fra lejere til næste vagt.</p>
           <a href="/fire-safety-ai/da/shift-handover/facilities-shift-handover-log.xlsx" download>Download den gratis Excel-log</a>
+        </article></li>
+        <li><article class="library-card">
+          <h3><a href="/fire-safety-ai/da/faq-manual/">Excel-skabelon til ofte stillede spørgsmål fra lejere</a></h3>
+          <p>Saml godkendte svar, henvisninger til driftsvejledningen og ansvaret for undtagelser i ét regneark.</p>
+          <a href="/fire-safety-ai/da/faq-manual/building-faq-worksheet.xlsx" download>Hent Excel-skabelonen til spørgsmål og svar</a>
         </article></li>
         <li><article class="library-card">
           <h3><a href="/fire-safety-ai/da/workload-calculator/">Beregner for tidsforbrug på lejerhenvendelser</a></h3>

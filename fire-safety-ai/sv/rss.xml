@@ -7,6 +7,62 @@
     <language>sv</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Vanliga frågor från hyresgäster – kostnadsfri Excel-mall</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>Mall för vanliga frågor från hyresgäster</h1>
+        <p>Utgå från fastighetens aktuella regler och skriv korta svar på hyresgästernas frågor. Ange källan, datum för nästa granskning och vem som hanterar undantag. Se till att svaren är godkända innan ni börjar använda dem.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/building-faq-worksheet.xlsx" download="">Ladda ner Excel-mallen gratis</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/">Öppna checklistan för skiftöverlämning</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Så skriver ni ett svar och får det godkänt</h2>
+        <ol>
+          <li><h3>Välj en återkommande fråga</h3><p>Gruppera frågor som gäller samma behov. Börja med något som hyresgästerna ofta frågar om, till exempel besöksparkering, tider för varuleveranser eller hur man gör en felanmälan. Ange vilken byggnad svaret gäller.</p></li>
+          <li><h3>Utgå från gällande regler</h3><p>Använd en godkänd källa och skriv ett kort svar som visar hyresgästen vad nästa steg är. Anteckna dokumentets titel och version, vilken befattning den som godkänner svaret har och datum för nästa granskning. Be den ansvariga personen att godkänna svaret innan ni använder det.</p></li>
+          <li><h3>Bestäm när personalen ska ta över</h3><p>Ange vem som tar över när uppgifter saknas, när en förfrågan kräver godkännande eller när reglerna inte täcker situationen. Bestäm vilka uppgifter mottagaren behöver, till exempel vilken byggnad det gäller och vad hyresgästen frågar om. Följ fastighetens ordinarie larmrutiner i nödsituationer.</p></li>
+          <li><h3>Prova olika formuleringar</h3><p>Testa både standardfrågan och en variant som ”Var kan min gäst parkera?” Båda ska ge samma godkända svar. Prova också en otydlig fråga och en förfrågan som faller utanför reglerna, till exempel om helgparkering. Kontrollera att chattboten ber om ett förtydligande eller lämnar över ärendet till personalen.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Fiktivt exempel på besöksparkering</h2>
+        <p>Byggnad A, parkeringsreglerna och datumen i exemplet är fiktiva.</p>
+        <dl>
+          <div><dt>Hyresgästens fråga</dt><dd>Hur ordnar vi parkering för besökare?</dd></div>
+          <div><dt>Exempel på svar</dt><dd>I byggnad A anmäler hyresgästen sina besökare till receptionen via hyresgästportalen innan de kommer. Receptionen bekräftar om det finns en ledig plats och vad parkeringen eventuellt kostar enligt gällande regler för besöksparkering.</dd></div>
+          <div><dt>Källa och godkännande</dt><dd>Svaret gäller vanliga besök i byggnad A. Källan är reglerna för besöksparkering, version 2 från den 20 november 2026. Fastighetsförvaltaren godkänner svaret. Nästa granskning sker den 20 december 2026.</dd></div>
+          <div><dt>När receptionen tar över</dt><dd>Skicka önskemål om undantag för samma dag och om helgparkering till receptionen. Detsamma gäller frågor om avgifter eller validering av parkeringsbiljetter. Receptionen kontrollerar gällande regler och bekräftar vad som gäller för besöket.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Checklista före publicering eller uppdatering</h2>
+        <ul>
+          <li>Låt någon annan än den som skrev svaret kontrollera varje instruktion mot den godkända källan.</li>
+          <li>Kontrollera att svaret gäller rätt byggnad, typ av besök och öppettider.</li>
+          <li>Se till att den som hanterar ett undantag ser frågan, platsen och nästa åtgärd.</li>
+          <li>Gå igenom de svar som berörs när reglerna ändras. Uppdatera eller ta bort inaktuella svar.</li>
+        </ul>
+        <ul>
+          <li>Hyresgästhandbok för 101 California med rutiner för besök och parkering i garaget (på engelska)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv">Be om en demo online</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/">Se demon på 27 sekunder med svensk textning</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/">Beräkna tiden för återkommande frågor</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Blankett för hyresgästers felanmälan i kommersiella fastigheter | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>Resurser för fastighetsdrift</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/">Checklista för skiftöverlämning och Excel-mall</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Guide för vanliga frågor i byggnaden med arbetsblad (engelska)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/">Guide för vanliga frågor i byggnaden med arbetsblad</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/">Beräkna tiden för återkommande hyresgästfrågor</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/sv/resources/">Alla resurser för fastighetsdrift</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         Ladda ner mallar för felanmälan och skiftöverlämning på 17 språk (ZIP)
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">Guider och Excel-mallar för vanliga frågor på 17 språk <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/">Checklista för skiftöverlämning i fastighetsdrift</a></h3>
           <p>Ladda ner en gratis Excel-mall för skiftöverlämning i kommersiella fastigheter. Använd checklistan och ett exempel på felanmälan för kyla.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/facilities-shift-handover-log.xlsx" download="">Ladda ner gratis Excel-mall</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/">Excel-mall för vanliga frågor från hyresgäster</a></h3>
+          <p>Samla godkända svar, hänvisningar till fastighetens driftinstruktioner och uppgifter om vem som hanterar undantag i samma kalkylblad.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/building-faq-worksheet.xlsx" download="">Ladda ner Excel-mallen för frågor och svar</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/workload-calculator/">Kalkylator för arbetsbelastning i fastighetsdriften</a></h3>

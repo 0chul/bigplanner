@@ -36,6 +36,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui
 .languages { display: flex; gap: .2rem; flex-wrap: wrap; }
 .languages a { padding: .34rem .55rem; border-radius: .38rem; color: var(--muted); font-size: .875rem; text-decoration: none; }
 .languages a[aria-current="page"], .languages a:hover { background: #e9f0ec; color: var(--green); }
+.languages a.preferred-language { background: var(--green); color: #fff; font-weight: 650; }
+.languages a.preferred-language:hover { text-decoration: underline; background: var(--ink); }
 a { color: var(--green); text-underline-offset: .17em; }
 a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 h1, h2, h3, p { margin-block: 0; }

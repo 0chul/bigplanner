@@ -7,6 +7,62 @@
     <language>ja</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ja/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>ビル管理のテナント向けFAQ作成ガイド｜無料Excelテンプレート</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>テナント向けFAQの作り方</h1>
+        <p>建物の最新の運用マニュアルをもとに、よくある問い合わせへの回答を短くまとめます。根拠となる資料、次の見直し日、例外時の引き継ぎ先をExcelに記入し、責任者の承認を受けてから案内に使います。</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/building-faq-worksheet.xlsx" download="">無料のFAQテンプレート（Excel）をダウンロード</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/">設備管理の引き継ぎチェックリストを見る</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>回答を作成して承認を受けるまで</h2>
+        <ol>
+          <li><h3>よくある質問を一つ選ぶ</h3><p>聞き方が違っても、知りたいことが同じ質問は一つにまとめます。来訪者用駐車場の利用方法、荷物の搬入時間、設備の不具合の連絡先などから一つ選び、対象の建物を明記します。</p></li>
+          <li><h3>最新の規程をもとに回答を書く</h3><p>承認済みの資料に沿って、テナントが次に何をすればよいかを簡潔に書きます。資料名と版、回答の承認者の役職、次の見直し日を記入し、承認者に内容の確認と承認を依頼します。</p></li>
+          <li><h3>担当者に引き継ぐ条件を決める</h3><p>情報が足りない場合、許可が必要な場合、規程にない依頼を受けた場合に、誰が対応するかを決めます。建物名や質問内容など、引き継ぎに必要な項目も決めておきます。緊急時は建物で定められた連絡手順に従います。</p></li>
+          <li><h3>聞き方を変えて試す</h3><p>登録した質問と「お客様の車はどこに停められますか？」という言い換えで、同じ承認済みの案内が返るかを確かめます。曖昧な質問や、週末の駐車など例外に当たる依頼も試し、窓口が必要な情報を聞き返すか、担当者に引き継ぐかを確認します。</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>記入例｜来訪者用駐車場の案内</h2>
+        <p>以下のA棟、利用規程、日付はすべて架空のものです。</p>
+        <dl>
+          <div><dt>テナントの質問</dt><dd>来訪者用駐車場を利用するにはどうすればよいですか？</dd></div>
+          <div><dt>回答例</dt><dd>A棟では、来訪者を迎えるテナントが専用ポータルで事前に来訪者情報を登録します。受付が現行の来訪者用駐車場利用規程に基づき、空き状況と料金の有無・金額をお知らせします。</dd></div>
+          <div><dt>根拠資料と承認</dt><dd>A棟への通常の来訪が対象です。根拠資料は「来訪者用駐車場利用規程」第2版（2026年11月20日付）です。ビル管理責任者が回答を承認します。次回の見直し日は2026年12月20日です。</dd></div>
+          <div><dt>受付に引き継ぐ条件</dt><dd>当日の例外対応、週末の利用、駐車料金や駐車券の割引処理に関する問い合わせは受付に引き継ぎます。受付が最新の規程を確認し、対応内容をお知らせします。</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>公開・更新前のチェックリスト</h2>
+        <ul>
+          <li>作成者以外の担当者が、回答の各手順を承認済みの資料と照合します。</li>
+          <li>対象の建物、来訪の種類、利用時間が回答の適用条件と合っているかを確認します。</li>
+          <li>例外対応を引き継ぐ担当者が、質問内容、場所、次に行う作業を確認できるようにします。</li>
+          <li>建物の規程が変わったら、関連する回答を見直し、古い内容を差し替えるか公開を取りやめます。</li>
+        </ul>
+        <ul>
+          <li>101 Californiaのテナントマニュアル（来訪者の受付と駐車場の利用手順、英語）</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja">オンラインデモを申し込む</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/">日本語字幕付きの27秒デモを見る</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/">問い合わせ対応工数を試算する</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>商業ビル向けテナント設備修繕依頼書 | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>ビル設備管理の関連資料</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/">シフト引き継ぎチェックリストとExcel台帳</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">建物のFAQ作成ガイドとExcel記入シート（英語）</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/">建物のFAQ作成ガイドとExcel記入シート</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/">定型問い合わせ対応工数の計算ツール</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/ja/resources/">日本語の施設管理資料一覧</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         設備修繕依頼書と引き継ぎ台帳を17言語まとめてダウンロード（ZIP）
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">17言語のFAQ作成ガイドとExcelテンプレート <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/">ビル設備管理の引き継ぎチェックリスト</a></h3>
           <p>商業ビルの設備管理チーム向けの無料Excel引き継ぎ台帳です。空調の問い合わせを例に、場所・担当者・次の確認事項を記録し、未完了の案件を次のシフトへ引き継ぐ方法を確認できます。</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/facilities-shift-handover-log.xlsx" download="">無料のExcel台帳をダウンロード</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/">テナント向けFAQのExcelテンプレート</a></h3>
+          <p>建物の運用マニュアルに沿って承認された回答と、その根拠や例外時の引き継ぎ先を質問ごとに記録します。</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/building-faq-worksheet.xlsx" download="">FAQテンプレート（Excel）をダウンロード</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/workload-calculator/">ビル設備管理の問い合わせ対応工数計算ツール</a></h3>

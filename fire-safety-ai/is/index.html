@@ -38,6 +38,7 @@
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-building.webp">
   <meta property="og:image:alt" content="Skrifstofubygging þar sem hæðin sem tilkynnt var um kælivandamál á er merkt með bláu">
   <meta name="twitter:card" content="summary_large_image">
+  <script defer src="/fire-safety-ai/product-language.js"></script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script defer src="/fire-safety-ai/share.js"></script>
   <style>:root {
@@ -58,6 +59,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui
 .languages { display: flex; gap: .2rem; flex-wrap: wrap; }
 .languages a { padding: .34rem .55rem; border-radius: .38rem; color: var(--muted); font-size: .875rem; text-decoration: none; }
 .languages a[aria-current="page"], .languages a:hover { background: #e9f0ec; color: var(--green); }
+.languages a.preferred-language { background: var(--green); color: #fff; font-weight: 650; }
+.languages a.preferred-language:hover { text-decoration: underline; background: var(--ink); }
 a { color: var(--green); text-underline-offset: .17em; }
 a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 h1, h2, h3, p { margin-block: 0; }
@@ -122,7 +125,7 @@ footer { color: var(--muted); font-size: .9rem; }
   <header class="site-header">
     <div class="wrap header-content">
       <a class="brand" href="/" lang="en">BigPlanner <span>Partners</span></a>
-      <nav class="languages" aria-label="Veldu tungumál">
+      <nav class="languages" data-product-languages aria-label="Veldu tungumál">
         <a href="/fire-safety-ai/" lang="ko" hreflang="ko" dir="auto">한국어</a>
         <a href="/fire-safety-ai/en/" lang="en" hreflang="en" dir="auto">English</a>
         <a href="/fire-safety-ai/de/" lang="de" hreflang="de" dir="auto">Deutsch</a>
@@ -181,7 +184,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <a class="resource-link" href="/fire-safety-ai/is/shift-handover/">Sækja ókeypis Excel-sniðmát fyrir vaktaskipti</a>
       <div class="links">
         
-        
+        <a href="/fire-safety-ai/is/faq-manual/">Excel-sniðmát fyrir algengar spurningar leigutaka</a>
         <a href="/fire-safety-ai/is/workload-calculator/">Reikna vinnuálag vegna algengra fyrirspurna</a>
         <a href="/fire-safety-ai/is/adoption-guide/">Gátlisti fyrir prófun gervigreindar í þjónustu við leigutaka</a>
       </div>

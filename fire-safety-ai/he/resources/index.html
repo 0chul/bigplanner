@@ -54,6 +54,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui
 .languages { display: flex; gap: .2rem; flex-wrap: wrap; }
 .languages a { padding: .34rem .55rem; border-radius: .38rem; color: var(--muted); font-size: .875rem; text-decoration: none; }
 .languages a[aria-current="page"], .languages a:hover { background: #e9f0ec; color: var(--green); }
+.languages a.preferred-language { background: var(--green); color: #fff; font-weight: 650; }
+.languages a.preferred-language:hover { text-decoration: underline; background: var(--ink); }
 a { color: var(--green); text-underline-offset: .17em; }
 a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 h1, h2, h3, p { margin-block: 0; }
@@ -187,6 +189,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="library-file-links">
         
         <a class="resource-link" href="https://github.com/0chul/bigplanner/releases/download/facilities-pilot-kit-2026-11-27/facilities-request-handover-17-languages.zip">הורדת טפסים לבקשות תחזוקה ולחפיפה בין משמרות ב־17 שפות (ZIP)</a>
+        <a class="resource-link" href="/fire-safety-ai/facilities-faq-17-languages.zip" download>מדריכים לשאלות נפוצות ותבניות Excel ב־17 שפות <bdi>(ZIP)</bdi></a>
       </div>
       <ul class="library-grid" role="list">
         <li><article class="library-card">
@@ -198,6 +201,11 @@ footer { color: var(--muted); font-size: .9rem; }
           <h3><a href="/fire-safety-ai/he/shift-handover/">רשימת בדיקה לחפיפה בין משמרות בניהול מבנים</a></h3>
           <p>הורידו יומן Excel חינמי לחפיפה בין משמרות לצוותי תפעול מבנים מסחריים. רשימת הבדיקה והדוגמה לדיווח על קירור חלש עוזרות להעביר קריאות פתוחות של שוכרים למשמרת הבאה.</p>
           <a href="/fire-safety-ai/he/shift-handover/facilities-shift-handover-log.xlsx" download>הורדת יומן Excel בחינם</a>
+        </article></li>
+        <li><article class="library-card">
+          <h3><a href="/fire-safety-ai/he/faq-manual/">תבנית Excel לשאלות נפוצות של שוכרים</a></h3>
+          <p>רכזו בגיליון אחד את התשובות המאושרות, את המקור במדריך התפעול של המבנה ואת פרטי הגורם המטפל במקרים חריגים.</p>
+          <a href="/fire-safety-ai/he/faq-manual/building-faq-worksheet.xlsx" download>להורדת תבנית השאלות הנפוצות ב־Excel</a>
         </article></li>
         <li><article class="library-card">
           <h3><a href="/fire-safety-ai/he/workload-calculator/">מחשבון עומס עבודה למוקד שירות בניהול מבנים</a></h3>

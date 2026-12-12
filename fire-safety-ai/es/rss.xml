@@ -7,6 +7,62 @@
     <language>es</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/es/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Plantilla Excel gratuita para preguntas frecuentes de inquilinos</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>Cómo preparar las preguntas frecuentes de un edificio</h1>
+        <p>Parte de las consultas que recibe el equipo de gestión de instalaciones. En la plantilla de Excel puedes guardar cada respuesta aprobada junto con la norma que la respalda, la fecha de revisión y el equipo encargado de las excepciones.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/building-faq-worksheet.xlsx" download="">Descargar gratis la plantilla de Excel</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/">Ver la lista de comprobación para el relevo de turno</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Cómo redactar y aprobar una respuesta</h2>
+        <ol>
+          <li><h3>Elige una consulta habitual</h3><p>Agrupa las preguntas que expresan la misma necesidad. Empieza por el aparcamiento para visitas, los horarios de entrega o el canal para comunicar una avería. Indica a qué edificio se aplica la respuesta.</p></li>
+          <li><h3>Consulta las normas vigentes del edificio</h3><p>Redacta una respuesta breve que indique al inquilino el siguiente paso. Anota el título y la versión del documento, el cargo de quien debe aprobar la respuesta y la fecha de la próxima revisión. Solicita la aprobación antes de usarla.</p></li>
+          <li><h3>Decide cuándo debe intervenir el personal</h3><p>Define quién se encarga de las consultas incompletas, las que requieren autorización y las que quedan fuera de las normas. Indica qué datos necesita ese equipo, como el edificio y la pregunta recibida. Para las emergencias, utiliza los canales establecidos en el edificio.</p></li>
+          <li><h3>Prueba distintas formas de preguntar</h3><p>Compara la pregunta habitual con «¿Dónde puede aparcar mi invitado?». Ambas deberían recibir la misma respuesta aprobada. Prueba también una pregunta imprecisa y una solicitud de aparcamiento para el fin de semana. Comprueba que el servicio pida aclaraciones o derive el caso al personal.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Ejemplo ficticio de aparcamiento para visitas</h2>
+        <p>El edificio A, sus normas y las fechas de este ejemplo son ficticios.</p>
+        <dl>
+          <div><dt>Pregunta del inquilino</dt><dd>¿Cómo se solicita una plaza de aparcamiento para una visita?</dd></div>
+          <div><dt>Ejemplo de respuesta</dt><dd>En el edificio A, el inquilino que recibe la visita registra al visitante en el portal de inquilinos antes de que llegue. Recepción confirma la disponibilidad de plazas y el importe que corresponda según las normas de aparcamiento vigentes.</dd></div>
+          <div><dt>Fuente y aprobación</dt><dd>Esta respuesta se aplica a las visitas ordinarias del edificio A. Se basa en las normas de aparcamiento para visitas, versión 2 del 20 de noviembre de 2026. El responsable de la gestión del edificio aprueba la respuesta. La próxima revisión será el 20 de diciembre de 2026.</dd></div>
+          <div><dt>Cuándo derivar a recepción</dt><dd>Deriva a recepción las excepciones para el mismo día, las solicitudes de fin de semana y las dudas sobre tarifas o validación de tiques. Recepción consulta las normas y confirma las condiciones.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Qué revisar antes de publicar o actualizar</h2>
+        <ul>
+          <li>Pide a una persona distinta de quien redactó la respuesta que compruebe cada indicación en el documento aprobado.</li>
+          <li>Confirma que la respuesta corresponda al edificio, al tipo de visita y al horario indicados.</li>
+          <li>Comprueba que el personal que recibe una excepción pueda ver la pregunta, el lugar y el siguiente paso.</li>
+          <li>Si cambian las normas del edificio, revisa las respuestas afectadas. Actualiza o retira las que hayan quedado obsoletas.</li>
+        </ul>
+        <ul>
+          <li>Manual para inquilinos de 101 California con información sobre visitas y aparcamiento (en inglés)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=es">Solicitar una demostración en línea</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/demo-video/">Ver la demostración de 27 segundos con subtítulos en español</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Abrir la calculadora de carga de trabajo</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Formulario de solicitud de mantenimiento para inquilinos de edificios comerciales | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>Recursos para la gestión de instalaciones</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/">Lista de comprobación y registro Excel para el relevo</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Guía y plantilla para redactar las preguntas frecuentes de un edificio (en inglés)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/">Guía y plantilla para redactar las preguntas frecuentes de un edificio</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Calculadora de carga de trabajo para las consultas habituales</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/es/resources/">Todos los recursos en español para la gestión de instalaciones</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         Descargar plantillas de solicitud de mantenimiento y relevo de turno en 17 idiomas (ZIP)
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">Guías de preguntas frecuentes y plantillas de Excel en 17 idiomas <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/">Lista de comprobación para el relevo en instalaciones</a></h3>
           <p>Descarga un registro gratuito en Excel para el relevo en instalaciones comerciales. Usa la lista y el ejemplo de climatización para trasladar las solicitudes abiertas al siguiente turno.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/facilities-shift-handover-log.xlsx" download="">Descargar el registro gratuito en Excel</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/">Plantilla de Excel para preguntas frecuentes de inquilinos</a></h3>
+          <p>Reúne en una hoja las respuestas aprobadas, las normas del edificio y los responsables de las excepciones.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/building-faq-worksheet.xlsx" download="">Descargar la plantilla de preguntas frecuentes</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/workload-calculator/">Calculadora de carga de trabajo para la gestión de instalaciones</a></h3>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,19 @@
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/">
   <link rel="alternate" hreflang="de" href="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/">
   <link rel="alternate" hreflang="fr" href="https://bigplanner.co.kr/fire-safety-ai/fr/faq-manual/">
+  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/faq-manual/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/faq-manual/">
+  <link rel="alternate" hreflang="ar" href="https://bigplanner.co.kr/fire-safety-ai/ar/faq-manual/">
   <link rel="alternate" hreflang="nb" href="https://bigplanner.co.kr/fire-safety-ai/nb/faq-manual/">
+  <link rel="alternate" hreflang="da" href="https://bigplanner.co.kr/fire-safety-ai/da/faq-manual/">
+  <link rel="alternate" hreflang="nl" href="https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/">
+  <link rel="alternate" hreflang="sv" href="https://bigplanner.co.kr/fire-safety-ai/sv/faq-manual/">
+  <link rel="alternate" hreflang="fi" href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/">
+  <link rel="alternate" hreflang="it" href="https://bigplanner.co.kr/fire-safety-ai/it/faq-manual/">
+  <link rel="alternate" hreflang="he" href="https://bigplanner.co.kr/fire-safety-ai/he/faq-manual/">
+  <link rel="alternate" hreflang="es" href="https://bigplanner.co.kr/fire-safety-ai/es/faq-manual/">
+  <link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/faq-manual/">
+  <link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/faq-manual/">
   <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/">
   <link rel="alternate" type="application/rss+xml" title="Arbeitshilfen für den Gebäudebetrieb per RSS" href="https://bigplanner.co.kr/fire-safety-ai/de/rss.xml">
   <meta property="og:type" content="article">
@@ -21,6 +33,7 @@
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Weitere Ressourcen für den Gebäudebetrieb","item":"https://bigplanner.co.kr/fire-safety-ai/de/resources/"},{"@type":"ListItem","position":2,"name":"Excel-Vorlage für Gebäude-FAQ","item":"https://bigplanner.co.kr/fire-safety-ai/de/faq-manual/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script defer src="/fire-safety-ai/share.js"></script>
   <style>:root {
@@ -41,6 +54,8 @@ body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui
 .languages { display: flex; gap: .2rem; flex-wrap: wrap; }
 .languages a { padding: .34rem .55rem; border-radius: .38rem; color: var(--muted); font-size: .875rem; text-decoration: none; }
 .languages a[aria-current="page"], .languages a:hover { background: #e9f0ec; color: var(--green); }
+.languages a.preferred-language { background: var(--green); color: #fff; font-weight: 650; }
+.languages a.preferred-language:hover { text-decoration: underline; background: var(--ink); }
 a { color: var(--green); text-underline-offset: .17em; }
 a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 h1, h2, h3, p { margin-block: 0; }
@@ -101,6 +116,12 @@ footer { color: var(--muted); font-size: .9rem; }
 }
 
     .manual { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
+    .manual-picker summary { cursor: pointer; font-weight: 600; color: var(--green); padding-block: .5rem; }
+    .manual-picker[open] { flex-basis: 100%; }
+    .manual-picker nav { padding-block-start: .4rem; border-block-start: 1px solid var(--rule); }
+    .manual-trail { display: flex; flex-wrap: wrap; gap: .2rem .55rem; font-size: .875rem; color: var(--muted); margin-block-end: 1rem; }
+    .manual-trail [aria-hidden] { margin-inline-end: .55rem; }
+    .manual .manual-title { font-size: clamp(2.1rem, 4.8vw, 3.35rem); }
     html[lang="ko"] .manual { word-break: keep-all; }
     .manual section { padding-block: 1.7rem; border-block-end: 1px solid var(--rule); }
     .manual h2 { margin-block: 0 .7rem; }
@@ -116,6 +137,16 @@ footer { color: var(--muted); font-size: .9rem; }
     .manual-review, .manual-sources { padding-inline-start: 1.35rem; }
     .manual-review li + li { margin-block-start: .45rem; }
     .manual-sources { font-size: .925rem; }
+    @media print {
+      .site-header, footer, .manual .links, .manual-trail, .fs-share { display: none; }
+      .manual { width: 100%; }
+      .manual-body section, .manual.section { padding-block: .7rem; }
+      .manual :is(h1,h2,h3) { break-after: avoid; }
+      .manual :is(li,.manual-example > div) { break-inside: avoid; }
+      .manual .manual-title { font-size: 19pt; }
+      .manual h2 { font-size: 15pt; }
+      .manual, .manual .intro { font-size: 10.5pt; line-height: 1.45; }
+    }
     @media (max-width: 33rem) {
       .manual-example > div { grid-template-columns: 1fr; gap: .12rem; }
       .manual { width: min(52rem, 100% - 2rem); }
@@ -127,18 +158,37 @@ footer { color: var(--muted); font-size: .9rem; }
 <body>
   <header class="site-header">
     <div class="manual header-content">
-      <a class="brand" href="/fire-safety-ai/de/" lang="en">BigPlanner <span>Partners</span></a>
-      <nav class="languages" aria-label="Sprachen der FAQ-Vorlage"><a href="/fire-safety-ai/faq-manual/" lang="ko" hreflang="ko" dir="auto">한국어</a>
+      <a class="brand" href="/fire-safety-ai/de/" lang="en" dir="ltr">BigPlanner <span>Partners</span></a>
+      <details class="manual-picker">
+        <summary aria-label="Sprachen der FAQ-Vorlage · Deutsch">Deutsch</summary>
+        <nav class="languages" aria-label="Sprachen der FAQ-Vorlage"><a href="/fire-safety-ai/faq-manual/" lang="ko" hreflang="ko" dir="auto">한국어</a>
         <a href="/fire-safety-ai/en/faq-manual/" lang="en" hreflang="en" dir="auto">English</a>
         <a href="/fire-safety-ai/de/faq-manual/" lang="de" hreflang="de" dir="auto" aria-current="page">Deutsch</a>
         <a href="/fire-safety-ai/fr/faq-manual/" lang="fr" hreflang="fr" dir="auto">Français</a>
-        <a href="/fire-safety-ai/nb/faq-manual/" lang="nb" hreflang="nb" dir="auto">Norsk bokmål</a></nav>
+        <a href="/fire-safety-ai/ja/faq-manual/" lang="ja" hreflang="ja" dir="auto">日本語</a>
+        <a href="/fire-safety-ai/zh-hant/faq-manual/" lang="zh-Hant" hreflang="zh-Hant" dir="auto">繁體中文</a>
+        <a href="/fire-safety-ai/ar/faq-manual/" lang="ar" hreflang="ar" dir="auto">العربية</a>
+        <a href="/fire-safety-ai/nb/faq-manual/" lang="nb" hreflang="nb" dir="auto">Norsk bokmål</a>
+        <a href="/fire-safety-ai/da/faq-manual/" lang="da" hreflang="da" dir="auto">Dansk</a>
+        <a href="/fire-safety-ai/nl/faq-manual/" lang="nl" hreflang="nl" dir="auto">Nederlands</a>
+        <a href="/fire-safety-ai/sv/faq-manual/" lang="sv" hreflang="sv" dir="auto">Svenska</a>
+        <a href="/fire-safety-ai/fi/faq-manual/" lang="fi" hreflang="fi" dir="auto">Suomi</a>
+        <a href="/fire-safety-ai/it/faq-manual/" lang="it" hreflang="it" dir="auto">Italiano</a>
+        <a href="/fire-safety-ai/he/faq-manual/" lang="he" hreflang="he" dir="auto">עברית</a>
+        <a href="/fire-safety-ai/es/faq-manual/" lang="es" hreflang="es" dir="auto">Español</a>
+        <a href="/fire-safety-ai/is/faq-manual/" lang="is" hreflang="is" dir="auto">Íslenska</a>
+        <a href="/fire-safety-ai/pt/faq-manual/" lang="pt" hreflang="pt" dir="auto">Português</a></nav>
+      </details>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="page-title">
       <div class="manual section">
-        <h1 id="page-title">FAQ-Vorlage für Mieterfragen</h1>
+        <nav class="manual-trail" aria-label="Weitere Ressourcen für den Gebäudebetrieb">
+          <a href="/fire-safety-ai/de/resources/">Weitere Ressourcen für den Gebäudebetrieb</a>
+          <span aria-current="page"><span aria-hidden="true">/</span>Excel-Vorlage für Gebäude-FAQ</span>
+        </nav>
+        <h1 class="manual-title" id="page-title">FAQ-Vorlage für Mieterfragen</h1>
         <p class="intro">Formulieren Sie kurze Antworten nach dem aktuellen Gebäudehandbuch. Halten Sie die Quelle, den nächsten Prüftermin und die Zuständigkeit für Ausnahmen fest.</p>
         <div class="links">
           <a class="button" href="building-faq-worksheet.xlsx" download>Excel-Vorlage kostenlos herunterladen</a>
@@ -192,10 +242,11 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/de/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de">Online-Demo anfragen</a>
           <a href="/fire-safety-ai/de/demo-video/">27-Sekunden-Demo mit deutschen Untertiteln ansehen</a>
+          <a href="/fire-safety-ai/de/workload-calculator/">Aufwand für Routineanfragen berechnen</a>
         </div>
       </section>
     </div>
   </main>
-  <footer><div class="wrap"><span lang="en">BigPlanner Partners</span><a href="/fire-safety-ai/de/rss.xml" type="application/rss+xml">Arbeitshilfen für den Gebäudebetrieb per RSS</a><a href="/privacy/" hreflang="ko">Datenschutzhinweise auf Koreanisch</a></div></footer>
+  <footer><div class="wrap"><span lang="en" dir="ltr">BigPlanner Partners</span><a href="/fire-safety-ai/de/rss.xml" type="application/rss+xml">Arbeitshilfen für den Gebäudebetrieb per RSS</a><a href="/privacy/" hreflang="ko">Datenschutzhinweise auf Koreanisch</a></div></footer>
 </body>
 </html>

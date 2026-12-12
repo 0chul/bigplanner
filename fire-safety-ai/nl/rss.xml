@@ -7,6 +7,62 @@
     <language>nl</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/nl/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Veelgestelde vragen van huurders – gratis Excel-sjabloon</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/</guid>
+      <pubDate>Sat, 12 Dec 2026 08:39:00 GMT</pubDate>
+      <description><![CDATA[<section>
+      <div>
+        
+        <h1>Sjabloon voor veelgestelde vragen van huurders</h1>
+        <p>Schrijf korte antwoorden op basis van de huisregels die nu gelden. Noteer bij elk antwoord de bron, de datum van de volgende controle en wie uitzonderingen afhandelt. Laat de antwoorden goedkeuren voordat u ze gebruikt.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/building-faq-worksheet.xlsx" download="">Download het gratis Excel-sjabloon</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/shift-handover/">Open de checklist voor de dienstoverdracht</a>
+        </div>
+        
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Zo schrijft u een antwoord en laat u het goedkeuren</h2>
+        <ol>
+          <li><h3>Kies een vraag die vaak terugkomt</h3><p>Groepeer vragen van huurders die hetzelfde willen weten. Begin bijvoorbeeld met bezoekersparkeren, de tijden voor goederenontvangst of de manier waarop huurders een storing melden. Vermeld voor welk gebouw het antwoord geldt.</p></li>
+          <li><h3>Gebruik de actuele huisregels</h3><p>Schrijf op basis van een goedgekeurd document een kort antwoord dat de huurder vertelt wat de volgende stap is. Noteer de titel en versie van het document, de functie van degene die het antwoord mag goedkeuren en de datum van de volgende controle. Vraag die persoon om goedkeuring voordat u het antwoord gebruikt.</p></li>
+          <li><h3>Spreek af wanneer een medewerker het overneemt</h3><p>Leg vast wie de vraag behandelt als er informatie ontbreekt, toestemming nodig is of de huisregels geen uitkomst bieden. Noteer welke gegevens de medewerker nodig heeft, zoals het gebouw en de vraag van de huurder. Volg in noodsituaties de bestaande alarmprocedure van het gebouw.</p></li>
+          <li><h3>Test verschillende formuleringen</h3><p>Test de standaardvraag en een variant zoals ‘Waar kan mijn bezoek parkeren?’ Beide moeten hetzelfde goedgekeurde antwoord opleveren. Probeer ook een onduidelijke vraag en een verzoek dat buiten de regels valt, bijvoorbeeld om in het weekend te parkeren. Controleer of de chatbot om verduidelijking vraagt of de vraag doorstuurt naar een medewerker.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Fictief voorbeeld van bezoekersparkeren</h2>
+        <p>Gebouw A, de parkeerregels en de datums in dit voorbeeld zijn fictief.</p>
+        <dl>
+          <div><dt>Vraag van de huurder</dt><dd>Hoe regel ik een parkeerplaats voor mijn bezoek?</dd></div>
+          <div><dt>Voorbeeldantwoord</dt><dd>In gebouw A meldt u uw bezoek vóór aankomst via het huurdersportaal aan bij de receptie. De receptie bevestigt of er een plaats vrij is en welke kosten volgens de geldende regels voor bezoekersparkeren van toepassing zijn.</dd></div>
+          <div><dt>Bron en goedkeuring</dt><dd>Dit antwoord geldt voor reguliere bezoeken aan gebouw A. De bron is het reglement voor bezoekersparkeren, versie 2 van 20 november 2026. De vastgoedbeheerder keurt het antwoord goed. De volgende controle is op 20 december 2026.</dd></div>
+          <div><dt>Wanneer de receptie het overneemt</dt><dd>Stuur verzoeken om een uitzondering voor dezelfde dag of om weekendparkeren door naar de receptie. Dat geldt ook voor vragen over tarieven of de validatie van parkeerkaarten. De receptie controleert de actuele regels en bevestigt de afspraken.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Controle vóór publicatie of aanpassing</h2>
+        <ul>
+          <li>Laat een collega die het antwoord niet heeft geschreven elke instructie aan de goedgekeurde bron toetsen.</li>
+          <li>Controleer of het antwoord geldt voor het juiste gebouw, het soort bezoek en de openingstijden.</li>
+          <li>Ga na of de medewerker die een uitzondering behandelt de vraag, de locatie en de vervolgstap kan zien.</li>
+          <li>Loop bij gewijzigde huisregels de betreffende antwoorden na. Werk verouderde antwoorden bij of verwijder ze.</li>
+        </ul>
+        <ul>
+          <li>Huurdershandboek van 101 California met procedures voor bezoek en toegang tot de parkeergarage (Engels)</li>
+        </ul>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nl">Vraag een online demo aan</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/demo-video/">Bekijk de demo van 27 seconden met Nederlandse ondertiteling</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/workload-calculator/">Bereken de werklast voor huurdersvragen</a>
+        </div>
+      </section>
+    </div>]]></description>
+    </item>
+    <item>
       <title>Formulier voor onderhoudsmeldingen van huurders in bedrijfsgebouwen | BigPlanner Partners</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nl/maintenance-request-form/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nl/maintenance-request-form/</guid>
@@ -139,7 +195,7 @@
         <h2>Hulpmiddelen voor facilitair beheer</h2>
         <ul>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nl/shift-handover/">Checklist en Excel-logboek voor de dienstoverdracht</a></li>
-          <li><a href="https://bigplanner.co.kr/fire-safety-ai/en/faq-manual/" hreflang="en">Handleiding en werkblad voor gebouw-FAQ’s (Engels)</a></li>
+          <li><a href="https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/">Handleiding en werkblad voor gebouw-FAQ’s</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nl/workload-calculator/">Bereken de tijd voor terugkerende huurdersvragen</a></li>
           <li><a href="https://bigplanner.co.kr/fire-safety-ai/nl/resources/">Alle Nederlandstalige hulpmiddelen</a></li>
         </ul>
@@ -168,6 +224,7 @@
       <div>
         
         Download sjablonen voor onderhoudsmeldingen en dienstoverdracht in 17 talen (ZIP)
+        <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-faq-17-languages.zip" download="">FAQ-handleidingen en Excel-sjablonen in 17 talen <bdi>(ZIP)</bdi></a>
       </div>
       <ul>
         <li><article>
@@ -179,6 +236,11 @@
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nl/shift-handover/">Checklist voor facilitaire dienstoverdracht</a></h3>
           <p>Download een gratis Excel-logboek voor de dienstoverdracht in commercieel vastgoed. Gebruik de checklist en het voorbeeld over koeling om openstaande huurdersmeldingen over te dragen.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/nl/shift-handover/facilities-shift-handover-log.xlsx" download="">Download het gratis Excel-logboek</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/">Excel-sjabloon voor veelgestelde vragen van huurders</a></h3>
+          <p>Verzamel goedgekeurde antwoorden, verwijzingen naar de huisregels en de contactpersonen voor uitzonderingen in één werkblad.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nl/faq-manual/building-faq-worksheet.xlsx" download="">Download het Excel-sjabloon voor vragen en antwoorden</a>
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nl/workload-calculator/">Werklastcalculator voor facilitair beheer</a></h3>
