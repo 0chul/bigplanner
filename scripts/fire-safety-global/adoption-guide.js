@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import qrcode from 'qrcode-generator';
 import {
   fireSafetyAdoptionAlternates,
   fireSafetyLanguages,
@@ -76,6 +77,9 @@ ${alternates}
   <style>${styles}</style>
   <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
   <script defer src="/fire-safety-ai/quote-comparison.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/pilot-results.css">
+  <script defer src="/fire-safety-ai/pilot-copy.js"></script>
+  <script defer src="/fire-safety-ai/pilot-results.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -118,6 +122,7 @@ ${alternates}
           ${metrics}
         </ul>
         <p>${escapeHtml(copy.review)}</p>
+        <div id="pilot-results" hidden></div>
         <p class="reference">${escapeHtml(copy.referenceIntro)} <a href="${localReference ? hongKongPolicyReference : policyReference}" hreflang="${localReference ? code : 'en'}">${escapeHtml(copy.referenceLabel)}</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">
@@ -157,6 +162,14 @@ ${alternates}
 }
 
 export function renderAdoptionPages() {
-  return new Map(fireSafetyTranslations.map((language) =>
+  const files = new Map(fireSafetyTranslations.map((language) =>
     [`${language.adoptionPath}index.html`, renderAdoptionGuide(language, readAdoptionCopy(language.code))]));
+  // Paper copies return to the corresponding language without any entered counts.
+  for (const { adoptionPath } of fireSafetyLanguages) {
+    const qr = qrcode(0, 'M');
+    qr.addData(siteOrigin + adoptionPath + '#pilot-results', 'Byte');
+    qr.make();
+    files.set(adoptionPath + 'pilot-results.svg', qr.createSvgTag({ cellSize: 3, margin: 12 }));
+  }
+  return files;
 }

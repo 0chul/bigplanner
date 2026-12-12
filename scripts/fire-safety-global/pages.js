@@ -19,7 +19,7 @@ const pagePaths = new Set([
   ...fireSafetyTranslations.flatMap(({ path, handoverPath, videoPath }) => [path, handoverPath, videoPath]),
   ...fireSafetyTranslations.map(({ adoptionPath }) => adoptionPath),
 ]);
-const contentTypes = { '.vtt': 'text/vtt', '.txt': 'text/plain', '.html': 'text/html' };
+const contentTypes = { '.vtt': 'text/vtt', '.txt': 'text/plain', '.html': 'text/html', '.svg': 'image/svg+xml' };
 const artworkPath = '/images/fire-safety-building.webp';
 const styles = readFileSync(new URL('./landing.css', import.meta.url), 'utf8');
 const tourStyles = readFileSync(new URL('./walkthrough.css', import.meta.url), 'utf8');
