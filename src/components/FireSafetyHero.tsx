@@ -1,14 +1,15 @@
 import { ArrowDown, ArrowDownRight, ArrowRight, Check, MessageSquareText } from 'lucide-react';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import { buildingAlt } from '../utils/fireSafetyBuilding.js';
 import './fire-safety-hero.css';
 
 export default function FireSafetyHero() {
   return (
     <section className="fa-intro" aria-labelledby="fa-intro-title">
-      <div className="fa-intro-visual" aria-hidden="true">
+      <div className="fa-intro-visual">
         <img
           src="/images/fire-safety-building.webp"
-          alt=""
+          alt={buildingAlt('ko')}
           width="1672"
           height="941"
           fetchPriority="high"

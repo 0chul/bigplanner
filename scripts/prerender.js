@@ -100,11 +100,12 @@ function verifyVideoPage(sitemap, videoPath, code, captionsPath) {
 
 async function verifyServicePage(page) {
   await page.waitForSelector('#service-fire-safety a[href]');
-  await page.evaluate((servicePath, fireSafetyPath) => {
+  await page.evaluate((servicePath, fireSafetyPath, resourcesPath) => {
     const canonical = document.head.querySelectorAll('link[rel="canonical"]');
     const ogUrl = document.head.querySelectorAll('meta[property="og:url"]');
     const description = document.head.querySelectorAll('meta[name="description"]');
     const demoLink = document.querySelector('#service-fire-safety a');
+    const resourcesLink = document.querySelector(`#service-fire-safety a[href="${resourcesPath}"]`);
     const expectedUrl = 'https://bigplanner.co.kr' + servicePath;
     const destination = new URL(demoLink.getAttribute('href'), expectedUrl);
     const pointsToProduct = destination.protocol === 'https:' && (
@@ -113,10 +114,10 @@ async function verifyServicePage(page) {
     );
     if (canonical.length !== 1 || canonical[0].href !== expectedUrl || ogUrl.length !== 1 ||
         ogUrl[0].content !== expectedUrl || description.length !== 1 || !description[0].content.includes('방재실') ||
-        !document.title.startsWith('서비스 | ') || !pointsToProduct) {
-      throw new Error('Invalid services page metadata or fire safety demo link.');
+        !document.title.startsWith('서비스 | ') || !pointsToProduct || !resourcesLink) {
+      throw new Error('Invalid services page metadata, demo or resource library link.');
     }
-  }, servicePath, fireSafetyPath);
+  }, servicePath, fireSafetyPath, fireSafetyKoreanResourcesPath);
 }
 
 async function prerender() {

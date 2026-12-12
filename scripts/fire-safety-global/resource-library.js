@@ -26,6 +26,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { readAdoptionCopy } from './adoption-guide.js';
+import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
 import { faqManualFor, faqWorksheetName } from './faq-authoring.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
@@ -196,6 +197,7 @@ ${alternates}
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${siteOrigin}${artworkPath}">
+  <meta property="og:image:alt" content="${escapeHtml(buildingAlt(copy.code))}">
   <meta name="twitter:card" content="summary_large_image">
   ${shareAssets}
   <style>${styles}${libraryStyles}</style>
@@ -218,7 +220,7 @@ ${alternates}
           ${copy.requestPath ? `<div class="links"><a class="button" href="${copy.requestPath}">${escapeHtml(copy.requestLabel)}</a></div>` : ''}
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}
         </div>
-        <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="">
+        <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">
       </div>
     </section>
     ${kit ? `<section id="pilot-kit" class="wrap library-section" aria-labelledby="pilot-kit-title">

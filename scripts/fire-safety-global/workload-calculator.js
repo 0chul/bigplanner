@@ -192,6 +192,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <ol>
           ${copy.method.map(item => `<li>${escapeHtml(item)}</li>`).join('\n          ')}
         </ol>
+        ${code === 'ko' ? '<p><a href="https://blog.naver.com/bigplannerpartners/224513634236">예시로 보기 · 방재실 주차 문의 100건을 두 유형으로 나누는 법</a></p>' : ''}
         <div class="links">
           <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${guidePath}">${escapeHtml(copy.readGuide)}</a>

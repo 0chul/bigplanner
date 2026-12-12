@@ -22,7 +22,8 @@ import SafetyDevicesMotion from '../components/motion/SafetyDevicesMotion';
 import EscrowFlowMotion from '../components/motion/EscrowFlowMotion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { fireSafetyLinkFromService } from '../utils/fireSafetyLanding';
-import { facilitiesHandoverPath } from '../utils/fireSafetyLocales.js';
+import { facilitiesHandoverPath, fireSafetyEnglishResourcesPath, fireSafetyKoreanResourcesPath } from '../utils/fireSafetyLocales.js';
+import { buildingAlt } from '../utils/fireSafetyBuilding.js';
 
 const tabs = [
   { id: 'consulting', label: 'BIG Consulting' },
@@ -135,9 +136,15 @@ export default function Service() {
               {language === 'ko' ? '입주사 민원 접수와 교대 인수인계가 이어지는 과정을 데모에서 확인하세요.' : 'See how the demo handles tenant requests and shift handoffs.'}
             </p>
           </div>
-          <a href={productUrl} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-gray-900 px-5 text-sm font-bold text-white transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900">
-            {language === 'ko' ? '방재실 AI 데모 보기' : 'View the AI tenant service desk'}
-          </a>
+          <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
+            <a href={productUrl} className="inline-flex min-h-11 items-center rounded-full bg-gray-900 px-5 text-sm font-bold text-white transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900">
+              {language === 'ko' ? '방재실 AI 데모 보기' : 'View the AI tenant service desk'}
+            </a>
+            <a className="inline-flex min-h-9 items-center text-sm font-semibold text-blue-800 underline underline-offset-4 hover:text-blue-600"
+              href={language === 'ko' ? fireSafetyKoreanResourcesPath : fireSafetyEnglishResourcesPath}>
+              {language === 'ko' ? '무료 인계대장·업무량 계산기' : 'Free handover log and calculator'}
+            </a>
+          </div>
         </section>
       </div>
 
@@ -261,7 +268,7 @@ export default function Service() {
                   {language === 'en' && <div className="mt-3"><a className="font-semibold text-gray-700 underline underline-offset-4" href={facilitiesHandoverPath}>Get the free shift handover template</a></div>}
                 </div>
                 <figure className="relative isolate flex min-h-56 items-end overflow-hidden bg-slate-100 p-5 sm:p-8">
-                  <img src="/images/fire-safety-building.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"
+                  <img src="/images/fire-safety-building.webp" alt={buildingAlt(language)} width="1672" height="941" loading="lazy" decoding="async"
                     className="absolute inset-0 -z-10 h-full w-full object-cover object-right" />
                   <figcaption className="rounded-2xl border border-gray-200 bg-white px-5 py-4 text-gray-900 shadow-sm">
                     <span className="block text-sm font-medium text-gray-600">{language === 'ko' ? '민원 예시' : 'Sample ticket'}</span>

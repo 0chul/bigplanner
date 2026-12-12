@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyAlternates, fireSafetyEnglishAfterHoursPath, fireSafetyEnglishOverviewPdf, fireSafetyEnglishPilotKitPath, fireSafetyHandoverAlternates, fireSafetyLanguages, fireSafetyPath, fireSafetyTranslations, fireSafetyVideoAlternates, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { fireSafetyProductStructuredData } from '../../src/utils/fireSafetyStructuredData.js';
+import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
@@ -98,6 +99,7 @@ ${alternates}
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${siteOrigin}${artworkPath}">
+  <meta property="og:image:alt" content="${escapeHtml(buildingAlt(code))}">
   <meta name="twitter:card" content="summary_large_image">
   ${shareAssets}
   <style>${styles}</style>
@@ -125,7 +127,7 @@ ${alternates}
           </div>
           ${renderPageShare(code, content.title, url, handover.share)}
         </div>
-        <img class="building" src="${artworkPath}" width="1672" height="941" alt="" fetchpriority="high">
+        <img class="building" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(code))}" fetchpriority="high">
       </div>
     </section>
     <section class="wrap section" aria-labelledby="workflow-title">
