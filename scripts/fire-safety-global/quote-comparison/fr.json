@@ -1,0 +1,16 @@
+{
+  "title": "Comparer les coûts d’un assistant IA sur la première année",
+  "lead": "Comparez des devis portant sur les mêmes immeubles et le même nombre prévisionnel de demandes. Utilisez une seule devise et saisissez tous les montants hors taxes ou tous les montants TTC. Saisissez 0 uniquement si les frais sont offerts ou déjà inclus dans un autre montant.",
+  "oneTime": "Frais uniques de mise en place",
+  "monthly": "Coût mensuel",
+  "total": "12 premiers mois",
+  "option": "Devis",
+  "missing": "Saisissez les deux montants",
+  "invalid": "Vérifiez le montant",
+  "gap": "Écart entre le total le plus élevé et le plus bas",
+  "calc": "Total de la première année = frais de mise en place + 12 × coût mensuel",
+  "notice": "Les montants que vous saisissez restent dans cet onglet. Ils ne correspondent pas aux tarifs de BigPlanner.",
+  "reset": "Effacer les montants",
+  "link": "Comparer les devis",
+  "format": "Saisissez les montants sans séparateur de milliers ni symbole monétaire, avec trois décimales au maximum."
+}

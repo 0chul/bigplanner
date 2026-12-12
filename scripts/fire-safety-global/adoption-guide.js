@@ -18,6 +18,14 @@ export function readAdoptionCopy(code) {
   return JSON.parse(readFileSync(new URL(`./adoption-guide/${code.toLowerCase()}.json`, import.meta.url), 'utf8'));
 }
 
+export function readQuoteCopy(code) {
+  const labels = JSON.parse(readFileSync(new URL(`./quote-comparison/${code.toLowerCase()}.json`, import.meta.url), 'utf8'));
+  for (const key of ['title', 'lead', 'calc', 'link', 'oneTime', 'monthly', 'total', 'option', 'missing', 'invalid', 'gap', 'notice', 'reset', 'format']) {
+    if (!labels[key]?.trim()) throw new Error(`Missing quote comparison label ${code}.${key}`);
+  }
+  return labels;
+}
+
 function renderAdoptionGuide(language, copy) {
   const { code, label, locale, path, direction = 'ltr', adoptionPath, videoPath, requestPath, feedPath, handoverPath, workloadPath, resourcesPath } = language;
   const canonical = siteOrigin + adoptionPath;
@@ -25,6 +33,9 @@ function renderAdoptionGuide(language, copy) {
   const description = escapeHtml(copy.description);
   const shareDescription = escapeHtml(copy.shareDescription ?? copy.description);
   const localReference = code === 'zh-Hant';
+  const { title: compareTitle, lead, calc, link, ...labels } = readQuoteCopy(code);
+  const inputCopy = Object.entries(labels).map(([key, value]) =>
+    `data-${key === 'oneTime' ? 'one-time' : key}="${escapeHtml(value)}"`).join(' ');
   const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
   const resources = [handoverPath, faqManualFor(code).faqPath, workloadPath, resourcesPath];
   if (copy.scope.length !== 6 || copy.example.length !== 3 || copy.metrics.length !== 2 || copy.materials.length !== resources.length) {
@@ -63,6 +74,8 @@ ${alternates}
   <meta name="twitter:card" content="summary_large_image">
   ${shareAssets}
   <style>${styles}</style>
+  <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
+  <script defer src="/fire-safety-ai/quote-comparison.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -77,6 +90,7 @@ ${alternates}
       <p>${escapeHtml(copy.intro)}</p>
       <div class="actions">
         <a class="button" href="#checklist">${escapeHtml(copy.open)}</a>
+        <a href="#compare-costs">${escapeHtml(link)}</a>
         <button class="print" id="print-checklist" type="button" hidden>${escapeHtml(copy.print)}</button>
       </div>
       ${renderPageShare(code, copy.title, canonical, copy.share.email, copy.share)}
@@ -105,6 +119,12 @@ ${alternates}
         </ul>
         <p>${escapeHtml(copy.review)}</p>
         <p class="reference">${escapeHtml(copy.referenceIntro)} <a href="${localReference ? hongKongPolicyReference : policyReference}" hreflang="${localReference ? code : 'en'}">${escapeHtml(copy.referenceLabel)}</a></p>
+      </section>
+      <section class="section" id="compare-costs" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">${escapeHtml(compareTitle)}</h2>
+        <p>${escapeHtml(lead)}</p>
+        <p class="quote-formula">${escapeHtml(calc)}</p>
+        <div class="quote-comparison" hidden ${inputCopy}></div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">${escapeHtml(copy.pricingHeading)}</h2>

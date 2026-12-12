@@ -954,6 +954,29 @@ try {
     assert.deepEqual(errors, []);
   });
 
+  await check('first-year quotes stay local, support decimal amounts and distinguish missing fees from zero', async () => {
+    const { page } = await newPage(320, 844);
+    const url = `${origin}/fire-safety-ai/de/adoption-guide/#compare-costs`;
+    await page.goto(url, { waitUntil: 'load' });
+    const requests = [];
+    page.on('request', request => requests.push(request.method()));
+    const gap = '.quote-gap:not([hidden]) bdi';
+    await page.type('#quote-setup-1', '0');
+    await page.type('#quote-monthly-1', '0');
+    await page.type('#quote-setup-2', '11,34');
+    assert.equal(await page.$(gap), null);
+    await page.type('#quote-monthly-2', '1,001');
+    assert.equal(await page.$eval(gap, node => node.textContent), '23,352');
+    await page.type('#quote-setup-3', '-1');
+    assert.equal(await page.$(gap), null);
+    assert.equal(await page.$eval('#quote-setup-3', field => field.getAttribute('aria-invalid')), 'true');
+    await page.click('.quote-actions button');
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.quote-grid input')].every(field => !field.value)), true);
+    assert.equal(await page.url(), url);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(errors, []);
+  });
+
   await check('anonymous visitors see the administrator login before demo records', async () => {
     const { page, state } = await newPage(1440, 1000);
     await page.goto(`${origin}/admin/fire-safety-demos`, { waitUntil: 'domcontentloaded' });

@@ -1,0 +1,16 @@
+{
+  "title": "Vertaa tekoälyavusteisen vuokralaispalvelun ensimmäisen vuoden kustannuksia",
+  "lead": "Käytä kaikissa tarjouksissa samaa valuuttaa ja käsittele verot samalla tavalla. Vertaa tarjouksia samoista kiinteistöistä ja käytä samaa arviota palvelupyyntöjen määrästä. Syötä 0 vain, jos maksua ei peritä tai se sisältyy toiseen erään.",
+  "oneTime": "Käyttöönoton kertamaksu",
+  "monthly": "Kuukausikustannus",
+  "total": "Ensimmäiset 12 kuukautta",
+  "option": "Tarjous",
+  "missing": "Syötä molemmat summat",
+  "invalid": "Tarkista summa",
+  "gap": "Suurimman ja pienimmän kokonaissumman erotus",
+  "calc": "Ensimmäisen vuoden kustannukset = käyttöönottomaksu + 12 × kuukausikustannus",
+  "notice": "Syötät summat itse. Ne säilyvät vain tässä välilehdessä eivätkä kuvaa BigPlannerin hintoja.",
+  "reset": "Tyhjennä summat",
+  "link": "Vertaa tarjouksia",
+  "format": "Syötä summat ilman tuhaterottimia tai valuuttatunnuksia. Käytä enintään kolmea desimaalia."
+}

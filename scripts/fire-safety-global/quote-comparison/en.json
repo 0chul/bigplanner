@@ -1,0 +1,16 @@
+{
+  "title": "Compare first-year AI helpdesk costs",
+  "lead": "Compare quotes for the same buildings and expected number of requests. Use one currency and either include tax in all amounts or exclude it from all amounts. Enter 0 only if a fee is waived or included elsewhere.",
+  "oneTime": "One-time setup",
+  "monthly": "Monthly cost",
+  "total": "First 12 months",
+  "option": "Quote",
+  "missing": "Enter both amounts",
+  "invalid": "Check the amount",
+  "gap": "Difference between highest and lowest totals",
+  "calc": "First-year total = setup + 12 × monthly cost",
+  "notice": "The amounts you enter stay in this tab. They do not represent BigPlanner prices.",
+  "reset": "Clear amounts",
+  "link": "Compare quotes",
+  "format": "Enter amounts without thousands separators or currency symbols. Use up to three decimal places."
+}

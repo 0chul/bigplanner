@@ -1,0 +1,16 @@
+{
+  "title": "Compare os custos de um serviço de assistência com IA no primeiro ano",
+  "lead": "Compare propostas para os mesmos edifícios e o mesmo número previsto de pedidos. Utilize uma única moeda e introduza todos os montantes com impostos incluídos ou todos sem impostos. Introduza 0 apenas se não houver cobrança ou se o valor já estiver incluído noutra rubrica.",
+  "oneTime": "Custo inicial de implementação",
+  "monthly": "Custo mensal",
+  "total": "Primeiros 12 meses",
+  "option": "Proposta",
+  "missing": "Introduza os dois montantes",
+  "invalid": "Verifique o montante",
+  "gap": "Diferença entre o total mais alto e o mais baixo",
+  "calc": "Total do primeiro ano = custo de implementação + 12 × custo mensal",
+  "notice": "Os montantes que introduzir ficam neste separador. Não representam os preços da BigPlanner.",
+  "reset": "Limpar montantes",
+  "link": "Comparar propostas",
+  "format": "Introduza os montantes sem separadores de milhares nem símbolos de moeda. Utilize até três casas decimais."
+}

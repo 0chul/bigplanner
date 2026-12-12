@@ -1,0 +1,16 @@
+{
+  "title": "Compara el coste del primer año de un asistente de IA para inquilinos",
+  "lead": "Usa la misma moneda y el mismo tratamiento fiscal en todos los presupuestos. Comprueba que cubran los mismos edificios y el mismo volumen previsto de solicitudes. Introduce 0 solo si se ha suprimido el cargo o ya está incluido en otra partida.",
+  "oneTime": "Implantación (pago único)",
+  "monthly": "Coste mensual",
+  "total": "Total de los primeros 12 meses",
+  "option": "Presupuesto",
+  "missing": "Introduce ambos importes",
+  "invalid": "Revisa el importe",
+  "gap": "Diferencia entre el total más alto y el más bajo",
+  "calc": "Total del primer año = coste de implantación + 12 × coste mensual",
+  "notice": "Los importes que introduces se quedan en esta pestaña y no representan los precios de BigPlanner.",
+  "reset": "Borrar importes",
+  "link": "Comparar presupuestos",
+  "format": "Introduce los importes sin separadores de miles ni símbolos de moneda. Puedes usar hasta tres decimales."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Kosten für einen KI-Assistenten im ersten Jahr vergleichen",
+  "lead": "Vergleichen Sie Angebote für dieselben Gebäude und dieselbe erwartete Anzahl an Anfragen. Verwenden Sie eine einheitliche Währung und geben Sie alle Beträge entweder brutto oder netto an. Geben Sie nur dann 0 ein, wenn die Gebühr entfällt oder bereits in einem anderen Betrag enthalten ist.",
+  "oneTime": "Einmalige Einrichtung",
+  "monthly": "Monatliche Kosten",
+  "total": "Erste 12 Monate",
+  "option": "Angebot",
+  "missing": "Beide Beträge eingeben",
+  "invalid": "Betrag prüfen",
+  "gap": "Differenz zwischen der höchsten und der niedrigsten Gesamtsumme",
+  "calc": "Gesamtkosten im ersten Jahr = Einrichtungskosten + 12 × monatliche Kosten",
+  "notice": "Ihre Eingaben bleiben in diesem Tab. Die Beträge sind keine Preisangaben von BigPlanner.",
+  "reset": "Beträge löschen",
+  "link": "Angebote vergleichen",
+  "format": "Geben Sie Beträge ohne Tausendertrennzeichen oder Währungssymbole ein. Verwenden Sie höchstens drei Nachkommastellen."
+}

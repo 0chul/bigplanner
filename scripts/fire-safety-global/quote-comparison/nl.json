@@ -1,0 +1,16 @@
+{
+  "title": "Vergelijk de kosten van een AI-servicedesk in het eerste jaar",
+  "lead": "Gebruik voor alle offertes dezelfde valuta en verwerk belastingen op dezelfde manier. Ga uit van dezelfde gebouwen en hetzelfde verwachte aantal meldingen. Vul alleen 0 in als de kosten vervallen of al in een andere post zijn opgenomen.",
+  "oneTime": "Eenmalige inrichtingskosten",
+  "monthly": "Maandelijkse kosten",
+  "total": "Eerste 12 maanden",
+  "option": "Offerte",
+  "missing": "Vul beide bedragen in",
+  "invalid": "Controleer het bedrag",
+  "gap": "Verschil tussen het hoogste en het laagste totaalbedrag",
+  "calc": "Totaal eerste jaar = inrichtingskosten + 12 × maandelijkse kosten",
+  "notice": "U vult de bedragen zelf in. Ze blijven binnen dit tabblad en geven geen prijzen van BigPlanner weer.",
+  "reset": "Bedragen wissen",
+  "link": "Offertes vergelijken",
+  "format": "Voer bedragen in zonder scheidingstekens voor duizendtallen of valutasymbolen. Gebruik maximaal drie decimalen."
+}

@@ -25,7 +25,7 @@ import {
   fireSafetyTranslations,
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
-import { readAdoptionCopy } from './adoption-guide.js';
+import { readAdoptionCopy, readQuoteCopy } from './adoption-guide.js';
 import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
 import { faqBundlePath, faqManualFor, faqWorksheetName } from './faq-authoring.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
@@ -81,6 +81,7 @@ const libraries = [
       { url: fireSafetyKoreanVideoPath, title: '27초 냉방 민원 시연', detail: '가상 냉방 민원의 접수부터 담당자 배정과 교대 인계까지 확인합니다.' },
       { url: fireSafetyKoreanOverviewPdf, title: '방재실 AI 소개서 (PDF)', detail: '업무 흐름과 내부 실증 범위를 담은 한 장의 자료를 동료와 공유하세요.' },
       { url: fireSafetyAdoptionPath, title: '시설관리 도입 체크리스트와 견적 비교표', detail: '시범 운영과 시스템 연동 범위를 정하고 최대 세 곳의 초기 비용과 월 운영비를 첫 12개월 기준으로 비교하세요.',
+        pair: { url: fireSafetyAdoptionPath + '#compare-costs', label: '첫해 비용 바로 계산하기' },
         download: { url: fireSafetyAdoptionPath + 'facilities-quote-comparison.xlsx', label: '도입 견적 비교표 엑셀 다운로드' } },
     ],
   },
@@ -105,7 +106,8 @@ const libraries = [
       { url: fireSafetyEnglishAfterHoursPath, title: 'After-hours HVAC request form', detail: 'Record the area, operating hours requested and details for facilities staff to check.' },
       { url: fireSafetyEnglishVideoPath, title: '27-second cooling request demo', detail: 'Follow a simulated cooling issue across intake, assignment and handover. Korean interface with English captions.' },
       { url: fireSafetyEnglishOverviewPdf, title: 'Facilities AI overview (PDF)', detail: 'Forward a one-page summary of the workflow and the internal pilot sample.' },
-      { url: fireSafetyEnglishAdoptionPath, title: 'Facilities AI pilot checklist', detail: 'Choose a pilot building, define which requests staff handle and compare records using a consistent baseline.' },
+      { url: fireSafetyEnglishAdoptionPath, title: 'Facilities AI pilot checklist', detail: 'Choose a pilot building, define which requests staff handle and compare records using a consistent baseline.',
+        pair: { url: fireSafetyEnglishAdoptionPath + '#compare-costs', label: readQuoteCopy('en').link } },
     ],
   },
 ];
@@ -306,7 +308,8 @@ function localizedLibrary({ language, content, handover }) {
       download: { url: faq.faqPath + faqWorksheetName, label: faq.copy.libraryDownload } }] : []),
     { url: workloadPath, title: workload.pageTitle, detail: workload.description },
     { url: videoPath, title: content.demoTitle, detail: content.watch.description },
-    { url: adoptionPath, title: guide.title, detail: guide.description },
+    { url: adoptionPath, title: guide.title, detail: guide.description,
+      pair: { url: adoptionPath + '#compare-costs', label: readQuoteCopy(code).link } },
   ];
   return {
     code, direction, locale, path: resourcesPath, product: path, feed: feedPath, brand: 'BigPlanner Partners',

@@ -1,0 +1,16 @@
+{
+  "title": "Confronta i costi di un help desk IA per il primo anno",
+  "lead": "Confronta preventivi per gli stessi edifici e lo stesso numero previsto di richieste. Usa un’unica valuta e inserisci tutti gli importi al netto o al lordo delle imposte. Inserisci 0 solo se la voce è gratuita o già inclusa in un altro importo.",
+  "oneTime": "Configurazione una tantum",
+  "monthly": "Costo mensile",
+  "total": "Primi 12 mesi",
+  "option": "Preventivo",
+  "missing": "Inserisci entrambi gli importi",
+  "invalid": "Controlla l’importo",
+  "gap": "Differenza tra il totale più alto e quello più basso",
+  "calc": "Totale del primo anno = costo di configurazione + 12 × costo mensile",
+  "notice": "Gli importi che inserisci rimangono in questa scheda. Non rappresentano i prezzi di BigPlanner.",
+  "reset": "Cancella gli importi",
+  "link": "Confronta i preventivi",
+  "format": "Inserisci gli importi senza separatori delle migliaia né simboli di valuta. Usa al massimo tre cifre decimali."
+}

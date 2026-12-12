@@ -1,0 +1,16 @@
+{
+  "title": "Berðu saman kostnað við gervigreindaraðstoð fyrir leigutaka fyrsta árið",
+  "lead": "Miðaðu öll tilboð við sömu hús og sama áætlaða fjölda þjónustubeiðna. Notaðu sama gjaldmiðil og reiknaðu skatta og gjöld á sama hátt. Sláðu aðeins inn 0 ef gjaldið fellur niður eða er innifalið í öðrum lið.",
+  "oneTime": "Uppsetning (eingreiðsla)",
+  "monthly": "Mánaðarlegur kostnaður",
+  "total": "Fyrstu 12 mánuðirnir",
+  "option": "Tilboð",
+  "missing": "Sláðu inn báðar fjárhæðirnar",
+  "invalid": "Athugaðu fjárhæðina",
+  "gap": "Munur á hæstu og lægstu heildarfjárhæð",
+  "calc": "Heildarkostnaður fyrsta árs = uppsetning + 12 × mánaðarlegur kostnaður",
+  "notice": "Þú slærð inn fjárhæðirnar. Þær eru aðeins geymdar í þessum flipa og endurspegla ekki verð BigPlanner.",
+  "reset": "Hreinsa fjárhæðir",
+  "link": "Bera saman tilboð",
+  "format": "Sláðu inn fjárhæðir án þúsundaskilja eða gjaldmiðilstákna. Notaðu að hámarki þrjá aukastafi."
+}

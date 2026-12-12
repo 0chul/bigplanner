@@ -1,0 +1,16 @@
+{
+  "title": "Jämför vad en AI-assistent för hyresgästärenden kostar första året",
+  "lead": "Använd samma valuta och hantera skatter och avgifter på samma sätt i alla offerter. Utgå från samma byggnader och samma förväntade antal ärenden. Ange 0 bara om en avgift har strukits eller ingår i en annan post.",
+  "oneTime": "Införande (engångskostnad)",
+  "monthly": "Månadskostnad",
+  "total": "De första 12 månaderna",
+  "option": "Offert",
+  "missing": "Fyll i båda beloppen",
+  "invalid": "Kontrollera beloppet",
+  "gap": "Skillnad mellan högsta och lägsta totalsumma",
+  "calc": "Totalt första året = införande + 12 × månadskostnad",
+  "notice": "Du anger själv beloppen. De finns bara i den här fliken och visar inte BigPlanners priser.",
+  "reset": "Rensa beloppen",
+  "link": "Jämför offerter",
+  "format": "Ange beloppen utan tusentalsavgränsare eller valutasymboler. Använd högst tre decimaler."
+}

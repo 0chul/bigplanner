@@ -1,0 +1,16 @@
+{
+  "title": "Sammenlign udgifterne til en AI-helpdesk det første år",
+  "lead": "Brug samme valuta, og beregn skatter og afgifter på samme måde i alle tilbud. Tag udgangspunkt i de samme bygninger og det samme forventede antal henvendelser. Angiv kun 0, hvis et gebyr er bortfaldet eller indgår i en anden post.",
+  "oneTime": "Opsætning (engangsbeløb)",
+  "monthly": "Månedlig udgift",
+  "total": "De første 12 måneder",
+  "option": "Tilbud",
+  "missing": "Indtast begge beløb",
+  "invalid": "Tjek beløbet",
+  "gap": "Forskel mellem højeste og laveste samlede pris",
+  "calc": "I alt det første år = opsætning + 12 × månedlig udgift",
+  "notice": "Du angiver selv beløbene. De bliver i denne fane og viser ikke BigPlanners priser.",
+  "reset": "Ryd beløbsfelterne",
+  "link": "Sammenlign tilbud",
+  "format": "Angiv beløbene uden tusindtalsseparatorer eller valutasymboler. Brug højst tre decimaler."
+}

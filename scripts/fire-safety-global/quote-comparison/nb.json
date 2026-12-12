@@ -1,0 +1,16 @@
+{
+  "title": "Sammenlign hva en KI-assistent for leietakere koster det første året",
+  "lead": "Bruk samme valuta og beregn skatter og avgifter på samme måte i alle tilbudene. Legg de samme byggene og samme forventede antall henvendelser til grunn. Oppgi 0 bare hvis en kostnad er frafalt eller inngår i en annen post.",
+  "oneTime": "Oppsett (engangsbeløp)",
+  "monthly": "Månedlig kostnad",
+  "total": "De første 12 månedene",
+  "option": "Tilbud",
+  "missing": "Fyll inn begge beløpene",
+  "invalid": "Kontroller beløpet",
+  "gap": "Forskjell mellom høyeste og laveste totalbeløp",
+  "calc": "Totalt første år = oppsett + 12 × månedlig kostnad",
+  "notice": "Du oppgir beløpene selv. De lagres bare i denne fanen og viser ikke BigPlanners priser.",
+  "reset": "Tøm beløpsfeltene",
+  "link": "Sammenlign tilbud",
+  "format": "Oppgi beløp uten tusenskilletegn eller valutasymboler. Bruk opptil tre desimaler."
+}
