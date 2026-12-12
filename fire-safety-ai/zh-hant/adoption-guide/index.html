@@ -108,6 +108,9 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
 </style>
   <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
   <script defer src="/fire-safety-ai/quote-comparison.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/pilot-results.css">
+  <script defer src="/fire-safety-ai/pilot-copy.js"></script>
+  <script defer src="/fire-safety-ai/pilot-results.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -202,6 +205,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
           <li><strong>交更確認率</strong> 以首次交更時已核對狀態及下一步行動、並留下確認時間的未完成個案數，除以所有需要交更的未完成個案數。</li>
         </ul>
         <p>記下每項指標的分子及分母。如沒有符合條件的個案，記為 0/0，百分比留空。在決定是否擴大試行前，與兩個班次的同事檢視紀錄遺漏及指派延誤的個案。</p>
+        <div id="pilot-results" hidden></div>
         <p class="reference">如需了解香港物業管理服務的範圍及相關用語，可參閱監管局的說明。 <a href="https://www.pmsa.org.hk/tc/licensing-regime/property-management-services" hreflang="zh-Hant">香港物業管理業監管局的服務分類</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">

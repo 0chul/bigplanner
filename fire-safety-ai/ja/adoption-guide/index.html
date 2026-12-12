@@ -108,6 +108,9 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
 </style>
   <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
   <script defer src="/fire-safety-ai/quote-comparison.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/pilot-results.css">
+  <script defer src="/fire-safety-ai/pilot-copy.js"></script>
+  <script defer src="/fire-safety-ai/pilot-results.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -202,6 +205,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
           <li><strong>引き継ぎの確認率</strong> 引き継ぎが必要だった未完了案件の全件を分母とし、そのうち初回の引き継ぎで対応状況と次の作業を確認し、その時刻を記録した件数を分子とします。</li>
         </ul>
         <p>指標ごとに分子と分母の件数を記録します。対象案件がない場合は0件中0件と記録し、割合欄は空欄にします。試験範囲を広げるか決める前に、日勤・夜勤のスタッフと記録漏れや担当者の指定が遅れた案件を確認します。</p>
+        <div id="pilot-results" hidden></div>
         <p class="reference">試験導入の設計と施設管理窓口で扱う業務の範囲を検討する際の参考資料です。 <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">英国政府の施設管理基準（英語）</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">

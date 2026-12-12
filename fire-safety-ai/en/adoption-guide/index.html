@@ -108,6 +108,9 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
 </style>
   <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
   <script defer src="/fire-safety-ai/quote-comparison.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/pilot-results.css">
+  <script defer src="/fire-safety-ai/pilot-copy.js"></script>
+  <script defer src="/fire-safety-ai/pilot-results.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -202,6 +205,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
           <li><strong>Handover acknowledgement.</strong> Divide open cases whose first handover includes a timestamped check of the status and next action by all open cases that needed handover.</li>
         </ul>
         <p>Record both counts for each measure. If no cases qualify, record 0 of 0 and leave the rate blank. Review missing records and delayed assignments with both shifts before deciding whether to expand.</p>
+        <div id="pilot-results" hidden></div>
         <p class="reference">Further reading for pilot design and helpdesk scope. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">UK government facilities management standard</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">

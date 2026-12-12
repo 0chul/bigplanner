@@ -108,6 +108,9 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
 </style>
   <link rel="stylesheet" href="/fire-safety-ai/quote-comparison.css">
   <script defer src="/fire-safety-ai/quote-comparison.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/pilot-results.css">
+  <script defer src="/fire-safety-ai/pilot-copy.js"></script>
+  <script defer src="/fire-safety-ai/pilot-results.js"></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -202,6 +205,7 @@ footer { border-block-start: 1px solid var(--rule); border-block-end: 0; color: 
           <li><strong>Passaggi di consegne confermati</strong> Tra le segnalazioni aperte da passare al turno successivo, conta quelle per cui il primo passaggio contiene una conferma con data e ora che il turno entrante ha verificato lo stato e la prossima azione. Dividi quel numero per il totale delle segnalazioni aperte che richiedevano il passaggio.</li>
         </ul>
         <p>Annota numeratore e denominatore per ciascun indicatore. Se il denominatore è zero, indica «0 su 0» e lascia vuota la percentuale. Esamina le schede incomplete e le assegnazioni tardive con entrambi i turni prima di decidere se ampliare la prova.</p>
+        <div id="pilot-results" hidden></div>
         <p class="reference">Approfondimenti per pianificare la prova e definire l’ambito dell’help desk. <a href="https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services" hreflang="en">Standard del governo britannico per il facility management (in inglese)</a></p>
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">
