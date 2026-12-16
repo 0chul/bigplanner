@@ -9,6 +9,9 @@ const origin = process.env.FIRE_SAFETY_TEST_URL || 'http://127.0.0.1:4173';
 const outputDirectory = path.resolve('coverage/fire-safety');
 const apiHost = 'injrbniytgtubemniaps.supabase.co';
 const responsiveWidths = [1440, 768, 375, 320];
+const heroRequest = '.fa-intro-actions button[aria-haspopup="dialog"]';
+const openDialog = 'dialog#fa-demo-dialog[open]:modal';
+const siteRole = 'button[name="role"][value="site"]';
 const pause = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const results = [];
 const typographyEvidence = [];
@@ -30,7 +33,7 @@ async function check(name, action) {
     console.log(`PASS ${name}`);
   } catch (error) {
     results.push({ name, status: 'FAIL', error: error.message });
-    console.error(`FAIL ${name}: ${error.message}`);
+    console.error(`FAIL ${name}: ${error.stack}`);
   }
 }
 
@@ -41,6 +44,7 @@ async function newPage(width = 1440, height = 1000) {
   page.setDefaultTimeout(10000);
   page.on('pageerror', (error) => errors.push(error.message));
   const state = { posts: [], responses: [], unexpectedApiCalls: [] };
+  await page.setBypassServiceWorker(true);
   await page.setRequestInterception(true);
   page.on('request', async (request) => {
     if (request.isInterceptResolutionHandled()) return;
@@ -50,10 +54,10 @@ async function newPage(width = 1440, height = 1000) {
         await request.abort();
         return;
       }
-      if (url.hostname === apiHost) {
+      if (url.hostname === apiHost || url.pathname.endsWith('/rest/v1/fire_safety_demo_requests')) {
         const headers = {
           'access-control-allow-origin': '*',
-          'access-control-allow-headers': '*',
+          'access-control-allow-headers': '*, authorization, apikey, x-client-info, content-type, prefer, content-profile',
           'access-control-allow-methods': 'GET,HEAD,POST,PATCH,DELETE,OPTIONS',
           'access-control-expose-headers': 'content-range',
           'content-type': 'application/json',
@@ -85,32 +89,75 @@ async function newPage(width = 1440, height = 1000) {
 }
 
 async function navigate(page) {
-  await page.goto(`${origin}/fire-safety-ai`, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.fa-form-submit');
+  await page.goto(`${origin}/fire-safety-ai/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+  await page.waitForSelector(heroRequest, { visible: true });
   await page.evaluate(() => document.fonts.ready);
 }
 
+async function checkStaticRequest(page, selector, locale) {
+  const original = page.url();
+  const target = await page.$eval(selector, link => link.href);
+  await page.locator(selector).click();
+  const iframe = await page.waitForSelector('.fs-request-dialog:modal iframe[data-ready]', { visible: true });
+  const form = await iframe.contentFrame();
+  assert.equal(form.url(), target);
+  assert.equal(page.url(), original);
+  assert.equal(await form.$eval('html', html => html.lang), locale);
+  await form.locator(siteRole).click();
+  await form.waitForSelector('#fa-demo-company:focus');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.fs-request-dialog[open]', { hidden: true });
+  return target;
+}
+
+async function openRequest(page, trigger = heroRequest) {
+  const url = page.url();
+  await page.locator(trigger).click();
+  await page.waitForSelector(openDialog, { visible: true });
+  assert.equal(page.url(), url, 'Opening a request should preserve the current page and hash');
+  assert.ok(await page.$eval(openDialog, dialog => dialog.contains(document.activeElement)));
+}
+
+async function closeRequest(page) {
+  await page.locator('.fa-form-close').click();
+  await page.waitForSelector(openDialog, { hidden: true });
+}
+
 async function setInput(page, id, value) {
+  await page.waitForSelector(`#${id}`, { visible: true });
   await page.$eval(`#${id}`, (input) => { input.scrollIntoView({ block: 'center' }); });
   await page.click(`#${id}`, { clickCount: 3 });
   await page.keyboard.press('Backspace');
   if (value) await page.type(`#${id}`, value);
 }
 
-async function fillValid(page, overrides = {}) {
+async function fillReview(page, overrides = {}, companyError) {
   const data = { company: 'QA Example Building', name: 'QA Contact', email: 'qa-demo@example.invalid', role: 'site', ...overrides };
+  await page.locator(siteRole).click();
+  if (companyError) {
+    await page.locator('.fa-form-next').click();
+    await page.waitForSelector('#fa-demo-company[aria-invalid="true"]:focus');
+    assert.equal(await page.$eval('#fa-demo-company-error', error => error.textContent), companyError);
+  }
   await setInput(page, 'fa-demo-company', data.company);
+  await page.keyboard.press('Enter');
   await setInput(page, 'fa-demo-name', data.name);
   await setInput(page, 'fa-demo-email', data.email);
-  await page.select('#fa-demo-role', data.role);
-  const consent = await page.$eval('#fa-demo-consent', (input) => input.checked);
-  if (!consent) await page.click('#fa-demo-consent');
+  await page.locator('.fa-form-next').click();
+  await page.waitForSelector('#fa-demo-consent', { visible: true });
+  assert.equal(await page.$eval('#fa-demo-consent', (input) => input.checked), false);
+  return data;
+}
+
+async function fillValid(page) {
+  const data = await fillReview(page);
+  await page.locator('#fa-demo-consent').click();
   return data;
 }
 
 async function submit(page) {
-  await page.$eval('.fa-form-submit', (button) => button.scrollIntoView({ block: 'center' }));
-  await page.click('.fa-form-submit');
+  await page.locator('.fa-form-submit').click();
 }
 
 async function waitForPosts(state, count) {
@@ -151,7 +198,10 @@ try {
     assert.equal(await page.$$eval('meta[name="description"]', (items) => items.length), 1);
     assert.match(await page.$eval('meta[name="description"]', (item) => item.content), /방재실/);
     for (const id of ['workflow', 'benefits', 'case-study', 'process', 'demo-request']) assert.ok(await page.$(`#${id}`), id);
-    assert.equal(await page.$$eval('a[href="#demo-request"]', (items) => items.length >= 4), true);
+    for (const section of ['.fa-header', '.fa-intro-actions', '.fa-case', '#demo-request', '.fa-product-scene']) {
+      assert.ok(await page.$(`${section} button[aria-haspopup="dialog"]`), section);
+    }
+    assert.equal(await page.$(openDialog), null);
     assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.getAttribute('href')),
       '/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=1');
     assert.match(await page.$eval('.fa-case-evidence', (item) => item.textContent), /59.*0.*2026.*9.*23.*10.*22/s);
@@ -203,12 +253,16 @@ try {
         for (const [route, id] of routes) {
           await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
           await page.waitForNetworkIdle();
-          await waitForFragment(id);
           if (id === 'demo-request') {
-            assert.ok(await page.$eval('#fa-demo-company', (input) => {
-              const { top, bottom } = input.getBoundingClientRect();
+            await page.waitForSelector(`${openDialog} ${siteRole}`, { visible: true });
+            assert.ok(await page.$eval(siteRole, (button) => {
+              const { top, bottom } = button.getBoundingClientRect();
               return top >= 0 && bottom <= innerHeight;
-            }), `First field outside the direct-link viewport at ${width}px`);
+            }), `First choice outside the direct-link viewport at ${width}px`);
+            await closeRequest(page);
+            assert.equal(new URL(page.url()).search, new URL(route, origin).search);
+          } else {
+            await waitForFragment(id);
           }
         }
         await page.goBack({ waitUntil: 'domcontentloaded' });
@@ -422,103 +476,253 @@ try {
     await page.click('.fa-faq-list details:nth-child(2) summary');
     assert.equal(await page.$eval('.fa-faq-list details:nth-child(2)', (item) => item.open), false);
     assert.equal(await page.$$eval('#demo-privacy', items => items.length), 1);
-    assert.equal(await page.$eval('#demo-privacy', notice =>
-      Boolean(notice.compareDocumentPosition(document.querySelector('#fa-demo-consent')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
-    assert.equal(await page.$eval('#fa-demo-consent', input => input.checked), false);
-    await page.click('#demo-privacy summary');
-    await page.waitForSelector('#demo-privacy[open] dl', { visible: true });
-    assert.equal(await page.$eval('#demo-privacy', (item) => item.open), true);
+    await page.locator('.fa-footer a[href="#demo-privacy"]').click();
+    await page.waitForSelector('details#demo-privacy[open] dl', { visible: true });
     assert.match(await page.$eval('#demo-privacy', (item) => item.textContent), /최대 90일/);
+    assert.equal(await page.$(openDialog), null);
+    await page.locator('#demo-privacy summary').click();
+    assert.equal(await page.$eval('#demo-privacy', (item) => item.open), false);
   });
 
-  await check('form validation blocks empty, whitespace, email and fractional count errors', async () => {
-    const { page, state } = desktop;
-    await submit(page);
-    await page.waitForSelector('#fa-demo-company[aria-invalid="true"]');
-    await page.waitForFunction(() => document.activeElement.id === 'fa-demo-company');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-demo-company');
-    assert.equal(await page.$$eval('[aria-invalid="true"]', (items) => items.length), 5);
-    await fillValid(page, { company: '   ', email: 'broken@address' });
-    assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
-    await page.focus('.fa-form-optional summary');
-    await page.keyboard.press('Enter');
-    await setInput(page, 'fa-demo-buildingCount', '1.5');
-    await page.click('.fa-form-optional summary');
-    assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
-    await submit(page);
-    await page.waitForSelector('.fa-form-optional[open]');
-    for (const id of ['company', 'email', 'buildingCount']) {
-      assert.equal(await page.$eval(`#fa-demo-${id}`, (item) => item.getAttribute('aria-invalid')), 'true');
+  await check('in-place request locks the page, restores focus on Escape and retains the current step', async () => {
+    const { page, state } = await newPage();
+    try {
+      await navigate(page);
+      const scrollBefore = await page.evaluate(() => scrollY);
+      await openRequest(page);
+      assert.equal(await page.$$eval(`${openDialog} button[name="role"]`, buttons => buttons.length), 3);
+      assert.equal(await page.$(`${openDialog} .fa-form-submit`), null);
+      await page.mouse.move(10, 10);
+      await page.mouse.wheel({ deltaY: 500 });
+      await pause(150);
+      assert.equal(await page.evaluate(() => scrollY), scrollBefore);
+      await page.locator(siteRole).click();
+      await setInput(page, 'fa-demo-company', 'QA In Progress');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector(openDialog, { hidden: true });
+      assert.equal(await page.evaluate(selector => document.activeElement.matches(selector), heroRequest), true);
+      await openRequest(page, '.fa-header-cta');
+      assert.equal(await page.$eval('#fa-demo-company', input => input.value), 'QA In Progress');
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
     }
-    assert.equal(state.posts.length, 0);
+  });
+
+  await check('steps validate company, contact, optional count and consent before any POST', async () => {
+    const { page, state } = await newPage();
+    try {
+      await navigate(page);
+      await openRequest(page, '#demo-request button[aria-haspopup="dialog"]');
+      await page.locator(siteRole).click();
+      for (const value of ['', '   ']) {
+        await setInput(page, 'fa-demo-company', value);
+        await page.locator('.fa-form-next').click();
+        await page.waitForSelector('#fa-demo-company[aria-invalid="true"]:focus');
+        assert.equal(await page.$$eval(`${openDialog} [aria-invalid="true"]`, items => items.length), 1);
+      }
+      await setInput(page, 'fa-demo-company', 'QA Example Building');
+      await page.locator('.fa-form-next').click();
+      await setInput(page, 'fa-demo-email', 'broken@address');
+      await page.locator('.fa-form-next').click();
+      await page.waitForSelector('#fa-demo-name[aria-invalid="true"]:focus');
+      assert.ok(await page.$('#fa-demo-email[aria-invalid="true"]'));
+      await setInput(page, 'fa-demo-name', 'QA Contact');
+      await setInput(page, 'fa-demo-email', 'qa-demo@example.invalid');
+      await page.locator('.fa-form-next').click();
+      await page.waitForSelector('#fa-demo-consent', { visible: true });
+      assert.equal(await page.$eval(`${openDialog} .fa-form-privacy`, notice =>
+        Boolean(notice.compareDocumentPosition(document.querySelector('#fa-demo-consent')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+      assert.equal(await page.$eval('#fa-demo-consent', input => input.checked), false);
+      await page.locator(`${openDialog} details.fa-form-privacy > summary`).click();
+      await page.waitForSelector(`${openDialog} .fa-form-privacy[open] dl`, { visible: true });
+      assert.match(await page.$eval(`${openDialog} .fa-form-privacy[open]`, item => item.innerText), /최대 90일/);
+      await page.locator(`${openDialog} details.fa-form-privacy > summary`).click();
+      await submit(page);
+      await page.waitForSelector('#fa-demo-consent[aria-invalid="true"]:focus');
+      await page.locator('#fa-demo-consent').click();
+      assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
+      await page.focus('.fa-form-optional summary');
+      await page.keyboard.press('Enter');
+      await setInput(page, 'fa-demo-buildingCount', '1.5');
+      await page.locator('.fa-form-optional summary').click();
+      assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
+      await submit(page);
+      await page.waitForSelector('.fa-form-optional[open]');
+      await page.waitForSelector('#fa-demo-buildingCount[aria-invalid="true"]:focus');
+      assert.equal(state.posts.length, 0);
+      await setInput(page, 'fa-demo-buildingCount', '12');
+      await setInput(page, 'fa-demo-interests', 'QA visitor parking');
+      await submit(page);
+      await page.waitForSelector('.fa-form-success', { visible: true });
+      assert.equal(state.posts.length, 1);
+      assert.equal(state.posts[0].building_count, 12);
+      assert.equal(state.posts[0].interests, 'QA visitor parking');
+      const events = await page.evaluate(() => (window.dataLayer || []).map(item => Array.from(item)));
+      for (const eventName of ['fire_safety_demo_form_start', 'fire_safety_demo_form_invalid']) {
+        const matches = events.filter(item => item[1] === eventName);
+        assert.equal(matches.length, 1);
+        assert.deepEqual(Object.keys(matches[0][2]), ['page_path']);
+      }
+      assert.equal(JSON.stringify(events).includes('QA visitor parking'), false);
+    } finally {
+      await page.close();
+    }
+  });
+
+  await check('review lets visitors edit a single reply without losing other answers', async () => {
+    const { page, state } = await newPage(320, 568);
+    try {
+      await navigate(page);
+      await openRequest(page);
+      await fillValid(page);
+      await page.locator('.fa-form-extras summary').click();
+      await setInput(page, 'fa-demo-buildingCount', '5');
+      await page.locator('.fa-form-review button:nth-child(4)').click();
+      await page.waitForSelector('#fa-demo-email:focus');
+      await page.setViewport({ width: 568, height: 320 });
+      await page.waitForFunction(() => {
+        const email = document.querySelector('#fa-demo-email:focus')?.getBoundingClientRect();
+        const body = document.querySelector('.fa-form-body').getBoundingClientRect();
+        return email && email.top >= body.top && email.bottom <= body.bottom && body.bottom <= innerHeight;
+      });
+      await page.setViewport({ width: 320, height: 568 });
+      await setInput(page, 'fa-demo-email', 'edited@example.invalid');
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.fa-form-extras[open] #fa-demo-buildingCount', { visible: true });
+      assert.equal(await page.$eval('#fa-demo-buildingCount', field => field.value), '5');
+      await page.locator('.fa-form-review button:first-child').click();
+      await page.locator('button[name="role"][value="head-office"]').click();
+      await page.waitForSelector('#fa-demo-consent', { visible: true });
+      assert.equal(state.posts.length, 0);
+      assert.ok(await page.$eval('.fa-form-body', body => body.scrollWidth <= body.clientWidth));
+      await submit(page);
+      await page.waitForSelector('.fa-form-success', { visible: true });
+      assert.equal(state.posts.length, 1);
+      assert.equal(state.posts[0].email, 'edited@example.invalid');
+      assert.equal(state.posts[0].building_count, 5);
+      assert.equal(state.posts[0].role, 'head-office');
+    } finally {
+      await page.close();
+    }
   });
 
   await check('pending submission waits for acknowledgement and suppresses duplicates', async () => {
-    const { page, state } = desktop;
-    await fillValid(page);
-    await setInput(page, 'fa-demo-buildingCount', '');
+    const { page, state } = await newPage();
+    await navigate(page);
+    await openRequest(page, '.fa-case button[aria-haspopup="dialog"]');
+    const expected = await fillValid(page);
+    assert.equal(state.posts.length, 0);
     state.responses.push({ status: 201, body: '', delay: 700 });
     await submit(page);
     await waitForPosts(state, 1);
     assert.equal(await page.$('.fa-form-success'), null, 'Cannot show success before server acknowledgement');
     assert.equal(await page.$eval('.fa-form-submit', (item) => item.disabled), true);
-    await page.$eval('form', (form) => {
+    await page.$eval(`${openDialog} form`, (form) => {
       form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     });
-    await page.waitForSelector('.fa-form-success');
+    await page.waitForSelector('.fa-form-success:focus');
     assert.equal(state.posts.length, 1);
+    assert.equal(state.posts[0].company_name, expected.company);
+    assert.equal(state.posts[0].contact_name, expected.name);
+    assert.equal(state.posts[0].email, expected.email);
+    assert.equal(state.posts[0].role, expected.role);
     assert.equal(state.posts[0].building_count, null);
+    assert.equal(state.posts[0].interests, '');
     assert.equal(state.posts[0].source_path, '/fire-safety-ai');
     assert.equal(state.posts[0].consent_granted, true);
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('fa-form-success')), true);
     const events = await page.evaluate(() => (window.dataLayer || []).map((item) => Array.from(item)));
     const eventText = JSON.stringify(events);
-    for (const eventName of ['fire_safety_demo_form_start', 'fire_safety_demo_form_invalid']) {
-      const matches = events.filter(item => item[1] === eventName);
-      assert.equal(matches.length, 1);
-      assert.deepEqual(Object.keys(matches[0][2]), ['page_path']);
-    }
     for (const personalValue of ['qa-demo@example.invalid', 'QA Example Building', 'QA Contact']) assert.equal(eventText.includes(personalValue), false);
     assert.match(eventText, /fire_safety_demo_request_success/);
+    assert.deepEqual(events.filter(item => item[1] === 'generate_lead').map(item => item[2]), [{
+      lead_type: 'fire_safety_demo', lead_source: 'fire_safety_landing', page_path: '/fire-safety-ai',
+      lead_category: 'site', language: 'ko',
+    }]);
+    await page.locator('.fa-form-reset').click();
+    await page.locator(siteRole).click();
+    await page.waitForSelector('#fa-demo-company', { visible: true });
+    assert.equal(await page.$eval('#fa-demo-company', input => input.value), '');
+    await closeRequest(page);
+    await page.close();
   });
 
   await check('network failure preserves values, same retry UUID resolves a prior saved request', async () => {
     const { page, state } = await newPage();
     await navigate(page);
+    await openRequest(page);
     const expected = await fillValid(page);
     state.responses.push({ status: 503, body: { code: 'XX000', message: 'Temporary test failure' } });
     await submit(page);
     await page.waitForSelector('.fa-form-submit-error');
-    assert.equal(await page.$eval('#fa-demo-company', (item) => item.value), expected.company);
-    assert.equal(await page.$eval('#fa-demo-email', (item) => item.value), expected.email);
+    await closeRequest(page);
+    await openRequest(page);
+    const review = await page.$eval(openDialog, dialog => dialog.innerText);
+    for (const value of [expected.company, expected.name, expected.email]) assert.ok(review.includes(value), value);
     assert.equal(await page.$eval('#fa-demo-consent', (item) => item.checked), true);
     state.responses.push({ status: 409, body: { code: '23505', message: 'duplicate key value violates unique constraint "fire_safety_demo_requests_pkey"' } });
     await submit(page);
     await page.waitForSelector('.fa-form-success');
     assert.equal(state.posts.length, 2);
     assert.equal(state.posts[0].id, state.posts[1].id);
+    await page.close();
   });
 
   await check('editing a failed application creates a new request ID and does not hide new errors', async () => {
     const { page, state } = await newPage();
     await navigate(page);
-    await fillValid(page);
+    await openRequest(page);
+    const expected = await fillValid(page);
     state.responses.push({ status: 503, body: { code: 'XX000', message: 'Temporary test failure' } });
     await submit(page);
     await page.waitForSelector('.fa-form-submit-error');
+    await page.locator('.fa-form-back').click();
+    await page.waitForSelector('#fa-demo-email', { visible: true });
+    assert.equal(await page.$eval('#fa-demo-email', input => input.value), expected.email);
+    await page.locator('.fa-form-back').click();
+    await page.waitForSelector('#fa-demo-company', { visible: true });
+    assert.equal(await page.$eval('#fa-demo-company', input => input.value), expected.company);
     await setInput(page, 'fa-demo-company', 'QA Edited Company');
+    await page.locator('.fa-form-next').click();
+    await page.waitForSelector('#fa-demo-email', { visible: true });
+    await page.locator('.fa-form-next').click();
+    await page.waitForSelector('#fa-demo-consent', { visible: true });
+    if (!await page.$eval('#fa-demo-consent', input => input.checked)) await page.locator('#fa-demo-consent').click();
     state.responses.push({ status: 409, body: { code: '23505', message: 'duplicate key value violates unique constraint "some_other_constraint"' } });
     await submit(page);
     await page.waitForSelector('.fa-form-submit-error');
     assert.equal(await page.$('.fa-form-success'), null);
     assert.equal(state.posts.length, 2);
     assert.notEqual(state.posts[0].id, state.posts[1].id);
-    assert.equal(await page.$eval('#fa-demo-company', (item) => item.value), 'QA Edited Company');
+    assert.equal(state.posts[1].company_name, 'QA Edited Company');
+    assert.match(await page.$eval(openDialog, dialog => dialog.innerText), /QA Edited Company/);
     state.responses.push({ status: 201, body: '' });
     await submit(page);
     await page.waitForSelector('.fa-form-success');
     assert.equal(state.posts[1].id, state.posts[2].id);
+    await page.close();
+  });
+
+  await check('product scene requests suggest the chosen topic without pre-filling the application', async () => {
+    const { page, state } = await newPage(375, 812);
+    try {
+      await navigate(page);
+      await openRequest(page, '.fa-product-scene[data-scenario="1"] button[aria-haspopup="dialog"]');
+      await fillReview(page);
+      const suggestion = '.fa-topic-suggestion [data-topic="cooling"]';
+      assert.equal(await page.$eval('#fa-demo-interests', input => input.value), '');
+      await page.locator(suggestion).click();
+      await page.waitForSelector('.fa-form-optional[open]');
+      assert.equal(await page.$eval('#fa-demo-interests', input => input.value), '냉방 민원 접수와 교대 인계');
+      assert.equal(await page.$eval(suggestion, button => button.disabled), true);
+      assert.equal(await page.evaluate(() => (window.dataLayer || []).some(item =>
+        item[1] === 'fire_safety_demo_cta_click' && item[2].source === 'product_demo' && item[2].scenario === 'request')), true);
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
   });
 
   await check('Naver entry survives Korean guides, video, and translated demo navigation', async () => {
@@ -529,7 +733,7 @@ try {
     const video = 'a[href*="/fire-safety-ai/demo-video/"]';
     try {
       await page.goto(root + tags + '&note=private&price=700');
-      await page.waitForSelector('#fa-demo-company');
+      await page.waitForSelector(heroRequest);
       await page.waitForSelector(video);
       assert.equal(await urlOf(video), root + 'demo-video/' + tags);
       assert.equal(await urlOf('.fa-desktop-nav a[href*="/resources/"]'), root + 'resources/' + tags);
@@ -545,7 +749,7 @@ try {
       await page.goto(root + 'en/' + global + '#sample-schedule');
       assert.equal(await urlOf('[data-tour-request]'), root + 'en/request/' + global + '&topic=schedule');
       await page.goto(root + tags + '&utm_content=other');
-      await page.waitForSelector('#fa-demo-company');
+      await page.waitForSelector(heroRequest);
       assert.equal(await urlOf(video), root + 'demo-video/');
       assert.equal(state.posts.length, 0);
     } finally {
@@ -560,7 +764,7 @@ try {
     try {
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.goto(`${origin}/fire-safety-ai/en/request/?${new URLSearchParams(campaign)}&email=qa%40example.invalid`);
-      await page.waitForSelector('#fa-demo-company');
+      await page.locator(siteRole).click();
       await setInput(page, 'fa-demo-company', 'QA Example Building');
       for (const [code, label, next] of [['en', 'English', 'ar'], ['ar', 'العربية', 'ko'], ['ko', '한국어', null]]) {
         await page.waitForSelector(`${picker} > summary`, { visible: true });
@@ -579,8 +783,11 @@ try {
         const url = new URL(page.url());
         assert.equal(url.pathname + url.hash, next === 'ko' ? '/fire-safety-ai/#demo-request' : '/fire-safety-ai/ar/request/');
         assert.deepEqual(Object.fromEntries(url.searchParams), campaign);
-        await page.waitForSelector('#fa-demo-company');
+        if (next === 'ko') await page.waitForSelector(openDialog, { visible: true });
+        await page.locator(siteRole).click();
+        await page.waitForSelector('#fa-demo-company', { visible: true });
         assert.equal(await page.$eval('#fa-demo-company', (input) => input.value), '');
+        if (next === 'ko') await closeRequest(page);
       }
       assert.equal(state.posts.length, 0);
     } finally {
@@ -635,10 +842,8 @@ try {
     assert.equal(await page.$eval(cta, (link) => link.textContent.trim()), 'Request a demo online');
     assert.equal(await page.$eval('#contact .links a[href^="mailto:"]', (link) => link.textContent.trim()), 'Request a demo by email');
 
-    const [response] = await Promise.all([
-      page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-      page.click(cta),
-    ]);
+    const target = await checkStaticRequest(page, cta, 'en');
+    const response = await page.goto(target, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
     const requestUrl = new URL(page.url());
     assert.equal(requestUrl.pathname, '/fire-safety-ai/en/request/');
@@ -648,12 +853,14 @@ try {
       utm_campaign: 'fire_safety_global',
       utm_content: 'en',
     });
-    await page.waitForSelector('.fa-form-submit');
+    await page.waitForSelector(siteRole, { visible: true });
     await page.waitForSelector('head meta[name="robots"]');
     assert.equal(await page.$eval('html', (element) => element.lang), 'en');
     assert.deepEqual(await page.$$eval('head meta[name="robots"]', (tags) => tags.map((tag) => tag.content)), ['noindex, follow']);
-    assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), 'Submit demo request');
     assert.equal(await page.$eval('.fa-form-heading h2', (heading) => heading.getBoundingClientRect().bottom < innerHeight), true);
+    assert.equal(await page.$eval(siteRole, button => button.textContent.trim()), 'On-site management or facilities team');
+    const values = await fillReview(page, {}, 'Enter a company or organization name of 120 characters or fewer.');
+    assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), 'Submit demo request');
 
     const privacy = '#demo-privacy';
     const consent = '#fa-demo-consent';
@@ -668,24 +875,16 @@ try {
     assert.match(await page.$eval(privacy, (notice) => notice.innerText), /Up to 90 days from the date we receive your request/);
     assert.equal(await page.$eval(consent, (input) => input.checked), false);
 
-    await submit(page);
-    await page.waitForFunction(() => document.activeElement?.id === 'fa-demo-company');
-    assert.equal(await page.$eval('#fa-demo-company-error', (error) => error.textContent), 'Enter a company or organization name of 120 characters or fewer.');
     assert.equal(state.posts.length, 0);
 
-    await page.click('.fa-form-optional summary');
+    await page.locator('.fa-form-optional summary').click();
     const inputValues = [
-      ['fa-demo-company', 'QA Example Building'],
-      ['fa-demo-name', 'QA Contact'],
-      ['fa-demo-email', 'qa-demo@example.invalid'],
       ['fa-demo-buildingCount', '3'],
       ['fa-demo-interests', 'Review cooling requests and shift handovers.'],
     ];
     for (const [id, value] of inputValues) await setInput(page, id, value);
     await page.click('.fa-form-optional summary');
     assert.equal(await page.$eval('.fa-form-optional', item => item.open), false);
-    assert.equal(await page.$eval('#fa-demo-role option[value="site"]', (option) => option.textContent), 'On-site management or facilities team');
-    await page.select('#fa-demo-role', 'site');
     await submit(page);
     await page.waitForFunction(() => document.activeElement?.id === 'fa-demo-consent');
     assert.deepEqual(await page.$$eval('form [aria-invalid="true"]', (fields) => fields.map((field) => field.id)), ['fa-demo-consent']);
@@ -703,7 +902,8 @@ try {
     for (const [id, value] of inputValues) {
       assert.equal(await page.$eval('#' + id, (input) => input.value), value);
     }
-    assert.equal(await page.$eval('#fa-demo-role', (input) => input.value), 'site');
+    assert.deepEqual(await page.$$eval('.fa-form-review bdi', items => items.map(item => item.textContent)),
+      ['On-site management or facilities team', values.company, values.name, values.email]);
     assert.equal(await page.$eval(consent, (input) => input.checked), true);
     const { id, ...record } = state.posts[0];
     assert.match(id, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
@@ -724,7 +924,7 @@ try {
     await waitForPosts(state, 2);
     await page.waitForSelector('.fa-form-success');
     assert.deepEqual(state.posts[1], state.posts[0]);
-    assert.equal(await page.$eval('.fa-form-success h2', (heading) => heading.textContent), 'We received your demo request.');
+    assert.equal(await page.$eval('.fa-form-success h3', (heading) => heading.textContent), 'We received your demo request.');
     await page.close();
   });
 
@@ -762,10 +962,11 @@ try {
         await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click(selector)]);
       };
       await page.goto(root + '#sample-schedule');
-      await open('[data-tour-request]');
+      const target = await checkStaticRequest(page, '[data-tour-request]', 'zh-Hant');
+      await page.goto(target, { waitUntil: 'load' });
       await page.waitForSelector('.fa-request-example');
       assert.equal(await page.$eval('.fa-request-back', a => a.href), root + 'demo-video/');
-      assert.ok(await page.$eval('#fa-demo-company', field => field.getBoundingClientRect().bottom <= innerHeight));
+      assert.ok(await page.$eval(siteRole, button => button.getBoundingClientRect().bottom <= innerHeight));
       assert.equal(await page.$eval('.fa-request-example', a => a.href), root + '#sample-schedule');
       await open('.fa-request-example');
       assert.equal(await page.$eval('.tour [aria-selected=true]', tab => tab.id), 'tab-schedule');
@@ -786,6 +987,7 @@ try {
       await page.goto(origin + '/fire-safety-ai/en/request/?utm_source=product_demo&utm_content=en_schedule&price=34345');
       const choice = '.fa-topic-suggestion [data-topic="schedule"]';
       const interests = '#fa-demo-interests';
+      await fillReview(page);
       await page.waitForSelector(choice);
       assert.equal(await page.$eval(interests, field => field.value), '');
       assert.equal(await page.$eval('#fa-demo-consent', field => field.checked), false);
@@ -797,12 +999,13 @@ try {
       await page.click('.fa-topic-choices [data-topic="cost"]');
       assert.equal(await page.$eval(interests, field => field.value), 'See weekend work requests\nSetup costs and integrations');
       assert.equal(state.posts.length, 0);
-      await fillValid(page);
+      await page.locator('#fa-demo-consent').click();
       await submit(page);
       await waitForPosts(state, 1);
       assert.equal(state.posts[0].interests, 'See weekend work requests\nSetup costs and integrations');
       await page.waitForSelector('.fa-form-reset');
       await page.click('.fa-form-reset');
+      await fillReview(page);
       await page.waitForSelector(choice);
       assert.equal(await page.$eval(interests, field => field.value), '');
       assert.equal(await page.$eval('#fa-demo-consent', field => field.checked), false);
@@ -816,10 +1019,8 @@ try {
     const { page, state } = await newPage(320, 568);
     try {
       await page.goto(`${origin}/fire-safety-ai/ar/#contact`, { waitUntil: 'domcontentloaded' });
-      const [response] = await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-        page.click('#contact .links a.button'),
-      ]);
+      const target = await checkStaticRequest(page, '#contact .links a.button', 'ar');
+      const response = await page.goto(target, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200);
       const requestUrl = new URL(page.url());
       assert.equal(requestUrl.pathname, '/fire-safety-ai/ar/request/');
@@ -830,13 +1031,14 @@ try {
         utm_content: 'ar',
       });
 
-      await page.waitForSelector('.fa-form-submit');
+      await page.waitForSelector(siteRole, { visible: true });
       await page.waitForFunction(() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl');
       assert.deepEqual(await page.$$eval('head meta[name="robots"]', (tags) => tags.map((tag) => tag.content)), ['noindex, follow']);
+      assert.ok(await page.$eval(siteRole, button => button.getBoundingClientRect().bottom <= innerHeight));
+      assert.deepEqual(await page.$$eval('button[name="role"]', buttons =>
+        Object.fromEntries(buttons.map(button => [button.value, button.textContent.trim()]))), copy.form.roles);
+      const values = await fillReview(page, { company: 'QA Arabic Locale Building', email: 'qa-ar@example.invalid' }, copy.errors.company);
       assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), copy.form.submit);
-      assert.ok(await page.$eval('#fa-demo-company', field => field.getBoundingClientRect().bottom <= innerHeight));
-      assert.deepEqual(await page.$$eval('#fa-demo-role option:not([value=""])', (options) =>
-        options.map((option) => [option.value, option.textContent])), Object.entries(copy.form.roles));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 
       const privacy = '#demo-privacy';
@@ -856,18 +1058,18 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 
       await submit(page);
-      await page.waitForFunction(() => document.activeElement?.id === 'fa-demo-company');
-      assert.equal(await page.$eval('#fa-demo-company-error', (error) => error.textContent), copy.errors.company);
+      await page.waitForSelector('#fa-demo-consent[aria-invalid="true"]:focus');
       assert.equal(await page.$eval('#fa-demo-consent-error', (error) => error.textContent), copy.errors.consent);
       assert.equal(state.posts.length, 0);
 
-      const values = await fillValid(page, { company: 'QA Arabic Locale Building', email: 'qa-ar@example.invalid' });
+      await page.locator(consent).click();
       state.responses.push({ status: 503, body: { code: 'XX000', message: 'Temporary test failure' } });
       await submit(page);
       await waitForPosts(state, 1);
       await page.waitForSelector('.fa-form-submit-error p');
       assert.equal(await page.$eval('.fa-form-submit-error p', (error) => error.textContent), copy.form.failedRequest);
-      assert.equal(await page.$eval('#fa-demo-email', (input) => input.value), values.email);
+      assert.deepEqual(await page.$$eval('.fa-form-review bdi', items => items.map(item => item.textContent)),
+        [copy.form.roles.site, values.company, values.name, values.email]);
       assert.deepEqual(await page.$eval(consent, (input) => [input.checked, input.required]), [true, true]);
       const { id, ...record } = state.posts[0];
       assert.match(id, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
@@ -886,9 +1088,9 @@ try {
       state.responses.push({ status: 201, body: '' });
       await submit(page);
       await waitForPosts(state, 2);
-      await page.waitForSelector('.fa-form-success h2');
+      await page.waitForSelector('.fa-form-success h3');
       assert.deepEqual(state.posts[1], state.posts[0]);
-      assert.equal(await page.$eval('.fa-form-success h2', (heading) => heading.textContent), copy.form.successTitle);
+      assert.equal(await page.$eval('.fa-form-success h3', (heading) => heading.textContent), copy.form.successTitle);
     } finally {
       await page.close();
     }
@@ -903,7 +1105,7 @@ try {
       await page.evaluate(() => window.scrollTo(0, 0));
       await pause(100);
       const geometry = await page.evaluate(() => {
-        const selectors = ['.fa-header-inner', '.fa-intro-copy', '.fa-intro-incident', '.fa-scroll-story', '.fa-story-toolbar', '.fa-story-nav', '.fa-story-panel', '.fa-story-chapter-copy', '.fa-workflow-demo', '.fa-product-scroll', '.fa-product-scene', '.fa-product', '.fa-chat-screen', '.fa-admin-screen', '.fa-benefit-panel', '.fa-demo-grid', '.fa-form-panel', 'h1'];
+        const selectors = ['.fa-header-inner', '.fa-intro-copy', '.fa-intro-incident', '.fa-scroll-story', '.fa-story-toolbar', '.fa-story-nav', '.fa-story-panel', '.fa-story-chapter-copy', '.fa-workflow-demo', '.fa-product-scroll', '.fa-product-scene', '.fa-product', '.fa-chat-screen', '.fa-admin-screen', '.fa-benefit-panel', '.fa-demo-grid', '.fa-form-panel', '#demo-request button', '.fa-intro-actions button', 'h1'];
         const outside = selectors.flatMap((selector) => [...document.querySelectorAll(selector)].map((element) => {
           const rect = element.getBoundingClientRect();
           return { selector, x: rect.x, right: rect.right, width: rect.width };
@@ -929,10 +1131,11 @@ try {
   });
 
   await check('larger typography is applied to body copy, the product demo, form and captions', async () => {
-    const { page } = desktop;
-    await page.bringToFront();
-    if (await page.$('.fa-form-reset')) await page.click('.fa-form-reset');
-    await page.waitForSelector('#fa-demo-company');
+    const { page } = await newPage();
+    await navigate(page);
+    await openRequest(page);
+    await page.locator(siteRole).click();
+    await page.waitForSelector('#fa-demo-company', { visible: true });
     const proseSelectors = ['.fa-intro-description', '.fa-story-heading > p:not(.fa-eyebrow)', '.fa-story-chapter-description', '.fa-section-heading > p:not(.fa-eyebrow)', '.fa-benefit-panel li p', '.fa-case-story dd', '.fa-process-list > li > p', '.fa-faq-list details > p', '.fa-demo-intro > p:not(.fa-eyebrow)'];
     const typographyIssues = [];
     for (const width of responsiveWidths) {
@@ -954,7 +1157,12 @@ try {
       for (const item of evidence) {
         if (!item.count || item.actualMinimum < item.minimum) typographyIssues.push({ width, ...item });
       }
+      assert.ok(await page.$eval(openDialog, dialog => {
+        const box = dialog.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth && dialog.scrollWidth <= dialog.clientWidth;
+      }), `Request dialog overflows at ${width}px`);
     }
+    await page.close();
     assert.deepEqual(typographyIssues, [], `Typography issues: ${JSON.stringify(typographyIssues)}`);
   });
 
@@ -962,34 +1170,39 @@ try {
     const { page } = desktop;
     await page.bringToFront();
     await page.setViewport({ width: 375, height: 900, deviceScaleFactor: 1 });
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const heroCTA = await page.$(heroRequest);
+    assert.ok(await heroCTA.isIntersectingViewport({ threshold: 1 }));
+    await page.waitForSelector('.fa-mobile-cta', { hidden: true });
     await page.click('.fa-menu-toggle');
     await page.waitForSelector('#fa-mobile-menu');
     assert.equal(await page.$eval('.fa-menu-toggle', (button) => button.getAttribute('aria-expanded')), 'true');
     await page.keyboard.press('Escape');
     await page.waitForSelector('#fa-mobile-menu', { hidden: true });
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('fa-menu-toggle')), true);
-    if (await page.$('.fa-form-reset')) {
-      await page.click('.fa-form-reset');
-      await page.waitForSelector('#fa-demo-company');
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForSelector('.fa-mobile-cta a');
-    }
-    assert.equal(await page.$eval('.fa-mobile-cta a', (link) => link.getAttribute('href')), '#demo-request');
-    await page.click('.fa-mobile-cta a');
-    await page.waitForFunction(() => location.hash === '#demo-request', { polling: 50 });
-    await page.waitForFunction(() => Math.abs(document.querySelector('#demo-request').getBoundingClientRect().top) < 32);
-    assert.ok(await page.$eval('#fa-demo-company', input => {
-      const { top, bottom } = input.getBoundingClientRect();
-      return top >= 0 && bottom <= innerHeight;
-    }), 'First field should be visible immediately after tapping the mobile CTA');
-    await page.click('#fa-demo-company');
+    await page.click('.fa-menu-toggle');
+    await openRequest(page, '.fa-mobile-menu button[aria-haspopup="dialog"]');
+    await page.waitForSelector('#fa-mobile-menu', { hidden: true });
+    await closeRequest(page);
+    await page.$eval('#workflow', (section) => section.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    const sticky = '.fa-mobile-cta button[aria-haspopup="dialog"]';
+    await page.waitForSelector(sticky, { visible: true });
+    assert.equal(await heroCTA.isIntersectingViewport(), false);
+    assert.equal(await page.$eval('.fa-mobile-cta', (cta) => getComputedStyle(cta).position), 'fixed');
+    const scrollBefore = await page.evaluate(() => scrollY);
+    await openRequest(page, sticky);
+    await page.waitForSelector('.fa-mobile-cta', { hidden: true });
+    await page.locator(siteRole).click();
+    await page.locator('#fa-demo-company').click();
     const rect = await page.$eval('#fa-demo-company', (input) => {
       const box = input.getBoundingClientRect();
-      const cta = document.querySelector('.fa-mobile-cta')?.getBoundingClientRect();
-      return { top: box.top, bottom: box.bottom, ctaTop: cta?.top ?? innerHeight };
+      return { top: box.top, bottom: box.bottom, viewport: innerHeight, focused: input === document.activeElement };
     });
-    assert.ok(rect.top >= 64 && rect.bottom < rect.ctaTop, JSON.stringify(rect));
+    assert.ok(rect.top >= 64 && rect.bottom < rect.viewport && rect.focused, JSON.stringify(rect));
+    await page.locator('.fa-form-back').click();
+    await closeRequest(page);
+    await page.waitForSelector(sticky, { visible: true });
+    assert.equal(await page.evaluate(() => scrollY), scrollBefore);
   });
 
   await check('screenshots and clean browser error state', async () => {
@@ -1006,8 +1219,10 @@ try {
     const productLayout = await page.$eval('.fa-product-scroll', (element) => element.dataset.layout);
     await captureComponent(page, productLayout === 'sticky' ? '.fa-product-scroll-sticky > .fa-product' : '.fa-product-scene[data-scenario="0"]', 'product-demo.png');
     await page.$eval('#demo-request', (section) => section.scrollIntoView({ block: 'start' }));
+    await openRequest(page, '#demo-request button[aria-haspopup="dialog"]');
     await pause(150);
     await page.screenshot({ path: path.join(outputDirectory, 'demo-form.png') });
+    await closeRequest(page);
     await page.setViewport({ width: 375, height: 1000, deviceScaleFactor: 1 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await pause(150);
@@ -1016,12 +1231,14 @@ try {
     await captureComponent(page, '.fa-story-chapter[data-step="0"]', 'mobile-story.png');
     await page.waitForSelector('.fa-product-scroll[data-layout="natural"]');
     await captureComponent(page, '.fa-product-scene[data-scenario="0"]', 'mobile-product-demo.png');
-    await page.$eval('.fa-demo-grid > .fa-form-panel', (panel) => panel.scrollIntoView({ block: 'start' }));
+    await openRequest(page, '#demo-request button[aria-haspopup="dialog"]');
     await pause(150);
     await page.screenshot({ path: path.join(outputDirectory, 'mobile-form.png') });
+    await fillValid(page);
     await page.$eval('.fa-form-submit', (button) => button.scrollIntoView({ block: 'center' }));
     await pause(150);
     await page.screenshot({ path: path.join(outputDirectory, 'mobile-form-end.png') });
+    await closeRequest(page);
     assert.deepEqual(errors, []);
   });
 

@@ -25,6 +25,7 @@ export default function ScrollToTop() {
     function scrollToFragment() {
       const target = document.getElementById(id);
       if (!target) return false;
+      if (id === 'demo-request' && document.getElementById('fa-demo-dialog')) return true;
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       return true;
     }

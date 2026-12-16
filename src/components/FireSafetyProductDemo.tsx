@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Bell, BookOpen, Check, CheckCheck, ChevronDown, ClipboardList, MessageSquare, Send, ShieldCheck, UserRound } from 'lucide-react';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import { DemoRequestButton } from './FireSafetyDemoDialog';
 import './fire-safety-product-scroll.css';
 import './fire-safety-scene-link.css';
 
@@ -126,14 +127,10 @@ function ProductScene({ index, assigned, onAssign, onDemoTopic, sceneId, measure
       <p className="fa-product-explanation">
         <span>{scenario.followup}</span>
         {measure ? <span className="fa-scene-link">{action}</span> : (
-          <a className="fa-scene-link" href="#demo-request" data-demo-topic={scenario.topic}
-            onClick={event => {
-              if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              onDemoTopic?.(scenario.topic);
-              trackFireSafetyEvent('demo_cta_click', { source: 'product_demo', scenario: scenario.id });
-            }}>
+          <DemoRequestButton className="fa-scene-link" source="product_demo" topic={scenario.topic}
+            scenario={scenario.id} onOpen={() => onDemoTopic?.(scenario.topic)}>
             {action}
-          </a>
+          </DemoRequestButton>
         )}
       </p>
     </article>

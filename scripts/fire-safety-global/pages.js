@@ -105,6 +105,7 @@ ${alternates}
   ${previewTags('product', code, content.heading)}
   <script defer src="/fire-safety-ai/product-language.js"></script>
   <script defer src="/fire-safety-ai/walkthrough.js"></script>
+  <script defer src="/fire-safety-ai/request-dialog.js"></script>
   ${shareAssets}
   <style>${styles}${tourStyles}</style>
 </head>
@@ -260,6 +261,7 @@ ${alternates}
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${videoUrl}">
   ${previewTags('video', code)}
+  <script defer src="/fire-safety-ai/request-dialog.js"></script>
   ${shareAssets}
   <script type="application/ld+json">${data}</script>
   <style>

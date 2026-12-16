@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowDownRight, ArrowRight, Check, MessageSquareText } from 'lucide-react';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import { DemoRequestButton } from './FireSafetyDemoDialog';
 import { buildingAlt } from '../utils/fireSafetyBuilding.js';
 import './fire-safety-hero.css';
 
@@ -30,13 +31,9 @@ export default function FireSafetyHero() {
             담당자는 정리된 접수를 확인하고 현장 대응을 이어갑니다.
           </p>
           <div className="fa-intro-actions">
-            <a
-              className="fa-button fa-intro-button"
-              href="#demo-request"
-              onClick={() => trackFireSafetyEvent('demo_cta_click', { source: 'hero' })}
-            >
+            <DemoRequestButton className="fa-button fa-intro-button" source="hero">
               데모 시연 신청<ArrowRight size={21} aria-hidden="true" />
-            </a>
+            </DemoRequestButton>
             <a className="fa-intro-flow-link" href="#product-demo" onClick={() => trackFireSafetyEvent('example_click', { source: 'hero' })}>
               민원 처리 3가지 체험하기<ArrowDownRight size={19} aria-hidden="true" />
             </a>

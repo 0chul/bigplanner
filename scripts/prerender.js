@@ -26,7 +26,8 @@ const servicePath = '/service/';
 const requiredSpaRoutes = new Set(['/', servicePath, fireSafetyPath, ...fireSafetyRequestPages.keys()]);
 
 async function verifyFireSafetyPage(page) {
-  await page.waitForSelector('#demo-request form button[type="submit"]');
+  await page.waitForSelector('#demo-request button[aria-controls="fa-demo-dialog"]');
+  await page.waitForSelector('#fa-demo-dialog:not([open]) form button[name="role"]');
   await Promise.all(fireSafetyKoreanLinks.map((resourcePath) => page.waitForSelector(`a[href="${resourcePath}"]`)));
   await page.evaluate((alternates, origin) => {
     const canonical = document.head.querySelectorAll('link[rel="canonical"]');
@@ -63,20 +64,21 @@ async function verifyFireSafetyPage(page) {
 }
 
 async function verifyDemoRequest(page, { code, requestPath, direction = 'ltr' }) {
-  await page.waitForSelector('#demo-request form [name="consent"]');
-  const expectedSubmit = code === 'en' ? 'Submit demo request' : JSON.parse(fs.readFileSync(
+  await page.waitForSelector('#demo-request form button[name="role"]');
+  const expectedHeading = code === 'en' ? 'Request an online demo' : JSON.parse(fs.readFileSync(
     new URL(`../src/components/fireSafetyDemoRequestLocales/${code.toLowerCase()}.json`, import.meta.url), 'utf-8'
-  )).form.submit;
-  await page.evaluate(({ expectedUrl, code, direction, expectedSubmit }) => {
+  )).form.heading;
+  await page.evaluate(({ expectedUrl, code, direction, expectedHeading }) => {
     const robots = document.querySelectorAll('meta[name="robots"]');
     const canonical = document.querySelectorAll('link[rel="canonical"]');
-    const submit = document.querySelector('#demo-request form button[type="submit"]');
+    const heading = document.getElementById('fa-form-title');
     if (document.documentElement.lang !== code || document.documentElement.dir !== direction ||
         robots.length !== 1 || !robots[0].content.includes('noindex') ||
-        canonical.length !== 1 || canonical[0].href !== expectedUrl || submit?.textContent.trim() !== expectedSubmit) {
+        canonical.length !== 1 || canonical[0].href !== expectedUrl || heading?.textContent.trim() !== expectedHeading ||
+        document.querySelectorAll('#demo-request form button[name="role"]').length !== 3) {
       throw new Error(`Invalid demo request page for ${code}.`);
     }
-  }, { expectedUrl: siteOrigin + requestPath, code, direction, expectedSubmit });
+  }, { expectedUrl: siteOrigin + requestPath, code, direction, expectedHeading });
 }
 
 function verifyVideoPage(sitemap, videoPath, code, captionsPath) {
@@ -329,7 +331,7 @@ async function prerender() {
           if (url === '/' || url === servicePath) await verifyCorporateFaq(page);
           if (url === fireSafetyPath || requestLanguage) {
             // The saved form must not accept input before React attaches the submit handler.
-            await page.$eval('#demo-request form fieldset', (fieldset) => { fieldset.disabled = true; });
+            await page.$eval('.fa-request-form form fieldset', (fieldset) => { fieldset.disabled = true; });
           }
           const html = await page.content();
 

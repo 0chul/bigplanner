@@ -23,8 +23,8 @@
   margin-block: -8px;
 }
 
-.fire-ai .fa-product-scroll a.fa-scene-link:focus-visible { outline-offset: 1px; }
-.fire-ai .fa-product-scroll a.fa-scene-link:hover { color: var(--fa-accent); }
+.fire-ai .fa-product-scroll button.fa-scene-link:focus-visible { outline-offset: 1px; }
+.fire-ai .fa-product-scroll button.fa-scene-link:hover { color: var(--fa-accent); }
 
 @media (max-width: 480px) {
   .fire-ai .fa-product-scroll .fa-product-explanation { justify-content: flex-start; }

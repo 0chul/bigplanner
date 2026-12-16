@@ -1,4 +1,4 @@
-import {StrictMode} from 'react';
+import {lazy, StrictMode, Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HelmetProvider} from 'react-helmet-async';
 import App from './App.tsx';
@@ -23,10 +23,21 @@ if (isFireSafetyRoute) {
     .forEach(tag => tag.remove());
 }
 
+const requestFrame = isFireSafetyRoute && window.frameElement?.matches('dialog.fs-request-dialog > iframe[data-demo-request]')
+  ? window.frameElement : null;
+const EmbeddedRequest = lazy(() => import('./pages/FireSafetyEmbeddedRequest'));
+const locale = fireSafetyRequestPages.get(pathWithTrailingSlash);
+if (requestFrame) {
+  document.documentElement.lang = locale?.code ?? 'ko';
+  document.documentElement.dir = locale?.direction ?? 'ltr';
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HelmetProvider>
+    {requestFrame ? <Suspense fallback={null}>
+      <EmbeddedRequest frame={requestFrame} locale={locale?.code ?? 'ko'} />
+    </Suspense> : <HelmetProvider>
       <App />
-    </HelmetProvider>
+    </HelmetProvider>}
   </StrictMode>,
 );

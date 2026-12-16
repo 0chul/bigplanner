@@ -8,7 +8,8 @@ import SEO from '../components/SEO';
 import FireSafetyProductDemo from '../components/FireSafetyProductDemo';
 import FireSafetyHero from '../components/FireSafetyHero';
 import FireSafetyScrollStory from '../components/FireSafetyScrollStory';
-import FireSafetyDemoRequestForm from '../components/FireSafetyDemoRequestForm';
+import { DemoPrivacy } from '../components/FireSafetyDemoRequestForm';
+import FireSafetyDemoDialog, { DemoRequestButton } from '../components/FireSafetyDemoDialog';
 import FireSafetyRequestLanguages from '../components/FireSafetyRequestLanguages';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { fireSafetyCanonicalUrl } from '../utils/fireSafetyLanding';
@@ -115,6 +116,7 @@ export default function FireSafetyAI() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [demoVisible, setDemoVisible] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
   const menuButton = useRef<HTMLButtonElement>(null);
   const viewTracked = useRef(false);
 
@@ -148,16 +150,18 @@ export default function FireSafetyAI() {
 
   useEffect(() => {
     const demo = document.getElementById('demo-request');
-    if (!demo) return;
-    const observer = new IntersectionObserver(([entry]) => setDemoVisible(entry.isIntersecting));
+    const hero = document.querySelector('.fa-intro-button');
+    if (!demo || !hero) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === demo) setDemoVisible(entry.isIntersecting);
+        if (entry.target === hero) setHeroVisible(entry.isIntersecting);
+      }
+    });
     observer.observe(demo);
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
-
-  const trackCTA = (source: string) => {
-    setMenuOpen(false);
-    trackFireSafetyEvent('demo_cta_click', { source });
-  };
 
   const languageLinks = fireSafetyTranslations.map(({ code, label, path }) => (
     <a key={code} href={guideLink(path)} lang={code} hrefLang={code} dir="auto">{label}</a>
@@ -165,6 +169,7 @@ export default function FireSafetyAI() {
 
   return (
     <div className="fire-ai">
+      <FireSafetyDemoDialog topic={sceneTopic ?? suggestedTopic(search)}>
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -218,10 +223,17 @@ export default function FireSafetyAI() {
             {languageMenuOpen && <nav aria-label="페이지 언어 선택">{languageLinks}</nav>}
           </details>
           <nav className="fa-desktop-nav" aria-label="서비스 메뉴">{navItems.map((item) => <a key={item.href} href={guideLink(item.href)}>{item.label}</a>)}</nav>
-          <a className="fa-button fa-button-small fa-header-cta" href="#demo-request" onClick={() => trackCTA('header')}>데모 시연 신청 <ArrowUpRight size={15} /></a>
+          <DemoRequestButton className="fa-button fa-button-small fa-header-cta" source="header">데모 시연 신청 <ArrowUpRight size={15} /></DemoRequestButton>
           <button ref={menuButton} type="button" className="fa-menu-toggle" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="fa-mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button>
         </div>
-        {menuOpen && <nav id="fa-mobile-menu" className="fa-mobile-menu" aria-label="모바일 서비스 메뉴">{navItems.map((item) => <a key={item.href} href={guideLink(item.href)} onClick={() => setMenuOpen(false)}>{item.label}<ArrowUpRight size={15} /></a>)}<a href="#demo-request" onClick={() => trackCTA('mobile_menu')}>데모 시연 신청<ArrowRight size={15} /></a><a href="https://bigplanner.co.kr/">BIGPLANNER 홈페이지</a></nav>}
+        {menuOpen && <nav id="fa-mobile-menu" className="fa-mobile-menu" aria-label="모바일 서비스 메뉴">
+          {navItems.map((item) => <a key={item.href} href={guideLink(item.href)} onClick={() => setMenuOpen(false)}>{item.label}<ArrowUpRight size={15} /></a>)}
+          <DemoRequestButton source="mobile_menu" onOpen={() => {
+            menuButton.current?.focus({ preventScroll: true });
+            setMenuOpen(false);
+          }}>데모 시연 신청<ArrowRight size={15} /></DemoRequestButton>
+          <a href="https://bigplanner.co.kr/">BIGPLANNER 홈페이지</a>
+        </nav>}
       </header>
 
       <main id="fa-main" tabIndex={-1}>
@@ -335,7 +347,7 @@ export default function FireSafetyAI() {
               <div><dt>확인 결과</dt><dd>내부 운영 접수 59건의 기록과 담당자 전달 흐름을 점검했습니다.</dd></div>
             </dl>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a className="fa-text-link" href="#demo-request" onClick={() => trackCTA('case_study')}>우리 현장의 적용 범위 확인하기<ArrowUpRight size={16} aria-hidden="true" /></a>
+              <DemoRequestButton className="fa-text-link" source="case_study">우리 현장의 적용 범위 확인하기<ArrowUpRight size={16} aria-hidden="true" /></DemoRequestButton>
               <a className="fa-text-link" href={fireSafetyKoreanOverviewPdf} download="bigplanner-facilities-ai-ko.pdf">제품 소개서 PDF 받기<FileText size={16} aria-hidden="true" /></a>
             </div>
           </div>
@@ -359,7 +371,25 @@ export default function FireSafetyAI() {
               </div>
             </div><div className="fa-faq-list">{faqs.map((faq, index) => <details key={faq.q} open={index === 0 ? true : undefined}><summary><span>{faq.q}</span><ChevronDown size={19} /></summary><p>{faq.a}</p></details>)}</div></div></section>
 
-        <section className="fa-section fa-demo-section" id="demo-request" aria-labelledby="fa-demo-title"><div className="fa-container fa-demo-grid"><div className="fa-demo-intro"><p className="fa-eyebrow">우리 건물의 업무로 확인하세요</p><h2 id="fa-demo-title">우리 현장에서<br />줄일 수 있는 업무부터<br /><span>확인하세요.</span></h2><p>실제 화면을 보며 AI에 맡길 업무와<br />현장에 필요한 구축 범위를 함께 확인합니다.</p><ul className="fa-demo-agenda"><li><span>01</span><div><strong>맡길 수 있는 반복 업무</strong><p>우리 건물의 반복 문의 중 AI로 안내할 내용</p></div></li><li><span>02</span><div><strong>접수 항목과 전달 방식</strong><p>AI가 정리할 정보와 관리자가 확인할 업무</p></div></li><li><span>03</span><div><strong>구축·교육·운영지원 범위</strong><p>매뉴얼 정리부터 현장 사용과 갱신 지원까지</p></div></li></ul><div className="fa-demo-footnote"><FileText size={17} /><span>첫 신청에는 매뉴얼이나 실제 민원 자료가 필요하지 않습니다.<br />신청 후 이메일로 온라인 시연 일정을 조율합니다.</span></div></div><div className="fa-form-panel"><FireSafetyRequestLanguages locale="ko" topic={sceneTopic} /><FireSafetyDemoRequestForm topic={sceneTopic ?? suggestedTopic(search)} /></div></div></section>
+        <section className="fa-section fa-demo-section" id="demo-request" aria-labelledby="fa-demo-title">
+          <div className="fa-container fa-demo-grid">
+            <div className="fa-demo-intro">
+              <h2 id="fa-demo-title">우리 현장에서<br />줄일 수 있는 업무부터<br />확인하세요.</h2>
+              <p>실제 화면을 보며 AI에 맡길 업무와<br />현장에 필요한 구축 범위를 함께 확인합니다.</p>
+              <ul className="fa-demo-agenda">
+                <li><span>01</span><div><strong>맡길 수 있는 반복 업무</strong><p>우리 건물의 반복 문의 중 AI로 안내할 내용</p></div></li>
+                <li><span>02</span><div><strong>접수 항목과 전달 방식</strong><p>AI가 정리할 정보와 관리자가 확인할 업무</p></div></li>
+                <li><span>03</span><div><strong>구축·교육·운영지원 범위</strong><p>매뉴얼 정리부터 현장 사용과 갱신 지원까지</p></div></li>
+              </ul>
+            </div>
+            <div className="fa-form-panel">
+              <FireSafetyRequestLanguages locale="ko" topic={sceneTopic} />
+              <DemoRequestButton className="fa-button" source="demo_section">데모 시연 신청<ArrowRight size={19} aria-hidden="true" /></DemoRequestButton>
+              <div className="fa-demo-footnote"><FileText size={17} aria-hidden="true" /><span>첫 신청에는 매뉴얼이나 실제 민원 자료가 필요하지 않습니다.<br />신청 후 이메일로 온라인 시연 일정을 조율합니다.</span></div>
+              <DemoPrivacy id="demo-privacy" />
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="fa-footer">
@@ -369,7 +399,8 @@ export default function FireSafetyAI() {
           <nav className="fa-language-nav" aria-label="서비스 소개 언어">{languageLinks}</nav>
         </div>
       </footer>
-      {!demoVisible && <div className="fa-mobile-cta"><a className="fa-button" href="#demo-request" onClick={() => trackCTA('mobile_sticky')}>데모 시연 신청<ArrowUpRight size={17} aria-hidden="true" /></a></div>}
+      {!heroVisible && !demoVisible && <div className="fa-mobile-cta"><DemoRequestButton className="fa-button" source="mobile_sticky">데모 시연 신청<ArrowUpRight size={17} aria-hidden="true" /></DemoRequestButton></div>}
+      </FireSafetyDemoDialog>
     </div>
   );
 }
