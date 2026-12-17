@@ -1,69 +1,114 @@
 {
-  "title": "KI-Chatbot für Gebäudemanagement und Störungsmeldungen",
-  "description": "Der KI-Chatbot von BIGPLANNER PARTNERS beantwortet Fragen anhand Ihrer Gebäudehandbücher und erfasst Störungsmeldungen für Ihr Team. Demo mit deutschen Untertiteln.",
-  "heading": "KI-Assistent für Anfragen und Störungsmeldungen im Gebäudebetrieb",
-  "intro": "Der Chatbot beantwortet wiederkehrende Fragen anhand Ihrer Gebäudehandbücher. Bei einer Störungsmeldung erfasst die KI den Ort und die Angaben der meldenden Person. Ihr Team prüft den Vorgang, weist ihn zu und kann ihn bei der Schichtübergabe nachvollziehen.",
+  "title": "KI-Chatbot für Mieteranfragen und Störungsmeldungen",
+  "description": "Der Chatbot beantwortet Mieterfragen nach den Vorgaben Ihres Gebäudes. Bei Störungen erfasst er die Meldung für die Haustechnik und die nächste Schicht.",
+  "heading": "Weniger Rückfragen. Mehr Zeit vor Ort.",
+  "intro": "Der Chatbot beantwortet Mieterfragen nach Ihren Vorgaben. Bei Störungen hält er für die Haustechnik fest, was defekt ist und wo.",
   "audience": "Für Hausverwaltungen, Facility-Management-Teams und Mitarbeitende in Gebäudeleitstellen.",
-  "workflowTitle": "Von der Anfrage bis zur Schichtübergabe",
+  "workflowTitle": "Von der Störungsmeldung bis zur Schichtübergabe",
   "steps": [
     [
       "Häufige Fragen beantworten",
-      "Der Chatbot beantwortet Fragen wie die nach Besucherparkplätzen anhand der Informationen im Gebäudehandbuch."
+      "Der Chatbot erklärt zum Beispiel, wie Besucher ihr Auto anmelden können. Dabei hält er sich an die Regeln im Gebäudehandbuch."
     ],
     [
-      "Störungsmeldungen erfassen und zuweisen",
-      "Die KI erfasst den Ort und die Angaben aus der Meldung. Das zuständige Team prüft den Vorgang und weist ihn einer Person zur Bearbeitung zu."
+      "Störungen zuweisen",
+      "Bei einer Störung sieht die Schichtleitung auf einen Blick, welcher Raum betroffen ist und was nicht funktioniert. Sie kann die Meldung direkt zuweisen."
     ],
     [
-      "Die nächste Schicht informieren",
-      "Das Team der nächsten Schicht sieht im selben Vorgang, was gemeldet wurde, welche Notizen vorliegen und wer zuständig ist."
+      "Offene Vorgänge übergeben",
+      "Bei Schichtbeginn sieht das Team, was gemeldet wurde, welche Auskunft der Mieter erhalten hat und wer sich darum kümmert."
     ]
   ],
-  "demoTitle": "Demo zur Meldung einer Kühlungsstörung",
-  "demoNote": "27 Sekunden mit einem simulierten Fall. Die Oberfläche ist auf Koreanisch, die Untertitel sind auf Deutsch.",
+  "demoTitle": "Wenn die Klimaanlage kaum noch kühlt",
+  "demoNote": "Das 27-sekündige Video zeigt einen Beispielfall auf der koreanischen Benutzeroberfläche mit deutschen Untertiteln.",
   "subtitles": [
-    "Ein Mieter meldet, dass der gemeinsam genutzte Besprechungsraum im fünften Stock zu wenig gekühlt wird.",
-    "Die KI erfasst den Ort und die Angaben zur Störung.",
-    "Die Schichtleitung prüft den Vorgang DEMO-012 und weist ihn einer zuständigen Person zu.",
-    "Die nächste Schicht sieht die Notizen und die Zuweisung im selben Vorgang.",
-    "KI-Assistent für den Gebäudebetrieb von BIGPLANNER PARTNERS. Jetzt Online-Demo anfragen."
+    "Im Konferenzraum im 5. Stock kühlt die Klimaanlage kaum.",
+    "Der Chatbot erfasst die Störung und den betroffenen Raum.",
+    "Die Schichtleitung prüft DEMO-012 und weist die Meldung der Haustechnik zu.",
+    "Die nächste Schicht sieht im selben Vorgang die Notizen und wer zuständig ist.",
+    "Online-Demo bei BigPlanner Partners anfragen."
   ],
-  "caseTitle": "Machbarkeitstest bei einem Gebäudedienstleister",
-  "caseSummary": "Das Team erfasste Anfragen aus Telefonaten und Nachrichten bisher von Hand und leitete sie an andere Abteilungen weiter. Im Machbarkeitstest verbanden wir die Auskünfte aus dem Gebäudehandbuch und die Erfassung von Meldungen in einem Chatbot für Web und Mobilgeräte mit einer Verwaltungsoberfläche.",
+  "caseTitle": "Wie ein Gebäudedienstleister Mieteranfragen bearbeitet",
+  "caseSummary": "Früher notierte das Team telefonische und schriftliche Anfragen von Hand und gab sie an andere Abteilungen weiter. Im Pilotversuch konnten Mieter am PC oder Smartphone Fragen zum Gebäude stellen und Störungen melden. Die Verwaltung leitete die Meldungen direkt im System weiter.",
   "caseLabels": [
-    "Meldungen aus dem internen Betrieb",
-    "unterbliebene Weiterleitungen an zuständige Personen in dieser Stichprobe"
+    "Geprüfte Meldungen",
+    "Nicht weitergeleitete Meldungen"
   ],
-  "caseScope": "Die Zahlen gelten nur für die Stichprobe aus dem internen Betrieb vom 23. September bis 22. Oktober 2026. Sie enthält auch Meldungen zur Funktionsprüfung im Rahmen des Machbarkeitstests.",
+  "caseScope": "Die Zahlen aus dem Abschlussbericht beziehen sich ausschließlich auf die interne Stichprobe vom 23. September bis zum 22. Oktober 2026. Sie umfasst auch Testmeldungen zur Funktionsprüfung.",
   "caseLink": "Fallbeschreibung auf Koreanisch lesen",
-  "quoteTitle": "Individuelles Angebot für Einrichtung und Betriebsunterstützung",
-  "quoteText": "Für Ihr Angebot prüfen wir die Zahl der Standorte, die vorhandenen Gebäudehandbücher, die benötigten Systemanbindungen und den Umfang der Betriebsunterstützung.",
+  "quoteTitle": "Was kostet die Einführung?",
+  "quoteText": "Sie erhalten ein individuelles Angebot für Einrichtung und Betreuung. Entscheidend sind die Zahl der Gebäude, der Umfang der Handbücher, die benötigten Schnittstellen und der gewünschte Support.",
   "faqTitle": "Häufige Fragen",
   "faq": [
     [
-      "Kann der Chatbot vor Ort auf Deutsch eingesetzt werden?",
-      "Diese Seite und die Untertitel sind auf Deutsch. Welche Sprachen Sie für den Chatbot und die Verwaltungsoberfläche benötigen und welcher Umfang verfügbar ist, klären wir bei der Demo."
+      "Können unsere Mieter den Chatbot auf Deutsch nutzen?",
+      "Das Video zeigt die koreanische Benutzeroberfläche mit deutschen Untertiteln. In der Demo klären wir, welche Sprachen Ihre Mieter und Ihr Team benötigen und was sich für Ihr Gebäude umsetzen lässt."
     ],
     [
-      "Lässt sich der Chatbot mit unserer Gebäudemanagement-Software verbinden?",
-      "Wir prüfen die Schnittstellen Ihres Systems und die Abläufe vor Ort. Welche Anbindung möglich ist und ob zusätzlicher Entwicklungsaufwand nötig ist, klären wir im Angebot."
+      "Können wir unsere bisherige Software für das Gebäudemanagement weiterverwenden?",
+      "Wir prüfen, ob sich Ihre Software anbinden lässt und welche Schnittstellen dafür nötig sind. Im Angebot führen wir auf, welche Funktionen wir verbinden können und ob zusätzliche Entwicklung erforderlich ist."
     ],
     [
-      "Was tun bei einem Notfall?",
-      "Nutzen Sie bei akuter Gefahr die vorgesehenen Notruf- und Meldewege Ihres Standorts. Das zuständige Personal beurteilt die Lage und leitet vor Ort die nötigen Schritte ein."
+      "Was gilt im Notfall?",
+      "Nutzen Sie bei akuter Gefahr die für Ihr Gebäude vorgesehenen Notrufnummern und Meldewege. Die zuständigen Personen beurteilen die Lage vor Ort und leiten die erforderlichen Maßnahmen ein."
     ]
   ],
   "contactTitle": "Online-Demo anfragen",
   "contactText": "Schreiben Sie uns per E-Mail, für welche Organisation und in welchem Land Sie den Chatbot einsetzen möchten. Beschreiben Sie kurz, wie Sie Anfragen und Störungen heute bearbeiten. Für die erste Anfrage brauchen Sie weder Handbücher noch echte Meldungen oder Daten von Mietern.",
   "contactAction": "Demo per E-Mail anfragen",
-  "formAction": "Demo online anfragen",
+  "formAction": "Zum Anfrageformular",
   "privacy": "Datenschutzhinweise auf Koreanisch",
   "navLabel": "Sprache auswählen",
-  "videoFallback": "Videodatei der Demo öffnen",
+  "videoFallback": "Demovideo öffnen",
   "watch": {
-    "title": "KI-Chatbot für Kühlungsstörungen und Schichtübergaben",
-    "description": "In 27 Sekunden sehen Sie, wie die KI in einem simulierten Fall eine Kühlungsstörung erfasst, die Schichtleitung den Vorgang zuweist und die nächste Schicht denselben Vorgang einsehen kann. Koreanische Oberfläche mit deutschen Untertiteln.",
-    "timelineTitle": "Von der Meldung bis zur Schichtübergabe"
+    "title": "Störung der Klimaanlage melden und an die nächste Schicht übergeben",
+    "description": "In diesem 27-sekündigen Beispiel sehen Sie, wie der Chatbot eine Störung erfasst, die Schichtleitung sie zuweist und die nächste Schicht den Vorgang übernimmt. Mit deutschen Untertiteln.",
+    "timelineTitle": "Ablauf der Demo"
   },
-  "subject": "[DE] Demo zum KI-Assistenten für Gebäudebetrieb"
+  "subject": "[DE] Demoanfrage zum Chatbot für Mieteranliegen",
+  "skip": "Zum Inhalt",
+  "menu": "Menü öffnen",
+  "close": "Menü schließen",
+  "nav": [
+    "So funktioniert’s",
+    "Beispiele",
+    "Vorteile",
+    "Praxisbeispiel",
+    "Einführung"
+  ],
+  "request": "Demo anfragen",
+  "chat": "Chatbeispiele",
+  "service": "KI für die Gebäudeverwaltung",
+  "productTitle": "Was Mieter schreiben und was beim Team ankommt",
+  "productIntro": "Sehen Sie, welche Angaben aus dem Chat in der Übersicht der Verwaltung erscheinen.",
+  "benefitsTitle": "So verändert sich der Arbeitsalltag",
+  "onSite": "Team vor Ort",
+  "office": "Gebäudeverwaltung",
+  "points": [
+    "Sie legen für jedes Gebäude fest, welche Auskünfte der Chatbot geben darf.",
+    "Von der ersten Meldung bis zur Weiterleitung erfasst Ihr Team die Angaben nach einem einheitlichen Schema.",
+    "Sie können den Aufwand zunächst an einem Standort prüfen und dann über weitere Standorte entscheiden."
+  ],
+  "process": [
+    [
+      "Bestandsaufnahme",
+      "Wir besprechen, welche Fragen häufig eingehen, wie Mieter Sie erreichen und welche Unterlagen Sie nutzen."
+    ],
+    [
+      "Einrichtung",
+      "Gemeinsam legen wir fest, wie Mieter den Chat öffnen, welche Angaben erfasst werden und wer die Meldungen erhält."
+    ],
+    [
+      "Pilotbetrieb",
+      "An typischen Fällen aus Ihrem Gebäude testen wir die Antworten und die Übergabe an die nächste Schicht."
+    ],
+    [
+      "Schulung",
+      "Ihr Team übt, Meldungen zu prüfen und der zuständigen Person zuzuweisen."
+    ],
+    [
+      "Laufende Betreuung",
+      "Wir stimmen mit Ihnen ab, wer das System wartet und die Handbücher aktuell hält."
+    ]
+  ]
 }

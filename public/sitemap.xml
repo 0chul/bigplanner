@@ -626,8 +626,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[방재실 AI 민원 도우미 27초 데모]]></video:title>
-      <video:description><![CDATA[입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.]]></video:description>
+      <video:title><![CDATA[방재실 AI 민원 도우미 시연 영상]]></video:title>
+      <video:description><![CDATA[방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -642,8 +642,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[AI tenant request and shift handover demo]]></video:title>
-      <video:description><![CDATA[Watch a 27-second simulated cooling request move from intake and staff assignment through shift handover. The walkthrough shows Korean screens with English captions.]]></video:description>
+      <video:title><![CDATA[How a tenant’s AC request gets to the next shift]]></video:title>
+      <video:description><![CDATA[Watch a supervisor assign an AC service request and see how the next shift picks it up. This 27-second example uses a Korean interface with English captions.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -658,8 +658,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[KI-Chatbot für Kühlungsstörungen und Schichtübergaben]]></video:title>
-      <video:description><![CDATA[In 27 Sekunden sehen Sie, wie die KI in einem simulierten Fall eine Kühlungsstörung erfasst, die Schichtleitung den Vorgang zuweist und die nächste Schicht denselben Vorgang einsehen kann. Koreanische Oberfläche mit deutschen Untertiteln.]]></video:description>
+      <video:title><![CDATA[Störung der Klimaanlage melden und an die nächste Schicht übergeben]]></video:title>
+      <video:description><![CDATA[In diesem 27-sekündigen Beispiel sehen Sie, wie der Chatbot eine Störung erfasst, die Schichtleitung sie zuweist und die nächste Schicht den Vorgang übernimmt. Mit deutschen Untertiteln.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -671,8 +671,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Assistant IA pour les signalements de climatisation et la relève]]></video:title>
-      <video:description><![CDATA[Dans ce cas simulé de 27 secondes, l’IA consigne un problème de climatisation, le responsable attribue le dossier et l’équipe de relève consulte le même dossier. Interface en coréen et sous-titres en français.]]></video:description>
+      <video:title><![CDATA[Démo de l’assistant IA pour les services aux locataires]]></video:title>
+      <video:description><![CDATA[Suivez en 27 secondes une demande d’intervention pour la climatisation, du signalement à la relève. Exemple fictif en coréen sous-titré en français.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -684,8 +684,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[ビル設備管理AIの27秒デモ｜冷房の問い合わせ受付と引き継ぎ]]></video:title>
-      <video:description><![CDATA[架空のビルでの冷房の問い合わせを取り上げ、受付から管理者による担当者の指定、次のシフトへの引き継ぎまでを27秒で紹介します。韓国語のデモ画面に日本語字幕を付けています。]]></video:description>
+      <video:title><![CDATA[ビル管理AIのデモ動画｜空調の不具合の受付から引き継ぎまで]]></video:title>
+      <video:description><![CDATA[テナントから冷房の不具合の連絡が入ったときの対応を、受付、担当者の割り当て、勤務交代時の引き継ぎの順にご紹介します。27秒の動画で、韓国語の画面に日本語字幕が付きます。]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -697,8 +697,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[物業管理 AI 27 秒示範｜冷氣個案由接報到交更]]></video:title>
-      <video:description><![CDATA[以虛構商廈為例，27 秒展示冷氣個案由接報、管理處指派負責同事，到下一更查閱同一紀錄的流程。示範採用韓文畫面，附繁體中文字幕。]]></video:description>
+      <video:title><![CDATA[物業管理 AI 助手示範｜冷氣不足個案由接報到交更]]></video:title>
+      <video:description><![CDATA[透過一宗模擬個案，看看管理處如何記錄租戶反映的冷氣問題、指派同事跟進及交更。短片長 27 秒，採用韓文介面，附繁體中文字幕。]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -710,8 +710,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[ذكاء اصطناعي لإدارة المرافق من بلاغ التبريد إلى تسليم المناوبة]]></video:title>
-      <video:description><![CDATA[يعرض هذا المثال المحاكى في 27 ثانية تسجيل بلاغ ضعف التبريد، وإسناده إلى الموظف المسؤول، ثم مراجعة السجل نفسه في المناوبة التالية. واجهة العرض بالكورية مع ترجمة نصية بالعربية.]]></video:description>
+      <video:title><![CDATA[بلاغ ضعف التكييف من التسجيل إلى تسليم المناوبة]]></video:title>
+      <video:description><![CDATA[في 27 ثانية، شاهد كيف يسجّل المساعد بلاغًا عن ضعف التكييف، ويسنده المشرف إلى فني، ثم يتابعه فريق المناوبة التالية. المثال افتراضي والواجهة بالكورية مع ترجمة عربية.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -723,8 +723,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[KI-demo for eiendomsdrift med kjølemelding og vaktskifte]]></video:title>
-      <video:description><![CDATA[KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.]]></video:description>
+      <video:title><![CDATA[Fra feilmelding til vaktskifte med en KI-assistent]]></video:title>
+      <video:description><![CDATA[Se hvordan chatboten registrerer en feil på klimaanlegget, vaktlederen fordeler oppgaven og neste vakt følger opp. Eksempelet varer i 27 sekunder og har norske undertekster.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -736,8 +736,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[AI-demo om en kølefejl og vagtskifte i ejendomsdrift]]></video:title>
-      <video:description><![CDATA[AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.]]></video:description>
+      <video:title><![CDATA[Se, hvordan en fejlmelding går videre til næste vagt]]></video:title>
+      <video:description><![CDATA[På 27 sekunder kan du se, hvordan chatbotten registrerer en fejl på køleanlægget, driftslederen fordeler opgaven, og næste vagt følger op. Videoen har danske undertekster.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -749,8 +749,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[AI-servicedesk voor meldingen over koeling en dienstoverdracht]]></video:title>
-      <video:description><![CDATA[Bekijk in 27 seconden hoe AI in een gesimuleerde situatie een melding over koeling vastlegt, een leidinggevende de melding toewijst en de volgende dienst hetzelfde dossier raadpleegt. Koreaanse interface met Nederlandse ondertiteling.]]></video:description>
+      <video:title><![CDATA[Een storing aan de airco melden en overdragen]]></video:title>
+      <video:description><![CDATA[Bekijk in 27 seconden hoe een huurder een storing meldt, de teamleider een monteur inschakelt en de volgende dienst de melding overneemt. Met Nederlandse ondertiteling.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -762,8 +762,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[AI-demo för fastighetsdrift med felanmälan om kyla och skiftöverlämning]]></video:title>
-      <video:description><![CDATA[AI registrerar hyresgästens felanmälan om kyla. En arbetsledare tilldelar ärendet och nästa skift läser det. Fiktivt ärende på 27 sekunder med koreanskt gränssnitt och svensk textning.]]></video:description>
+      <video:title><![CDATA[Så följer driftpersonalen upp en felanmälan]]></video:title>
+      <video:description><![CDATA[Se hur en felanmälan registreras, får en ansvarig tekniker och går vidare till nästa skift. Filmen är 27 sekunder lång och har svensk text.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -775,8 +775,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Tekoälyavusteinen palvelupyyntö ja vuoronvaihto]]></video:title>
-      <video:description><![CDATA[Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.]]></video:description>
+      <video:title><![CDATA[Miten huoltopyyntö siirtyy seuraavalle vuorolle?]]></video:title>
+      <video:description><![CDATA[Katso 27 sekunnin esimerkki siitä, miten chatbot kirjaa jäähdytysongelman, vuorovastaava valitsee tekijän ja seuraava vuoro jatkaa asian hoitamista.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -788,8 +788,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Demo IA per immobili commerciali, dalla segnalazione al cambio turno]]></video:title>
-      <video:description><![CDATA[In 27 secondi, l’IA registra una segnalazione simulata sul raffrescamento, il responsabile la assegna e chi subentra consulta la stessa scheda. Interfaccia in coreano e sottotitoli in italiano.]]></video:description>
+      <video:title><![CDATA[Demo dell’assistente IA per la gestione delle segnalazioni]]></video:title>
+      <video:description><![CDATA[In 27 secondi, segui una segnalazione sul climatizzatore dalla registrazione al passaggio di consegne. Esempio simulato in coreano con sottotitoli in italiano.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -801,8 +801,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[הדגמת AI לניהול קריאות שירות וחפיפה בין משמרות]]></video:title>
-      <video:description><![CDATA[הדגמה בת 27 שניות של דיווח מדומה על קירור חלש, מקליטת הקריאה דרך שיוך לאיש צוות ועד לחפיפה בין משמרות. הממשק בקוריאנית והכתוביות בעברית.]]></video:description>
+      <video:title><![CDATA[איך מטפלים בקריאת שירות על תקלת מיזוג?]]></video:title>
+      <video:description><![CDATA[בסרטון של 27 שניות תראו איך דיווח על מזגן שלא מקרר מספיק הופך לקריאת שירות, עובר לטכנאי ומגיע למשמרת הבאה. המקרה להמחשה והממשק בקוריאנית עם כתוביות בעברית.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -814,8 +814,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Demo de IA para incidencias de climatización y relevo de turno]]></video:title>
-      <video:description><![CDATA[En 27 segundos, una incidencia simulada de climatización pasa por el registro, la asignación y el relevo de turno. La interfaz está en coreano y los subtítulos están en español.]]></video:description>
+      <video:title><![CDATA[Cómo gestionar una incidencia de climatización con IA]]></video:title>
+      <video:description><![CDATA[Sigue en 27 segundos un aviso sobre el aire acondicionado, desde que se registra hasta el cambio de turno. Simulación en coreano con subtítulos en español.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -827,8 +827,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Gervigreind, þjónustubeiðnir og vaktaskipti í fasteignarekstri]]></video:title>
-      <video:description><![CDATA[Í 27 sekúndna tilbúnu dæmi er tilkynning um litla kælingu skráð, henni úthlutað til starfsmanns og hún afhent næstu vakt. Viðmótið er á kóresku og skjátextarnir eru á íslensku.]]></video:description>
+      <video:title><![CDATA[Hvernig berst tilkynning um bilun til næstu vaktar?]]></video:title>
+      <video:description><![CDATA[Á 27 sekúndum sérðu hvernig spjallmennið skráir bilun í loftkælingu, vaktstjóri úthlutar verkinu og næsta vakt tekur við. Myndbandið er með íslenskum texta.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>
@@ -840,8 +840,8 @@
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg</video:thumbnail_loc>
-      <video:title><![CDATA[Demonstração de IA para pedidos de climatização e passagem de turno]]></video:title>
-      <video:description><![CDATA[Veja em 27 segundos como um pedido simulado de climatização é registado, encaminhado e passado à equipa seguinte. A interface está em coreano e as legendas estão em português.]]></video:description>
+      <video:title><![CDATA[Como acompanhar um pedido de manutenção com IA]]></video:title>
+      <video:description><![CDATA[Acompanhe em 27 segundos um pedido de intervenção no ar condicionado, do registo à passagem de turno. Simulação em coreano com legendas em português.]]></video:description>
       <video:content_loc>https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4</video:content_loc>
       <video:duration>27</video:duration>
       <video:publication_date>2026-11-27T10:26:31+09:00</video:publication_date>

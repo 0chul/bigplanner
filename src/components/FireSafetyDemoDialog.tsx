@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import FireSafetyRequestLanguages from './FireSafetyRequestLanguages';
 import FireSafetyDemoRequestForm from './FireSafetyDemoRequestForm';
 import type { DemoRequestFormTranslation } from './fireSafetyDemoRequestCopy';
 import type { DemoTopic } from '../utils/fireSafetyDemoTopics';
@@ -50,6 +51,7 @@ export default function FireSafetyDemoDialog({ children, locale = 'ko', translat
   function open() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
+    dialog.closest('.fire-ai')?.querySelector('video')?.pause();
     // Only reserve space for an existing scrollbar. Overlay scrollbars occupy no width.
     dialog.toggleAttribute('data-gutter', window.innerWidth > document.documentElement.clientWidth);
     dialog.showModal();
@@ -89,6 +91,7 @@ export default function FireSafetyDemoDialog({ children, locale = 'ko', translat
             history.replaceState(history.state, '', location.pathname + location.search);
           }
         }}>
+        <FireSafetyRequestLanguages locale={locale} topic={topic} />
         <FireSafetyDemoRequestForm locale={locale} translation={translation} topic={topic} onClose={() => dialogRef.current?.close()} />
       </dialog>
     </OpenDemoDialog.Provider>

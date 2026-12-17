@@ -1,69 +1,114 @@
 {
-  "title": "Gervigreindaraðstoð við þjónustubeiðnir í atvinnuhúsnæði",
-  "description": "Auðveldaðu starfsfólki í fasteignarekstri að svara spurningum leigutaka, skrá beiðnir vegna hitunar, kælingar, loftræstingar og viðhalds og fylgja sama máli frá móttöku til vaktaskipta.",
-  "heading": "Gervigreindaraðstoð við þjónustubeiðnir leigutaka",
-  "intro": "Svaraðu algengum spurningum leigutaka með hliðsjón af rekstrarhandbók hússins. Ef skoða þarf mál á staðnum skráir kerfið hvað kom upp og hvar, svo næsta vakt geti unnið áfram með sama mál.",
+  "title": "Spjallmenni fyrir þjónustubeiðnir í atvinnuhúsnæði",
+  "description": "Spjallmennið svarar spurningum leigutaka og skráir bilanir í hita-, kæli- og loftræstikerfum. Starfsfólk getur fylgt hverju máli eftir milli vakta.",
+  "heading": "Færri símtöl. Meiri tími í viðhald.",
+  "intro": "Spjallmennið svarar spurningum leigutaka með hliðsjón af rekstrarhandbók hússins. Þurfi tæknimaður að koma á staðinn skráir það hvað er að og hvar.",
   "audience": "Fyrir umsjónaraðila atvinnuhúsnæðis, starfsfólk í fasteignarekstri og fyrirtæki í fasteignaumsýslu.",
-  "workflowTitle": "Frá spurningu leigutaka til vaktaskipta",
+  "workflowTitle": "Frá tilkynningu um bilun til vaktaskipta",
   "steps": [
     [
-      "Svaraðu algengum spurningum",
-      "Spjallmennið styðst við rekstrarhandbók hússins til að svara spurningum um bílastæði gesta og aðra þjónustu sem handbókin fjallar um."
+      "Svör við algengum spurningum",
+      "Spjallmennið sækir svör í rekstrarhandbók hússins, til dæmis þegar gestir spyrja um bílastæði."
     ],
     [
-      "Skráðu beiðni og úthlutaðu henni",
-      "Þegar leigutaki tilkynnir um vandamál, svo sem litla kælingu, skráir gervigreind staðsetningu og lýsingu. Vaktstjóri fer yfir beiðnina og felur starfsmanni að fylgja henni eftir."
+      "Skráning og verkaskipting",
+      "Ef leigutaki segir að loftkælingin virki illa skráir spjallmennið hvað er að og í hvaða rými. Vaktstjóri fer yfir málið og felur starfsmanni að fylgja því eftir."
     ],
     [
-      "Afhentu næstu vakt sömu skráningu",
-      "Starfsfólk á næstu vakt sér hvað var tilkynnt, hvaða leiðbeiningar voru gefnar og hver ber ábyrgð á eftirfylgninni. Starfsfólk með viðeigandi heimildir staðfestir tímasetningar og samþykki."
+      "Vaktaskipti",
+      "Næsta vakt sér hvað leigutakinn tilkynnti, hvaða svar hann fékk og hver sér um málið. Starfsfólk með tilskilin réttindi ákveður hvenær vinna má verkið og veitir leyfi."
     ]
   ],
-  "demoTitle": "Tilkynning um kælivandamál á 27 sekúndum",
-  "demoNote": "Dæmið er tilbúið. Viðmótið er á kóresku og skjátextarnir eru á íslensku.",
+  "demoTitle": "Frá bilanatilkynningu til vaktaskipta á 27 sekúndum",
+  "demoNote": "Hér er sýnt ímyndað dæmi. Viðmótið er á kóresku og textinn á íslensku.",
   "watch": {
-    "title": "Gervigreind, þjónustubeiðnir og vaktaskipti í fasteignarekstri",
-    "description": "Í 27 sekúndna tilbúnu dæmi er tilkynning um litla kælingu skráð, henni úthlutað til starfsmanns og hún afhent næstu vakt. Viðmótið er á kóresku og skjátextarnir eru á íslensku.",
-    "timelineTitle": "Hvað gerist í myndbandinu?"
+    "title": "Hvernig berst tilkynning um bilun til næstu vaktar?",
+    "description": "Á 27 sekúndum sérðu hvernig spjallmennið skráir bilun í loftkælingu, vaktstjóri úthlutar verkinu og næsta vakt tekur við. Myndbandið er með íslenskum texta.",
+    "timelineTitle": "Svona gengur málið fyrir sig"
   },
   "subtitles": [
-    "Leigutaki tilkynnir um litla kælingu í sameiginlegu fundarherbergi á 5. hæð.",
-    "Gervigreind skráir staðsetningu og lýsingu á beiðninni.",
-    "Vaktstjóri fer yfir DEMO-012 og úthlutar beiðninni.",
-    "Næsta vakt skoðar athugasemdir og úthlutun í sama máli.",
-    "BigPlanner Partners. Óskaðu eftir kynningu á netinu."
+    "Leigutaki segir að of heitt sé í sameiginlegu fundarherbergi á 5. hæð.",
+    "Spjallmennið skráir hvar loftkælingin virkar illa.",
+    "Vaktstjóri fer yfir mál DEMO-012 og felur tæknimanni að skoða það.",
+    "Næsta vakt sér athugasemdirnar og hver sér um málið.",
+    "Fáðu kynningu á netinu hjá BigPlanner Partners."
   ],
-  "caseTitle": "Móttaka þjónustubeiðna hjá fyrirtæki í fasteignaumsýslu",
-  "caseSummary": "Rekstrarteymið skráði áður beiðnir úr símtölum og skilaboðum handvirkt. Til að kanna hvort lausnin virkaði prófaði teymið spjallmenni fyrir vef og farsíma sem veitti leiðbeiningar úr rekstrarhandbókinni og tók við þjónustubeiðnum. Teymið prófaði einnig stjórnborð til að senda beiðnir áfram til starfsfólks.",
+  "caseTitle": "Fasteignafélag prófaði spjallmennið",
+  "caseSummary": "Starfsfólkið skráði áður í höndunum erindi sem bárust í síma og skilaboðum. Félagið prófaði spjallmenni á vef og í farsíma sem svaraði spurningum út frá rekstrarhandbókinni og tók við beiðnum. Vaktstjóri gat síðan úthlutað verkefnum beint úr yfirlitinu.",
   "caseLabels": [
-    "Beiðnir í innra úrtakinu",
-    "Beiðnir í þessu úrtaki sem voru ekki sendar ábyrgðaraðila"
+    "Erindi í úrtakinu",
+    "Erindi sem bárust ekki réttum starfsmanni"
   ],
-  "caseScope": "Lokaskýrslan nær yfir tímabilið frá 23. september til 22. október 2026. Tölurnar eiga við innra úrtak úr prófun á virkni lausnarinnar. Í úrtakinu eru einnig beiðnir sem voru stofnaðar til að prófa einstaka eiginleika.",
+  "caseScope": "Tölurnar í lokaskýrslunni eiga aðeins við um úrtak úr innri prófun frá 23. september til 22. október 2026. Þar eru einnig erindi sem voru skráð til að prófa einstaka eiginleika.",
   "caseLink": "Lestu samantekt málsins á kóresku",
-  "faqTitle": "Spurningar fyrir tilraunaverkefni",
+  "faqTitle": "Algengar spurningar",
   "faq": [
     [
-      "Er hægt að nota lausnina á okkar tungumáli?",
-      "Opinbera kynningin sýnir viðmót á kóresku. Segðu okkur hvaða tungumál notendur húsnæðisins og starfsfólk nota svo við getum rætt hvað þyrfti til í tilraunaverkefni."
+      "Getum við notað spjallmennið á íslensku?",
+      "Myndbandið sýnir kóresku útgáfuna með íslenskum texta. Segið okkur hvaða tungumál leigutakar og starfsfólk nota svo við getum kannað hvað hægt er að bjóða í tilraunaverkefni."
     ],
     [
-      "Getum við áfram notað símalínuna eða verkbeiðnakerfið okkar?",
-      "Þið getið áfram tekið við símtölum. Við förum yfir núverandi samskiptaleiðir, hvaða upplýsingar þarf að skrá og þörf fyrir samþættingar þegar við skipuleggjum tilraunaverkefni."
+      "Getum við áfram tekið við símtölum og notað verkbeiðnakerfið okkar?",
+      "Þið getið áfram tekið við erindum í síma. Áður en prófun hefst förum við yfir hvernig erindin berast, hvað þarf að skrá og hvort hægt sé að tengja kerfin saman."
     ],
     [
-      "Hvernig bregðumst við við neyðartilvikum?",
-      "Fylgdu gildandi viðbragðsferlum og notaðu tilgreindar neyðarsamskiptaleiðir hússins við eldsvoða, öryggisatvik eða önnur brýn tilvik."
+      "Hvað gerum við í neyðartilvikum?",
+      "Ef eldur kemur upp, öryggi er ógnað eða önnur hætta steðjar að skal fylgja viðbragðsáætlun hússins og hringja í þau neyðarnúmer sem þar eru tilgreind."
     ]
   ],
   "contactTitle": "Óskaðu eftir kynningu á netinu",
   "contactText": "Segðu okkur hvaða verkferli í húsinu þú vilt skoða. Við finnum tíma fyrir kynningu á netinu í tölvupósti.",
-  "quoteTitle": "Hvernig við gerum verðtilboð",
-  "quoteText": "Við gerum tilboð í innleiðingu og áframhaldandi stuðning fyrir hvert verkefni. Fyrst förum við yfir fjölda bygginga, rekstrarhandbækur þeirra, samþættingarþarfir og umfang stuðnings.",
-  "contactAction": "Óska eftir kynningu með tölvupósti",
-  "formAction": "Óska eftir kynningu á netinu",
+  "quoteTitle": "Hvað kostar þjónustan?",
+  "quoteText": "Við gerum ykkur tilboð í uppsetningu og áframhaldandi þjónustu. Verðið fer eftir fjölda húsa, umfangi handbókanna, tengingum við önnur kerfi og þeirri aðstoð sem þið óskið eftir.",
+  "contactAction": "Óska eftir kynningu í tölvupósti",
+  "formAction": "Fá kynningu á netinu",
   "privacy": "Persónuverndarstefna (á kóresku)",
   "navLabel": "Veldu tungumál",
   "videoFallback": "Opna myndbandið",
-  "subject": "[IS] Kynning á þjónustulausn BigPlanner fyrir leigutaka"
+  "subject": "[IS] Kynning á spjallmenni BigPlanner fyrir fasteignarekstur",
+  "skip": "Fara í efni",
+  "menu": "Opna valmynd",
+  "close": "Loka valmynd",
+  "nav": [
+    "Svona virkar það",
+    "Dæmi",
+    "Ávinningur",
+    "Reynsla",
+    "Innleiðing"
+  ],
+  "request": "Fá kynningu",
+  "chat": "Sjá dæmi",
+  "service": "Gervigreind í fasteignarekstri",
+  "productTitle": "Frá spjalli til verkbeiðni",
+  "productIntro": "Sjáðu hvaða svar leigutakinn fær og hvað starfsfólkið sér í yfirlitinu.",
+  "benefitsTitle": "Hvað breytist í daglegum störfum?",
+  "onSite": "Starfsfólk á vakt",
+  "office": "Umsjón með fasteignum",
+  "points": [
+    "Hægt er að laga svörin að verklagi í hverju húsi.",
+    "Sömu upplýsingar fylgja málinu frá því að það berst og þar til starfsmaður tekur við því.",
+    "Þið getið metið vinnuálagið í einu húsi áður en þið takið lausnina í notkun víðar."
+  ],
+  "process": [
+    [
+      "Undirbúningur",
+      "Við skoðum hvað leigutakar spyrja um, hvernig þeir hafa samband og hvaða handbækur þið notið."
+    ],
+    [
+      "Uppsetning",
+      "Við ákveðum með ykkur hvernig leigutakar komast í spjallið, hvað þarf að skrá og hver fær tilkynningu."
+    ],
+    [
+      "Prófun",
+      "Við notum dæmi úr húsinu til að prófa svörin og sjá hvernig mál flytjast milli vakta."
+    ],
+    [
+      "Þjálfun",
+      "Starfsfólk lærir að fara yfir erindi og skipta með sér verkum."
+    ],
+    [
+      "Aðstoð",
+      "Við aðstoðum við viðhald og uppfærslu handbóka eftir samkomulagi."
+    ]
+  ]
 }

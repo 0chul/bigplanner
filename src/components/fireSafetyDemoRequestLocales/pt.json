@@ -1,84 +1,84 @@
 {
   "page": {
-    "title": "Peça uma demonstração de IA para gestão de edifícios | BigPlanner Partners",
-    "description": "Peça uma demonstração online do assistente de IA da BigPlanner Partners para gerir os pedidos dos ocupantes de edifícios comerciais.",
-    "back": "Ver o vídeo (27 s)",
+    "title": "Peça uma demonstração do assistente de IA | BigPlanner Partners",
+    "description": "Conheça o assistente de IA da BigPlanner Partners para gerir os pedidos dos inquilinos em edifícios de escritórios.",
+    "back": "Ver o vídeo de demonstração",
     "example": "Testar um exemplo interativo",
-    "heading": "Veja o assistente de IA em ação",
-    "intro": "Fale connosco sobre os pedidos na passagem de turno. Acordamos o idioma do serviço para cada edifício. O vídeo mostra a interface em coreano com legendas em português."
+    "heading": "Veja como a sua equipa pode acompanhar cada pedido",
+    "intro": "Na demonstração, vamos acompanhar um pedido até à passagem de turno e falar sobre a forma como a sua equipa trabalha. O vídeo mostra a interface em coreano com legendas em português."
   },
   "form": {
     "heading": "Peça uma demonstração online",
     "required": "Campos obrigatórios",
-    "introduction": "Enviaremos um e-mail para agendar a demonstração online.",
-    "legend": "Dados do pedido de demonstração",
+    "introduction": "Entraremos em contacto por e-mail para combinar o dia e a hora da demonstração.",
+    "legend": "Dados para a demonstração",
     "company": "Empresa ou organização",
-    "companyPlaceholder": "Nome da empresa ou do edifício",
-    "name": "Nome da pessoa de contacto",
+    "companyPlaceholder": "Indique o nome da empresa ou do edifício.",
+    "name": "Nome de contacto",
     "namePlaceholder": "O seu nome",
-    "role": "Função",
-    "rolePlaceholder": "Selecione a sua função",
+    "role": "A que equipa pertence?",
+    "rolePlaceholder": "Selecione uma opção",
     "roles": {
-      "head-office": "Sede da empresa de gestão",
-      "site": "Gestão do edifício ou equipa de manutenção",
+      "head-office": "Sede da empresa",
+      "site": "Equipa no edifício",
       "other": "Outra"
     },
-    "email": "Correio eletrónico",
+    "email": "Endereço de e-mail",
     "emailPlaceholder": "nome@example.com",
-    "buildingCount": "Número de edifícios que gere",
+    "buildingCount": "Quantos edifícios gere?",
     "buildingCountPlaceholder": "Por exemplo, 3",
-    "interests": "O que pretende ver na demonstração?",
-    "interestsPlaceholder": "Por exemplo, registo de avarias de climatização, estacionamento de visitantes ou passagem de turno",
-    "interestsHint": "Evite incluir dados pessoais, como contactos reais de ocupantes, e documentos internos.",
+    "interests": "O que gostaria de ver na demonstração?",
+    "interestsPlaceholder": "Por exemplo, como registar uma avaria, gerir o estacionamento de visitantes ou passar um pedido ao turno seguinte.",
+    "interestsHint": "Não inclua dados pessoais, como os contactos dos inquilinos, nem informação de documentos internos.",
     "optional": "Opcional",
-    "website": "Sítio web",
-    "consent": "Autorizo a recolha e a utilização dos meus dados pessoais para o tratamento do meu pedido de demonstração.",
+    "website": "Site",
+    "consent": "Autorizo a BigPlanner Partners a recolher e a utilizar os meus dados pessoais para tratar o meu pedido de demonstração.",
     "consentRequired": "(Obrigatório)",
-    "submit": "Enviar pedido de demonstração",
-    "submitting": "A enviar o pedido",
-    "afterSubmit": "Pode pedir uma demonstração sem enviar manuais ou registos reais de pedidos dos ocupantes.",
+    "submit": "Enviar pedido",
+    "submitting": "A enviar…",
+    "afterSubmit": "Não precisa de enviar manuais nem exemplos reais de pedidos dos inquilinos.",
     "validationSummary": "Verifique os campos assinalados e tente novamente.",
     "invalidRequest": "Não foi possível enviar o pedido. Verifique os dados e tente novamente.",
-    "failedRequest": "Não foi possível enviar o pedido. Os dados continuam no formulário. Tente novamente dentro de instantes ou escreva-nos para o endereço abaixo.",
-    "successLabel": "Pedido recebido",
+    "failedRequest": "Não foi possível enviar o pedido. Os dados continuam preenchidos. Tente novamente dentro de instantes ou escreva-nos para o endereço abaixo.",
+    "successLabel": "Pedido enviado",
     "successTitle": "Recebemos o seu pedido de demonstração.",
-    "successText": "Escreveremos para o endereço de correio eletrónico que indicou para agendar a demonstração.",
-    "emailLabel": "Contacto",
-    "reset": "Iniciar outro pedido",
+    "successText": "Entraremos em contacto pelo e-mail que indicou para combinar uma data.",
+    "emailLabel": "Fale connosco",
+    "reset": "Fazer outro pedido",
     "privacy": {
-      "title": "Como recolhemos e utilizamos os seus dados pessoais",
+      "title": "Como utilizamos os seus dados pessoais",
       "rows": [
         [
           "Quem recolhe e utiliza os dados",
           "BigPlanner Partners"
         ],
         [
-          "Para que utilizamos os dados",
-          "Para tratar pedidos de demonstração, conversar sobre a implementação do serviço e agendar demonstrações online."
+          "Finalidade",
+          "Tratar o seu pedido, avaliar consigo a implementação do serviço e agendar a demonstração online."
         ],
         [
-          "Que dados recolhemos",
-          "Nome da empresa ou organização, nome da pessoa de contacto, endereço de correio eletrónico e função. Só recolhemos o número de edifícios que gere e os processos do seu interesse se os indicar."
+          "Dados recolhidos",
+          "Nome da empresa ou organização, nome da pessoa de contacto, endereço de e-mail e função. Só recolhemos o número de edifícios que gere e os temas do seu interesse se os indicar."
         ],
         [
-          "Durante quanto tempo conservamos os dados",
-          "Até 90 dias após a receção do pedido. Pode pedir a eliminação dos seus dados através do endereço de correio eletrónico abaixo."
+          "Prazo de conservação",
+          "Até 90 dias a contar da receção do pedido. Pode solicitar a eliminação dos dados por e-mail para o endereço indicado abaixo."
         ],
         [
-          "A sua escolha",
-          "Pode recusar o consentimento. O consentimento é necessário para enviar um pedido de demonstração online."
+          "Consentimento",
+          "Pode recusar o consentimento. Nesse caso, não poderá enviar o pedido de demonstração online."
         ]
       ],
       "contact": "Questões e pedidos de eliminação de dados"
     }
   },
   "errors": {
-    "company": "Indique o nome da empresa ou organização, até 120 caracteres.",
-    "name": "Indique o nome da pessoa de contacto, até 80 caracteres.",
-    "email": "Indique um endereço de correio eletrónico válido.",
-    "role": "Selecione a sua função.",
+    "company": "Indique o nome da empresa ou organização (máximo de 120 caracteres).",
+    "name": "Indique o nome da pessoa de contacto (máximo de 80 caracteres).",
+    "email": "Indique um endereço de e-mail válido.",
+    "role": "Selecione a equipa a que pertence.",
     "buildingCount": "Introduza um número inteiro entre 1 e 100 000.",
-    "interests": "Descreva em até 1000 caracteres o que pretende ver na demonstração.",
-    "consent": "Dê o seu consentimento para a recolha e utilização dos seus dados pessoais para tratar o pedido de demonstração."
+    "interests": "Indique o que gostaria de ver na demonstração, num máximo de 1000 caracteres.",
+    "consent": "Para enviar o pedido, autorize a recolha e a utilização dos seus dados pessoais."
   }
 }

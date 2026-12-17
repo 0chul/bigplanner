@@ -1,69 +1,114 @@
 {
-  "title": "AI-helpdesk til lejerhenvendelser i erhvervsejendomme",
-  "description": "Besvar lejernes spørgsmål, registrér fejlmeldinger om varme, køling og ventilation samt behov for vedligehold. Følg samme sag fra modtagelse til vagtskifte.",
-  "heading": "AI til lejernes henvendelser i bygningsdriften",
-  "intro": "Besvar rutinespørgsmål fra lejere ud fra bygningens driftsvejledning. Hvis en sag kræver tilsyn på stedet, registreres problemet og placeringen, så næste vagt kan fortsætte arbejdet i samme sag.",
+  "title": "AI-assistent til lejerhenvendelser i erhvervsejendomme",
+  "description": "Lad chatbotten svare på spørgsmål fra lejerne og registrere fejl på varme, køling og ventilation. Driftsteamet kan følge sagen fra første besked til næste vagt.",
+  "heading": "Mindre tid på rutinesvar. Mere tid til drift.",
+  "intro": "Chatbotten svarer på lejernes spørgsmål ud fra ejendommens driftsvejledning. Hvis en tekniker skal ud og se på sagen, registrerer den, hvad der er galt og hvor.",
   "audience": "Til ejendomsadministratorer, driftsservice og forvaltere af erhvervsejendomme.",
-  "workflowTitle": "Fra lejerens henvendelse til vagtskifte",
+  "workflowTitle": "Fra fejlmelding til vagtskifte",
   "steps": [
     [
-      "Besvar rutinespørgsmål",
-      "Chatbotten bruger bygningens driftsvejledning til at besvare spørgsmål om gæsteparkering og andre emner, der er dækket i vejledningen."
+      "Svar på de typiske spørgsmål",
+      "Chatbotten slår op i driftsvejledningen og svarer på spørgsmål om blandt andet gæsteparkering."
     ],
     [
-      "Registrér og fordel en fejlmelding",
-      "Ved problemer som utilstrækkelig køling registrerer AI placeringen og detaljerne. En ansvarlig medarbejder gennemgår sagen og udpeger den, der skal følge op."
+      "Fordel opgaverne",
+      "Når en lejer melder om problemer med kølingen, registrerer assistenten fejlen og stedet. Driftslederen gennemgår sagen og vælger, hvem der skal følge op."
     ],
     [
-      "Overdrag sagen ved vagtskiftet",
-      "Næste vagt kan se, hvad der blev meldt, hvilken vejledning der blev givet, og hvem sagen blev tildelt. Medarbejdere med den rette bemyndigelse bekræfter tidsplaner og godkendelser."
+      "Giv sagen videre ved vagtskiftet",
+      "Næste vagt kan se lejerens besked, svaret og hvem der har sagen. Det er stadig de medarbejdere, der har beføjelse til det, som aftaler tidspunkter og godkender arbejdet."
     ]
   ],
-  "demoTitle": "En fejlmelding om køling på 27 sekunder",
-  "demoNote": "Det fiktive eksempel vises med koreansk skærmtekst og danske undertekster.",
+  "demoTitle": "Fra fejlmelding til vagtskifte på 27 sekunder",
+  "demoNote": "Videoen viser et tænkt eksempel. Teksten på skærmen er på koreansk med danske undertekster.",
   "watch": {
-    "title": "AI-demo om en kølefejl og vagtskifte i ejendomsdrift",
-    "description": "AI registrerer lejerens kølefejl. Driftslederen tildeler sagen til en medarbejder, og næste vagt læser samme sag. Fiktiv sag på 27 sekunder med koreansk brugerflade og danske undertekster.",
+    "title": "Se, hvordan en fejlmelding går videre til næste vagt",
+    "description": "På 27 sekunder kan du se, hvordan chatbotten registrerer en fejl på køleanlægget, driftslederen fordeler opgaven, og næste vagt følger op. Videoen har danske undertekster.",
     "timelineTitle": "Fra fejlmelding til vagtskifte"
   },
   "subtitles": [
-    "En lejer melder svag køling i det fælles mødelokale på 5. sal.",
-    "AI registrerer placeringen og detaljerne.",
-    "Driftslederen tjekker DEMO-012 og udpeger en ansvarlig.",
-    "Næste vagt ser noterne og den ansvarlige i samme sag.",
-    "BigPlanner Partners · Bestil en online demo."
+    "En lejer melder om dårlig køling i det fælles mødelokale på 5. sal.",
+    "Assistenten registrerer, hvad der er galt og hvor.",
+    "Driftslederen gennemgår sag DEMO-012 og tildeler den til en tekniker.",
+    "Næste vagt kan se noterne og hvem der har sagen.",
+    "Book en online demo med BigPlanner Partners."
   ],
-  "caseTitle": "Sådan registrerede en bygningsadministrator lejerhenvendelser",
-  "caseSummary": "Driftsteamet registrerede tidligere telefonopkald og beskeder i hånden. I afprøvningen testede teamet en chatbot til web og mobil, der gav svar fra driftsvejledningen og modtog henvendelser. Teamet brugte også et administrationspanel til at sende sager videre til medarbejdere.",
+  "caseTitle": "Sådan afprøvede en ejendomsadministrator chatbotten",
+  "caseSummary": "Tidligere skrev driftsteamet selv sagerne ind, når en lejer ringede eller sendte en besked. I et pilotprojekt testede teamet en chatbot på web og mobil. Den svarede ud fra driftsvejledningen og registrerede nye sager. Driftslederen kunne derefter fordele opgaverne fra en fælles sagsoversigt.",
   "caseLabels": [
-    "Henvendelser i det interne datagrundlag",
-    "Manglende videresendelser til ansvarlige i dette udsnit"
+    "Sager i stikprøven",
+    "Sager, der ikke nåede frem til den ansvarlige"
   ],
-  "caseScope": "Afslutningsrapporten dækker 23. september til 22. oktober 2026. Tallene gælder kun det interne datagrundlag fra afprøvningen (PoC), som også omfattede henvendelser oprettet for at teste funktioner.",
+  "caseScope": "Tallene fra slutrapporten gælder kun den interne stikprøve fra 23. september til 22. oktober 2026. Den omfatter også sager, som blev oprettet for at teste funktioner.",
   "caseLink": "Læs om afprøvningen på koreansk",
-  "faqTitle": "Spørgsmål før en afprøvning",
+  "faqTitle": "Ofte stillede spørgsmål",
   "faq": [
     [
-      "Kan vi bruge løsningen på vores eget sprog?",
-      "Den offentlige demo vises på koreansk med danske undertekster. I kan bestille en demo via formularen på dansk. Fortæl os, hvilke sprog lejere og medarbejdere bruger, så vi kan afklare, hvad en afprøvning kræver."
+      "Kan vi bruge chatbotten på dansk?",
+      "Videoen viser den koreanske version med danske undertekster. Formularen til at bestille en demo er på dansk. Fortæl os, hvilke sprog jeres lejere og medarbejdere bruger, så vi kan afklare mulighederne for et pilotforsøg."
     ],
     [
-      "Kan vi beholde vores telefonlinje eller ordresystem?",
-      "I kan fortsat modtage opkald. Når vi afgrænser en afprøvning, gennemgår vi jeres nuværende kanaler, registreringsfelter og behov for integration."
+      "Kan vi beholde telefonen og vores nuværende system til arbejdsordrer?",
+      "I kan stadig tage imod opkald. Før pilotforsøget ser vi på, hvordan I modtager og registrerer henvendelser, og om vi kan koble chatbotten til jeres systemer."
     ],
     [
       "Hvad gør vi i en nødsituation?",
-      "Følg bygningens fastlagte kontaktveje og beredskabsprocedurer ved brand, sikkerhedshændelser eller andre akutte situationer."
+      "Ved brand, fare eller andre akutte hændelser skal I følge ejendommens beredskabsplan og kontakte de angivne alarmnumre eller kontaktpersoner."
     ]
   ],
   "contactTitle": "Bestil en online demo",
   "contactText": "Fortæl os, hvilken arbejdsgang i bygningsdriften I vil gennemgå. Vi aftaler tidspunktet for demoen pr. mail.",
-  "quoteTitle": "Sådan udarbejder vi et tilbud",
-  "quoteText": "Vi giver et tilbud på opsætning og løbende driftsstøtte for det enkelte projekt. Først gennemgår vi antallet af bygninger, deres driftsvejledninger, behovet for systemintegration og omfanget af driftsstøtten.",
-  "contactAction": "Bestil en demo pr. mail",
-  "formAction": "Bestil en demo online",
+  "quoteTitle": "Hvad koster det?",
+  "quoteText": "I får et tilbud på opsætning og løbende support. Prisen afhænger af antallet af ejendomme, omfanget af jeres driftsvejledninger, hvilke systemer der skal kobles til, og hvor meget hjælp I ønsker.",
+  "contactAction": "Book en demo via mail",
+  "formAction": "Book en demo via formularen",
   "privacy": "Privatlivspolitik (koreansk)",
   "navLabel": "Vælg sprog",
   "videoFallback": "Åbn demovideoen",
-  "subject": "[DA] Demo af BigPlanners lejerhelpdesk"
+  "subject": "[DA] Demo af BigPlanners AI-assistent til ejendomsdrift",
+  "skip": "Gå til indhold",
+  "menu": "Åbn menu",
+  "close": "Luk menu",
+  "nav": [
+    "Sådan virker det",
+    "Eksempler",
+    "Fordele",
+    "Kundecase",
+    "Opstart"
+  ],
+  "request": "Book en demo",
+  "chat": "Se eksempler",
+  "service": "AI-assistent til ejendomsdrift",
+  "productTitle": "Fra chat til sag",
+  "productIntro": "Se, hvad lejeren får til svar, og hvilke oplysninger der lander hos driftsteamet.",
+  "benefitsTitle": "Hvad betyder det i hverdagen?",
+  "onSite": "Driftsteamet",
+  "office": "Ejendomsadministrationen",
+  "points": [
+    "Tilpas svarene til driftsvejledningen for hver ejendom.",
+    "Brug de samme felter til at følge en sag fra den første besked, til opgaven er fordelt.",
+    "Prøv løsningen i én ejendom, og vurdér tidsforbruget, før I tager den i brug flere steder."
+  ],
+  "process": [
+    [
+      "Afklaring",
+      "Vi ser på lejernes typiske spørgsmål, hvordan de kontakter jer, og hvilke vejledninger I bruger."
+    ],
+    [
+      "Opsætning",
+      "Vi aftaler, hvordan lejerne får adgang, hvilke oplysninger der skal registreres, og hvem der får besked."
+    ],
+    [
+      "Pilotforsøg",
+      "Vi afprøver svar og overdragelse med eksempler fra jeres ejendom."
+    ],
+    [
+      "Oplæring",
+      "Medarbejderne lærer at gennemgå sager og fordele opgaver."
+    ],
+    [
+      "Support",
+      "Vi hjælper med vedligeholdelse og opdatering af vejledninger efter aftale."
+    ]
+  ]
 }

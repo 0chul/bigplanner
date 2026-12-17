@@ -1,4 +1,5 @@
 .fire-ai .fa-product-scroll .fa-product-explanation {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -11,7 +12,8 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: var(--fa-navy);
+  color: var(--fa-signal);
+  cursor: pointer;
   font-weight: 650;
   line-height: 1.5;
   text-decoration: underline;
@@ -25,6 +27,43 @@
 
 .fire-ai .fa-product-scroll button.fa-scene-link:focus-visible { outline-offset: 1px; }
 .fire-ai .fa-product-scroll button.fa-scene-link:hover { color: var(--fa-accent); }
+
+.fa-scene-share { text-align: start; }
+.fa-scene-share summary,
+.fa-scene-share button,
+.fire-ai .fa-scene-share a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--fa-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.fa-scene-share:not([open]) > div { display: none; }
+.fa-scene-share > div {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 12px;
+  bottom: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  width: min(28rem, calc(100% - 24px));
+  padding: 16px;
+  border: 1px solid var(--fa-control-line);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 20px #0002;
+  font-size: 15px;
+}
+.fa-scene-share label, .fa-scene-share input { width: 100%; }
+.fa-scene-share input {
+  padding: 8px;
+  background: var(--fa-surface);
+  border-radius: 4px;
+}
+.fa-scene-share [role="status"]:empty { display: none; }
 
 @media (max-width: 480px) {
   .fire-ai .fa-product-scroll .fa-product-explanation { justify-content: flex-start; }

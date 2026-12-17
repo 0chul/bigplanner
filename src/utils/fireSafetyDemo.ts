@@ -2,8 +2,8 @@ export const DEMO_CONSENT_VERSION = 'fire-safety-demo-v1-2026-11-17';
 export const DEMO_SOURCE_PATH = '/fire-safety-ai';
 
 export const DEMO_ROLES = {
-  'head-office': '관리 업체 본사',
-  site: '관리소·방재실',
+  'head-office': '건물 관리업체 본사',
+  site: '관리사무소·방재실',
   other: '기타',
 } as const;
 
@@ -40,25 +40,25 @@ export function validateDemoForm(values: DemoFormValues): DemoFormErrors {
     errors.company = '회사·기관명을 120자 이내로 입력해 주세요.';
   }
   if (!name || name.length > 80 || /[\x00-\x1f]/.test(name)) {
-    errors.name = '담당자명을 80자 이내로 입력해 주세요.';
+    errors.name = '담당자 성함을 80자 이내로 입력해 주세요.';
   }
   if (email.length > 254 || /[\x00-\x1f\x7f]/.test(email) ||
     !/^[^\s@]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(email)) {
     errors.email = '연락받을 이메일 주소를 확인해 주세요.';
   }
   if (!Object.hasOwn(DEMO_ROLES, values.role)) {
-    errors.role = '담당 업무를 선택해 주세요.';
+    errors.role = '근무처를 선택해 주세요.';
   }
   if (values.buildingCount.trim() && (
     !/^\d+$/.test(values.buildingCount.trim()) ||
     Number(values.buildingCount) < 1 || Number(values.buildingCount) > 100000
   )) {
-    errors.buildingCount = '관리 건물 수는 1~100,000 사이의 정수로 입력해 주세요.';
+    errors.buildingCount = '관리 건물 수를 1부터 100,000까지의 정수로 입력해 주세요.';
   }
   if (values.interests.trim().length > 1000 || values.interests.includes('\0')) {
-    errors.interests = '확인하고 싶은 업무는 1,000자 이내로 입력해 주세요.';
+    errors.interests = '시연에서 보고 싶은 업무를 1,000자 이내로 입력해 주세요.';
   }
-  if (!values.consent) errors.consent = '데모 신청을 위한 개인정보 수집·이용에 동의해 주세요.';
+  if (!values.consent) errors.consent = '온라인 시연 신청을 위한 개인정보 수집·이용에 동의해 주세요.';
   return errors;
 }
 

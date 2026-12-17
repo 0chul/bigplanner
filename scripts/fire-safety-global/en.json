@@ -1,48 +1,114 @@
 {
-  "title": "AI tenant service desk for commercial buildings",
-  "description": "Help facilities teams answer routine tenant questions, log HVAC and maintenance requests, and keep one record from intake through shift handover.",
-  "heading": "An AI helpdesk for tenant service requests",
-  "intro": "Answer routine tenant questions from your building manual. When a request needs a site visit, record what happened and where, then give the next shift the same record to work from.",
+  "title": "AI chatbot for tenant services and maintenance requests",
+  "description": "Answer tenant questions using your building handbook. Log maintenance requests, assign them to a technician, and keep the next shift up to date.",
+  "heading": "Less time on calls. More time on site.",
+  "intro": "The chatbot uses your building handbook to answer tenant questions. When something needs fixing, it logs the issue and location.",
   "audience": "For commercial property managers, facilities teams and managing agents.",
-  "workflowTitle": "From tenant question to shift handover",
+  "workflowTitle": "From the first message to shift change",
   "steps": [
-    ["Answer routine questions", "The chatbot uses your building’s operating guide to answer questions about visitor parking and other services covered in the manual."],
-    ["Record and assign a request", "For issues such as weak cooling, AI records the location and details. A supervisor reviews the request and assigns someone to follow up."],
-    ["Hand over with the same record", "Incoming staff can see what was reported, the guidance given and who was assigned. Authorised staff confirm schedules and approvals."]
+    [
+      "Answer common questions",
+      "The chatbot answers routine questions, like how to register a visitor’s car, using the rules for your building."
+    ],
+    [
+      "Assign a maintenance request",
+      "When a tenant reports a problem, the chatbot captures the details and location. A supervisor reviews the ticket and assigns it to a technician."
+    ],
+    [
+      "Hand off open tickets",
+      "The next shift can see the original message, what the tenant was told, and who’s handling it. Your team still makes scheduling and approval decisions."
+    ]
   ],
-  "demoTitle": "A cooling request in 27 seconds",
-  "demoNote": "This simulated case uses Korean on-screen text with English captions.",
+  "demoTitle": "How the team handles an AC problem",
+  "demoNote": "This 27-second example shows the Korean interface with English captions.",
   "watch": {
-    "title": "AI tenant request and shift handover demo",
-    "description": "Watch a 27-second simulated cooling request move from intake and staff assignment through shift handover. The walkthrough shows Korean screens with English captions.",
-    "timelineTitle": "What happens in the demo"
+    "title": "How a tenant’s AC request gets to the next shift",
+    "description": "Watch a supervisor assign an AC service request and see how the next shift picks it up. This 27-second example uses a Korean interface with English captions.",
+    "timelineTitle": "In this video"
   },
   "subtitles": [
-    "A tenant reports weak air conditioning in the shared meeting room on the fifth floor.",
-    "AI records the location and details of the request.",
-    "A supervisor reviews request DEMO-012 and assigns a team member.",
-    "The incoming shift checks the notes and assignment in the same request record.",
-    "BigPlanner Partners · Request an online demo."
+    "A tenant says the AC is barely working in the fifth-floor conference room.",
+    "The chatbot records the location and the problem.",
+    "A supervisor reviews ticket DEMO-012 and assigns it to a technician.",
+    "The next shift opens the same ticket to check the notes and see who’s assigned.",
+    "Request a live demo from BigPlanner Partners."
   ],
-  "caseTitle": "Tenant request intake at a building management company",
-  "caseSummary": "The management team had logged requests from calls and messages by hand. In this proof of concept, it tested a web and mobile chatbot for building-manual guidance and request intake, plus an admin screen for passing requests to staff.",
-  "caseLabels": ["Requests in the internal sample", "Missed transfers to responsible staff in this sample"],
-  "caseScope": "The completion report covers 23 September to 22 October 2026. The figures describe the internal proof-of-concept sample, including requests raised for feature checks.",
+  "caseTitle": "How one property management company tracked tenant requests",
+  "caseSummary": "The team used to log requests from calls and messages by hand, then pass them on to other departments. During the pilot, tenants could ask questions and report problems from a computer or phone. Managers routed requests to staff from a shared dashboard.",
+  "caseLabels": [
+    "Requests reviewed",
+    "Requests that weren’t forwarded to staff"
+  ],
+  "caseScope": "The final report covers only the internal pilot sample from September 23 through October 22, 2026. It includes requests submitted to test individual features.",
   "caseLink": "Read the case summary in Korean",
-  "faqTitle": "Questions before a pilot",
+  "faqTitle": "Common questions",
   "faq": [
-    ["Can it operate in our language?", "The public product walkthrough is in Korean. Tell us which languages your occupants and staff use so we can discuss what a pilot would require."],
-    ["Can we keep our existing phone line or work order system?", "You can continue to take calls. We review your current channels, record fields and integration requirements when scoping a pilot."],
-    ["How do we handle an emergency?", "Follow your building’s established emergency contacts and procedures for fire, safety incidents or other urgent situations."]
+    [
+      "Which languages can our team and tenants use?",
+      "The video shows the Korean interface with English captions. Tell us which languages your tenants and staff need so we can confirm what we can support in a pilot."
+    ],
+    [
+      "Can we keep our phone line and work order system?",
+      "You can keep taking calls. We’ll review how you handle requests today, what you need to record, and whether we can connect to your work order system."
+    ],
+    [
+      "What should tenants do in an emergency?",
+      "For a fire or other emergency, use your building’s designated emergency contacts and follow its emergency procedures."
+    ]
   ],
   "contactTitle": "Request an online demo",
   "contactText": "Tell us which building workflow you want to review. We’ll arrange the online demo by email.",
-  "quoteTitle": "How we prepare a quote",
-  "quoteText": "We quote setup and ongoing support per project after reviewing the number of buildings, their operating manuals, integration requirements and support scope.",
+  "quoteTitle": "What goes into your quote",
+  "quoteText": "We price setup and support based on the number of buildings, the handbooks you use, the systems you want to connect, and the level of support you need.",
   "contactAction": "Request a demo by email",
-  "formAction": "Request a demo online",
+  "formAction": "Open the demo request form",
   "privacy": "Privacy policy (Korean)",
   "navLabel": "Choose language",
-  "videoFallback": "Open the demo video file",
-  "subject": "[EN] BigPlanner tenant service desk demo"
+  "videoFallback": "Open the demo video",
+  "subject": "[EN] Demo request for the tenant services chatbot",
+  "skip": "Skip to content",
+  "menu": "Open menu",
+  "close": "Close menu",
+  "nav": [
+    "How it works",
+    "Sample chats",
+    "Benefits",
+    "Case study",
+    "Getting started"
+  ],
+  "request": "Request a demo",
+  "chat": "See sample chats",
+  "service": "AI assistant for property teams",
+  "productTitle": "What tenants see and what your team sees",
+  "productIntro": "Compare the chat with the ticket your team receives for each request.",
+  "benefitsTitle": "How the chatbot fits into your workday",
+  "onSite": "On-site teams",
+  "office": "Property managers",
+  "points": [
+    "Tailor answers to each building’s policies.",
+    "Track the same details for every request, from the first message to staff assignment.",
+    "Try it at one property and see how it affects staff workload before rolling it out to other sites."
+  ],
+  "process": [
+    [
+      "Review your process",
+      "We look at the questions tenants ask most often, how they reach you, and the building guidelines your team uses."
+    ],
+    [
+      "Set up the chatbot",
+      "Together we decide where tenants can start a chat, what details to collect, and how to route requests."
+    ],
+    [
+      "Run a pilot",
+      "We test answers and shift handoffs using situations your team regularly handles."
+    ],
+    [
+      "Train your team",
+      "Staff practice reviewing tickets and assigning work."
+    ],
+    [
+      "Plan ongoing support",
+      "We agree on who will maintain the chatbot and keep the building handbook up to date."
+    ]
+  ]
 }

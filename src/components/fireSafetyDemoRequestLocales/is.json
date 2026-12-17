@@ -1,52 +1,52 @@
 {
   "page": {
-    "title": "Óskaðu eftir kynningu á gervigreind í fasteignarekstri | BigPlanner Partners",
-    "description": "Óskaðu eftir netkynningu á lausn BigPlanner Partners sem notar gervigreind til að sinna þjónustubeiðnum leigutaka í atvinnuhúsnæði.",
-    "back": "Horfa á myndbandið (27 sek.)",
+    "title": "Fáðu kynningu á spjallmenni fyrir fasteignarekstur | BigPlanner Partners",
+    "description": "Kynntu þér hvernig spjallmenni BigPlanner Partners svarar leigutökum og tekur við erindum í atvinnuhúsnæði.",
+    "back": "Horfa á myndbandið",
     "example": "Prófa gagnvirkt dæmi",
-    "heading": "Sjáðu hvernig lausnin með gervigreind virkar",
-    "intro": "Ræðum hvernig beiðnir færast milli vakta. Samið er um tungumál þjónustunnar fyrir hvert hús. Í myndbandinu er viðmótið á kóresku með íslenskum skjátexta."
+    "heading": "Hvernig nýtist spjallmennið í ykkar húsi?",
+    "intro": "Við sýnum hvernig starfsfólk fylgir erindum eftir milli vakta og ræðum verklagið hjá ykkur. Myndbandið sýnir kóresku útgáfuna með íslenskum texta."
   },
   "form": {
-    "heading": "Óskaðu eftir kynningu á netinu",
+    "heading": "Fáðu kynningu á netinu",
     "required": "Nauðsynlegir reitir",
-    "introduction": "Þegar þú hefur sent beiðnina höfum við samband með tölvupósti til að finna tíma fyrir kynningu á netinu.",
-    "legend": "Upplýsingar fyrir kynningarbeiðni",
+    "introduction": "Við sendum þér tölvupóst til að finna tíma sem hentar þér.",
+    "legend": "Samskiptaupplýsingar og óskir um kynningu",
     "company": "Fyrirtæki eða stofnun",
-    "companyPlaceholder": "Heiti fyrirtækis eða byggingar",
+    "companyPlaceholder": "Skrifaðu heiti fyrirtækisins eða hússins.",
     "name": "Nafn tengiliðar",
     "namePlaceholder": "Nafnið þitt",
-    "role": "Hlutverk",
+    "role": "Hlutverk þitt",
     "rolePlaceholder": "Veldu hlutverk",
     "roles": {
-      "head-office": "Höfuðstöðvar fasteignaumsýslufyrirtækis",
-      "site": "Umsjón á staðnum eða rekstrarteymi",
+      "head-office": "Höfuðstöðvar",
+      "site": "Rekstur hússins",
       "other": "Annað"
     },
     "email": "Netfang",
     "emailPlaceholder": "nafn@example.com",
-    "buildingCount": "Fjöldi bygginga í umsjón",
+    "buildingCount": "Fjöldi húsa í ykkar umsjá",
     "buildingCountPlaceholder": "T.d. 3",
     "interests": "Hvað viltu sjá í kynningunni?",
-    "interestsPlaceholder": "T.d. skráningu kælivandamála, upplýsingar um bílastæði gesta eða vaktaskipti",
-    "interestsHint": "Slepptu persónuupplýsingum, svo sem raunverulegum samskiptaupplýsingum leigutaka, og innanhússgögnum.",
+    "interestsPlaceholder": "Til dæmis bilanatilkynningar, upplýsingar um gestastæði eða vaktaskipti",
+    "interestsHint": "Ekki setja inn innanhússgögn eða persónuupplýsingar, svo sem símanúmer eða netföng leigutaka.",
     "optional": "Valfrjálst",
     "website": "Vefsvæði",
-    "consent": "Ég samþykki að persónuupplýsingum mínum sé safnað og þær notaðar til að afgreiða kynningarbeiðni mína.",
+    "consent": "Ég samþykki að BigPlanner Partners safni persónuupplýsingum mínum og noti þær til að afgreiða beiðni mína um kynningu.",
     "consentRequired": "(Nauðsynlegt)",
-    "submit": "Senda kynningarbeiðni",
-    "submitting": "Sendi kynningarbeiðni",
-    "afterSubmit": "Þú getur óskað eftir kynningu án þess að senda handbækur eða gögn um raunverulegar þjónustubeiðnir leigutaka.",
-    "validationSummary": "Yfirfarðu merktu reitina og reyndu aftur.",
+    "submit": "Senda beiðni",
+    "submitting": "Sendi beiðni …",
+    "afterSubmit": "Þú þarft ekki að senda okkur handbækur eða erindi frá leigutökum.",
+    "validationSummary": "Farðu yfir merktu reitina og reyndu aftur.",
     "invalidRequest": "Ekki tókst að senda beiðnina. Farðu yfir upplýsingarnar og reyndu aftur.",
     "failedRequest": "Ekki tókst að senda beiðnina. Upplýsingarnar eru enn í eyðublaðinu. Reyndu aftur eftir smástund eða sendu okkur tölvupóst á netfangið hér fyrir neðan.",
-    "successLabel": "Beiðni móttekin",
-    "successTitle": "Við höfum móttekið kynningarbeiðnina þína.",
-    "successText": "Við höfum samband á netfanginu sem þú gafst upp til að finna tíma fyrir kynninguna.",
+    "successLabel": "Beiðni send",
+    "successTitle": "Takk fyrir beiðnina!",
+    "successText": "Við sendum þér tölvupóst til að finna tíma fyrir kynninguna.",
     "emailLabel": "Hafðu samband",
-    "reset": "Stofna nýja beiðni",
+    "reset": "Senda aðra beiðni",
     "privacy": {
-      "title": "Hvernig við söfnum og notum persónuupplýsingar þínar",
+      "title": "Svona notum við persónuupplýsingar þínar",
       "rows": [
         [
           "Hver safnar upplýsingunum og notar þær?",
@@ -54,19 +54,19 @@
         ],
         [
           "Til hvers notum við upplýsingarnar?",
-          "Til að afgreiða kynningarbeiðnir, ræða innleiðingu og skipuleggja kynningar á netinu."
+          "Til að afgreiða beiðnina, ræða innleiðingu og finna tíma fyrir kynningu á netinu."
         ],
         [
-          "Hvaða upplýsingum söfnum við?",
-          "Heiti fyrirtækis eða stofnunar, nafn tengiliðar, netfang og hlutverk. Fjölda bygginga í umsjón þinni og verkferla sem þú hefur áhuga á skráum við aðeins ef þú gefur þær upplýsingar upp."
+          "Hvað skráum við?",
+          "Við skráum heiti fyrirtækis eða stofnunar ásamt nafni, netfangi og hlutverki tengiliðar. Aðeins er skráð hversu mörg hús eru í ykkar umsjá og hvað þú vilt sjá í kynningunni ef þú tekur það fram."
         ],
         [
           "Hversu lengi geymum við upplýsingarnar?",
-          "Í allt að 90 daga frá móttöku beiðninnar. Þú getur óskað eftir eyðingu upplýsinganna með því að senda tölvupóst á netfangið hér fyrir neðan."
+          "Í allt að 90 daga frá því að beiðnin berst. Þú getur beðið okkur að eyða upplýsingunum með því að senda tölvupóst á netfangið hér fyrir neðan."
         ],
         [
-          "Val þitt",
-          "Þú getur hafnað því að veita samþykki. Samþykki er nauðsynlegt til að senda beiðni um kynningu á netinu."
+          "Samþykki",
+          "Þú ræður hvort þú veitir samþykki. Án þess geturðu ekki sent beiðni um kynningu með þessu eyðublaði."
         ]
       ],
       "contact": "Fyrirspurnir og beiðnir um eyðingu upplýsinga"
@@ -75,10 +75,10 @@
   "errors": {
     "company": "Sláðu inn heiti fyrirtækis eða stofnunar, að hámarki 120 stafi.",
     "name": "Sláðu inn nafn tengiliðar, að hámarki 80 stafi.",
-    "email": "Athugaðu hvort netfangið sé gilt.",
+    "email": "Sláðu inn gilt netfang.",
     "role": "Veldu hlutverk.",
     "buildingCount": "Sláðu inn heila tölu frá 1 til 100.000.",
-    "interests": "Lýstu því sem þú vilt sjá í kynningunni með allt að 1.000 stöfum.",
-    "consent": "Veittu samþykki fyrir söfnun og notkun persónuupplýsinga til að afgreiða kynningarbeiðnina þína."
+    "interests": "Notaðu að hámarki 1.000 stafi til að lýsa því sem þú vilt sjá.",
+    "consent": "Til að senda beiðnina þarftu að samþykkja að við söfnum persónuupplýsingum þínum og notum þær til að afgreiða hana."
   }
 }

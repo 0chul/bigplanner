@@ -46,6 +46,8 @@ export const fireSafetyLanguages = [
   ...language,
   handoverPath: language.code === 'ko' ? fireSafetyChecklistPath : `${language.path}shift-handover/`,
   videoPath: `${language.path}demo-video/`,
+  captions: language.code === 'ko' ? `${fireSafetyKoreanVideoPath}demo.vtt` : `${language.path}demo.vtt`,
+  requestPath: language.code === 'ko' ? `${language.path}#demo-request` : `${language.path}request/`,
   feedPath: `${language.path}rss.xml`,
   resourcesPath: `${language.path}resources/`,
   workloadPath: `${language.path}workload-calculator/`,
@@ -53,9 +55,7 @@ export const fireSafetyLanguages = [
   adoptionPath: `${language.path}adoption-guide/`,
 }));
 
-export const fireSafetyTranslations = fireSafetyLanguages
-  .filter(({ code }) => code !== 'ko')
-  .map((language) => ({ ...language, requestPath: `${language.path}request/` }));
+export const fireSafetyTranslations = fireSafetyLanguages.filter(({ code }) => code !== 'ko');
 export const fireSafetyRequestPages = new Map(fireSafetyTranslations.map((language) => [language.requestPath, language]));
 export const fireSafetyAlternates = [
   ...fireSafetyLanguages,

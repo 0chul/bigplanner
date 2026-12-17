@@ -1,48 +1,114 @@
 {
-  "title": "AI för felanmälan och hyresgästservice i kommersiella fastigheter",
-  "description": "Besvara hyresgästfrågor, registrera felanmälningar om kyla och ventilation och låt driftpersonalen följa samma ärende från mottagning till skiftöverlämning.",
-  "heading": "AI för hyresgästfrågor och felanmälningar",
-  "intro": "Besvara vanliga frågor med hjälp av fastighetens driftinstruktioner. När ett ärende kräver ett besök på plats registreras vad som hänt och var, så att nästa skift kan arbeta vidare i samma ärende.",
+  "title": "AI-assistent för felanmälan och hyresgästservice",
+  "description": "Låt chattboten svara på hyresgästernas frågor och ta emot felanmälningar om kyla och ventilation. Driftpersonalen kan följa varje ärende även efter skiftbytet.",
+  "heading": "Färre rutinfrågor. Mer tid för drift.",
+  "intro": "Chattboten svarar på hyresgästernas frågor utifrån fastighetens driftinstruktioner. Behöver en tekniker åka ut får ni veta vad som är fel och var.",
   "audience": "För fastighetsförvaltare, driftteam och externa förvaltningsbolag.",
-  "workflowTitle": "Från hyresgästfråga till skiftöverlämning",
+  "workflowTitle": "Från felanmälan till skiftbyte",
   "steps": [
-    ["Besvara vanliga frågor", "Chattboten använder fastighetens driftinstruktioner för att svara på frågor om till exempel besöksparkering och andra tjänster som beskrivs där."],
-    ["Registrera och tilldela ett ärende", "Om en hyresgäst till exempel anmäler otillräcklig kyla registrerar AI platsen och vad som hänt. En arbetsledare granskar ärendet och utser den som ska följa upp det."],
-    ["Lämna över samma ärende", "Nästa skift ser vad som anmälts, vilka besked som lämnats och vem som ansvarar för ärendet. Behörig personal bekräftar tider och fattar beslut om godkännande."]
+    [
+      "Svara på vanliga frågor",
+      "Chattboten hittar svar på frågor om bland annat besöksparkering i fastighetens driftinstruktioner."
+    ],
+    [
+      "Fördela arbetet",
+      "Om en hyresgäst har problem med luftkonditioneringen registrerar assistenten felet och platsen. Arbetsledaren granskar ärendet och utser en ansvarig."
+    ],
+    [
+      "Lämna över till nästa skift",
+      "Nästa skift ser anmälan, svaret till hyresgästen och vem som har fått uppdraget. Behörig personal avgör när arbetet får utföras och ger klartecken."
+    ]
   ],
-  "demoTitle": "En felanmälan om kyla på 27 sekunder",
-  "demoNote": "Demonstrationen visar ett fiktivt ärende med koreanskt gränssnitt och svensk textning.",
+  "demoTitle": "Från felanmälan till skiftbyte på 27 sekunder",
+  "demoNote": "Filmen visar ett fiktivt ärende i den koreanska versionen. Den har svensk text.",
   "watch": {
-    "title": "AI-demo för fastighetsdrift med felanmälan om kyla och skiftöverlämning",
-    "description": "AI registrerar hyresgästens felanmälan om kyla. En arbetsledare tilldelar ärendet och nästa skift läser det. Fiktivt ärende på 27 sekunder med koreanskt gränssnitt och svensk textning.",
-    "timelineTitle": "Från felanmälan till skiftöverlämning"
+    "title": "Så följer driftpersonalen upp en felanmälan",
+    "description": "Se hur en felanmälan registreras, får en ansvarig tekniker och går vidare till nästa skift. Filmen är 27 sekunder lång och har svensk text.",
+    "timelineTitle": "Så hanteras ärendet"
   },
   "subtitles": [
-    "En hyresgäst anmäler dålig kyla i det gemensamma mötesrummet på plan 5.",
-    "AI registrerar platsen och felbeskrivningen.",
-    "En arbetsledare granskar DEMO-012 och tilldelar ärendet.",
-    "Nästa skift ser anteckningar och ansvarig i samma ärende.",
-    "BigPlanner Partners · Boka en demo online."
+    "En hyresgäst tycker det är för varmt i det gemensamma mötesrummet på plan 5.",
+    "Assistenten registrerar var luftkonditioneringen fungerar dåligt.",
+    "Arbetsledaren granskar ärende DEMO-012 och utser en tekniker.",
+    "Nästa skift ser anteckningarna och vem som har fått uppdraget.",
+    "Boka en digital demo med BigPlanner Partners."
   ],
-  "caseTitle": "Pilot för hyresgästärenden hos ett fastighetsbolag",
-  "caseSummary": "Förvaltningen registrerade tidigare ärenden från telefonsamtal och meddelanden manuellt. I en pilot testade teamet en chattbot för webb och mobil som svarade utifrån driftinstruktionerna och tog emot felanmälningar. Via ett administratörsgränssnitt kunde ärenden lämnas vidare till ansvarig personal.",
-  "caseLabels": ["Ärenden i det interna urvalet", "Missade överlämningar till ansvarig personal i urvalet"],
-  "caseScope": "Slutrapporten omfattar perioden 23 september–22 oktober 2026. Uppgifterna gäller pilotens interna urval, där även ärenden som skapats för att testa funktioner ingår.",
+  "caseTitle": "Ett fastighetsbolag testade chattboten i en pilot",
+  "caseSummary": "Tidigare skrev personalen in ärenden från telefonsamtal och meddelanden för hand. I pilotprojektet testade bolaget en chattbot på webben och i mobilen. Den svarade på frågor utifrån driftinstruktionerna och tog emot felanmälningar. Arbetsledaren kunde sedan fördela ärendena direkt i översikten.",
+  "caseLabels": [
+    "Ärenden i urvalet",
+    "Ärenden som inte nådde den ansvariga personen"
+  ],
+  "caseScope": "Siffrorna i slutrapporten gäller endast det interna urvalet från 23 september till 22 oktober 2026. Även ärenden som skapades för att testa funktioner ingår.",
   "caseLink": "Läs sammanfattningen på koreanska",
-  "faqTitle": "Frågor inför en pilot",
+  "faqTitle": "Vanliga frågor inför starten",
   "faq": [
-    ["Kan lösningen användas på våra språk?", "Den publika demon har ett koreanskt gränssnitt. Beskriv vilka språk hyresgäster och personal använder, så går vi igenom vad som krävs för en pilot."],
-    ["Kan vi behålla telefonnumret eller vårt arbetsordersystem?", "Ni kan fortsätta att ta emot samtal. Inför en pilot går vi igenom era kanaler, vilka uppgifter som behöver registreras och vilka system som behöver kopplas samman."],
-    ["Vad gör vi i en nödsituation?", "Vid brand, säkerhetsincidenter eller andra akuta situationer följer ni fastighetens ordinarie larmvägar och rutiner."]
+    [
+      "Kan vi använda chattboten på svenska?",
+      "Filmen visar den koreanska versionen med svensk text. Berätta vilka språk era hyresgäster och medarbetare använder så går vi igenom vad som är möjligt i en pilot."
+    ],
+    [
+      "Kan vi behålla telefonnumret och vårt system för arbetsorder?",
+      "Ni kan fortsätta att ta emot samtal. Inför pilotprojektet går vi igenom hur ni tar emot och registrerar ärenden och vilka system som behöver kopplas ihop."
+    ],
+    [
+      "Vad gör vi i en nödsituation?",
+      "Vid brand, säkerhetsincidenter eller andra akuta situationer ska ni följa fastighetens larmrutiner och använda de angivna nödnumren."
+    ]
   ],
   "contactTitle": "Boka en demo online",
   "contactText": "Berätta vilket arbetsflöde i fastighetsdriften ni vill gå igenom. Vi bokar demon via e-post.",
-  "quoteTitle": "Så tar vi fram en offert",
-  "quoteText": "Vi lämnar en offert för införande och löpande stöd efter att ha gått igenom antal byggnader, driftinstruktioner, integrationsbehov och omfattningen av driftsstödet.",
-  "contactAction": "Boka en demo via e-post",
-  "formAction": "Be om en demo online",
+  "quoteTitle": "Vad kostar det?",
+  "quoteText": "Ni får en offert på införande och löpande support. Priset beror på antalet byggnader, hur omfattande driftinstruktionerna är, vilka system ni vill koppla ihop och hur mycket stöd ni behöver.",
+  "contactAction": "Boka en demo via mejl",
+  "formAction": "Boka via formuläret",
   "privacy": "Integritetspolicy på koreanska",
   "navLabel": "Välj språk",
   "videoFallback": "Öppna demovideon",
-  "subject": "[SV] Demo av BigPlanner för hyresgästärenden"
+  "subject": "[SV] Demo av BigPlanners AI-assistent för fastighetsdrift",
+  "skip": "Till innehållet",
+  "menu": "Öppna meny",
+  "close": "Stäng meny",
+  "nav": [
+    "Så fungerar det",
+    "Exempel",
+    "Fördelar",
+    "Kundexempel",
+    "Kom igång"
+  ],
+  "request": "Boka en demo",
+  "chat": "Se exempel",
+  "service": "AI-assistent för fastighetsdrift",
+  "productTitle": "Från chatt till ärende",
+  "productIntro": "Se vad hyresgästen får för svar och vilka uppgifter som sparas i ärendet.",
+  "benefitsTitle": "Vad förändras i vardagen?",
+  "onSite": "För driftpersonalen",
+  "office": "För fastighetsförvaltaren",
+  "points": [
+    "Anpassa svaren efter driftinstruktionerna i varje fastighet.",
+    "Följ ärendet i samma system från första anmälan tills en medarbetare tar över.",
+    "Pröva i en fastighet och bedöm arbetsbelastningen innan ni går vidare till fler."
+  ],
+  "process": [
+    [
+      "Kartläggning",
+      "Vi går igenom vanliga frågor, kontaktvägar och era driftinstruktioner."
+    ],
+    [
+      "Anpassning",
+      "Vi bestämmer hur hyresgästerna når chatten, vilka uppgifter som behövs och vem som får ärendet."
+    ],
+    [
+      "Pilotprojekt",
+      "Vi testar svaren och överlämningen med vanliga ärenden från fastigheten."
+    ],
+    [
+      "Utbildning",
+      "Personalen lär sig att granska och fördela ärenden."
+    ],
+    [
+      "Support",
+      "Vi hjälper till med underhåll och uppdaterar instruktionerna enligt överenskommelse."
+    ]
+  ]
 }

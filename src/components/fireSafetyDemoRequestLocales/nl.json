@@ -1,26 +1,26 @@
 {
   "page": {
-    "title": "Demo aanvragen van de AI-assistent voor gebouwbeheer | BigPlanner Partners",
-    "description": "Vraag een online demo aan van de AI-assistent van BigPlanner Partners voor vragen en meldingen van huurders in commercieel vastgoed.",
-    "back": "Bekijk de video (27 sec.)",
+    "title": "Demo aanvragen voor gebouwbeheer | BigPlanner Partners",
+    "description": "Vraag een online demo aan en zie hoe de chatbot vragen beantwoordt en storingen vastlegt voor uw technische dienst.",
+    "back": "Bekijk de demovideo",
     "example": "Probeer de interactieve demo",
-    "heading": "Bekijk de AI-servicedesk in actie",
-    "intro": "Bespreek de overdracht van meldingen met ons. We spreken de voertaal per gebouw af. De video toont een Koreaanse interface met Nederlandse ondertiteling."
+    "heading": "Hoe werkt de chatbot in uw gebouw?",
+    "intro": "We laten zien hoe een melding bij de juiste collega terechtkomt en hoe de volgende dienst het werk overneemt. Daarna bespreken we de werkwijze van uw team. De voorbeeldvideo is in het Koreaans met Nederlandse ondertiteling."
   },
   "form": {
     "heading": "Vraag een online demo aan",
     "required": "Verplichte velden",
-    "introduction": "We nemen per e-mail contact met u op om de online demo te plannen.",
+    "introduction": "We mailen u om een afspraak te maken voor de demo.",
     "legend": "Gegevens voor de demoaanvraag",
     "company": "Bedrijf of organisatie",
-    "companyPlaceholder": "Naam van het bedrijf of gebouw",
-    "name": "Naam contactpersoon",
-    "namePlaceholder": "Uw naam",
-    "role": "Functie",
-    "rolePlaceholder": "Kies uw functie",
+    "companyPlaceholder": "U kunt ook de naam van het gebouw invullen dat u beheert.",
+    "name": "Uw naam",
+    "namePlaceholder": "Voor- en achternaam",
+    "role": "Waar werkt u?",
+    "rolePlaceholder": "Maak een keuze",
     "roles": {
-      "head-office": "Hoofdkantoor vastgoedbeheer",
-      "site": "Locatiebeheer of facilitair team",
+      "head-office": "Op het hoofdkantoor",
+      "site": "Op locatie",
       "other": "Anders"
     },
     "email": "E-mailadres",
@@ -28,25 +28,25 @@
     "buildingCount": "Aantal gebouwen in beheer",
     "buildingCountPlaceholder": "bijv. 3",
     "interests": "Wat wilt u in de demo zien?",
-    "interestsPlaceholder": "bijv. meldingen over airconditioning, bezoekersparkeren of dienstoverdracht",
-    "interestsHint": "Laat persoonsgegevens, zoals echte contactgegevens van huurders, en interne documenten weg.",
+    "interestsPlaceholder": "Bijvoorbeeld een storing melden, bezoekers aanmelden voor parkeren of een dienst overdragen",
+    "interestsHint": "Vermeld hier geen persoonsgegevens, zoals contactgegevens van huurders, of informatie uit interne documenten.",
     "optional": "Optioneel",
     "website": "Website",
-    "consent": "Ik geef toestemming voor het verzamelen en gebruiken van mijn persoonsgegevens om mijn demoaanvraag te behandelen.",
+    "consent": "Ik geef BigPlanner Partners toestemming om mijn persoonsgegevens te verzamelen en te gebruiken voor de behandeling van mijn demoaanvraag.",
     "consentRequired": "(Verplicht)",
-    "submit": "Demoaanvraag versturen",
-    "submitting": "Uw aanvraag wordt verstuurd",
-    "afterSubmit": "U kunt een demo aanvragen zonder handleidingen of echte huurdersmeldingen mee te sturen.",
+    "submit": "Demo aanvragen",
+    "submitting": "Aanvraag wordt verstuurd…",
+    "afterSubmit": "Voor uw aanvraag zijn geen handleidingen of meldingen van huurders nodig.",
     "validationSummary": "Controleer de gemarkeerde velden en probeer het opnieuw.",
     "invalidRequest": "Uw aanvraag kon niet worden verstuurd. Controleer uw gegevens en probeer het opnieuw.",
-    "failedRequest": "Uw aanvraag kon niet worden verstuurd. Uw gegevens staan nog in het formulier. Probeer het zo opnieuw of mail ons op het onderstaande adres.",
-    "successLabel": "Aanvraag ontvangen",
-    "successTitle": "We hebben uw demoaanvraag ontvangen.",
-    "successText": "We sturen een e-mail naar het opgegeven adres om de demo in te plannen.",
+    "failedRequest": "Versturen is niet gelukt. Uw gegevens staan nog in het formulier. Probeer het straks opnieuw of mail ons op het onderstaande adres.",
+    "successLabel": "Online demo",
+    "successTitle": "Bedankt voor uw aanvraag.",
+    "successText": "We mailen u om een afspraak te maken voor de demo.",
     "emailLabel": "Contact",
-    "reset": "Nieuwe aanvraag starten",
+    "reset": "Nog een demo aanvragen",
     "privacy": {
-      "title": "Hoe wij uw persoonsgegevens verzamelen en gebruiken",
+      "title": "Hoe we uw persoonsgegevens gebruiken",
       "rows": [
         [
           "Wie uw gegevens verzamelt en gebruikt",
@@ -54,31 +54,31 @@
         ],
         [
           "Waarvoor we uw gegevens gebruiken",
-          "Om demoaanvragen te behandelen, de invoering te bespreken en online demo’s in te plannen."
+          "We behandelen uw aanvraag, bespreken hoe u de chatbot kunt inzetten en plannen een online demo met u in."
         ],
         [
           "Welke gegevens we verzamelen",
-          "Naam van uw bedrijf of organisatie, naam van de contactpersoon, e-mailadres en functie. Het aantal gebouwen dat u beheert en de werkprocessen die u interesseren verzamelen we alleen als u die invult."
+          "De naam van uw organisatie, uw naam, e-mailadres en werkomgeving (hoofdkantoor, op locatie of anders). Het aantal gebouwen en uw wensen voor de demo leggen we alleen vast als u die invult."
         ],
         [
           "Hoe lang we uw gegevens bewaren",
-          "Maximaal 90 dagen vanaf de ontvangst van uw aanvraag. U kunt via het onderstaande e-mailadres om verwijdering vragen."
+          "Tot 90 dagen na ontvangst van uw aanvraag. Wilt u dat we uw gegevens verwijderen? Mail ons dan op het onderstaande adres."
         ],
         [
           "Uw keuze",
-          "U mag toestemming weigeren. Uw toestemming is vereist om een online demoaanvraag te versturen."
+          "U bent vrij om toestemming te weigeren. Zonder uw toestemming kunt u via dit formulier geen demo aanvragen."
         ]
       ],
       "contact": "Vragen en verzoeken om verwijdering"
     }
   },
   "errors": {
-    "company": "Vul de naam van het bedrijf of de organisatie in, met maximaal 120 tekens.",
-    "name": "Vul de naam van de contactpersoon in, met maximaal 80 tekens.",
-    "email": "Controleer of het e-mailadres geldig is.",
-    "role": "Kies uw functie.",
+    "company": "Vul de naam van uw bedrijf of organisatie in (maximaal 120 tekens).",
+    "name": "Vul uw naam in (maximaal 80 tekens).",
+    "email": "Vul een geldig e-mailadres in.",
+    "role": "Geef aan waar u werkt.",
     "buildingCount": "Vul een geheel getal in van 1 tot en met 100.000.",
-    "interests": "Beschrijf in maximaal 1.000 tekens wat u wilt zien.",
-    "consent": "Geef toestemming voor het verzamelen en gebruiken van persoonsgegevens voor uw demoaanvraag."
+    "interests": "Gebruik maximaal 1.000 tekens om uw wensen te beschrijven.",
+    "consent": "Geef toestemming voor het verzamelen en gebruiken van uw gegevens om de aanvraag te versturen."
   }
 }

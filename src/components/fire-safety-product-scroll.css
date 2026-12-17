@@ -1,12 +1,12 @@
 .fire-ai .fa-product-scroll { position:relative; min-width:0; }
-.fire-ai .fa-product-scroll .fa-product-tabs button[aria-current="step"] { color:var(--fa-accent); border-bottom-color:var(--fa-accent); }
+.fire-ai .fa-product-scroll .fa-product-tabs button[aria-current="step"] { color:var(--fa-signal); border-bottom-color:var(--fa-signal); }
 .fire-ai .fa-product-scroll .fa-product-tabs button:focus-visible { outline-offset:-5px; }
 .fire-ai .fa-product-scroll .fa-product-chapter { scroll-margin-top:var(--fa-sticky-top); }
 .fire-ai .fa-product-scroll .fa-product-scene { min-width:0; }
 .fire-ai .fa-product-scroll .fa-product-measure-scene { min-width:0; animation:none!important; }
 .fire-ai .fa-product-scroll-measure { position:absolute; left:1px; top:0; width:calc(100% - 2px); visibility:hidden; pointer-events:none; }
 .fire-ai .fa-product-scroll .fa-product-scene-heading { display:flex; align-items:center; gap:14px; padding:24px 28px; border-bottom:1px solid var(--fa-line); background:#fff; border-radius:14px 14px 0 0; }
-.fire-ai .fa-product-scroll .fa-product-scene-heading > span { color:var(--fa-accent); font-size:14px; font-weight:650; letter-spacing:.8px; }
+.fire-ai .fa-product-scroll .fa-product-scene-heading > span { color:var(--fa-muted); font-size:14px; font-weight:550; }
 .fire-ai .fa-product-scroll .fa-product-scene-heading h3 { color:var(--fa-ink); font-size:25px; line-height:1.5; font-weight:650; letter-spacing:-.6px; }
 .fire-ai .fa-product-scroll .fa-chat-user > p,
 .fire-ai .fa-product-scroll .fa-chat-bot > p { font-size:16px; }
@@ -15,7 +15,7 @@
 .fire-ai .fa-product-scroll-overview { border:1px solid var(--fa-line); border-radius:14px; background:#fff; }
 .fire-ai .fa-product-scroll-overview .fa-product-tabs { border-bottom:0; }
 .fire-ai .fa-product-scroll-overview .fa-product-caption { border-radius:0 0 14px 14px; padding-block:12px; font-size:13px; }
-.fire-ai .fa-product-scroll-natural { display:grid; gap:34px; margin-top:30px; }
+.fire-ai .fa-product-scroll-natural { display:grid; grid-template-columns:minmax(0,1fr); gap:34px; margin-top:30px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] { display:grid; grid-template-columns:minmax(0,1fr); }
 .fire-ai .fa-product-scroll[data-layout="sticky"] > .fa-product-scroll-track,
 .fire-ai .fa-product-scroll[data-layout="sticky"] > .fa-product-scroll-sticky { grid-area:1/1; min-width:0; }
@@ -37,12 +37,12 @@
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-avatar { width:34px; height:34px; border-radius:9px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-content { min-height:0; padding:14px 16px 18px; border-bottom:1px solid var(--fa-line); border-radius:0 0 9px 9px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-date { margin-bottom:12px!important; font-size:14px; line-height:1.65; }
-.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-user { padding-left:22px; }
+.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-user { padding-inline:22px 0; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-user > p { padding:14px 16px; line-height:1.7; font-size:18px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-user > span { display:none; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-bot { margin-top:14px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-bot > p { padding:15px 16px; line-height:1.75; font-size:18px; }
-.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-receipt { margin:14px 0 0 36px; padding:12px 14px; }
+.fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-receipt { margin-block:14px 0; margin-inline:36px 0; padding:12px 14px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-receipt > div { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 12px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-receipt strong { font-size:14px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-chat-receipt span { margin-top:0; }
@@ -53,6 +53,7 @@
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-heading strong { font-size:18px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-nav { display:none; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record { padding-top:10px; }
+.fire-ai .fa-product-scroll .fa-measure-record-title { line-height:1.6; font-weight:650; letter-spacing:-.3px; overflow-wrap:anywhere; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record :is(h3, .fa-measure-record-title) { margin:8px 0 11px!important; font-size:18px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dl > div { grid-template-columns:84px minmax(0,1fr); gap:10px; margin-bottom:6px; }
 .fire-ai .fa-product-scroll[data-layout="sticky"] .fa-admin-record dd { font-size:17px; }
@@ -128,7 +129,7 @@
 .fire-ai .fa-product-scroll .fa-chat-answer-slot { display:flow-root; position:relative; min-width:0; }
 .fire-ai .fa-product-scroll .fa-chat-typing { display:none; }
 .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-answer-slot { --fa-chat-typing-top:20px; --fa-chat-typing-left:36px; }
-.fire-ai .fa-product-scroll .fa-product-scene .fa-chat-typing { display:flex; position:absolute; top:var(--fa-chat-typing-top); left:var(--fa-chat-typing-left); align-items:center; justify-content:center; gap:5px; width:72px; min-height:51px; padding:15px 17px; border:1px solid var(--fa-line); border-radius:2px 13px 13px; background:#fff; opacity:0; pointer-events:none; }
+.fire-ai .fa-product-scroll .fa-product-scene .fa-chat-typing { display:flex; position:absolute; top:var(--fa-chat-typing-top); inset-inline-start:var(--fa-chat-typing-left); align-items:center; justify-content:center; gap:5px; width:72px; min-height:51px; padding:15px 17px; border:1px solid var(--fa-line); border-radius:2px 13px 13px; background:#fff; opacity:0; pointer-events:none; }
 .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-typing i { display:block; width:5px; height:5px; border-radius:50%; background:var(--fa-subtle); }
 .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-content[data-chat-started="false"] .fa-chat-user,
 .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-content[data-chat-started="false"] .fa-chat-bot,
@@ -160,4 +161,53 @@
   .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-content .fa-chat-receipt { opacity:1!important; transform:none!important; animation:none!important; }
   .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-content .fa-chat-typing { display:none!important; animation:none!important; }
   .fire-ai .fa-product-scroll .fa-product-scene .fa-chat-content .fa-chat-typing i { animation:none!important; }
+}
+
+/* Let longer topic labels use the full width of their tab. */
+.fa-product-scroll:not(:lang(ko)) {
+  word-break:normal;
+  hyphens:auto;
+}
+.fa-product-scroll:not(:lang(ko)) :is(span,p,h3,button,dd,dt) {
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+.fa-product-scroll:not(:lang(ko)) .fa-product-tabs button {
+  flex-direction:column;
+  gap:2px;
+  text-wrap:balance;
+}
+.fa-product-scroll:not(:lang(ko)) .fa-product-scene-heading { flex-wrap:wrap; row-gap:2px; }
+.fa-product-scroll:not(:lang(ko)) .fa-admin-nav { gap:0 14px; }
+.fa-product-scroll:not(:lang(ko)) .fa-admin-record dd small { display:inline-block; }
+.fa-product-scroll[dir="rtl"] .fa-demo-tag { margin-inline:auto 0; }
+.fa-product-scroll[dir="rtl"] .fa-admin-screen > .fa-screen-label { inset-inline:0 auto; }
+.fa-product-scroll[dir="rtl"] .fa-screen-connector { inset-inline:calc(49% - 15px) auto; }
+.fa-product-scroll[dir="rtl"] .fa-screen-connector,
+.fa-product-scroll[dir="rtl"] .fa-chat-compose svg { transform:scaleX(-1); }
+.fa-product-scroll[dir="rtl"] .fa-admin-note strong { margin-inline:0 8px; }
+.fa-product-scroll[dir="rtl"] .fa-admin-record dd small { margin-inline:4px 0; }
+.fa-product-scroll[dir="rtl"] .fa-chat-user { padding-inline:36px 0; }
+.fa-product-scroll[dir="rtl"] .fa-chat-receipt { margin-inline:36px 0; }
+.fa-product-scroll[dir="rtl"] .fa-chat-user > p { border-radius:2px 13px 13px; }
+.fa-product-scroll[dir="rtl"] .fa-chat-bot > p,
+.fire-ai .fa-product-scroll[dir="rtl"] .fa-product-scene .fa-chat-typing { border-radius:13px 2px 13px 13px; }
+@media(max-width:760px) {
+  .fa-product-scroll[dir="rtl"] .fa-chat-user { padding-inline-start:25px; }
+  .fa-product-scroll[dir="rtl"] .fa-chat-receipt { margin-inline-start:32px; }
+}
+@media(max-width:560px) {
+  .fa-product-scroll:not(:lang(ko)) .fa-product-tabs { grid-template-columns:1fr; padding-inline:12px; }
+  .fa-product-scroll:not(:lang(ko)) .fa-product-tabs button {
+    padding:12px 4px;
+    flex-direction:row;
+    justify-content:space-between;
+    gap:16px;
+    text-align:start;
+  }
+  .fa-product-scroll:not(:lang(ko)) .fa-product-tabs button span { text-align:end; }
+}
+@media(max-width:420px) {
+  .fa-product-scroll[dir="rtl"] .fa-chat-receipt { margin-inline-start:0; }
+  .fa-product-scroll[dir="rtl"] .fa-product-explanation { text-align:start; }
 }

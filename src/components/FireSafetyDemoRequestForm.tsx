@@ -202,7 +202,7 @@ export default function FireSafetyDemoRequestForm({
     { key: 'role', step: 'role', label: copy.role, text: role },
     { key: 'company', step: 'company', label: copy.company, text: values.company.trim() },
     { key: 'name', step: 'contact', label: copy.name, text: values.name.trim() },
-    { key: 'email', step: 'contact', label: copy.email, text: values.email.trim() },
+    { key: 'email', step: 'contact', label: translation ? copy.email : '이메일', text: values.email.trim() },
   ] as const;
 
   return (

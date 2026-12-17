@@ -1,69 +1,114 @@
 {
-  "title": "Assistant IA pour les demandes et incidents dans les immeubles",
-  "description": "Le chatbot de BIGPLANNER PARTNERS répond aux questions courantes à partir de vos guides et consigne les incidents. Démonstration sous-titrée en français.",
-  "heading": "Assistant IA pour la gestion des demandes dans les immeubles",
-  "intro": "Le chatbot répond aux questions courantes à partir des guides de votre immeuble. Lorsqu’un problème est signalé, l’IA relève le lieu et les détails. Votre équipe vérifie le dossier, l’attribue et peut le consulter lors de la relève.",
+  "title": "Assistant IA pour les services aux locataires d’immeubles de bureaux",
+  "description": "Le chatbot répond aux questions des locataires et enregistre les demandes d’intervention. Suivez un signalement jusqu’à la relève en 27 secondes.",
+  "heading": "Moins d’appels répétitifs, plus de temps sur le terrain.",
+  "intro": "Le chatbot répond aux locataires en suivant les consignes de l’immeuble. Si un technicien doit se déplacer, sa fiche indique où intervenir et pourquoi.",
   "audience": "Pour les gestionnaires d’immeubles, les équipes techniques et le personnel des postes de sécurité.",
-  "workflowTitle": "Du signalement à la relève",
+  "workflowTitle": "Du signalement au passage de relais",
   "steps": [
     [
       "Répondre aux questions courantes",
-      "Le chatbot s’appuie sur le guide de l’immeuble pour répondre, par exemple, aux questions sur le stationnement des visiteurs."
+      "Pour les questions de stationnement, par exemple, le chatbot indique aux visiteurs la marche à suivre d’après le guide de l’immeuble."
     ],
     [
-      "Consigner et attribuer les signalements",
-      "L’IA relève le lieu et les détails du problème. L’équipe vérifie le dossier et confie son traitement à une personne responsable."
+      "Confier la demande à un technicien",
+      "En cas de problème de climatisation, l’IA note le lieu et les symptômes. Le responsable vérifie la demande et désigne un technicien."
     ],
     [
-      "Retrouver le dossier à la relève",
-      "L’équipe qui prend la relève retrouve le signalement, les notes et la personne responsable dans le même dossier."
+      "Passer le relais",
+      "L’équipe qui prend la relève retrouve le signalement, les consignes données et le nom de l’intervenant sur une même fiche."
     ]
   ],
-  "demoTitle": "Démonstration d’un signalement de climatisation",
-  "demoNote": "Vidéo de 27 secondes avec un cas simulé. L’interface est en coréen et les sous-titres sont en français.",
+  "demoTitle": "Du signalement à la relève en 27 secondes",
+  "demoNote": "Exemple fictif. L’interface est en coréen et la vidéo est sous-titrée en français.",
   "subtitles": [
-    "Un locataire signale que la climatisation de la salle de réunion commune du cinquième étage ne refroidit pas assez.",
-    "L’IA consigne le lieu et les détails du problème.",
-    "Le responsable de service vérifie le dossier DEMO-012 et le confie à la personne chargée de l’intervention.",
-    "L’équipe de relève consulte les notes et voit à qui le dossier a été attribué.",
-    "Assistant IA de BIGPLANNER PARTNERS pour les immeubles. Demandez une démonstration en ligne."
+    "Un locataire signale que la clim fonctionne mal en salle de réunion au 5ᵉ.",
+    "L’assistant note le problème et la salle concernée.",
+    "Le responsable vérifie la demande DEMO-012 et l’attribue à un technicien.",
+    "À la relève, l’équipe consulte les notes et voit qui doit intervenir.",
+    "BigPlanner Partners · Demandez une démo en ligne."
   ],
-  "caseTitle": "Essai de faisabilité chez un prestataire de gestion d’immeubles",
-  "caseSummary": "L’équipe consignait à la main les demandes reçues par téléphone et par messagerie, puis les transmettait à d’autres services. Pour cet essai, nous avons relié à une interface de gestion un chatbot web et mobile qui répond à partir des guides de l’immeuble et enregistre les signalements.",
+  "caseTitle": "Un projet pilote chez un gestionnaire immobilier",
+  "caseSummary": "L’équipe notait à la main les demandes reçues par téléphone ou par message avant de les transmettre au service concerné. Elle a testé un chatbot sur ordinateur et mobile qui répond à partir du guide de l’immeuble et enregistre les demandes. Les responsables les répartissent depuis leur tableau de bord.",
   "caseLabels": [
-    "signalements enregistrés pendant les opérations internes",
-    "omissions de transmission à la personne responsable dans cet échantillon"
+    "Demandes examinées",
+    "Demandes non transmises à l’intervenant"
   ],
-  "caseScope": "Les chiffres portent uniquement sur l’échantillon issu des opérations internes du 23 septembre au 22 octobre 2026. Cet échantillon comprend aussi des signalements utilisés pour vérifier les fonctionnalités lors de l’essai de faisabilité.",
+  "caseScope": "Ces chiffres concernent uniquement l’échantillon interne du projet pilote, du 23 septembre au 22 octobre 2026. Il comprend des demandes créées pour tester le service.",
   "caseLink": "Lire la présentation du cas en coréen",
-  "quoteTitle": "Devis personnalisé pour la mise en place et l’assistance à l’exploitation",
-  "quoteText": "Le devis tient compte du nombre de sites, de vos guides d’immeuble, des intégrations nécessaires et de l’assistance dont vous aurez besoin pour exploiter le service.",
+  "quoteTitle": "Comment est établi le devis ?",
+  "quoteText": "Le coût de la mise en place et de l’assistance dépend du nombre d’immeubles, des guides à intégrer, des logiciels à connecter et du niveau de suivi souhaité.",
   "faqTitle": "Questions fréquentes",
   "faq": [
     [
-      "Peut-on utiliser le chatbot en français sur notre site ?",
-      "Cette page et les sous-titres sont en français. Lors de la démonstration, nous vérifions les langues dont vous avez besoin pour le chatbot et l’interface de gestion, ainsi que les possibilités sur votre site."
+      "Le chatbot peut-il répondre en français ?",
+      "La vidéo montre une interface en coréen, avec des sous-titres en français. Lors de la démo, nous faisons le point sur les langues dont vos locataires et vos équipes ont besoin et sur les options possibles."
     ],
     [
-      "Le chatbot peut-il s’intégrer à notre logiciel de gestion immobilière ?",
-      "Nous examinons les interfaces de votre logiciel et vos procédures. La proposition précise les intégrations possibles et les éventuels travaux de développement."
+      "Peut-on le connecter à notre logiciel de gestion ?",
+      "Nous étudions les possibilités de connexion de votre logiciel et vos méthodes de travail. Le devis précise les intégrations possibles et les éventuels développements à prévoir."
     ],
     [
-      "Que faire en cas d’urgence ?",
-      "En cas de danger immédiat, utilisez les numéros d’urgence et suivez les procédures prévues pour votre immeuble. Le personnel responsable évalue la situation et intervient sur place."
+      "Que faire en cas d’urgence ?",
+      "En cas de danger immédiat, appelez les numéros d’urgence prévus pour votre immeuble et suivez les consignes du site. Le personnel habilité évalue la situation et intervient sur place."
     ]
   ],
   "contactTitle": "Demander une démonstration en ligne",
   "contactText": "Envoyez-nous un courriel en indiquant le nom de votre organisation et le pays concerné. Décrivez brièvement comment votre équipe traite aujourd’hui les demandes et les incidents. Pour ce premier échange, vous n’avez besoin ni des guides de l’immeuble ni de dossiers réels de locataires.",
-  "contactAction": "Demander une démo par courriel",
-  "formAction": "Demander une démo en ligne",
+  "contactAction": "Demander une démo par e-mail",
+  "formAction": "Ouvrir le formulaire de demande",
   "privacy": "Avis de confidentialité en coréen",
   "navLabel": "Choisir la langue",
-  "videoFallback": "Ouvrir le fichier vidéo de la démonstration",
+  "videoFallback": "Ouvrir la vidéo",
   "watch": {
-    "title": "Assistant IA pour les signalements de climatisation et la relève",
-    "description": "Dans ce cas simulé de 27 secondes, l’IA consigne un problème de climatisation, le responsable attribue le dossier et l’équipe de relève consulte le même dossier. Interface en coréen et sous-titres en français.",
-    "timelineTitle": "Du signalement à la relève"
+    "title": "Démo de l’assistant IA pour les services aux locataires",
+    "description": "Suivez en 27 secondes une demande d’intervention pour la climatisation, du signalement à la relève. Exemple fictif en coréen sous-titré en français.",
+    "timelineTitle": "Les étapes de la prise en charge"
   },
-  "subject": "[FR] Démonstration de l’assistant IA pour immeubles"
+  "subject": "[FR] Demande de démo de l’assistant IA pour les services aux locataires",
+  "skip": "Aller au contenu",
+  "menu": "Ouvrir le menu",
+  "close": "Fermer le menu",
+  "nav": [
+    "Fonctionnement",
+    "Exemples",
+    "Avantages",
+    "Cas client",
+    "Déploiement"
+  ],
+  "request": "Demander une démo",
+  "chat": "Voir les exemples",
+  "service": "Assistant IA pour les locataires",
+  "productTitle": "De la conversation à la fiche de suivi",
+  "productIntro": "Comparez ce que voit le locataire avec la fiche que reçoit votre équipe.",
+  "benefitsTitle": "Ce qui change pour vos équipes",
+  "onSite": "Équipe sur site",
+  "office": "Gestionnaires d’immeubles",
+  "points": [
+    "Adaptez les réponses aux consignes de chaque immeuble.",
+    "Gardez les mêmes informations sur la fiche, du signalement à l’attribution de la demande.",
+    "Évaluez la charge de travail sur un premier site avant d’étendre le service."
+  ],
+  "process": [
+    [
+      "État des lieux",
+      "Nous recensons avec vous les questions fréquentes, les moyens de contact et les guides disponibles."
+    ],
+    [
+      "Paramétrage",
+      "Nous définissons comment accéder au chatbot, quelles informations demander et à qui les transmettre."
+    ],
+    [
+      "Test sur site",
+      "Nous vérifions les réponses et le suivi des demandes à partir de situations courantes dans votre immeuble."
+    ],
+    [
+      "Formation",
+      "Votre équipe apprend à vérifier les demandes et à les attribuer aux intervenants."
+    ],
+    [
+      "Accompagnement",
+      "Nous convenons avec vous de la maintenance et des modalités de mise à jour des guides."
+    ]
+  ]
 }

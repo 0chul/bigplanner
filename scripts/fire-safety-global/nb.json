@@ -1,69 +1,114 @@
 {
-  "title": "KI-assistent for leietakerhenvendelser i næringsbygg",
-  "description": "Hjelp driftsteamet med å svare på vanlige spørsmål fra leietakere, registrere drifts- og vedlikeholdsmeldinger og bruke samme sakslogg fram til neste vaktskifte.",
-  "heading": "KI-assistent for henvendelser fra leietakere",
-  "intro": "Svar på vanlige spørsmål fra leietakere ved hjelp av driftshåndboken for bygget. Når en sak krever oppfølging på stedet, registrerer dere hva som har skjedd og hvor. Neste vakt kan følge opp i samme sak.",
+  "title": "KI-assistent for drift av næringsbygg",
+  "description": "La chatboten svare på vanlige spørsmål fra leietakerne. Driftsteamet får feil og mangler inn i en sakslogg som neste vakt kan følge opp.",
+  "heading": "Færre rutinespørsmål. Mer tid til drift.",
+  "intro": "Chatboten svarer på spørsmål fra leietakerne med utgangspunkt i byggets driftshåndbok. Må noen ut og se på saken, får driftsteamet vite hva som er galt og hvor.",
   "audience": "For forvaltere av næringseiendom, driftsteam og eksterne eiendomsforvaltere.",
-  "workflowTitle": "Fra leietakerhenvendelse til vaktskifte",
+  "workflowTitle": "Fra feilmelding til vaktskifte",
   "steps": [
     [
       "Svar på vanlige spørsmål",
-      "Chatboten bruker driftshåndboken for bygget til å svare på spørsmål om gjesteparkering og andre tjenester som håndboken dekker."
+      "Chatboten slår opp i driftshåndboken og svarer på vanlige spørsmål, for eksempel om gjesteparkering."
     ],
     [
-      "Registrer og tildel saken",
-      "Ved problemer som svak kjøling registrerer KI hvor problemet oppstod og hva leietakeren meldte. En vaktleder går gjennom saken og tildeler den til en medarbeider."
+      "Fordel oppgavene",
+      "Når en leietaker melder om dårlig kjøling, registrerer assistenten hva som er galt og hvor. Vaktlederen sjekker meldingen og fordeler oppgaven."
     ],
     [
-      "Overlever samme sak til neste vakt",
-      "Neste vakt ser hva som ble meldt, hvilke råd som ble gitt og hvem som har fått saken. Medarbeidere med fullmakt bekrefter tidspunkt og godkjenninger."
+      "Følg opp ved vaktskiftet",
+      "Neste vakt ser meldingen, svaret og hvem som følger opp saken. Det er fortsatt de som har fullmakt, som avtaler tidspunkt og godkjenner arbeid."
     ]
   ],
-  "demoTitle": "En kjølemelding på 27 sekunder",
-  "demoNote": "Det simulerte eksempelet har koreansk grensesnitt og norske undertekster.",
+  "demoTitle": "Fra feilmelding til vaktskifte på 27 sekunder",
+  "demoNote": "Videoen viser et tenkt eksempel. Teksten på skjermen er på koreansk, med norske undertekster.",
   "watch": {
-    "title": "KI-demo for eiendomsdrift med kjølemelding og vaktskifte",
-    "description": "KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.",
-    "timelineTitle": "Fra kjølemelding til vaktskifte"
+    "title": "Fra feilmelding til vaktskifte med en KI-assistent",
+    "description": "Se hvordan chatboten registrerer en feil på klimaanlegget, vaktlederen fordeler oppgaven og neste vakt følger opp. Eksempelet varer i 27 sekunder og har norske undertekster.",
+    "timelineTitle": "Slik følger driftsteamet opp meldingen"
   },
   "subtitles": [
-    "En leietaker melder om dårlig kjøling i felles møterom i 5. etasje.",
-    "KI registrerer sted og detaljer i saken.",
-    "Vaktlederen sjekker DEMO-012 og tildeler saken.",
-    "Neste vakt ser notater og ansvarlig i samme sak.",
-    "BigPlanner Partners. Be om en demo på nett."
+    "En leietaker melder om dårlig kjøling på fellesmøterommet i 5. etasje.",
+    "Assistenten registrerer hva som er galt og hvor.",
+    "Vaktlederen sjekker sak DEMO-012 og tildeler den til en tekniker.",
+    "Neste vakt ser notatene og hvem som følger opp saken.",
+    "Be om en demo på nett med BigPlanner Partners."
   ],
-  "caseTitle": "Mottak av leietakerhenvendelser hos en eiendomsforvalter",
-  "caseSummary": "Driftsteamet registrerte tidligere henvendelser fra telefonsamtaler og meldinger for hånd. I utprøvingen testet de en chatbot for nett og mobil som svarte ut fra driftshåndboken og registrerte saker. De testet også et administrasjonsgrensesnitt for å sende saker videre til medarbeidere.",
+  "caseTitle": "Slik testet en eiendomsforvalter chatboten",
+  "caseSummary": "Driftsteamet pleide å føre inn beskjeder fra telefon og meldinger for hånd. I pilotprosjektet prøvde de en chatbot på nett og mobil. Den svarte på spørsmål ut fra driftshåndboken og registrerte saker. Vaktlederen fordelte sakene fra en felles oversikt.",
   "caseLabels": [
-    "Henvendelser i det interne utvalget",
-    "Manglende videresendinger til ansvarlig i dette utvalget"
+    "Saker i utvalget",
+    "Saker som ikke nådde fram til den ansvarlige"
   ],
-  "caseScope": "Sluttrapporten dekker perioden 23. september til 22. oktober 2026. Tallene gjelder utvalget fra den interne utprøvingen, som også omfatter henvendelser opprettet for å teste funksjoner.",
+  "caseScope": "Tallene i sluttrapporten gjelder bare det interne utvalget fra 23. september til 22. oktober 2026. Utvalget omfatter også saker som ble opprettet for å teste funksjoner.",
   "caseLink": "Les om utprøvingen på koreansk",
-  "faqTitle": "Spørsmål før en pilot",
+  "faqTitle": "Vanlige spørsmål før oppstart",
   "faq": [
     [
-      "Kan løsningen brukes på vårt språk?",
-      "Den offentlige demoen viser grensesnittet på koreansk. Fortell oss hvilke språk leietakerne og medarbeiderne bruker, så kan vi vurdere hva en pilot vil kreve."
+      "Kan vi bruke chatboten på norsk?",
+      "Videoen viser en koreansk versjon med norske undertekster. Fortell oss hvilke språk dere og leietakerne bruker, så avklarer vi hva som er mulig i en pilot."
     ],
     [
-      "Kan vi beholde telefonlinjen eller arbeidsordresystemet?",
-      "Dere kan fortsatt ta imot henvendelser på telefon. Når vi planlegger en pilot, går vi gjennom kanalene dere bruker, hvilke opplysninger som skal registreres og hvilke integrasjoner dere trenger."
+      "Kan vi fortsatt bruke telefon og dagens system for arbeidsordrer?",
+      "Dere kan fortsatt ta imot henvendelser på telefon. Før oppstart ser vi på hvordan dere mottar og registrerer saker, og om vi kan koble til systemene dere bruker."
     ],
     [
       "Hva gjør vi i en nødsituasjon?",
-      "Bruk byggets etablerte varslingsrutiner og avtalte kontaktpunkter ved brann, sikkerhetshendelser og andre akutte situasjoner."
+      "Ved brann, fare eller andre akutte hendelser må dere følge byggets beredskapsrutiner og varsle de oppgitte nødkontaktene."
     ]
   ],
   "contactTitle": "Be om en demo på nett",
   "contactText": "Fortell oss hvilken arbeidsflyt i bygget dere vil se nærmere på. Vi avtaler tidspunkt for nettmøtet på e-post.",
-  "quoteTitle": "Slik utarbeider vi et tilbud",
-  "quoteText": "Vi gir tilbud på oppsett og løpende driftsstøtte for hvert prosjekt. Tilbudet tar hensyn til antall bygg, driftshåndbøkene, integrasjonsbehov og omfanget av driftsstøtten.",
-  "contactAction": "Be om demo på e-post",
-  "formAction": "Be om en demo på nett",
+  "quoteTitle": "Hva koster det?",
+  "quoteText": "Vi gir dere et tilbud på oppsett og løpende støtte. Prisen avhenger av antall bygg, omfanget av driftshåndbøkene, hvilke systemer som skal kobles til, og hvor mye oppfølging dere ønsker.",
+  "contactAction": "Be om en demo på e-post",
+  "formAction": "Be om en demo via skjemaet",
   "privacy": "Personvernerklæring (koreansk)",
   "navLabel": "Velg språk",
   "videoFallback": "Åpne videofilen",
-  "subject": "[NB] Demo av BigPlanners KI-assistent for leietakerhenvendelser"
+  "subject": "[NB] Demo av BigPlanners KI-assistent for byggdrift",
+  "skip": "Hopp til innholdet",
+  "menu": "Åpne meny",
+  "close": "Lukk meny",
+  "nav": [
+    "Slik fungerer det",
+    "Eksempler",
+    "Fordeler",
+    "Pilotprosjekt",
+    "Kom i gang"
+  ],
+  "request": "Be om en demo",
+  "chat": "Se eksempler",
+  "service": "KI-assistent for byggdrift",
+  "productTitle": "Fra samtale til sakslogg",
+  "productIntro": "Se hva leietakeren får til svar, og hva som havner i saksloggen.",
+  "benefitsTitle": "Hva betyr det i praksis?",
+  "onSite": "For driftsteamet",
+  "office": "For eiendomsforvalteren",
+  "points": [
+    "Tilpass svarene til rutinene i hvert bygg.",
+    "Følg saken fra den meldes inn til en ansatt får ansvaret. Dere registrerer de samme opplysningene for alle bygg.",
+    "Prøv løsningen i ett bygg og vurder arbeidsmengden før dere tar den i bruk flere steder."
+  ],
+  "process": [
+    [
+      "Kartlegging",
+      "Vi ser på hva leietakerne spør om, hvordan de tar kontakt og hvilke håndbøker dere bruker."
+    ],
+    [
+      "Oppsett",
+      "Sammen velger vi hvordan leietakerne får tilgang, hva som skal registreres og hvem som får melding."
+    ],
+    [
+      "Utprøving",
+      "Vi tester svarene og saksgangen med vanlige eksempler fra bygget."
+    ],
+    [
+      "Opplæring",
+      "De ansatte lærer å gå gjennom saker og fordele oppgaver."
+    ],
+    [
+      "Oppfølging",
+      "Vi hjelper til med vedlikehold og oppdatering av håndbøkene etter avtale."
+    ]
+  ]
 }

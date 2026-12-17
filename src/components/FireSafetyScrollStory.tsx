@@ -1,106 +1,107 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowRight, Bell, BookOpen, Building2, Check, CheckCheck,
-  ClipboardList, MessageSquare, UserRound,
+  ArrowDown, Bell, BookOpen, Building2, Check, CheckCheck, ChevronRight, PauseCircle,
+  ClipboardList, MessageSquare, MessagesSquare, Snowflake, UserRound, UserRoundCheck,
 } from 'lucide-react';
-import { FIRE_SAFETY_INCIDENT as incident, FIRE_SAFETY_STORY_STEPS as steps } from '../data/fireSafetyStory';
+import { FIRE_SAFETY_INCIDENT as incident } from '../data/fireSafetyStory';
+import { getWorkflow, type Workflow, type WorkflowCopy } from '../data/fireSafetyWorkflow';
 import FireSafetyHandoffArt from './FireSafetyHandoffArt';
 import FireSafetyRecordArt from './FireSafetyRecordArt';
 import './fire-safety-scroll-story.css';
 import './fire-safety-manual-art.css';
 
-const stageIcons = [MessageSquare, BookOpen, UserRound, ClipboardList];
+const stageIcons = [MessagesSquare, BookOpen, UserRoundCheck, ClipboardList];
 
-function StoryArt({ stage }: { stage: number }) {
+function StoryArt({ stage, story }: { stage: number; story: Workflow }) {
   if (stage === 0) return (
     <div className="fa-story-art">
-      <img src={incident.image} alt="냉방 문의가 접수된 가상 빌딩" loading="lazy" decoding="async" />
-      <div className="fa-story-floor"><span>{incident.floor}</span><div><strong>공용 회의실</strong><small>같은 위치의 민원 한 건</small></div></div>
+      <img src={incident.image} alt={story.buildingAlt} loading="lazy" decoding="async" />
+      <div className="fa-story-floor">
+        <span>{story.floorNumber ?? <Snowflake size={19} aria-hidden="true" />}</span>
+        <div><strong>{story.floorTitle}</strong><small>{story.floorDetail}</small></div>
+      </div>
     </div>
   );
   if (stage === 1) return (
     <div className="fa-story-art fa-story-manual-art" role="img"
-      aria-label="건물 운영 매뉴얼의 냉방 불편 항목. AI가 안내에 사용할 ‘시설 담당자에게 현장 확인 요청’ 부분이 강조됩니다.">
+      aria-label={story.manualAlt}>
       <div className="fa-manual-sheet" aria-hidden="true">
-        <div className="fa-manual-imprint"><BookOpen size={17} strokeWidth={1.6} />건물 운영 매뉴얼</div>
-        <strong className="fa-manual-heading">냉방 불편</strong>
-        <div className="fa-manual-clause"><span>시설 담당자에게 현장 확인 요청</span></div>
+        <div className="fa-manual-imprint"><BookOpen size={17} strokeWidth={1.6} />{story.manual}</div>
+        <strong className="fa-manual-heading">{story.product.request.topic}</strong>
+        <div className="fa-manual-clause"><span>{story.instruction}</span></div>
         <div className="fa-manual-ruling"><i /><i /></div>
       </div>
     </div>
   );
-  if (stage === 2) return <FireSafetyHandoffArt />;
-  return <FireSafetyRecordArt />;
+  if (stage === 2) return <FireSafetyHandoffArt story={story} />;
+  return <FireSafetyRecordArt story={story} />;
 }
 
-function IncidentPanel({ stage, mobile = false }: { stage: number; mobile?: boolean }) {
+function IncidentPanel({ stage, story, mobile = false }: { stage: number; story: Workflow; mobile?: boolean }) {
+  const { product, steps } = story;
+  const { request } = product;
   const StageIcon = stageIcons[stage];
   return (
     <figure className={`fa-story-panel${mobile ? ' fa-story-panel-mobile' : ''}`} data-stage={stage}
-      aria-label={`${incident.id} · ${incident.location} · ${incident.message} · ${steps[stage].label} 예시`}>
+      aria-label={story.panelLabel(steps[stage].label)}>
       <div className="fa-story-casebar">
-        <span><Building2 size={17} aria-hidden="true" />{incident.building}</span>
-        <strong>{incident.id}</strong>
+        <span><Building2 size={17} aria-hidden="true" />{product.building}</span>
+        <strong dir="ltr">{incident.id}</strong>
       </div>
-      <StoryArt stage={stage} />
+      <StoryArt stage={stage} story={story} />
       <div className="fa-story-panel-body" key={stage}>
         <div className="fa-story-panel-label" data-role={steps[stage].role}><StageIcon size={17} aria-hidden="true" /><span>{steps[stage].role}</span></div>
         {stage === 0 && (
           <div className="fa-story-reception">
-            <div className="fa-story-message"><MessageSquare size={18} aria-hidden="true" /><p>{incident.message}</p></div>
+            <div className="fa-story-message"><MessageSquare size={18} aria-hidden="true" /><p>{request.question}</p></div>
             <dl className="fa-story-fields">
-              <div><dt>민원 유형</dt><dd>시설 · 냉난방</dd></div>
-              <div><dt>접수 위치</dt><dd>{incident.location}</dd></div>
-              <div><dt>회신 연락처</dt><dd>{incident.contact}</dd></div>
+              <div><dt>{product.type}</dt><dd>{request.category}</dd></div>
+              <div><dt>{story.intakeLocation}</dt><dd>{request.location}</dd></div>
+              <div><dt>{product.contact}</dt><dd dir="ltr">{incident.contact}</dd></div>
             </dl>
-            <div className="fa-story-summary"><small>다음 담당 업무</small><p>접수 확인 후 시설 담당자 지정</p></div>
-            <div className="fa-story-status"><CheckCheck size={17} aria-hidden="true" /><span>필요한 접수 정보를 한 카드로 정리</span></div>
+            <div className="fa-story-summary"><small>{story.next}</small><p>{story.nextAction}</p></div>
+            <div className="fa-story-status"><CheckCheck size={17} aria-hidden="true" /><span>{story.received}</span></div>
           </div>
         )}
         {stage === 1 && (
           <div className="fa-story-manual">
             <div className="fa-story-ai-answer" data-testid="fa-story-ai-answer">
-              <p>5층 회의실 냉방 문의를 접수했어요. 시설 담당자가 현장에서 확인할 수 있도록 전달하겠습니다.</p>
-              <span className="fa-story-source"><BookOpen size={14} aria-hidden="true" />건물 매뉴얼 · 냉난방 문의</span>
+              <p>{story.answer}</p>
+              <span className="fa-story-source"><BookOpen size={14} aria-hidden="true" />{story.source}</span>
             </div>
             <dl className="fa-story-context">
-              <div><dt>확인 위치</dt><dd>5층 공용 회의실</dd></div>
-              <div><dt>불편 내용</dt><dd>냉방이 약함</dd></div>
+              <div><dt>{story.checkLocation}</dt><dd>{story.room}</dd></div>
+              <div><dt>{story.issue}</dt><dd>{story.detail}</dd></div>
             </dl>
-            <div className="fa-story-human-check"><UserRound size={18} aria-hidden="true" /><div className="fa-story-human-roles"><p><strong>관리자</strong><span>접수 확인·담당자 지정</span></p><p><strong>시설 담당자</strong><span>냉방 상태 확인·조치</span></p></div></div>
+            <div className="fa-story-human-check"><UserRound size={18} aria-hidden="true" /><div className="fa-story-human-roles"><p><strong>{story.manager}</strong><span>{story.assignAction}</span></p><p><strong>{story.technician}</strong><span>{story.siteAction}</span></p></div></div>
           </div>
         )}
         {stage === 2 && (
           <div className="fa-story-assignment">
-            <p className="fa-story-same-card"><span>{incident.id} · 같은 접수 카드</span>{incident.message}</p>
+            <p className="fa-story-same-card"><span><bdi>{incident.id}</bdi> · {story.sameCard}</span>{request.question}</p>
             <dl className="fa-story-context">
-              <div><dt>전달 위치</dt><dd>5층 공용 회의실</dd></div>
-              <div><dt>민원 유형</dt><dd>시설 · 냉난방</dd></div>
-              <div><dt>회신 연락처</dt><dd>{incident.contact}</dd></div>
+              <div><dt>{story.assignedLocation}</dt><dd>{story.room}</dd></div>
+              <div><dt>{product.type}</dt><dd>{request.category}</dd></div>
+              <div><dt>{product.contact}</dt><dd dir="ltr">{incident.contact}</dd></div>
             </dl>
-            <div className="fa-story-assignee"><span className="fa-story-assignee-icon"><UserRound size={23} aria-hidden="true" /></span><div><small>관리자가 확인 후 지정</small><strong>시설 담당자</strong></div><Check size={18} aria-hidden="true" /></div>
-            <div className="fa-story-status"><Bell size={16} aria-hidden="true" /><span>같은 접수 카드로 담당자에게 전달</span></div>
+            <div className="fa-story-assignee"><span className="fa-story-assignee-icon"><UserRound size={23} aria-hidden="true" /></span><div><small>{story.assigned}</small><strong>{story.technician}</strong></div><Check size={18} aria-hidden="true" /></div>
+            <div className="fa-story-status"><Bell size={16} aria-hidden="true" /><span>{story.sent}</span></div>
           </div>
         )}
         {stage === 3 && (
           <div className="fa-story-history">
-            <strong className="fa-story-issue-title">{incident.id} · 접수 이력</strong>
+            <strong className="fa-story-issue-title"><bdi>{incident.id}</bdi> · {story.historyTitle}</strong>
             <ol>
-              {[
-                ['AI가 문의 접수 정리', '5층 공용 회의실 · 냉방 불편'],
-                ['AI가 매뉴얼 기반 안내', '냉난방 문의 안내 기준'],
-                ['관리자가 담당자 지정', '시설 담당자'],
-                ['같은 접수 카드 전달 기록', '접수 내용과 지정 내역 연결'],
-              ].map(([title, detail], index) => (
+              {story.history.map(([title, detail], index) => (
                 <li key={title}><span><Check size={13} aria-hidden="true" /></span><div><strong>{title}</strong><small>{detail}</small></div><em>0{index + 1}</em></li>
               ))}
             </ol>
-            <div className="fa-story-summary"><small>이어갈 담당 업무</small><p>시설 담당자의 현장 확인·조치</p></div>
+            <div className="fa-story-summary"><small>{story.remaining}</small><p>{story.remainingAction}</p></div>
           </div>
         )}
       </div>
       {!mobile && <div className="fa-story-panel-footer">
-        <span className="fa-story-step-count">0{stage + 1} / 04</span>
+        <span className="fa-story-step-count" dir="ltr">0{stage + 1} / 04</span>
         <div className="fa-story-progress" aria-hidden="true">{steps.map((step, index) => <i key={step.id} data-complete={index <= stage} />)}</div>
         <div className="fa-story-scroll-cue" aria-hidden="true"><ArrowDown size={24} /></div>
       </div>}
@@ -108,7 +109,9 @@ function IncidentPanel({ stage, mobile = false }: { stage: number; mobile?: bool
   );
 }
 
-export default function FireSafetyScrollStory() {
+export default function FireSafetyScrollStory({ locale = 'ko', copy }: { locale?: string; copy?: WorkflowCopy }) {
+  const story = getWorkflow(locale, copy);
+  const { steps } = story;
   const [activeStep, setActiveStep] = useState(0);
   const [systemReduced, setSystemReduced] = useState(false);
   const [userReduced, setUserReduced] = useState(false);
@@ -155,51 +158,62 @@ export default function FireSafetyScrollStory() {
   }, []);
 
   const jumpTo = (index: number) => {
-    chapters.current[index]?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    const chapter = chapters.current[index];
+    if (!chapter) return;
+    // Keep the start of the sticky panel and long mobile chapters in view.
+    const alignStart = index === 0 || chapter.offsetHeight > window.innerHeight;
+    chapter.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: alignStart ? 'start' : 'center' });
   };
 
   return (
-    <section ref={section} className="fa-scroll-story" id="workflow" data-step={activeStep} data-reduced={reduced}
+    <section ref={section} className="fa-scroll-story" id="workflow" data-localized={locale !== 'ko'} data-step={activeStep} data-reduced={reduced}
       aria-labelledby="fa-story-title">
+      <div className="fa-story-toolbar">
+        <nav className="fa-container fa-story-nav" aria-label={story.nav}>
+          {steps.map((step, index) => {
+            const Icon = stageIcons[index];
+            return (
+              <button type="button" key={step.id} aria-current={activeStep === index ? 'step' : undefined}
+                aria-controls={step.id} onClick={() => jumpTo(index)}>
+                <Icon className="fa-story-nav-icon" strokeWidth={1.65} aria-hidden="true" />
+                <span>{step.label}<small>{step.summary}</small></span>
+                {index < steps.length - 1 && <ChevronRight className="fa-story-next" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
       <div className="fa-container">
         <header className="fa-story-heading">
-          <p className="fa-eyebrow">ONE BUILDING. ONE CONNECTED FLOW.</p>
-          <h2 id="fa-story-title">민원 한 건으로 보는,<br /><span>줄어드는 네 가지 수고.</span></h2>
-          <p>5층 공용 회의실의 냉방 문의.<br />AI의 접수 정리부터 관리자의 전달과 기록까지 따라가 보세요.</p>
-          <small className="fa-story-disclosure">가상 데이터 · 실제 알림 미발송</small>
+          <h2 id="fa-story-title">{story.heading}</h2>
+          <p>{story.intro}</p>
+          <div className="fa-story-settings">
+            <small className="fa-story-disclosure">{story.product.caption}</small>
+            <button className="fa-story-reduce" type="button" aria-pressed={reduced} disabled={systemReduced}
+              onClick={() => setUserReduced(current => !current)}>
+              <PauseCircle size={16} aria-hidden="true" />{reduced ? story.motionOn : story.motion}
+            </button>
+          </div>
         </header>
-        <div className="fa-story-toolbar">
-          <nav className="fa-story-nav" aria-label="민원 흐름 단계">
-            {steps.map((step, index) => (
-              <button type="button" key={step.id} aria-current={activeStep === index ? 'step' : undefined}
-                aria-pressed={activeStep === index} aria-controls={step.id} onClick={() => jumpTo(index)}>
-                <span>0{index + 1}</span>{step.label}
-              </button>
-            ))}
-          </nav>
-          <button className="fa-story-reduce" type="button" aria-pressed={reduced} disabled={systemReduced}
-            onClick={() => setUserReduced(current => !current)}>{systemReduced ? '모션 줄이기 설정 적용 중' : reduced ? '모션 줄이기 적용 중' : '모션 줄이기'}</button>
-        </div>
         <div className="fa-story-layout">
           <div className="fa-story-chapters">
             {steps.map((step, index) => (
               <article id={step.id} key={step.id} className="fa-story-chapter" data-step={index}
                 ref={element => { chapters.current[index] = element; }}>
                 <div className="fa-story-chapter-copy">
-                  <p className="fa-story-chapter-eyebrow"><span>0{index + 1}</span>{step.eyebrow}</p>
-                  <h3>{step.title[0]}<br />{step.title[1]}</h3>
+                  <p className="fa-story-stage"><span>0{index + 1}</span>{step.label}</p>
+                  <h3>{step.title[0]}{step.title[1] && <><br />{step.title[1]}</>}</h3>
                   <p className="fa-story-chapter-description">{step.description}</p>
-                  <div className="fa-story-takeaway"><ArrowRight size={18} aria-hidden="true" /><p><span>덜 하는 일</span>{step.takeaway}</p></div>
+                  <div className="fa-story-takeaway"><Check size={19} aria-hidden="true" /><p>{step.takeaway}</p></div>
                 </div>
-                <IncidentPanel stage={index} mobile />
+                <IncidentPanel stage={index} story={story} mobile />
               </article>
             ))}
           </div>
-          <aside className="fa-story-sticky" aria-label="스크롤에 따라 연결되는 같은 민원 예시">
-            <IncidentPanel stage={activeStep} />
+          <aside className="fa-story-sticky" aria-label={story.aside}>
+            <IncidentPanel stage={activeStep} story={story} />
           </aside>
         </div>
-        <div className="fa-story-finish"><span>{incident.id}</span><p>접수부터 전달과 기록까지.<br className="fa-story-mobile-break" /> 업무가 한 흐름으로 이어집니다.</p><ArrowDown size={22} aria-hidden="true" /></div>
       </div>
     </section>
   );

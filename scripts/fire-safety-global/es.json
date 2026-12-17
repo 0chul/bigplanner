@@ -1,69 +1,114 @@
 {
-  "title": "Asistente de IA para inquilinos de edificios comerciales",
-  "description": "Ayuda a los equipos de instalaciones a responder preguntas habituales, registrar incidencias de climatización y mantenimiento y conservar un solo registro hasta el relevo de turno.",
-  "heading": "Asistente de IA para las solicitudes de los inquilinos",
-  "intro": "Responde a las preguntas habituales de los inquilinos con el manual del edificio. Cuando una solicitud requiere una visita, registra qué ha ocurrido y dónde para que el siguiente turno pueda continuar en el mismo registro.",
+  "title": "Asistente de IA para la gestión de incidencias en edificios de oficinas",
+  "description": "El chatbot atiende las consultas de los inquilinos y registra avisos de mantenimiento. Sigue una incidencia desde el primer mensaje hasta el cambio de turno.",
+  "heading": "Menos llamadas. Más tiempo para resolver incidencias.",
+  "intro": "El chatbot resuelve las dudas habituales con la información del manual del edificio. Si hace falta que vaya un técnico, anota qué ocurre y dónde.",
   "audience": "Para gestores de inmuebles comerciales, equipos de gestión de instalaciones y empresas de administración inmobiliaria.",
-  "workflowTitle": "De la consulta del inquilino al relevo de turno",
+  "workflowTitle": "Del primer aviso al cambio de turno",
   "steps": [
     [
-      "Responder preguntas habituales",
-      "El chatbot consulta el manual del edificio para responder preguntas sobre el estacionamiento de visitantes y otros servicios que recoge el manual."
+      "Responder a las consultas habituales",
+      "El chatbot consulta el manual del edificio para explicar, por ejemplo, cómo acceder al aparcamiento de visitas."
     ],
     [
-      "Registrar y asignar una solicitud",
-      "Si el aire acondicionado enfría poco, la IA registra la ubicación y los detalles. Un supervisor revisa la solicitud y asigna a una persona para que haga el seguimiento."
+      "Asignar la incidencia",
+      "Si el aire acondicionado no enfría bien, la IA anota qué ocurre y en qué sala. El responsable revisa el aviso y se lo asigna a un técnico."
     ],
     [
-      "Entregar el mismo registro al siguiente turno",
-      "El equipo entrante puede consultar lo que se notificó, las indicaciones dadas y la persona asignada. El personal autorizado confirma los horarios y las aprobaciones."
+      "Pasar el parte al siguiente turno",
+      "El equipo que entra de turno ve el aviso, la respuesta y el nombre del técnico en la misma ficha. Los horarios y las autorizaciones los confirma el personal competente."
     ]
   ],
-  "demoTitle": "Una incidencia de climatización en 27 segundos",
-  "demoNote": "La simulación muestra la interfaz en coreano con subtítulos en español.",
+  "demoTitle": "Del aviso al relevo en 27 segundos",
+  "demoNote": "El vídeo muestra un caso ficticio. La interfaz está en coreano y los subtítulos, en español.",
   "watch": {
-    "title": "Demo de IA para incidencias de climatización y relevo de turno",
-    "description": "En 27 segundos, una incidencia simulada de climatización pasa por el registro, la asignación y el relevo de turno. La interfaz está en coreano y los subtítulos están en español.",
-    "timelineTitle": "Qué ocurre en la demostración"
+    "title": "Cómo gestionar una incidencia de climatización con IA",
+    "description": "Sigue en 27 segundos un aviso sobre el aire acondicionado, desde que se registra hasta el cambio de turno. Simulación en coreano con subtítulos en español.",
+    "timelineTitle": "Pasos de la demo"
   },
   "subtitles": [
-    "Un inquilino avisa de poca refrigeración en la sala de reuniones común del 5.º piso.",
-    "La IA registra la ubicación y los detalles de la solicitud.",
-    "Un supervisor revisa la solicitud DEMO-012 y asigna a un responsable.",
-    "El siguiente turno consulta las notas y la asignación en el mismo registro.",
-    "BigPlanner Partners. Solicita una demostración en línea."
+    "Un inquilino avisa de que el aire no enfría bien en la sala de la 5.ª planta.",
+    "La IA registra el problema con el aire acondicionado y la sala afectada.",
+    "El responsable revisa el aviso DEMO-012 y se lo asigna a un técnico.",
+    "Al cambiar de turno, el equipo ve las notas y el técnico asignado en la misma ficha.",
+    "BigPlanner Partners · Solicita una demo online."
   ],
-  "caseTitle": "Registro de solicitudes en una empresa de gestión de edificios",
-  "caseSummary": "El equipo de gestión registraba a mano las solicitudes que llegaban por teléfono y mensajería. En la prueba de concepto se probó un chatbot web y móvil para orientar según el manual del edificio y registrar solicitudes. También se probó una interfaz de administración para derivarlas al personal.",
+  "caseTitle": "Una prueba piloto en una empresa de gestión inmobiliaria",
+  "caseSummary": "El equipo apuntaba a mano los avisos que recibía por teléfono o por mensaje. Durante el piloto probó un chatbot que responde a partir del manual del edificio y recoge avisos desde el ordenador o el móvil. Desde el panel de gestión, los responsables podían enviarlos al técnico correspondiente.",
   "caseLabels": [
-    "Solicitudes en la muestra interna",
-    "Omisiones al derivar solicitudes al personal responsable en esta muestra"
+    "Solicitudes revisadas",
+    "Solicitudes sin enviar al responsable"
   ],
-  "caseScope": "El informe final abarca del 23 de septiembre al 22 de octubre de 2026. Los datos corresponden a la muestra interna de la prueba de concepto, que incluye solicitudes creadas para comprobar las funciones.",
+  "caseScope": "Estas cifras solo corresponden a la muestra interna del piloto, del 23 de septiembre al 22 de octubre de 2026. El informe final incluye las solicitudes creadas para probar el sistema.",
   "caseLink": "Leer el resumen del caso en coreano",
-  "faqTitle": "Preguntas antes de una prueba piloto",
+  "faqTitle": "Preguntas frecuentes",
   "faq": [
     [
-      "¿Puede funcionar en nuestro idioma?",
-      "La demostración pública muestra el producto en coreano. Cuéntanos qué idiomas utilizan los ocupantes y el personal para valorar qué requeriría una prueba piloto."
+      "¿Puede responder el chatbot en español?",
+      "El vídeo muestra la interfaz en coreano con subtítulos en español. Cuéntanos qué idiomas usan los inquilinos y tu equipo para valorar cuáles podemos incluir en el piloto."
     ],
     [
-      "¿Podemos conservar la línea telefónica o el sistema de órdenes de trabajo?",
-      "El equipo puede seguir atendiendo llamadas. Al definir la prueba piloto, revisamos los canales actuales, los campos de registro y las integraciones necesarias."
+      "¿Podemos seguir usando el teléfono y nuestro programa de gestión de avisos?",
+      "Tu equipo puede seguir atendiendo llamadas. Antes de la prueba piloto revisaremos los canales que utilizas, los datos que necesitas registrar y las posibles integraciones con tu sistema."
     ],
     [
-      "¿Cómo gestionamos una emergencia?",
-      "Sigue los procedimientos y utiliza los contactos de emergencia establecidos para el edificio en caso de incendio, incidente de seguridad u otra urgencia."
+      "¿Qué hacemos en caso de emergencia?",
+      "En caso de incendio, riesgo para la seguridad u otra emergencia, llama a los teléfonos de emergencia indicados para el edificio y sigue los protocolos establecidos."
     ]
   ],
   "contactTitle": "Solicita una demostración en línea",
   "contactText": "Cuéntanos qué proceso del edificio quieres revisar. Coordinaremos la demostración en línea por correo electrónico.",
-  "quoteTitle": "Cómo preparamos un presupuesto",
-  "quoteText": "Preparamos un presupuesto de implantación y asistencia continua para cada proyecto según el número de edificios, sus manuales de operación, las integraciones necesarias y el alcance de la asistencia.",
-  "contactAction": "Solicitar una demostración por correo",
-  "formAction": "Solicitar una demostración en línea",
+  "quoteTitle": "¿Cuánto cuesta el servicio?",
+  "quoteText": "Preparamos un presupuesto de implantación y soporte en función del número de edificios, los manuales que haya que incorporar, las integraciones y el nivel de asistencia que necesites.",
+  "contactAction": "Solicitar una demo por correo electrónico",
+  "formAction": "Abrir el formulario de solicitud",
   "privacy": "Política de privacidad (en coreano)",
   "navLabel": "Elegir idioma",
-  "videoFallback": "Abrir el archivo de vídeo",
-  "subject": "[ES] Demostración del asistente de IA de BigPlanner para inquilinos"
+  "videoFallback": "Abrir el vídeo",
+  "subject": "[ES] Solicitud de demo para la gestión de incidencias",
+  "skip": "Ir al contenido",
+  "menu": "Abrir menú",
+  "close": "Cerrar menú",
+  "nav": [
+    "Cómo funciona",
+    "Ejemplos",
+    "Ventajas",
+    "Caso práctico",
+    "Implantación"
+  ],
+  "request": "Solicitar una demo",
+  "chat": "Ver ejemplos",
+  "service": "IA para la gestión de edificios",
+  "productTitle": "De la conversación a la ficha de seguimiento",
+  "productIntro": "Compara lo que ve el inquilino en el chat con la información que recibe tu equipo.",
+  "benefitsTitle": "Qué cambia en el día a día",
+  "onSite": "Equipo de mantenimiento",
+  "office": "Equipo de gestión inmobiliaria",
+  "points": [
+    "Adapta las respuestas a las normas de cada edificio.",
+    "Sigue cada aviso en la misma ficha desde que se recibe hasta que se asigna.",
+    "Valora la carga de trabajo en un edificio antes de ampliar el servicio a otros inmuebles."
+  ],
+  "process": [
+    [
+      "Análisis",
+      "Revisamos contigo las consultas más frecuentes, los canales de atención y los manuales disponibles."
+    ],
+    [
+      "Configuración",
+      "Definimos cómo acceder al chatbot, qué datos pedir y a quién enviar cada aviso."
+    ],
+    [
+      "Prueba piloto",
+      "Comprobamos las respuestas y el relevo entre turnos con situaciones habituales de tu edificio."
+    ],
+    [
+      "Formación",
+      "Tu equipo aprende a revisar las solicitudes y a asignarlas a la persona adecuada."
+    ],
+    [
+      "Soporte",
+      "Acordamos cómo mantener el servicio y actualizar los manuales."
+    ]
+  ]
 }

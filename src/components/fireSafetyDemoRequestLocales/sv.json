@@ -1,58 +1,73 @@
 {
   "page": {
-    "title": "Be om en AI-demo för fastighetsdrift | BigPlanner Partners",
-    "description": "Be om en demo online av BigPlanner Partners AI-baserade servicedesk för hyresgästärenden i kommersiella fastigheter.",
-    "back": "Se videon (27 sek.)",
+    "title": "Boka en demo av AI-assistenten för fastighetsdrift | BigPlanner Partners",
+    "description": "Se hur BigPlanner Partners hjälper driftpersonalen att svara på frågor och följa upp hyresgästernas felanmälningar.",
+    "back": "Se demofilmen",
     "example": "Prova ett interaktivt exempel",
-    "heading": "Se hur den AI-baserade servicedesken fungerar",
-    "intro": "Prata med oss om ärenden vid skiftbyte. Vi kommer överens om språk för varje fastighet. Videon visar ett koreanskt gränssnitt med svensk textning."
+    "heading": "Se hur chattboten kan hjälpa er i vardagen",
+    "intro": "Vi visar hur personalen följer upp ärenden vid skiftbytet och pratar om hur ni arbetar i dag. Demofilmen visar den koreanska versionen med svensk text."
   },
   "form": {
-    "heading": "Be om en demo online",
+    "heading": "Boka en digital demo",
     "required": "Obligatoriska fält",
-    "introduction": "När du har skickat din förfrågan kontaktar vi dig via e-post för att boka en demo online.",
-    "legend": "Uppgifter för demoförfrågan",
+    "introduction": "Vi mejlar dig för att hitta en tid som passar.",
+    "legend": "Kontaktuppgifter och önskemål",
     "company": "Företag eller organisation",
-    "companyPlaceholder": "Företagets eller byggnadens namn",
-    "name": "Kontaktpersonens namn",
+    "companyPlaceholder": "Ange företagets eller fastighetens namn.",
+    "name": "Kontaktperson",
     "namePlaceholder": "Ditt namn",
-    "role": "Roll",
+    "role": "Din roll",
     "rolePlaceholder": "Välj din roll",
     "roles": {
-      "head-office": "Huvudkontor för fastighetsförvaltning",
-      "site": "Lokal fastighetsförvaltning eller driftteam",
+      "head-office": "Huvudkontor",
+      "site": "Drift på plats",
       "other": "Annat"
     },
     "email": "E-postadress",
     "emailPlaceholder": "du@example.com",
-    "buildingCount": "Antal byggnader du förvaltar",
+    "buildingCount": "Antal byggnader ni förvaltar",
     "buildingCountPlaceholder": "T.ex. 3",
     "interests": "Vad vill du se i demon?",
-    "interestsPlaceholder": "T.ex. registrering av kylproblem, information om besöksparkering eller skiftöverlämning",
-    "interestsHint": "Utelämna personuppgifter som verkliga hyresgästers kontaktuppgifter och internt material.",
+    "interestsPlaceholder": "Till exempel fel på luftkonditioneringen, besöksparkering eller skiftbyte",
+    "interestsHint": "Ta inte med internt material eller personuppgifter, till exempel kontaktuppgifter till hyresgäster.",
     "optional": "Valfritt",
     "website": "Webbplats",
-    "consent": "Jag samtycker till att mina personuppgifter samlas in och används för att behandla min demoförfrågan.",
+    "consent": "Jag samtycker till att BigPlanner Partners samlar in och använder mina personuppgifter för att hantera min förfrågan.",
     "consentRequired": "(Obligatoriskt)",
-    "submit": "Skicka demoförfrågan",
-    "submitting": "Skickar din förfrågan",
-    "afterSubmit": "Du kan be om en demo utan att lämna handböcker eller uppgifter om faktiska hyresgästärenden.",
+    "submit": "Skicka förfrågan",
+    "submitting": "Skickar …",
+    "afterSubmit": "Du behöver inte skicka in driftinstruktioner eller exempel på verkliga ärenden.",
     "validationSummary": "Kontrollera de markerade fälten och försök igen.",
     "invalidRequest": "Vi kunde inte skicka din förfrågan. Kontrollera uppgifterna och försök igen.",
     "failedRequest": "Vi kunde inte skicka din förfrågan. Dina uppgifter finns kvar i formuläret. Försök igen om en stund eller mejla oss på adressen nedan.",
-    "successLabel": "Förfrågan mottagen",
-    "successTitle": "Vi har tagit emot din demoförfrågan.",
-    "successText": "Vi kontaktar dig på den e-postadress du angav för att boka demon.",
+    "successLabel": "Skickat",
+    "successTitle": "Tack för din förfrågan!",
+    "successText": "Vi mejlar dig för att boka en tid för demon.",
     "emailLabel": "Kontakt",
-    "reset": "Starta en ny förfrågan",
+    "reset": "Skicka en ny förfrågan",
     "privacy": {
       "title": "Så samlar vi in och använder dina personuppgifter",
       "rows": [
-        ["Vem samlar in och använder uppgifterna?", "BigPlanner Partners"],
-        ["Varför använder vi uppgifterna?", "För att behandla demoförfrågningar, diskutera införandet av lösningen och boka demonstrationer online."],
-        ["Vilka uppgifter samlar vi in?", "Företagets eller organisationens namn, kontaktpersonens namn, e-postadress och roll. Vi samlar bara in antalet byggnader du förvaltar och vilka arbetsflöden du är intresserad av om du uppger dem."],
-        ["Hur länge sparar vi uppgifterna?", "I upp till 90 dagar från det datum då vi tar emot din förfrågan. Du kan begära radering via e-postadressen nedan."],
-        ["Ditt val", "Du kan välja att avstå från att samtycka. Samtycke krävs för att kunna skicka en förfrågan om en demo online."]
+        [
+          "Vem samlar in och använder uppgifterna?",
+          "BigPlanner Partners"
+        ],
+        [
+          "Varför använder vi uppgifterna?",
+          "För att hantera din förfrågan, diskutera hur ni kan komma igång och boka en digital demo."
+        ],
+        [
+          "Vilka uppgifter samlar vi in?",
+          "Företagets eller organisationens namn samt kontaktpersonens namn, e-postadress och roll. Vi registrerar bara antalet byggnader och dina önskemål om demon om du anger dem."
+        ],
+        [
+          "Hur länge sparar vi uppgifterna?",
+          "I högst 90 dagar från det att vi tar emot din förfrågan. Mejla oss på adressen nedan om du vill att vi raderar uppgifterna."
+        ],
+        [
+          "Ditt val",
+          "Det är frivilligt att samtycka. Utan samtycke kan du inte använda formuläret för att boka en digital demo."
+        ]
       ],
       "contact": "Frågor och begäran om radering"
     }
@@ -60,10 +75,10 @@
   "errors": {
     "company": "Ange ett företags- eller organisationsnamn på högst 120 tecken.",
     "name": "Ange kontaktpersonens namn med högst 80 tecken.",
-    "email": "Kontrollera att e-postadressen är giltig.",
+    "email": "Ange en giltig e-postadress.",
     "role": "Välj din roll.",
     "buildingCount": "Ange ett heltal från 1 till 100 000.",
     "interests": "Beskriv med högst 1 000 tecken vad du vill se i demon.",
-    "consent": "Samtyck till att vi samlar in och använder dina personuppgifter för att behandla din demoförfrågan."
+    "consent": "För att skicka formuläret behöver du samtycka till att vi samlar in och använder dina personuppgifter."
   }
 }

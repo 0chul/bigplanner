@@ -1,69 +1,114 @@
 {
-  "title": "Tekoälyavusteinen palvelupyyntökanava toimitiloihin",
-  "description": "Kiinteistön ylläpito voi vastata vuokralaisten tavallisiin kysymyksiin, kirjata LVI- ja huoltopyynnöt ja seurata samaa pyyntöä vastaanotosta vuoronvaihtoon.",
-  "heading": "Tekoälyavusteinen palvelukanava vuokralaisille",
-  "intro": "Vastaa vuokralaisten tavallisiin kysymyksiin kiinteistön ohjeiden perusteella. Kun palvelupyyntö vaatii käynnin paikan päällä, kirjaa tapahtuma ja sijainti, jotta seuraava vuoro voi jatkaa saman pyynnön käsittelyä.",
+  "title": "Tekoälyavustaja toimitilojen huoltopyyntöihin",
+  "description": "Chatbot vastaa vuokralaisten kysymyksiin ja kirjaa huoltopyynnöt. Kiinteistönhuolto näkee samasta pyynnöstä, mitä on sovittu ja kuka jatkaa työtä vuoron vaihtuessa.",
+  "heading": "Vähemmän rutiineja. Enemmän aikaa huoltoon.",
+  "intro": "Chatbot vastaa vuokralaisille kiinteistön ohjeiden mukaan. Jos huoltoa tarvitaan paikan päällä, se kirjaa, missä vika on ja miten se ilmenee.",
   "audience": "Toimitilojen kiinteistöpäälliköille, ylläpitotiimeille ja kiinteistöjen hallinnointia hoitaville yrityksille.",
-  "workflowTitle": "Vuokralaisen kysymyksestä vuoronvaihtoon",
+  "workflowTitle": "Vikailmoituksesta vuoronvaihtoon",
   "steps": [
     [
-      "Vastaa tavallisiin kysymyksiin",
-      "Chatbot käyttää kiinteistön ohjeita vastatessaan esimerkiksi vieraspysäköintiä ja muita kiinteistön palveluja koskeviin kysymyksiin."
+      "Vastaukset yleisiin kysymyksiin",
+      "Chatbot hakee vastaukset esimerkiksi vieraspysäköintiä koskeviin kysymyksiin kiinteistön omista ohjeista."
     ],
     [
-      "Kirjaa palvelupyyntö ja nimeä vastuuhenkilö",
-      "Kun vuokralainen ilmoittaa esimerkiksi jäähdytysongelmasta, tekoäly kirjaa sijainnin ja pyynnön tiedot. Vuorovastaava tarkistaa pyynnön ja nimeää vastuuhenkilön."
+      "Huoltopyynnön kirjaaminen ja työnjako",
+      "Jos vaikkapa kokoushuoneen jäähdytys ei toimi kunnolla, avustaja kirjaa tilan ja vian kuvauksen. Vuorovastaava tarkistaa pyynnön ja valitsee tekijän."
     ],
     [
-      "Jatka saman pyynnön käsittelyä seuraavassa vuorossa",
-      "Seuraava vuoro näkee, mitä ilmoitettiin, mitä ohjeita annettiin ja kenelle pyyntö osoitettiin. Aikataulut ja hyväksynnät vahvistaa työntekijä, jolla on siihen valtuudet."
+      "Tiedot seuraavalle vuorolle",
+      "Seuraava vuoro näkee, mitä vuokralainen ilmoitti, mitä hänelle vastattiin ja kuka hoitaa asian. Aikatauluista ja työluvista päättävät edelleen siihen valtuutetut työntekijät."
     ]
   ],
-  "demoTitle": "Jäähdytysongelman käsittely 27 sekunnissa",
-  "demoNote": "Kuvitteellisen esimerkin käyttöliittymä on koreankielinen ja tekstitys suomeksi.",
+  "demoTitle": "Vikailmoituksesta vuoronvaihtoon 27 sekunnissa",
+  "demoNote": "Esimerkkitilanne on kuvitteellinen. Käyttöliittymä on koreaksi ja tekstitys suomeksi.",
   "watch": {
-    "title": "Tekoälyavusteinen palvelupyyntö ja vuoronvaihto",
-    "description": "Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.",
-    "timelineTitle": "Mitä demossa tapahtuu"
+    "title": "Miten huoltopyyntö siirtyy seuraavalle vuorolle?",
+    "description": "Katso 27 sekunnin esimerkki siitä, miten chatbot kirjaa jäähdytysongelman, vuorovastaava valitsee tekijän ja seuraava vuoro jatkaa asian hoitamista.",
+    "timelineTitle": "Näin huoltopyyntö etenee"
   },
   "subtitles": [
-    "Vuokralainen ilmoittaa 5. kerroksen yhteisen kokoustilan jäähdytysongelmasta.",
-    "Tekoäly kirjaa sijainnin ja pyynnön tiedot.",
-    "Vuorovastaava tarkistaa pyynnön DEMO-012 ja nimeää vastuuhenkilön.",
-    "Seuraava vuoro näkee kirjaukset ja vastuuhenkilön samasta pyynnöstä.",
-    "BigPlanner Partners. Pyydä etäesittelyä."
+    "Vuokralaisen mukaan 5. kerroksen yhteisessä kokoustilassa on liian kuuma.",
+    "Avustaja kirjaa tilan ja kuvauksen jäähdytysongelmasta.",
+    "Vuorovastaava tarkistaa pyynnön DEMO-012 ja valitsee tekijän.",
+    "Seuraava vuoro näkee samasta pyynnöstä muistiinpanot ja työn tekijän.",
+    "Pyydä BigPlanner Partnersilta etäesittelyä."
   ],
-  "caseTitle": "Vuokralaisten palvelupyyntöjen vastaanotto kiinteistöalan yrityksessä",
-  "caseSummary": "Kiinteistön ylläpito kirjasi aiemmin puhelimitse ja viesteillä tulleet pyynnöt käsin. Rajatussa toimivuuskokeilussa testattiin verkossa ja mobiililaitteilla toimivaa chatbotia, joka vastasi kysymyksiin kiinteistön ohjeiden perusteella ja kirjasi pyynnöt. Pyyntöjen välittämistä työntekijöille kokeiltiin hallintanäkymässä.",
+  "caseTitle": "Näin kiinteistöpalveluyritys kokeili chatbotia",
+  "caseSummary": "Huolto kirjasi aiemmin puhelimitse ja viesteillä tulleet pyynnöt käsin. Yritys kokeili verkossa ja mobiililaitteilla toimivaa chatbotia, joka vastasi kysymyksiin kiinteistön ohjeiden mukaan ja kirjasi huoltopyynnöt. Työnjohto pystyi jakamaan tehtävät suoraan hallintanäkymästä.",
   "caseLabels": [
-    "Palvelupyyntöjä sisäisessä otoksessa",
-    "Otoksen pyynnöt, joita ei välitetty vastuuhenkilölle"
+    "Otoksen huoltopyynnöt",
+    "Pyynnöt, jotka eivät tavoittaneet vastuuhenkilöä"
   ],
-  "caseScope": "Loppuraportti kattaa ajanjakson 23. syyskuuta – 22. lokakuuta 2026. Luvut koskevat sisäisen toimivuuskokeilun otosta, joka sisältää myös toimintojen testausta varten tehtyjä palvelupyyntöjä.",
+  "caseScope": "Loppuraportin luvut koskevat vain yrityksen sisäistä kokeilua 23.9.–22.10.2026. Otoksessa on mukana myös toimintoja testattaessa tehtyjä pyyntöjä.",
   "caseLink": "Lue tapauskuvaus koreaksi",
-  "faqTitle": "Kysymyksiä ennen kokeilua",
+  "faqTitle": "Usein kysyttyä",
   "faq": [
     [
-      "Voiko ratkaisua käyttää omalla kielellämme?",
-      "Julkisessa esittelyssä näkyvä käyttöliittymä on koreankielinen. Kerro, mitä kieliä tilojen käyttäjät ja työntekijät käyttävät, jotta voimme arvioida, mitä kokeilu edellyttäisi."
+      "Voiko chatbotia käyttää suomeksi?",
+      "Videolla näkyy koreankielinen versio, ja tekstitys on suomeksi. Kerro, mitä kieliä vuokralaiset ja henkilöstö käyttävät, niin selvitämme, millä kielillä palvelua voi kokeilla."
     ],
     [
-      "Voimmeko säilyttää nykyisen puhelinpalvelun tai työnohjausjärjestelmän?",
-      "Voitte edelleen vastaanottaa puheluita. Kokeilua suunnitellessa käymme läpi nykyiset kanavat, kirjattavat tiedot ja järjestelmien liitäntätarpeet."
+      "Voimmeko jatkaa puhelinpalvelua ja käyttää nykyistä työnohjausjärjestelmäämme?",
+      "Voitte edelleen ottaa vastaan puheluita. Ennen kokeilua selvitämme, miten otatte pyyntöjä vastaan, mitä tietoja kirjaatte ja mitä järjestelmiä palveluun pitäisi liittää."
     ],
     [
-      "Miten toimimme hätätilanteessa?",
-      "Noudata kiinteistön vakiintuneita yhteydenotto- ja toimintaohjeita tulipalossa, turvallisuuspoikkeamassa tai muussa kiireellisessä tilanteessa."
+      "Miten hätätilanteessa toimitaan?",
+      "Noudata tulipalon, vaaratilanteen tai muun kiireellisen tapahtuman yhteydessä kiinteistön hälytys- ja toimintaohjeita."
     ]
   ],
   "contactTitle": "Pyydä etäesittelyä",
   "contactText": "Kerro, minkä kiinteistösi työprosessin haluat käydä läpi. Sovimme etäesittelyn ajankohdan sähköpostitse.",
-  "quoteTitle": "Miten tarjous laaditaan",
-  "quoteText": "Annamme hankekohtaisen tarjouksen käyttöönotosta ja jatkuvasta tuesta. Otamme huomioon rakennusten määrän, niiden käyttö- ja ylläpito-ohjeet, tarvittavat järjestelmäliitännät ja tuen laajuuden.",
+  "quoteTitle": "Mistä hinta muodostuu?",
+  "quoteText": "Saat tarjouksen käyttöönotosta ja jatkuvasta tuesta. Hintaan vaikuttavat rakennusten määrä, ohjeiden laajuus, tarvittavat järjestelmäyhteydet ja tuen tarve.",
   "contactAction": "Pyydä esittelyä sähköpostitse",
-  "formAction": "Lähetä esittelypyyntö verkossa",
+  "formAction": "Pyydä esittelyä lomakkeella",
   "privacy": "Tietosuojaseloste (koreaksi)",
   "navLabel": "Valitse kieli",
-  "videoFallback": "Avaa demovideo",
-  "subject": "[FI] Esittelypyyntö BigPlannerin palvelupyyntökanavasta"
+  "videoFallback": "Avaa esittelyvideo",
+  "subject": "[FI] BigPlannerin kiinteistönhuollon tekoälyavustajan esittely",
+  "skip": "Siirry sisältöön",
+  "menu": "Avaa valikko",
+  "close": "Sulje valikko",
+  "nav": [
+    "Näin se toimii",
+    "Esimerkit",
+    "Hyödyt",
+    "Kokeilu",
+    "Käyttöönotto"
+  ],
+  "request": "Pyydä esittelyä",
+  "chat": "Katso esimerkit",
+  "service": "Kiinteistönhuollon tekoälyavustaja",
+  "productTitle": "Mitä keskustelusta kirjataan?",
+  "productIntro": "Vertaa vuokralaisen saamaa vastausta siihen, mitä huolto näkee pyynnössä.",
+  "benefitsTitle": "Miten työ helpottuu?",
+  "onSite": "Kiinteistönhuolto",
+  "office": "Kiinteistöjen hallinta",
+  "points": [
+    "Sovita vastaukset kunkin kiinteistön omiin ohjeisiin.",
+    "Kirjaa kaikissa kohteissa samat tiedot ilmoituksen vastaanotosta työnjakoon asti.",
+    "Kokeile palvelua ensin yhdessä kohteessa ja arvioi, miten se vaikuttaa työmäärään."
+  ],
+  "process": [
+    [
+      "Kartoitus",
+      "Selvitämme, mitä vuokralaiset kysyvät, miten he ottavat yhteyttä ja mitä ohjeita käytätte."
+    ],
+    [
+      "Asetukset",
+      "Sovimme, mistä vuokralaiset pääsevät chattiin, mitä tietoja kirjataan ja kenelle pyynnöt välitetään."
+    ],
+    [
+      "Kokeilu",
+      "Kokeilemme vastaamista ja tietojen siirtoa vuoronvaihdossa kiinteistölle tyypillisillä esimerkeillä."
+    ],
+    [
+      "Koulutus",
+      "Opastamme henkilöstöä tarkistamaan pyynnöt ja jakamaan tehtävät."
+    ],
+    [
+      "Tuki",
+      "Autamme ylläpidossa ja ohjeiden päivittämisessä sopimuksen mukaan."
+    ]
+  ]
 }

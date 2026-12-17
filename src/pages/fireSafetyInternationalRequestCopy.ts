@@ -22,12 +22,12 @@ type DemoRequestTranslation = DemoRequestFormTranslation & {
 export const internationalDemoRequestCopy: Readonly<Record<string, DemoRequestTranslation>> = {
   en: {
     page: {
-      title: 'Request a facilities AI demo | BigPlanner Partners',
-      description: 'Request an online demonstration of BigPlanner Partners’ AI tenant service desk for commercial facilities teams.',
+      title: 'Request a tenant services chatbot demo | BigPlanner Partners',
+      description: 'Schedule an online demo to see how the chatbot answers tenant questions and helps your team track maintenance requests across shifts.',
       back: 'Watch the 27-second video',
       example: 'Try an interactive example',
-      heading: 'See the AI helpdesk in action',
-      intro: 'Discuss request handovers with us. We agree on the service language for each site. The video shows a Korean interface with English captions.',
+      heading: 'See how it would work in your building',
+      intro: 'We’ll walk through a tenant request from the first message to the next shift, then talk about how your team handles similar issues. The preview video is in Korean with English captions.',
     },
     form: demoRequestCopy.en,
     errors: englishDemoFieldErrors,

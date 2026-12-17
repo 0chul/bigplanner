@@ -2,15 +2,15 @@ import {lazy, StrictMode, Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HelmetProvider} from 'react-helmet-async';
 import App from './App.tsx';
-import { fireSafetyHost, fireSafetyPath } from './utils/fireSafetyLanding';
-import { fireSafetyRequestPages } from './utils/fireSafetyLocales.js';
+import { fireSafetyHost } from './utils/fireSafetyLanding';
+import { fireSafetyLanguages, fireSafetyRequestPages } from './utils/fireSafetyLocales.js';
 import './index.css';
 
 const { hostname, pathname } = window.location;
 const pathWithTrailingSlash = pathname.endsWith('/') ? pathname : pathname + '/';
 const isDemoRequest = fireSafetyRequestPages.has(pathWithTrailingSlash);
 const isFireSafetyRoute =
-  pathWithTrailingSlash === fireSafetyPath ||
+  fireSafetyLanguages.some(({path, videoPath}) => pathWithTrailingSlash === path || pathWithTrailingSlash === videoPath) ||
   isDemoRequest ||
   (hostname === fireSafetyHost && pathname === '/');
 if (isFireSafetyRoute || pathWithTrailingSlash === '/service/') {

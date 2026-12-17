@@ -1,84 +1,84 @@
 {
   "page": {
-    "title": "申請設施管理 AI 網上示範 | BigPlanner Partners",
-    "description": "為商廈設施管理團隊提供 BigPlanner Partners 租戶查詢 AI 助手的網上示範。",
-    "back": "觀看 27 秒短片",
+    "title": "預約物業管理 AI 助手網上示範 | BigPlanner Partners",
+    "description": "預約 BigPlanner Partners 網上示範，了解物業管理 AI 助手如何協助商廈管理處解答租戶查詢、接報和交更。",
+    "back": "觀看示範短片",
     "example": "體驗互動示例",
-    "heading": "看看租戶查詢 AI 助手如何運作",
-    "intro": "與我們商討租戶個案的交更流程。服務語言按大廈需要另議。短片採用韓文介面，附繁體中文字幕。"
+    "heading": "看看 AI 如何協助管理處跟進租戶查詢",
+    "intro": "我們會示範如何接報、安排同事跟進和交更，並與你商討如何配合大廈現有的工作流程。示範短片採用韓文介面，附繁體中文字幕。"
   },
   "form": {
-    "heading": "申請網上示範",
+    "heading": "預約網上示範",
     "required": "必填項目",
-    "introduction": "提交申請後，我們會以電郵與你協調網上示範時間。",
-    "legend": "示範申請資料",
+    "introduction": "收到申請後，我們會以電郵聯絡你，商定示範時間。",
+    "legend": "預約資料",
     "company": "公司或機構名稱",
-    "companyPlaceholder": "公司或大廈名稱",
+    "companyPlaceholder": "請填寫公司、機構或大廈名稱。",
     "name": "聯絡人姓名",
-    "namePlaceholder": "你的姓名",
+    "namePlaceholder": "請輸入姓名",
     "role": "職務",
-    "rolePlaceholder": "選擇你的職務",
+    "rolePlaceholder": "請選擇職務",
     "roles": {
       "head-office": "物業管理公司總部",
-      "site": "駐場管理處或設施管理團隊",
+      "site": "駐場管理或工程人員",
       "other": "其他"
     },
     "email": "電郵地址",
     "emailPlaceholder": "you@example.com",
-    "buildingCount": "管理的大廈數目",
+    "buildingCount": "負責管理的大廈數目",
     "buildingCountPlaceholder": "例如 3",
-    "interests": "想在示範中了解哪些工作？",
-    "interestsPlaceholder": "例如登記冷氣問題、提供訪客泊車指引或交更跟進",
-    "interestsHint": "請勿填寫租戶的實際聯絡資料等個人資料，或提供內部文件內容。",
+    "interests": "希望我們示範哪些工作流程？",
+    "interestsPlaceholder": "例如跟進冷氣問題、解答訪客泊車查詢或交更",
+    "interestsHint": "請勿填寫租戶聯絡資料等個人資料，或抄錄內部文件內容。",
     "optional": "選填",
     "website": "網站",
-    "consent": "我同意收集及使用我的個人資料，以處理我的示範申請。",
-    "consentRequired": "（必須）",
-    "submit": "提交示範申請",
+    "consent": "我同意 BigPlanner Partners 收集及使用我的個人資料，以處理網上示範申請。",
+    "consentRequired": "（必填）",
+    "submit": "提交預約申請",
     "submitting": "正在提交申請",
-    "afterSubmit": "申請示範毋須提供大廈管理指引或真實租戶個案紀錄。",
-    "validationSummary": "請檢查已標示的欄位，然後再試。",
+    "afterSubmit": "預約時毋須提供大廈管理指引或實際的租戶個案紀錄。",
+    "validationSummary": "請核對已標示的欄位，再提交申請。",
     "invalidRequest": "未能提交申請。請檢查所填資料，然後再試。",
-    "failedRequest": "未能提交申請，已填資料仍然保留。請稍後再試，或電郵至下方地址與我們聯絡。",
-    "successLabel": "已收到申請",
-    "successTitle": "我們已收到你的示範申請。",
-    "successText": "我們會透過你提供的電郵地址安排示範時間。",
-    "emailLabel": "聯絡",
-    "reset": "開始另一份申請",
+    "failedRequest": "未能提交申請。你填寫的資料仍在表格內。請稍後再試，或透過以下電郵地址聯絡我們。",
+    "successLabel": "申請已提交",
+    "successTitle": "我們已收到你的預約申請。",
+    "successText": "我們會按你提供的電郵地址聯絡你，安排示範時間。",
+    "emailLabel": "查詢電郵",
+    "reset": "提交另一份申請",
     "privacy": {
-      "title": "我們如何收集及使用個人資料",
+      "title": "個人資料收集聲明",
       "rows": [
         [
           "收集及使用資料的機構",
           "BigPlanner Partners"
         ],
         [
-          "用途",
-          "處理示範申請、商討採用方案及安排網上示範。"
+          "收集目的",
+          "處理網上示範申請、商討系統的應用安排及預約示範時間。"
         ],
         [
           "收集的資料",
-          "公司或機構名稱、聯絡人姓名、電郵地址及職務。管理的大廈數目及想了解的工作流程，只會在你提供時收集。"
+          "公司或機構名稱、聯絡人姓名、電郵地址及職務。大廈數目及希望了解的工作流程屬選填資料，只有在你填寫時才會收集。"
         ],
         [
           "保留期限",
-          "由我們收到申請當日起計，最多保留90天。你可透過下方電郵地址要求刪除資料。"
+          "由收到申請當日起計，最多保留 90 天。如需刪除個人資料，請透過以下電郵地址聯絡我們。"
         ],
         [
-          "你的選擇",
-          "你可拒絕同意。提交網上示範申請須先取得你的同意。"
+          "是否同意提供資料",
+          "你可選擇不同意收集及使用個人資料，但在此情況下便無法提交網上示範申請。"
         ]
       ],
-      "contact": "查詢及刪除資料要求"
+      "contact": "查詢及申請刪除資料"
     }
   },
   "errors": {
-    "company": "請輸入不多於120個字元的公司或機構名稱。",
-    "name": "請輸入不多於80個字元的聯絡人姓名。",
-    "email": "請確認電郵地址有效。",
-    "role": "請選擇你的職務。",
-    "buildingCount": "請輸入1至100,000之間的整數。",
-    "interests": "請用不多於1,000個字元描述想了解的工作。",
-    "consent": "請同意收集及使用個人資料，以處理你的示範申請。"
+    "company": "請輸入公司或機構名稱，最多 120 個字元。",
+    "name": "請輸入聯絡人姓名，最多 80 個字元。",
+    "email": "請輸入有效的電郵地址。",
+    "role": "請選擇職務。",
+    "buildingCount": "請輸入 1 至 100,000 之間的整數。",
+    "interests": "請用 1,000 個字元以內說明希望了解的工作流程。",
+    "consent": "請先同意我們收集及使用你的個人資料，以處理示範申請。"
   }
 }

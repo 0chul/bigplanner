@@ -54,8 +54,8 @@ async function generateSitemap() {
         changefreq: 'monthly',
         video: {
           ...demoVideo,
-          title: '방재실 AI 민원 도우미 27초 데모',
-          description: '입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.',
+          title: '방재실 AI 민원 도우미 시연 영상',
+          description: '방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요.',
         },
       },
       ...fireSafetyTranslations.map(({ code, videoPath }) => {

@@ -31,12 +31,13 @@ html:has(.fa-demo-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
   font-size: 16px;
   line-height: 1.55;
 }
-.fa-demo-dialog .fa-request-form { max-height: calc(var(--fa-view-height) - 32px); }
+.fa-demo-dialog .fa-request-form { max-height: calc(var(--fa-view-height) - 88px); }
 .fa-form-panel .fa-request-form { --form-padding: 0px; }
 .fa-form-panel .fa-form-body { padding-block-end: 0; }
 .fa-form-panel .fa-form-heading { padding-block-start: 0; min-height: 0; }
 .fa-international-demo .fa-request-form { --fa-signal: var(--fa-accent); --fa-signal-light: var(--fa-tint); }
-.fa-request-form button { cursor: pointer; }
+.fa-standalone main .fa-request-form { border: 1px solid var(--fa-line); border-radius: 20px; }
+.fa-request-form button, .fa-demo-options summary { cursor: pointer; }
 .fa-request-form svg, .fa-form-privacy svg { flex-shrink: 0; }
 .fa-form-heading {
   display: flex;

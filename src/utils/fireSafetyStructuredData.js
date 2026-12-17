@@ -156,7 +156,7 @@ export function fireSafetyProductStructuredData({
     name: title,
     description,
     inLanguage: code,
-    dateModified: '2026-12-12',
+    dateModified: '2026-12-17',
     isPartOf: {
       '@type': 'WebSite',
       '@id': `${siteOrigin}/#website`,
@@ -177,7 +177,7 @@ export function fireSafetyProductStructuredData({
       ? {
           speakable: {
             '@type': 'SpeakableSpecification',
-            cssSelector: ['.fa-aeo-answer', '#fa-story-title', '.fa-faq-list summary', '.fa-faq-list details > p'],
+            cssSelector: ['.fa-intro-description', '#fa-story-title', '.fa-faq-list summary', '.fa-faq-list details > p'],
           },
         }
       : {}),

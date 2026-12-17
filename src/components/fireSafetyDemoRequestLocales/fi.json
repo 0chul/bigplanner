@@ -1,72 +1,72 @@
 {
   "page": {
-    "title": "Pyydä kiinteistön ylläpidon tekoälyesittelyä | BigPlanner Partners",
-    "description": "Pyydä BigPlanner Partnersin tekoälyavusteisen palvelukanavan etäesittelyä. Kanava on tarkoitettu toimitilojen vuokralaisten palvelupyyntöjen käsittelyyn.",
-    "back": "Katso video (27 s)",
+    "title": "Pyydä kiinteistönhuollon chatbotin esittelyä | BigPlanner Partners",
+    "description": "Tutustu etäesittelyssä siihen, miten BigPlanner Partnersin chatbot vastaa vuokralaisille ja kirjaa huoltopyynnöt.",
+    "back": "Katso esittelyvideo",
     "example": "Kokeile interaktiivista demoa",
-    "heading": "Katso, miten tekoälyavusteinen palvelukanava toimii",
-    "intro": "Keskustellaan pyyntöjen siirrosta vuoronvaihdossa. Palvelukielestä sovitaan kohteittain. Videolla on koreankielinen käyttöliittymä ja suomenkielinen tekstitys."
+    "heading": "Näin chatbot voi auttaa kiinteistönhuoltoa",
+    "intro": "Näytämme, miten huoltopyyntö siirtyy vuorolta toiselle, ja keskustelemme kiinteistönne käytännöistä. Videolla näkyy koreankielinen versio suomeksi tekstitettynä."
   },
   "form": {
     "heading": "Pyydä etäesittelyä",
     "required": "Pakolliset kentät",
-    "introduction": "Kun olet lähettänyt pyynnön, otamme yhteyttä sähköpostitse ja sovimme etäesittelyn ajankohdan.",
+    "introduction": "Otamme yhteyttä sähköpostitse ja sovimme sopivan ajan etäesittelylle.",
     "legend": "Esittelypyynnön tiedot",
     "company": "Yritys tai organisaatio",
-    "companyPlaceholder": "Yrityksen tai rakennuksen nimi",
+    "companyPlaceholder": "Kirjoita yrityksen tai kiinteistön nimi.",
     "name": "Yhteyshenkilön nimi",
     "namePlaceholder": "Nimesi",
-    "role": "Tehtävä",
+    "role": "Tehtäväsi",
     "rolePlaceholder": "Valitse tehtäväsi",
     "roles": {
-      "head-office": "Kiinteistönhallintayrityksen pääkonttori",
-      "site": "Kohteen hallinto tai kiinteistön ylläpito",
+      "head-office": "Pääkonttori",
+      "site": "Kiinteistönhuolto",
       "other": "Muu"
     },
     "email": "Sähköpostiosoite",
     "emailPlaceholder": "nimi@example.com",
-    "buildingCount": "Hallinnoitavien rakennusten määrä",
+    "buildingCount": "Kuinka monesta rakennuksesta vastaatte?",
     "buildingCountPlaceholder": "Esim. 3",
     "interests": "Mitä haluat nähdä esittelyssä?",
-    "interestsPlaceholder": "Esim. jäähdytysongelmien kirjaaminen, vieraspysäköinnin ohjeistus tai vuoronvaihto",
-    "interestsHint": "Jätä pois henkilötiedot, kuten vuokralaisten todelliset yhteystiedot, sekä sisäinen aineisto.",
+    "interestsPlaceholder": "Esimerkiksi vikailmoituksen kirjaamisen, vieraspysäköinnin ohjeet tai vuoronvaihdon",
+    "interestsHint": "Älä lisää henkilötietoja, kuten vuokralaisten yhteystietoja, tai sisäisiä asiakirjoja.",
     "optional": "Valinnainen",
     "website": "Verkkosivusto",
-    "consent": "Suostun henkilötietojeni keräämiseen ja käyttöön esittelypyyntöni käsittelyä varten.",
+    "consent": "Suostun siihen, että BigPlanner Partners kerää ja käyttää henkilötietojani esittelypyyntöni käsittelyyn.",
     "consentRequired": "(Pakollinen)",
     "submit": "Lähetä esittelypyyntö",
-    "submitting": "Lähetetään esittelypyyntöä",
-    "afterSubmit": "Voit pyytää esittelyä toimittamatta kiinteistön ohjeita tai vuokralaisten todellisia palvelupyyntöjä.",
+    "submitting": "Lähetetään…",
+    "afterSubmit": "Et tarvitse esittelyä varten kiinteistön ohjeita tai vuokralaisten huoltopyyntöjä.",
     "validationSummary": "Tarkista merkityt kentät ja yritä uudelleen.",
     "invalidRequest": "Pyyntöä ei voitu lähettää. Tarkista tiedot ja yritä uudelleen.",
-    "failedRequest": "Pyyntöä ei voitu lähettää. Syöttämäsi tiedot ovat edelleen lomakkeella. Yritä hetken kuluttua uudelleen tai kirjoita alla olevaan sähköpostiosoitteeseen.",
-    "successLabel": "Pyyntö vastaanotettu",
-    "successTitle": "Esittelypyyntösi on vastaanotettu.",
-    "successText": "Otamme yhteyttä ilmoittamaasi sähköpostiosoitteeseen sopiaksemme esittelyn ajankohdan.",
-    "emailLabel": "Yhteydenotot",
-    "reset": "Tee uusi pyyntö",
+    "failedRequest": "Lähetys ei onnistunut. Tiedot ovat tallessa lomakkeella. Yritä hetken kuluttua uudelleen tai lähetä meille sähköpostia alla olevaan osoitteeseen.",
+    "successLabel": "Pyyntö lähetetty",
+    "successTitle": "Kiitos esittelypyynnöstä!",
+    "successText": "Sovimme esittelyajan kanssasi sähköpostitse.",
+    "emailLabel": "Ota yhteyttä",
+    "reset": "Lähetä uusi pyyntö",
     "privacy": {
       "title": "Näin keräämme ja käytämme henkilötietojasi",
       "rows": [
         [
-          "Kuka kerää ja käyttää henkilötietoja?",
+          "Kuka kerää ja käyttää tietoja?",
           "BigPlanner Partners"
         ],
         [
-          "Mihin käytämme henkilötietoja?",
-          "Käsittelemme esittelypyyntöjä, keskustelemme käyttöönotosta ja sovimme etäesittelyjen ajankohdista."
+          "Mihin tietoja käytetään?",
+          "Käsittelemme esittelypyyntösi, keskustelemme käyttöönotosta ja sovimme etäesittelyn ajankohdan."
         ],
         [
           "Mitä tietoja keräämme?",
-          "Yrityksen tai organisaation nimen, yhteyshenkilön nimen, sähköpostiosoitteen ja tehtävän. Keräämme hallinnoimiesi rakennusten määrän ja tiedot sinua kiinnostavista työprosesseista vain, jos ilmoitat ne."
+          "Yrityksen tai organisaation nimen sekä yhteyshenkilön nimen, sähköpostiosoitteen ja tehtävän. Kirjaamme rakennusten määrän ja esittelyä koskevat toiveesi vain, jos ilmoitat ne."
         ],
         [
-          "Kuinka kauan säilytämme tietoja?",
-          "Säilytämme tietoja enintään 90 päivää pyynnön vastaanottamisesta. Voit pyytää tietojen poistamista kirjoittamalla alla olevaan sähköpostiosoitteeseen."
+          "Kuinka kauan tietoja säilytetään?",
+          "Enintään 90 päivää pyynnön saapumisesta. Voit pyytää tietojen poistamista lähettämällä sähköpostia alla olevaan osoitteeseen."
         ],
         [
-          "Oma valintasi",
-          "Voit kieltäytyä antamasta suostumusta. Suostumus tarvitaan etäesittelypyynnön lähettämiseen."
+          "Suostumus",
+          "Suostumus on vapaaehtoinen. Ilman sitä et voi lähettää esittelypyyntöä tällä lomakkeella."
         ]
       ],
       "contact": "Kysymykset ja tietojen poistopyynnöt"
@@ -75,10 +75,10 @@
   "errors": {
     "company": "Anna yrityksen tai organisaation nimi, enintään 120 merkkiä.",
     "name": "Anna yhteyshenkilön nimi, enintään 80 merkkiä.",
-    "email": "Tarkista, että sähköpostiosoite on kelvollinen.",
+    "email": "Tarkista sähköpostiosoite.",
     "role": "Valitse tehtäväsi.",
     "buildingCount": "Anna kokonaisluku väliltä 1–100 000.",
     "interests": "Kerro enintään 1 000 merkillä, mitä haluat nähdä esittelyssä.",
-    "consent": "Anna suostumuksesi henkilötietojen keräämiseen ja käyttöön esittelypyyntösi käsittelyä varten."
+    "consent": "Jotta voit lähettää pyynnön, anna suostumuksesi henkilötietojen keräämiseen ja käyttöön."
   }
 }

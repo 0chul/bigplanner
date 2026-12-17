@@ -1,33 +1,34 @@
 import { ChevronRight, ClipboardList, HardHat, UserRoundCheck } from 'lucide-react';
+import type { Workflow } from '../data/fireSafetyWorkflow';
 import { FIRE_SAFETY_INCIDENT as incident } from '../data/fireSafetyStory';
 import './fire-safety-handoff-art.css';
 
-export default function FireSafetyHandoffArt() {
+export default function FireSafetyHandoffArt({ story }: { story: Workflow }) {
   return (
     <div
       className="fa-story-art fa-story-handoff-art"
       role="img"
-      aria-label={`관리자가 시설 담당자를 지정해 5층 공용 회의실의 냉방 접수 카드 ${incident.id}를 그대로 전달합니다.`}
+      aria-label={story.handoffAlt}
     >
       <div className="fa-handoff-route" aria-hidden="true">
         <div className="fa-handoff-person">
           <span className="fa-handoff-avatar"><UserRoundCheck /></span>
-          <strong>관리자</strong>
-          <span>담당자 지정</span>
+          <strong>{story.manager}</strong>
+          <span>{story.product.assign}</span>
         </div>
         <span className="fa-handoff-link" />
         <div className="fa-handoff-ticket">
-          <div className="fa-handoff-id"><ClipboardList />{incident.id}</div>
+          <div className="fa-handoff-id"><ClipboardList /><bdi>{incident.id}</bdi></div>
           <div className="fa-handoff-issue">
-            <strong>냉방 불편</strong>
-            <span>5층 공용 회의실</span>
+            <strong>{story.product.request.topic}</strong>
+            <span>{story.room}</span>
           </div>
         </div>
         <span className="fa-handoff-link"><ChevronRight /></span>
         <div className="fa-handoff-person fa-handoff-recipient">
           <span className="fa-handoff-avatar"><HardHat /></span>
-          <strong>시설 담당자</strong>
-          <span>현장 확인</span>
+          <strong>{story.technician}</strong>
+          <span>{story.visit}</span>
         </div>
       </div>
     </div>

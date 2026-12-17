@@ -8,7 +8,10 @@ import puppeteer from 'puppeteer';
 const origin = process.env.FIRE_SAFETY_TEST_URL || 'http://127.0.0.1:4173';
 const outputDirectory = path.resolve('coverage/fire-safety');
 const apiHost = 'injrbniytgtubemniaps.supabase.co';
-const responsiveWidths = [1440, 768, 375, 320];
+const responsiveWidths = [1440, 1024, 768, 390, 375, 320];
+const demoDisclosure = /가상 사례.*실제 알림은 발송되지 않습니다/;
+const coolingRequest = '5층 공용 회의실인데 냉방이 잘 안 돼요.';
+const coolingReply = '5층 공용 회의실 냉방 민원을 접수했습니다. 시설팀에 점검을 요청하겠습니다.';
 const heroRequest = '.fa-intro-actions button[aria-haspopup="dialog"]';
 const openDialog = 'dialog#fa-demo-dialog[open]:modal';
 const siteRole = 'button[name="role"][value="site"]';
@@ -95,19 +98,18 @@ async function navigate(page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-async function checkStaticRequest(page, selector, locale) {
+async function checkLocalizedRequest(page, selector, locale, trigger = '#contact .fa-demo-options button[aria-haspopup="dialog"]') {
+  // The in-place dialog and the standalone request link are separate paths.
+  await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
   const original = page.url();
   const target = await page.$eval(selector, link => link.href);
-  await page.locator(selector).click();
-  const iframe = await page.waitForSelector('.fs-request-dialog:modal iframe[data-ready]', { visible: true });
-  const form = await iframe.contentFrame();
-  assert.equal(form.url(), target);
-  assert.equal(page.url(), original);
-  assert.equal(await form.$eval('html', html => html.lang), locale);
-  await form.locator(siteRole).click();
-  await form.waitForSelector('#fa-demo-company:focus');
+  await openRequest(page, trigger);
+  assert.equal(await page.$eval('.fa-demo-dialog .fa-request-form', form => form.lang), locale);
+  await page.locator(siteRole).click();
+  await page.waitForSelector('#fa-demo-company:focus');
   await page.keyboard.press('Escape');
-  await page.waitForSelector('.fs-request-dialog[open]', { hidden: true });
+  await page.waitForSelector(openDialog, { hidden: true });
+  assert.equal(page.url(), original);
   return target;
 }
 
@@ -180,8 +182,24 @@ async function scrollProductScenario(page, index) {
   const selector = layout === 'sticky'
     ? `#fa-product-chapter-${index}`
     : `.fa-product-scene[data-scenario="${index}"]`;
-  await page.$eval(selector, (element) => element.scrollIntoView({ behavior: 'auto', block: 'center' }));
+  // Sticky chapters use their top edge, natural scenes use their center.
+  await page.$eval(selector, (element, block) => element.scrollIntoView({ behavior: 'instant', block }),
+    layout === 'sticky' ? 'start' : 'center');
   await page.waitForSelector(`.fa-product-scroll[data-scenario="${index}"]`);
+}
+
+async function captureProductDemo(page, filename) {
+  await scrollProductScenario(page, 0);
+  const layout = await page.$eval('.fa-product-scroll', (element) => element.dataset.layout);
+  const scene = '.fa-product-scene[data-scenario="0"]';
+  // The receipt appears after the reply. Avoid capturing an empty mobile chat.
+  await page.waitForFunction((selector) => {
+    const chat = document.querySelector(selector)?.querySelector('.fa-chat-content[data-chat-started="true"]');
+    return chat && ['.fa-chat-user', '.fa-chat-bot', '.fa-chat-receipt'].every(
+      (item) => getComputedStyle(chat.querySelector(item)).opacity === '1',
+    );
+  }, {}, scene);
+  await captureComponent(page, layout === 'sticky' ? '.fa-product-scroll-sticky > .fa-product' : scene, filename);
 }
 
 try {
@@ -192,20 +210,33 @@ try {
     const { page } = desktop;
     assert.equal(await page.$$eval('h1', (items) => items.length), 1);
     const heading = await page.$eval('h1', (item) => item.textContent);
-    assert.match(heading, /반복 응대는 줄이고,.*현장 업무에.*집중하세요/s);
+    assert.match(heading, /반복 안내는 줄이고,.*현장 점검에.*집중하세요/s);
     assert.match(await page.title(), /방재실 AI 민원 도우미/);
     assert.equal(await page.$eval('html', (item) => item.lang), 'ko');
     assert.equal(await page.$$eval('meta[name="description"]', (items) => items.length), 1);
     assert.match(await page.$eval('meta[name="description"]', (item) => item.content), /방재실/);
-    for (const id of ['workflow', 'benefits', 'case-study', 'process', 'demo-request']) assert.ok(await page.$(`#${id}`), id);
-    for (const section of ['.fa-header', '.fa-intro-actions', '.fa-case', '#demo-request', '.fa-product-scene']) {
+    for (const id of ['workflow', 'product-demo', 'benefits', 'case-study', 'process', 'demo-request']) assert.ok(await page.$(`#${id}`), id);
+    for (const section of ['.fa-header', '.fa-intro-actions', '.fa-case', '.fa-faq', '#demo-request', '.fa-product-scene']) {
       assert.ok(await page.$(`${section} button[aria-haspopup="dialog"]`), section);
     }
     assert.equal(await page.$(openDialog), null);
     assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.getAttribute('href')),
       '/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=1');
     assert.match(await page.$eval('.fa-case-evidence', (item) => item.textContent), /59.*0.*2026.*9.*23.*10.*22/s);
-    assert.match(await page.$eval('.fa-product-caption', (item) => item.textContent), /가상 데이터.*실제 알림 미발송/);
+    assert.match(await page.$eval('.fa-product-caption', (item) => item.textContent), demoDisclosure);
+  });
+
+  await check('hero links to the product demo and illustrates the same meeting-room incident', async () => {
+    const { page } = desktop;
+    assert.ok(await page.$('.fa-intro-actions a[href="#product-demo"]'));
+    assert.ok(await page.$(heroRequest));
+    const example = await page.$eval('.fa-intro-incident', (element) => element.innerText);
+    assert.equal(await page.$eval('.fa-intro-question', item => item.textContent), coolingRequest);
+    assert.equal(await page.$eval('.fa-intro-response > p', item => item.textContent), coolingReply);
+    assert.match(example, /DEMO-012/);
+    assert.equal(await page.$$eval('.fa-intro-incident img', (images) => images.length), 1);
+    await page.$eval('.fa-intro-incident img', (image) => image.decode());
+    assert.ok(await page.$eval('.fa-intro-incident img', (image) => image.naturalWidth > 0 && image.clientWidth > 0));
   });
 
   await check('desktop scroll story follows all four stages forwards and backwards for the same incident', async () => {
@@ -213,7 +244,8 @@ try {
     await page.bringToFront();
     assert.equal(await page.$$eval('.fa-story-chapter', (items) => items.length), 4);
     assert.equal(await page.$$eval('.fa-scroll-story .fa-story-disclosure', (items) => items.length), 1);
-    assert.match(await page.$eval('.fa-story-disclosure', (item) => item.textContent), /가상 데이터.*실제 알림 미발송/);
+    assert.equal(await page.$eval('.fa-story-sticky .fa-story-panel-label', (label) => label.textContent.trim()), '민원 접수 내역');
+    assert.match(await page.$eval('.fa-story-disclosure', (item) => item.textContent), demoDisclosure);
     assert.equal(await page.$eval('.fa-story-sticky', (item) => getComputedStyle(item).position), 'sticky');
     assert.equal(await page.$$eval('.fa-story-panel-mobile', (items) => items.every((item) => getComputedStyle(item).display === 'none')), true);
     for (const index of [0, 1, 2, 3, 2, 1, 0]) {
@@ -224,8 +256,11 @@ try {
         casebar: item.querySelector('.fa-story-casebar').textContent,
         artwork: item.querySelector('.fa-story-art').getAttribute('aria-label') ?? item.querySelector('.fa-story-art img')?.alt,
       }));
-      assert.match(panel.artwork, [/가상 빌딩/, /매뉴얼.*냉방.*현장 확인/, /관리자.*시설 담당자.*DEMO-012/, /DEMO-012.*교대 일지/][index]);
-      assert.match(panel.label, /DEMO-012.*가상 빌딩.*5층 공용 회의실.*냉방이 약해요/);
+      assert.match(panel.artwork, [/가상 빌딩/, /매뉴얼.*냉방.*현장 점검/, /방재실.*시설팀.*DEMO-012/, /DEMO-012.*근무일지/][index]);
+      assert.match(panel.label, /DEMO-012.*가상 빌딩.*5층 공용 회의실/);
+      assert.ok(panel.label.includes(coolingRequest));
+      if (index === 1) assert.equal(await page.$eval('.fa-story-sticky .fa-story-ai-answer p', item => item.textContent), coolingReply);
+      if (index === 3) assert.match(await page.$eval('.fa-story-sticky .fa-story-summary', item => item.textContent), /인계 사항.*점검 결과.*조치 여부 확인 필요/);
       assert.match(panel.casebar, /가상 빌딩.*DEMO-012/);
       assert.equal(await page.$eval(`.fa-story-nav button:nth-child(${index + 1})`, (button) => button.getAttribute('aria-current')), 'step');
       assert.equal(await page.$$eval('.fa-story-nav [aria-current="step"]', (items) => items.length), 1);
@@ -275,9 +310,9 @@ try {
         await page.click(homeDemoLink);
         await page.waitForFunction(() => location.pathname === '/fire-safety-ai/' &&
           !location.hash && scrollY <= 1 && document.querySelector('#demo-request'));
-        await page.click('.fa-intro-flow-link');
+        await page.click('.fa-intro-preview');
         await waitForFragment('product-demo');
-        assert.equal(await page.$eval('.fa-intro-bottom a', (link) => link.hash), '#product-demo');
+        assert.equal(await page.$eval('.fa-intro-preview', (link) => link.hash), '#product-demo');
         assert.equal(await page.evaluate(() => (window.dataLayer || []).some((item) =>
           item[1] === 'fire_safety_example_click' && item[2].source === 'hero')), true);
         assert.equal(state.posts.length, 0);
@@ -304,7 +339,8 @@ try {
       for (const [index, panel] of panels.entries()) {
         assert.notEqual(panel.display, 'none');
         assert.equal(panel.position, 'static');
-        assert.match(panel.label, /DEMO-012.*가상 빌딩.*5층 공용 회의실.*냉방이 약해요/);
+        assert.match(panel.label, /DEMO-012.*가상 빌딩.*5층 공용 회의실/);
+        assert.ok(panel.label.includes(coolingRequest));
         if (index) assert.ok(panel.top > panels[index - 1].top, 'Mobile panels must remain in document order');
       }
       for (let index = 0; index < 4; index += 1) {
@@ -312,6 +348,12 @@ try {
         await page.waitForSelector(`.fa-scroll-story[data-step="${index}"]`);
         assert.deepEqual(await page.$$eval('.fa-story-panel-mobile', (items) => items.map((item) => item.dataset.stage)), ['0', '1', '2', '3']);
       }
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await page.waitForSelector('.fa-scroll-story[data-reduced="true"]');
+      await page.click('.fa-story-nav button:nth-child(3)');
+      await page.waitForSelector('.fa-scroll-story[data-step="2"]');
+      const titleTop = await page.$eval('#fa-story-step-3 h3', item => item.getBoundingClientRect().top);
+      assert.ok(titleTop >= 0 && titleTop < 450, 'Mobile jumps should show the selected stage title');
       assert.equal(mobile.state.posts.length, 0);
     } finally {
       await mobile.page.close();
@@ -326,7 +368,7 @@ try {
       await navigate(reduced.page);
       await reduced.page.waitForSelector('.fa-scroll-story[data-reduced="true"]');
       assert.equal(await reduced.page.$eval('.fa-story-reduce', (button) => button.disabled), true);
-      const animatedStyles = await reduced.page.$$eval('.fa-scroll-story *', (items) => items.map((item) => getComputedStyle(item).animationName).filter((name) => name !== 'none'));
+      const animatedStyles = await reduced.page.$$eval('.fa-intro *, .fa-scroll-story *', (items) => items.map((item) => getComputedStyle(item).animationName).filter((name) => name !== 'none'));
       assert.deepEqual(animatedStyles, []);
       const imageStyles = await reduced.page.$$eval('.fa-story-art img', (items) => items.map((item) => ({
         transform: getComputedStyle(item).transform,
@@ -380,6 +422,8 @@ try {
       assert.equal(await page.$$eval('.fa-product-scene', (items) => items.length), 1, 'Desktop must expose only the current scene');
       const scene = `.fa-product-scene[data-scenario="${index}"]`;
       assert.match(await page.$eval(`${scene} .fa-chat-user`, (item) => item.textContent), inquiries[index].text);
+      if (index === 0) assert.match(await page.$eval(`${scene} .fa-chat-bot p`, item => item.textContent), /입주사에서 직접 등록/);
+      if (index === 1) assert.equal(await page.$eval(`${scene} .fa-chat-bot p`, item => item.textContent), coolingReply);
       assert.equal(await page.$eval(`${scene} .fa-record-id`, (item) => item.textContent.trim()), inquiries[index].record);
       assert.match(await page.$eval(`${scene} .fa-chat-receipt`, (item) => item.textContent), new RegExp(inquiries[index].record));
       assert.equal(await page.$eval(`#fa-scenario-${index}`, (item) => item.getAttribute('aria-current')), 'step');
@@ -397,17 +441,18 @@ try {
     assert.equal(await page.$eval(`${requestScene} .fa-record-assignment button`, (item) => item.textContent.trim()), '담당자 지정');
     await page.click(`${requestScene} .fa-record-assignment button`);
     await page.waitForSelector(`${requestScene} .fa-example-notice`);
-    assert.equal(await page.$eval(`${requestScene} .fa-example-notice`, (item) => item.textContent.trim()), '담당자 전달');
+    assert.equal(await page.$eval(`${requestScene} .fa-example-notice`, (item) => item.textContent.trim()), '담당자에게 접수 내용을 전달했습니다.');
     await scrollProductScenario(page, 2);
     assert.equal(await page.$eval('.fa-product-scene[data-scenario="2"] .fa-record-assignment button', (item) => item.getAttribute('aria-pressed')), 'false');
     await scrollProductScenario(page, 1);
     assert.equal(await page.$eval(`${requestScene} .fa-record-assignment button`, (item) => item.getAttribute('aria-pressed')), 'true');
-    assert.equal(await page.$eval(`${requestScene} .fa-record-assignment button`, (item) => item.textContent.trim()), '담당자 지정됨');
+    assert.equal(await page.$eval(`${requestScene} .fa-record-assignment button`, (item) => item.textContent.trim()), '지정 완료');
     await page.focus('#fa-scenario-1');
     await page.keyboard.press('End');
     await page.waitForSelector('.fa-product-scroll[data-scenario="2"]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-scenario-2');
-    assert.match(await page.$eval('.fa-product-scene[data-scenario="2"] .fa-chat-bot', (item) => item.textContent), /담당자의 확인/);
+    assert.match(await page.$eval('.fa-product-scene[data-scenario="2"] .fa-chat-bot', (item) => item.textContent), /담당자가 일정을 확인한 뒤 승인 여부/);
+    assert.equal(await page.$eval('.fa-product-scene[data-scenario="2"] .fa-record-status', item => item.textContent), '확인 대기');
     await page.keyboard.press('Home');
     await page.waitForSelector('.fa-product-scroll[data-scenario="0"]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-scenario-0');
@@ -415,7 +460,7 @@ try {
     await page.waitForSelector('.fa-product-scroll[data-scenario="1"]');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'fa-scenario-1');
     assert.equal(await page.$eval(`${requestScene} .fa-record-assignment button`, (item) => item.getAttribute('aria-pressed')), 'true');
-    assert.match(await page.$eval('.fa-product-caption', (item) => item.textContent), /가상 데이터.*실제 알림 미발송/);
+    assert.match(await page.$eval('.fa-product-caption', (item) => item.textContent), demoDisclosure);
     assert.equal(desktop.state.posts.length, 0);
     assert.equal(desktop.state.unexpectedApiCalls.some((request) => !['GET', 'HEAD'].includes(request.method)), false);
     await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
@@ -482,6 +527,22 @@ try {
     assert.equal(await page.$(openDialog), null);
     await page.locator('#demo-privacy summary').click();
     assert.equal(await page.$eval('#demo-privacy', (item) => item.open), false);
+  });
+
+  await check('video header and transcript buttons open the request without leaving the video', async () => {
+    const { page, state } = await newPage();
+    try {
+      await page.goto(`${origin}/fire-safety-ai/demo-video/`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+      for (const trigger of ['.fa-header-cta', '.fa-video-transcript button[aria-haspopup="dialog"]']) {
+        await openRequest(page, trigger);
+        await page.waitForSelector(`${openDialog} ${siteRole}`, { visible: true });
+        await closeRequest(page);
+      }
+      assert.equal(state.posts.length, 0);
+    } finally {
+      await page.close();
+    }
   });
 
   await check('in-place request locks the page, restores focus on Escape and retains the current step', async () => {
@@ -739,7 +800,8 @@ try {
       assert.equal(await urlOf('.fa-desktop-nav a[href*="/resources/"]'), root + 'resources/' + tags);
       assert.equal(await page.$$eval('a[download], link[rel="canonical"], link[rel="alternate"]', links => links.some(link => link.href.includes('utm_'))), false);
       await page.goto(await urlOf(video));
-      assert.equal(await urlOf('a[href$="#demo-request"]'), root + tags + '&topic=cooling#demo-request');
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+      assert.equal(await urlOf('.fa-video-transcript .fa-request-link'), root + tags + '&topic=cooling#demo-request');
       await page.goto(root + 'resources/' + tags);
       assert.equal(await page.$$eval('#field-notes a', links => links.filter(a => a.href.startsWith('https://blog.naver.com/bigplannerpartners/') && !a.search).length), 5);
       assert.equal(await urlOf('a[href$="#compare-costs"]'), root + 'adoption-guide/' + tags + '#compare-costs');
@@ -747,6 +809,8 @@ try {
       assert.equal(await urlOf('a[href$="#demo-request"]'), root + tags + '&topic=cost#demo-request');
       const global = tags.replace('launch', 'global').replace('blog_header_service', 'blog_home_widget');
       await page.goto(root + 'en/' + global + '#sample-schedule');
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+      await page.waitForSelector('#fa-scenario-2[aria-current="step"]');
       assert.equal(await urlOf('[data-tour-request]'), root + 'en/request/' + global + '&topic=schedule');
       await page.goto(root + tags + '&utm_content=other');
       await page.waitForSelector(heroRequest);
@@ -759,7 +823,6 @@ try {
 
   await check('mobile demo language picker keeps campaign tags and drops unrelated data across scripts', async () => {
     const { page, state } = await newPage(320, 568);
-    const picker = 'details.fa-request-language-picker';
     const campaign = { utm_source: 'international', utm_medium: 'referral', utm_campaign: 'fire_safety_global', utm_content: 'en' };
     try {
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
@@ -767,18 +830,21 @@ try {
       await page.locator(siteRole).click();
       await setInput(page, 'fa-demo-company', 'QA Example Building');
       for (const [code, label, next] of [['en', 'English', 'ar'], ['ar', 'العربية', 'ko'], ['ko', '한국어', null]]) {
-        await page.waitForSelector(`${picker} > summary`, { visible: true });
-        await page.focus(`${picker} > summary`);
+        const korean = code === 'ko';
+        const toggle = korean ? openDialog + ' .fa-request-language-picker > summary' : '.fa-language-toggle';
+        const nav = korean ? openDialog + ' .fa-request-language-picker[open] nav' : '.fa-language-list';
+        await page.waitForSelector(toggle, { visible: true });
+        await page.focus(toggle);
         await page.keyboard.press('Enter');
-        await page.waitForSelector(`${picker}[open] nav`, { visible: true });
+        await page.waitForSelector(nav, { visible: true });
         assert.equal(await page.$eval('html', (element) => element.lang), code);
-        assert.ok((await page.$eval(`${picker} span[aria-current="page"]`, (item) => item.textContent)).includes(label));
-        assert.equal(await page.$$eval(`${picker} nav a[hreflang]`, (links) => new Set(links.map((link) => link.hreflang)).size), 16);
+        assert.ok((await page.$eval(nav + ' [aria-current="page"]', (item) => item.textContent)).includes(label));
+        assert.equal(await page.$$eval(nav + ' a[hreflang]:not([aria-current])', links => new Set(links.map(link => link.hreflang)).size), 16);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
         if (!next) break;
         await Promise.all([
           page.waitForNavigation({ waitUntil: 'load' }),
-          page.click(`${picker} nav a[hreflang="${next}"]`),
+          page.locator(nav + ' a[hreflang="' + next + '"]').click(),
         ]);
         const url = new URL(page.url());
         assert.equal(url.pathname + url.hash, next === 'ko' ? '/fire-safety-ai/#demo-request' : '/fire-safety-ai/ar/request/');
@@ -787,7 +853,7 @@ try {
         await page.locator(siteRole).click();
         await page.waitForSelector('#fa-demo-company', { visible: true });
         assert.equal(await page.$eval('#fa-demo-company', (input) => input.value), '');
-        if (next === 'ko') await closeRequest(page);
+        if (next === 'ko') await page.locator('.fa-form-back').click();
       }
       assert.equal(state.posts.length, 0);
     } finally {
@@ -798,35 +864,52 @@ try {
   await check('localized examples separate assignment from approval, preserve referrals and never submit a request', async () => {
     const { page, state } = await newPage(320, 568);
     const params = () => page.$eval('[data-tour-request]', link => Object.fromEntries(new URL(link.href).searchParams));
+    const waitForScene = async (index, hash) => {
+      await page.waitForSelector('#fa-scenario-' + index + '[aria-current="step"]');
+      assert.equal(new URL(page.url()).hash, hash);
+    };
+    const schedule = '.fa-product-scene[data-scenario="2"]';
+    const cooling = '.fa-product-scene[data-scenario="1"]';
+    const parking = '.fa-product-scene[data-scenario="0"]';
     try {
-      await page.goto(`${origin}/fire-safety-ai/en/#sample-schedule`, { waitUntil: 'load' });
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await page.goto(origin + '/fire-safety-ai/en/#sample-schedule', { waitUntil: 'load' });
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+      await waitForScene(2, '#sample-schedule');
       assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.hash), '#page=6');
-      assert.equal(await page.$eval('.tour [aria-selected="true"]', tab => tab.id), 'tab-schedule');
       assert.equal((await params()).utm_content, 'en_schedule');
-      await page.click('#case-schedule .tour-assign');
-      assert.match(await page.$eval('#case-schedule [role="status"]', status => status.innerText), /still needs to confirm/);
-      await page.focus('#tab-schedule');
+      await page.locator(schedule + ' .fa-record-assignment button').click();
+      assert.match(await page.$eval(schedule + ' [role="status"]', status => status.innerText), /Pending review/);
+      await page.focus('#fa-scenario-2');
       await page.keyboard.press('Home');
-      assert.equal((await params()).utm_content, 'en_cooling');
-      assert.equal(await page.$eval('#case-cooling .tour-assign', button => button.hasAttribute('aria-disabled')), false);
+      await waitForScene(0, '#sample-parking');
+      assert.equal((await params()).utm_content, 'en_parking');
+      assert.equal(await page.$(parking + ' .fa-record-assignment button'), null);
       await page.keyboard.press('ArrowRight');
-      assert.equal(new URL(page.url()).hash, '#sample-parking');
-      assert.equal(await page.$('#case-parking button'), null);
+      await waitForScene(1, '#sample-cooling');
+      assert.equal((await params()).utm_content, 'en_cooling');
+      assert.equal(await page.$eval(cooling + ' .fa-record-assignment button', button => button.getAttribute('aria-pressed')), 'false');
       await page.keyboard.press('End');
-      assert.equal(await page.$eval('#case-schedule .tour-assign', button => button.getAttribute('aria-disabled')), 'true');
-      await page.goto(`${origin}/fire-safety-ai/ar/?ref=opendirs#product-demo`, { waitUntil: 'load' });
+      await waitForScene(2, '#sample-schedule');
+      assert.equal(await page.$eval(schedule + ' .fa-record-assignment button', button => button.getAttribute('aria-pressed')), 'true');
+      await page.goto(origin + '/fire-safety-ai/ar/?ref=opendirs#product-demo', { waitUntil: 'load' });
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
       assert.equal(await page.$eval('#product-demo a[type="application/pdf"]', link => link.hash), '#page=8');
-      await page.focus('#tab-cooling');
-      await page.keyboard.press('ArrowLeft');
-      assert.equal(new URL(page.url()).hash, '#sample-parking');
+      await page.focus('#fa-scenario-1');
+      await page.keyboard.press('ArrowRight');
+      await waitForScene(0, '#sample-parking');
       assert.equal((await params()).utm_source, 'opendirs');
       assert.equal((await params()).topic, 'parking');
-      await page.goto(`${origin}/fire-safety-ai/ar/?utm_source=opendirs&utm_content=ignore#sample-cooling`, { waitUntil: 'load' });
+      await page.goto(origin + '/fire-safety-ai/ar/?utm_source=opendirs&utm_content=ignore#sample-cooling', { waitUntil: 'load' });
+      await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+      await waitForScene(1, '#sample-cooling');
       assert.deepEqual(await params(), {
         utm_source: 'opendirs', utm_medium: 'referral', utm_campaign: 'fire_safety_global',
         utm_content: 'ar', topic: 'cooling',
       });
-      await page.click('#tab-schedule');
+      await page.focus('#fa-scenario-1');
+      await page.keyboard.press('ArrowLeft');
+      await waitForScene(2, '#sample-schedule');
       assert.equal((await params()).topic, 'schedule');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
       assert.equal(state.posts.length, 0);
@@ -838,11 +921,12 @@ try {
   await check('English demo CTA opens an English form with the same consent and retry contract', async () => {
     const { page, state } = await newPage(320, 568);
     await page.goto(`${origin}/fire-safety-ai/en/#contact`, { waitUntil: 'domcontentloaded' });
-    const cta = '#contact .links a.button';
-    assert.equal(await page.$eval(cta, (link) => link.textContent.trim()), 'Request a demo online');
-    assert.equal(await page.$eval('#contact .links a[href^="mailto:"]', (link) => link.textContent.trim()), 'Request a demo by email');
+    const cta = '#contact .fa-demo-options a.fa-request-link';
+    await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+    assert.equal(await page.$eval(cta, (link) => link.textContent.trim()), 'Open the demo request form');
+    assert.equal(await page.$eval('#contact .fa-demo-options a[href^="mailto:"]', (link) => link.textContent.trim()), 'Request a demo by email');
 
-    const target = await checkStaticRequest(page, cta, 'en');
+    const target = await checkLocalizedRequest(page, cta, 'en');
     const response = await page.goto(target, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
     const requestUrl = new URL(page.url());
@@ -858,9 +942,9 @@ try {
     assert.equal(await page.$eval('html', (element) => element.lang), 'en');
     assert.deepEqual(await page.$$eval('head meta[name="robots"]', (tags) => tags.map((tag) => tag.content)), ['noindex, follow']);
     assert.equal(await page.$eval('.fa-form-heading h2', (heading) => heading.getBoundingClientRect().bottom < innerHeight), true);
-    assert.equal(await page.$eval(siteRole, button => button.textContent.trim()), 'On-site management or facilities team');
-    const values = await fillReview(page, {}, 'Enter a company or organization name of 120 characters or fewer.');
-    assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), 'Submit demo request');
+    assert.equal(await page.$eval(siteRole, button => button.textContent.trim()), 'On-site team');
+    const values = await fillReview(page, {}, 'Enter your company or organization’s name (up to 120 characters).');
+    assert.equal(await page.$eval('.fa-form-submit', (button) => button.textContent.trim()), 'Request a demo');
 
     const privacy = '#demo-privacy';
     const consent = '#fa-demo-consent';
@@ -872,7 +956,7 @@ try {
     assert.equal(await page.$eval(consent, (input) => input.checked), false);
     await page.click(summary);
     await page.waitForSelector(privacy + '[open] dl', { visible: true });
-    assert.match(await page.$eval(privacy, (notice) => notice.innerText), /Up to 90 days from the date we receive your request/);
+    assert.match(await page.$eval(privacy, (notice) => notice.innerText), /Up to 90 days after we receive your request/);
     assert.equal(await page.$eval(consent, (input) => input.checked), false);
 
     assert.equal(state.posts.length, 0);
@@ -888,7 +972,7 @@ try {
     await submit(page);
     await page.waitForFunction(() => document.activeElement?.id === 'fa-demo-consent');
     assert.deepEqual(await page.$$eval('form [aria-invalid="true"]', (fields) => fields.map((field) => field.id)), ['fa-demo-consent']);
-    assert.equal(await page.$eval('#fa-demo-consent-error', (error) => error.textContent), 'Please agree to the collection and use of personal information for your demo request.');
+    assert.equal(await page.$eval('#fa-demo-consent-error', (error) => error.textContent), 'To request a demo, check the box to agree to how we collect and use your information.');
     assert.equal(state.posts.length, 0);
 
     await page.click(consent);
@@ -896,14 +980,14 @@ try {
     await submit(page);
     await waitForPosts(state, 1);
     await page.waitForSelector('.fa-form-submit-error');
-    assert.match(await page.$eval('.fa-form-submit-error', (error) => error.textContent), /Your details are still here/);
+    assert.match(await page.$eval('.fa-form-submit-error', (error) => error.textContent), /Your entries are still in the form/);
     assert.equal(await page.$('.fa-form-success'), null);
 
     for (const [id, value] of inputValues) {
       assert.equal(await page.$eval('#' + id, (input) => input.value), value);
     }
     assert.deepEqual(await page.$$eval('.fa-form-review bdi', items => items.map(item => item.textContent)),
-      ['On-site management or facilities team', values.company, values.name, values.email]);
+      ['On-site team', values.company, values.name, values.email]);
     assert.equal(await page.$eval(consent, (input) => input.checked), true);
     const { id, ...record } = state.posts[0];
     assert.match(id, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
@@ -924,7 +1008,7 @@ try {
     await waitForPosts(state, 2);
     await page.waitForSelector('.fa-form-success');
     assert.deepEqual(state.posts[1], state.posts[0]);
-    assert.equal(await page.$eval('.fa-form-success h3', (heading) => heading.textContent), 'We received your demo request.');
+    assert.equal(await page.$eval('.fa-form-success h3', (heading) => heading.textContent), 'Thanks, we got your request.');
     await page.close();
   });
 
@@ -962,14 +1046,15 @@ try {
         await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click(selector)]);
       };
       await page.goto(root + '#sample-schedule');
-      const target = await checkStaticRequest(page, '[data-tour-request]', 'zh-Hant');
+      await page.waitForSelector('#fa-scenario-2[aria-current="step"]');
+      const target = await checkLocalizedRequest(page, '[data-tour-request]', 'zh-Hant', '.fa-product-scene[data-scenario="2"] .fa-scene-link[data-demo-topic="schedule"]');
       await page.goto(target, { waitUntil: 'load' });
       await page.waitForSelector('.fa-request-example');
       assert.equal(await page.$eval('.fa-request-back', a => a.href), root + 'demo-video/');
       assert.ok(await page.$eval(siteRole, button => button.getBoundingClientRect().bottom <= innerHeight));
       assert.equal(await page.$eval('.fa-request-example', a => a.href), root + '#sample-schedule');
       await open('.fa-request-example');
-      assert.equal(await page.$eval('.tour [aria-selected=true]', tab => tab.id), 'tab-schedule');
+      await page.waitForSelector('#fa-scenario-2[aria-current="step"]');
       for (const [content, hash] of [['ar_parking', '#sample-parking'], ['private_parking', '#product-demo']]) {
         await page.goto(root + 'request/?utm_source=product_demo&utm_content=' + content + '&email=qa%40example.invalid');
         await page.waitForSelector('.fa-request-example');
@@ -1019,7 +1104,7 @@ try {
     const { page, state } = await newPage(320, 568);
     try {
       await page.goto(`${origin}/fire-safety-ai/ar/#contact`, { waitUntil: 'domcontentloaded' });
-      const target = await checkStaticRequest(page, '#contact .links a.button', 'ar');
+      const target = await checkLocalizedRequest(page, '#contact .fa-demo-options a.fa-request-link', 'ar');
       const response = await page.goto(target, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200);
       const requestUrl = new URL(page.url());
@@ -1105,7 +1190,13 @@ try {
       await page.evaluate(() => window.scrollTo(0, 0));
       await pause(100);
       const geometry = await page.evaluate(() => {
-        const selectors = ['.fa-header-inner', '.fa-intro-copy', '.fa-intro-incident', '.fa-scroll-story', '.fa-story-toolbar', '.fa-story-nav', '.fa-story-panel', '.fa-story-chapter-copy', '.fa-workflow-demo', '.fa-product-scroll', '.fa-product-scene', '.fa-product', '.fa-chat-screen', '.fa-admin-screen', '.fa-benefit-panel', '.fa-demo-grid', '.fa-form-panel', '#demo-request button', '.fa-intro-actions button', 'h1'];
+        const selectors = [
+          '.fa-header-inner', '.fa-intro-copy', 'h1', '.fa-intro-actions .fa-button', '.fa-intro-incident',
+          '.fa-intro-pin', '.fa-intro-question', '.fa-intro-response',
+          '.fa-scroll-story', '.fa-story-toolbar', '.fa-story-nav', '.fa-story-panel', '.fa-story-chapter-copy',
+          '.fa-workflow-demo', '.fa-product-scroll', '.fa-product-scene', '.fa-product', '.fa-chat-screen',
+          '.fa-admin-screen', '.fa-benefit-panel', '.fa-demo-grid', '#demo-request button',
+        ];
         const outside = selectors.flatMap((selector) => [...document.querySelectorAll(selector)].map((element) => {
           const rect = element.getBoundingClientRect();
           return { selector, x: rect.x, right: rect.right, width: rect.width };
@@ -1119,7 +1210,10 @@ try {
           return width > 1 && height > 1 ? { width, height } : null;
         };
         const collisions = [];
-        for (const [first, second] of [['.fa-chat-screen', '.fa-admin-screen'], ['.fa-intro-copy', '.fa-intro-incident'], ['.fa-story-chapters', '.fa-story-sticky']]) {
+        for (const [first, second] of [
+          ['.fa-chat-screen', '.fa-admin-screen'], ['.fa-intro-copy', '.fa-intro-incident'],
+          ['.fa-intro-question', '.fa-intro-response'], ['.fa-story-chapters', '.fa-story-sticky'],
+        ]) {
           const overlap = intersection(document.querySelector(first), document.querySelector(second));
           if (overlap) collisions.push({ pair: `${first} / ${second}`, ...overlap });
         }
@@ -1143,10 +1237,13 @@ try {
       const minimumBody = width <= 760 ? 16 : 18;
       const rules = [
         ...proseSelectors.map((selector) => ({ selector, minimum: minimumBody })),
+        { selector: '.fa-intro-question, .fa-intro-response > p', minimum: width <= 760 ? 15 : 16 },
         { selector: '.fa-chat-user p, .fa-chat-bot p', minimum: width <= 760 ? 15 : 16 },
         { selector: '.fa-form-field label', minimum: 14 },
-        { selector: '.fa-form-field input, .fa-form-field select, .fa-form-field textarea', minimum: 16 },
-        { selector: '.fa-product-caption, .fa-story-disclosure, .fa-story-panel-note, .fa-story-floor small', minimum: 13 },
+        { selector: '.fa-form-field input', minimum: 16 },
+        ...['.fa-product-caption', '.fa-story-disclosure', '.fa-story-source', '.fa-story-floor small'].map(
+          (selector) => ({ selector, minimum: 13 }),
+        ),
       ];
       const evidence = await page.evaluate((checks) => checks.map(({ selector, minimum }) => {
         const elements = [...document.querySelectorAll(selector)];
@@ -1215,9 +1312,7 @@ try {
     await page.$eval('.fa-story-chapter[data-step="0"]', (chapter) => chapter.scrollIntoView({ behavior: 'auto', block: 'center' }));
     await page.waitForSelector('.fa-scroll-story[data-step="0"]');
     await captureComponent(page, '.fa-story-sticky > .fa-story-panel', 'story-panel.png');
-    await scrollProductScenario(page, 0);
-    const productLayout = await page.$eval('.fa-product-scroll', (element) => element.dataset.layout);
-    await captureComponent(page, productLayout === 'sticky' ? '.fa-product-scroll-sticky > .fa-product' : '.fa-product-scene[data-scenario="0"]', 'product-demo.png');
+    await captureProductDemo(page, 'product-demo.png');
     await page.$eval('#demo-request', (section) => section.scrollIntoView({ block: 'start' }));
     await openRequest(page, '#demo-request button[aria-haspopup="dialog"]');
     await pause(150);
@@ -1230,7 +1325,7 @@ try {
     await captureComponent(page, '.fa-intro', 'mobile-hero.png');
     await captureComponent(page, '.fa-story-chapter[data-step="0"]', 'mobile-story.png');
     await page.waitForSelector('.fa-product-scroll[data-layout="natural"]');
-    await captureComponent(page, '.fa-product-scene[data-scenario="0"]', 'mobile-product-demo.png');
+    await captureProductDemo(page, 'mobile-product-demo.png');
     await openRequest(page, '#demo-request button[aria-haspopup="dialog"]');
     await pause(150);
     await page.screenshot({ path: path.join(outputDirectory, 'mobile-form.png') });

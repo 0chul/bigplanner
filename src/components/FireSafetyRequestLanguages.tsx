@@ -17,7 +17,7 @@ const requestLanguages = fireSafetyLanguages.map(({ code, label, path }) => ({
   code, label, requestPath: fireSafetyTranslations.find(item => item.code === code)?.requestPath ?? path,
 }));
 
-function campaignQuery(search: string, topic = directTopic(search)) {
+export function campaignQuery(search: string, topic = directTopic(search)) {
   const source = new URLSearchParams(search);
   const campaign = new URLSearchParams();
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {

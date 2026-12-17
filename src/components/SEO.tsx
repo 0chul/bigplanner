@@ -9,6 +9,7 @@ interface SEOProps {
   url?: string;
   keywords?: string;
   noindex?: boolean;
+  locale?: string;
 }
 
 export default function SEO({ 
@@ -19,6 +20,7 @@ export default function SEO({
   image = "https://injrbniytgtubemniaps.supabase.co/storage/v1/object/public/projects/main/1773793805092.webp",
   url = "https://bigplanner.co.kr",
   keywords = "빅플래너파트너스, 부동산개발, 건축기획, 프롭테크, PM, 프로젝트관리, 부동산컨설팅, BIGPLANNER PARTNERS",
+  locale = "ko_KR",
   noindex = false
 }: SEOProps) {
   return (
@@ -37,7 +39,7 @@ export default function SEO({
       <meta property="og:image" content={image} />
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content={name} />
-      <meta property="og:locale" content="ko_KR" />
+      <meta property="og:locale" content={locale} />
 
       {/* Twitter tags */}
       <meta name="twitter:creator" content={name} />

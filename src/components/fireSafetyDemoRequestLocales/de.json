@@ -1,84 +1,84 @@
 {
   "page": {
-    "title": "Demo zum KI-Assistenten für den Gebäudebetrieb anfragen | BigPlanner Partners",
-    "description": "Fragen Sie eine Online-Demo des KI-Assistenten von BigPlanner Partners für Anfragen und Störungsmeldungen in Gewerbegebäuden an.",
-    "back": "Video ansehen (27 Sek.)",
+    "title": "Online-Demo für das Gebäudemanagement | BigPlanner Partners",
+    "description": "Lassen Sie sich zeigen, wie der Chatbot Mieterfragen beantwortet und Ihr Team Störungen von der Meldung bis zur Schichtübergabe bearbeitet.",
+    "back": "Demovideo ansehen",
     "example": "Interaktives Beispiel testen",
-    "heading": "Den KI-Assistenten im Einsatz sehen",
-    "intro": "Besprechen wir die Schichtübergabe. Die Servicesprache vereinbaren wir je Gebäude. Das Video zeigt eine koreanische Oberfläche mit deutschen Untertiteln."
+    "heading": "So könnte Ihr Team mit dem Chatbot arbeiten",
+    "intro": "Wir zeigen Ihnen den Weg einer Störungsmeldung bis zur nächsten Schicht und besprechen, wie das bei Ihnen vor Ort ablaufen könnte. Im Video sehen Sie die koreanische Oberfläche mit deutschen Untertiteln."
   },
   "form": {
     "heading": "Online-Demo anfragen",
     "required": "Pflichtfelder",
-    "introduction": "Nach Ihrer Anfrage melden wir uns per E-Mail, um einen Termin für die Online-Demo zu vereinbaren.",
+    "introduction": "Wir melden uns per E-Mail bei Ihnen, um einen Termin zu vereinbaren.",
     "legend": "Angaben zur Demoanfrage",
     "company": "Unternehmen oder Organisation",
-    "companyPlaceholder": "Name des Unternehmens oder Gebäudes",
-    "name": "Name der Kontaktperson",
-    "namePlaceholder": "Ihr Name",
-    "role": "Funktion",
-    "rolePlaceholder": "Wählen Sie Ihre Funktion",
+    "companyPlaceholder": "Sie können auch den Namen des betreuten Gebäudes angeben.",
+    "name": "Ihr Name",
+    "namePlaceholder": "Vor- und Nachname",
+    "role": "Ihr Tätigkeitsbereich",
+    "rolePlaceholder": "Bitte auswählen",
     "roles": {
-      "head-office": "Zentrale der Hausverwaltung",
-      "site": "Verwaltung vor Ort oder Facility-Management-Team",
-      "other": "Sonstige"
+      "head-office": "Verwaltung / Zentrale",
+      "site": "Betrieb vor Ort",
+      "other": "Sonstiges"
     },
     "email": "E-Mail-Adresse",
     "emailPlaceholder": "name@example.com",
     "buildingCount": "Anzahl der betreuten Gebäude",
     "buildingCountPlaceholder": "z. B. 3",
     "interests": "Was möchten Sie in der Demo sehen?",
-    "interestsPlaceholder": "z. B. Meldungen zur Klimaanlage, Hinweise zum Besucherparken oder Schichtübergaben",
-    "interestsHint": "Bitte lassen Sie personenbezogene Daten wie Kontaktdaten von Mietern sowie interne Unterlagen weg.",
+    "interestsPlaceholder": "Zum Beispiel Störungen melden, Besucherparken erklären oder offene Vorgänge übergeben",
+    "interestsHint": "Bitte geben Sie hier keine personenbezogenen Daten wie Kontaktdaten von Mietern ein und fügen Sie keine internen Unterlagen ein.",
     "optional": "Optional",
     "website": "Website",
-    "consent": "Ich stimme der Erhebung und Nutzung meiner personenbezogenen Daten zur Bearbeitung meiner Demoanfrage zu.",
+    "consent": "Ich bin damit einverstanden, dass BigPlanner Partners meine personenbezogenen Daten erhebt und nutzt, um meine Demoanfrage zu bearbeiten.",
     "consentRequired": "(Pflichtfeld)",
-    "submit": "Demoanfrage senden",
-    "submitting": "Anfrage wird gesendet",
-    "afterSubmit": "Sie können eine Demo ohne Handbücher oder tatsächliche Mietermeldungen anfragen.",
+    "submit": "Demo anfragen",
+    "submitting": "Anfrage wird gesendet…",
+    "afterSubmit": "Für die Demoanfrage brauchen Sie weder Handbücher noch echte Meldungen von Mietern.",
     "validationSummary": "Prüfen Sie die markierten Felder und versuchen Sie es erneut.",
     "invalidRequest": "Ihre Anfrage konnte nicht gesendet werden. Prüfen Sie Ihre Angaben und versuchen Sie es erneut.",
-    "failedRequest": "Ihre Anfrage konnte nicht gesendet werden. Ihre Angaben stehen weiterhin im Formular. Versuchen Sie es in Kürze erneut oder schreiben Sie uns an die unten angegebene E-Mail-Adresse.",
-    "successLabel": "Anfrage eingegangen",
-    "successTitle": "Wir haben Ihre Demoanfrage erhalten.",
-    "successText": "Wir melden uns an der angegebenen E-Mail-Adresse, um die Demo zu vereinbaren.",
+    "failedRequest": "Ihre Anfrage konnte nicht gesendet werden. Ihre Angaben stehen noch im Formular. Bitte versuchen Sie es gleich noch einmal oder schreiben Sie uns eine E-Mail an die unten genannte Adresse.",
+    "successLabel": "Online-Demo",
+    "successTitle": "Vielen Dank für Ihre Anfrage.",
+    "successText": "Wir melden uns per E-Mail bei Ihnen, um einen Termin für die Demo zu vereinbaren.",
     "emailLabel": "Kontakt",
     "reset": "Weitere Anfrage stellen",
     "privacy": {
-      "title": "So erheben und nutzen wir Ihre personenbezogenen Daten",
+      "title": "Datenschutzhinweise zur Demoanfrage",
       "rows": [
         [
           "Wer Ihre Daten erhebt und nutzt",
           "BigPlanner Partners"
         ],
         [
-          "Wofür wir Ihre Daten nutzen",
-          "Wir bearbeiten Demoanfragen, besprechen die Einführung und vereinbaren Termine für Online-Demos."
+          "Zweck",
+          "Wir bearbeiten Ihre Anfrage, beraten Sie zur Einführung und vereinbaren einen Termin für die Online-Demo."
         ],
         [
-          "Welche Daten wir erheben",
-          "Name des Unternehmens oder der Organisation, Name der Kontaktperson, E-Mail-Adresse und Funktion. Die Anzahl der betreuten Gebäude und die gewünschten Abläufe erfassen wir nur, wenn Sie diese angeben."
+          "Erhobene Daten",
+          "Unternehmen oder Organisation, Name der Kontaktperson, E-Mail-Adresse und Tätigkeitsbereich. Die Anzahl der betreuten Gebäude und Ihre Themenwünsche erfassen wir nur, wenn Sie diese Angaben machen."
         ],
         [
-          "Wie lange wir die Daten aufbewahren",
-          "Bis zu 90 Tage ab Eingang Ihrer Anfrage. Über die unten angegebene E-Mail-Adresse können Sie die Löschung beantragen."
+          "Speicherdauer",
+          "Bis zu 90 Tage ab Eingang Ihrer Anfrage. Sie können uns unter der unten angegebenen E-Mail-Adresse um Löschung Ihrer Daten bitten."
         ],
         [
-          "Ihre Entscheidung",
-          "Sie können die Einwilligung verweigern. Für eine Online-Demoanfrage ist Ihre Einwilligung erforderlich."
+          "Einwilligung",
+          "Ihre Einwilligung ist freiwillig. Ohne sie können Sie über dieses Formular keine Demo anfragen."
         ]
       ],
-      "contact": "Fragen und Löschanfragen"
+      "contact": "Fragen und Löschwünsche"
     }
   },
   "errors": {
-    "company": "Geben Sie den Namen des Unternehmens oder der Organisation mit höchstens 120 Zeichen ein.",
-    "name": "Geben Sie den Namen der Kontaktperson mit höchstens 80 Zeichen ein.",
-    "email": "Prüfen Sie, ob die E-Mail-Adresse gültig ist.",
-    "role": "Wählen Sie Ihre Funktion aus.",
+    "company": "Geben Sie Ihr Unternehmen oder Ihre Organisation an (maximal 120 Zeichen).",
+    "name": "Geben Sie Ihren Namen ein (maximal 80 Zeichen).",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "role": "Wählen Sie Ihren Tätigkeitsbereich aus.",
     "buildingCount": "Geben Sie eine ganze Zahl von 1 bis 100.000 ein.",
-    "interests": "Beschreiben Sie in höchstens 1.000 Zeichen, was Sie sehen möchten.",
-    "consent": "Bitte stimmen Sie der Erhebung und Nutzung personenbezogener Daten für Ihre Demoanfrage zu."
+    "interests": "Kürzen Sie Ihre Nachricht auf maximal 1.000 Zeichen.",
+    "consent": "Bitte stimmen Sie der Erhebung und Nutzung Ihrer Daten zu, um die Anfrage zu senden."
   }
 }

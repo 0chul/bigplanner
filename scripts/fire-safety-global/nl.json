@@ -1,48 +1,114 @@
 {
-  "title": "AI-servicedesk voor huurders in commercieel vastgoed",
-  "description": "Beantwoord huurdersvragen, registreer storingen in klimaatinstallaties en onderhoudsmeldingen, en houd één dossier bij van ontvangst tot dienstoverdracht.",
-  "heading": "Een AI-servicedesk voor huurdersmeldingen",
-  "intro": "Beantwoord veelgestelde huurdersvragen met de handleiding van het gebouw. Is een bezoek ter plaatse nodig? Leg vast wat er speelt en waar, zodat de volgende dienst verder kan met hetzelfde dossier.",
+  "title": "AI-chatbot voor huurdersvragen en storingsmeldingen",
+  "description": "Beantwoord huurdersvragen op basis van de afspraken per gebouw. Laat de chatbot storingen vastleggen, zodat uw team de melding kan oppakken en overdragen.",
+  "heading": "Minder telefoontjes. Meer tijd op locatie.",
+  "intro": "De chatbot beantwoordt vragen van huurders volgens de afspraken in uw gebouw. Bij een storing legt hij vast wat er mis is en waar de technische dienst moet zijn.",
   "audience": "Voor facilitair beheer, beheerders van commercieel vastgoed en externe vastgoedbeheerders.",
-  "workflowTitle": "Van huurdersvraag tot dienstoverdracht",
+  "workflowTitle": "Van storingsmelding tot dienstoverdracht",
   "steps": [
-    ["Veelgestelde vragen beantwoorden", "De chatbot gebruikt de handleiding van het gebouw voor vragen over bezoekersparkeren en andere diensten die daarin staan."],
-    ["Een storingsmelding vastleggen en toewijzen", "Bij problemen zoals onvoldoende koeling legt AI de locatie en details vast. Een teamleider beoordeelt de melding en wijst een medewerker aan voor de opvolging."],
-    ["Hetzelfde dossier overdragen", "De volgende dienst ziet wat er is gemeld, welk advies is gegeven en wie de melding opvolgt. Bevoegde medewerkers bevestigen de planning en eventuele goedkeuringen."]
+    [
+      "Vragen van huurders beantwoorden",
+      "De chatbot beantwoordt veelgestelde vragen, bijvoorbeeld over parkeren voor bezoekers. Hij volgt daarbij de afspraken die voor het gebouw gelden."
+    ],
+    [
+      "Een storing toewijzen",
+      "De teamleider ziet meteen om welke ruimte het gaat en kan de melding direct aan een monteur toewijzen."
+    ],
+    [
+      "Openstaande meldingen overdragen",
+      "De volgende dienst ziet wat de huurder heeft gemeld, welk antwoord de huurder kreeg en wie de melding oppakt. Uw medewerkers bepalen zelf welke werkzaamheden mogen doorgaan en wanneer."
+    ]
   ],
-  "demoTitle": "Een melding over koeling in 27 seconden",
-  "demoNote": "Dit is een gesimuleerde melding met een Koreaanse interface en Nederlandse ondertiteling.",
+  "demoTitle": "Zo pakt het team een melding over de airco op",
+  "demoNote": "Deze voorbeeldvideo van 27 seconden laat de Koreaanse versie zien met Nederlandse ondertiteling.",
   "subtitles": [
-    "Huurder meldt zwakke koeling in de gedeelde vergaderruimte op de 5e etage.",
-    "AI legt de locatie en details van de melding vast.",
-    "Een teamleider bekijkt DEMO-012 en wijst een medewerker aan.",
-    "De volgende dienst ziet in hetzelfde dossier de notities en wie de melding opvolgt.",
-    "BigPlanner Partners. Vraag een online demo aan."
+    "De airco in de vergaderzaal op de 5e verdieping koelt nauwelijks.",
+    "De chatbot noteert waar de huurder last van heeft en in welke ruimte.",
+    "De teamleider bekijkt melding DEMO-012 en wijst die toe aan een monteur.",
+    "De volgende dienst ziet in dezelfde melding de notities en wie de storing oppakt.",
+    "Vraag een online demo aan bij BigPlanner Partners."
   ],
-  "caseTitle": "Huurdersmeldingen bij een vastgoedbeheerder",
-  "caseSummary": "Het beheerteam registreerde meldingen uit telefoongesprekken en berichten handmatig. In een praktijkproef testte het team een chatbot voor web en mobiel die gebouwinformatie geeft en meldingen registreert. Via een beheerscherm kon het team meldingen doorzetten naar medewerkers.",
-  "caseLabels": ["Meldingen in de interne steekproef", "Gemiste overdrachten aan de verantwoordelijke medewerker in deze steekproef"],
-  "caseScope": "Het eindrapport beslaat 23 september tot en met 22 oktober 2026. De cijfers gelden alleen voor de interne steekproef van de praktijkproef, inclusief meldingen waarmee functies zijn getest.",
+  "caseTitle": "Zo testte een vastgoedbeheerder de chatbot",
+  "caseSummary": "Medewerkers schreven meldingen die telefonisch of via berichten binnenkwamen met de hand op. Tijdens de proef konden huurders op hun computer of telefoon vragen stellen en storingen melden. De chatbot gebruikte het gebouwhandboek voor de antwoorden. De beheerder stuurde de meldingen vanuit één overzicht door naar de juiste collega.",
+  "caseLabels": [
+    "Meldingen in de steekproef",
+    "Meldingen die niet zijn doorgestuurd"
+  ],
+  "caseScope": "Deze cijfers uit het eindrapport gelden alleen voor de interne steekproef van 23 september tot en met 22 oktober 2026. Ook de meldingen waarmee het team de functies testte, tellen mee.",
   "caseLink": "Lees de samenvatting van de proef in het Koreaans",
-  "faqTitle": "Vragen vóór een proeftraject",
+  "faqTitle": "Veelgestelde vragen",
   "faq": [
-    ["Kan de chatbot in onze taal werken?", "De openbare demo toont de Koreaanse interface. Geef aan welke talen huurders en medewerkers gebruiken. Dan bespreken we wat daarvoor nodig is in een proeftraject."],
-    ["Kunnen we ons telefoonnummer of werkordersysteem behouden?", "U kunt telefoontjes blijven aannemen. Voor het proeftraject bekijken we uw huidige kanalen, de gegevens die u vastlegt en de benodigde koppelingen."],
-    ["Hoe handelen we bij een noodsituatie?", "Volg bij brand, veiligheidsincidenten of andere spoedeisende situaties de geldende noodprocedures van uw gebouw en gebruik de daarvoor aangewezen contactgegevens."]
+    [
+      "Kunnen onze huurders de chatbot in het Nederlands gebruiken?",
+      "In de video ziet u de Koreaanse versie met Nederlandse ondertiteling. Tijdens de demo bespreken we welke talen uw huurders en medewerkers gebruiken en wat er voor uw gebouw mogelijk is."
+    ],
+    [
+      "Kunnen we onze telefoonlijn en ons werkordersysteem blijven gebruiken?",
+      "U kunt meldingen gewoon telefonisch blijven aannemen. We kijken samen hoe u meldingen verwerkt, welke gegevens u vastlegt en of een koppeling met uw werkordersysteem mogelijk is."
+    ],
+    [
+      "Wat doen we in een noodsituatie?",
+      "Gebruik bij brand of een andere noodsituatie de noodnummers en volg de procedures die voor uw gebouw gelden."
+    ]
   ],
   "contactTitle": "Vraag een online demo aan",
   "contactText": "Vertel ons welk werkproces in uw gebouw u wilt bekijken. We plannen de online demo per e-mail.",
-  "quoteTitle": "Hoe we een offerte opstellen",
-  "quoteText": "We offreren de inrichting en doorlopende ondersteuning per project. Daarbij kijken we naar het aantal gebouwen, de handleidingen, de benodigde koppelingen en de gewenste ondersteuning.",
+  "quoteTitle": "Wat kost de chatbot?",
+  "quoteText": "U krijgt een offerte voor de inrichting en ondersteuning. De prijs hangt af van het aantal gebouwen, de beschikbare documentatie, de benodigde koppelingen en de ondersteuning die u wilt.",
   "contactAction": "Vraag een demo aan per e-mail",
-  "formAction": "Vraag online een demo aan",
+  "formAction": "Naar het aanvraagformulier",
   "privacy": "Privacybeleid (Koreaans)",
   "navLabel": "Kies een taal",
-  "videoFallback": "Open het demovideobestand",
+  "videoFallback": "Open de demovideo",
   "watch": {
-    "title": "AI-servicedesk voor meldingen over koeling en dienstoverdracht",
-    "description": "Bekijk in 27 seconden hoe AI in een gesimuleerde situatie een melding over koeling vastlegt, een leidinggevende de melding toewijst en de volgende dienst hetzelfde dossier raadpleegt. Koreaanse interface met Nederlandse ondertiteling.",
-    "timelineTitle": "Van melding tot dienstoverdracht"
+    "title": "Een storing aan de airco melden en overdragen",
+    "description": "Bekijk in 27 seconden hoe een huurder een storing meldt, de teamleider een monteur inschakelt en de volgende dienst de melding overneemt. Met Nederlandse ondertiteling.",
+    "timelineTitle": "In deze video"
   },
-  "subject": "[NL] Demo BigPlanner-servicedesk voor huurders"
+  "subject": "[NL] Demoaanvraag voor de chatbot voor gebouwbeheer",
+  "skip": "Naar de inhoud",
+  "menu": "Menu openen",
+  "close": "Menu sluiten",
+  "nav": [
+    "Zo werkt het",
+    "Voorbeelden",
+    "Voordelen",
+    "Uit de praktijk",
+    "Aan de slag"
+  ],
+  "request": "Demo aanvragen",
+  "chat": "Bekijk chats",
+  "service": "AI-chatbot voor gebouwbeheer",
+  "productTitle": "Wat ziet de huurder en wat ziet de beheerder?",
+  "productIntro": "Bekijk per voorbeeld het gesprek met de huurder en de melding die uw team ontvangt.",
+  "benefitsTitle": "Wat verandert er in de praktijk?",
+  "onSite": "Team op locatie",
+  "office": "Vastgoedbeheerders",
+  "points": [
+    "U bepaalt per gebouw welke informatie de chatbot aan huurders geeft.",
+    "Uw team legt meldingen op dezelfde manier vast, van het eerste bericht tot de toewijzing.",
+    "Probeer de chatbot in één gebouw uit. Zo ziet u wat dat voor de werkdruk betekent voordat u beslist over andere locaties."
+  ],
+  "process": [
+    [
+      "Kennismaking",
+      "We bespreken welke vragen uw team vaak krijgt, hoe huurders u bereiken en welke informatie u gebruikt."
+    ],
+    [
+      "Inrichting",
+      "Samen bepalen we hoe huurders de chat openen, welke gegevens nodig zijn en wie de meldingen ontvangt."
+    ],
+    [
+      "Proef op locatie",
+      "We testen de antwoorden en de overdracht aan de hand van situaties die uw team vaak tegenkomt."
+    ],
+    [
+      "Training",
+      "Uw medewerkers oefenen met het beoordelen en toewijzen van meldingen."
+    ],
+    [
+      "Ondersteuning",
+      "We spreken af wie het systeem onderhoudt en de informatie over het gebouw bijwerkt."
+    ]
+  ]
 }

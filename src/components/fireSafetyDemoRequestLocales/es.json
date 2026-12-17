@@ -1,84 +1,84 @@
 {
   "page": {
-    "title": "Solicita una demostración de IA para instalaciones | BigPlanner Partners",
-    "description": "Solicita una demostración en línea del asistente de IA de BigPlanner Partners para gestionar las solicitudes de los inquilinos de edificios comerciales.",
-    "back": "Ver el vídeo (27 s)",
+    "title": "Solicita una demo del asistente de IA | BigPlanner Partners",
+    "description": "Descubre cómo el asistente de IA de BigPlanner Partners ayuda a gestionar consultas y avisos de mantenimiento en edificios de oficinas.",
+    "back": "Ver el vídeo de la demo",
     "example": "Probar un ejemplo interactivo",
-    "heading": "Descubre cómo funciona el asistente de IA",
-    "intro": "Hablemos del traspaso de solicitudes entre turnos. Acordamos el idioma de atención para cada edificio. El vídeo muestra la interfaz en coreano con subtítulos en español."
+    "heading": "¿Cómo encajaría el asistente en tu edificio?",
+    "intro": "En la demo veremos cómo se da seguimiento a un aviso al cambiar de turno y hablaremos de cómo se organiza tu equipo. El vídeo muestra la interfaz en coreano con subtítulos en español."
   },
   "form": {
-    "heading": "Solicita una demostración en línea",
+    "heading": "Solicita una demo online",
     "required": "Campos obligatorios",
-    "introduction": "Te escribiremos por correo electrónico para concertar la demostración en línea.",
-    "legend": "Datos de la solicitud de demostración",
+    "introduction": "Te escribiremos por correo electrónico para acordar el día y la hora de la demo.",
+    "legend": "Datos para solicitar la demo",
     "company": "Empresa u organización",
-    "companyPlaceholder": "Nombre de la empresa o del edificio",
-    "name": "Nombre de la persona de contacto",
-    "namePlaceholder": "Tu nombre",
-    "role": "Función",
-    "rolePlaceholder": "Selecciona tu función",
+    "companyPlaceholder": "Indica el nombre de tu empresa o del edificio.",
+    "name": "Nombre y apellidos",
+    "namePlaceholder": "Tu nombre y apellidos",
+    "role": "¿En qué equipo trabajas?",
+    "rolePlaceholder": "Elige una opción",
     "roles": {
-      "head-office": "Sede central de la empresa gestora",
-      "site": "Gestión en el edificio o equipo de instalaciones",
-      "other": "Otra"
+      "head-office": "Oficinas centrales",
+      "site": "Equipo del edificio",
+      "other": "Otro"
     },
     "email": "Correo electrónico",
     "emailPlaceholder": "nombre@example.com",
-    "buildingCount": "Número de edificios que gestionas",
+    "buildingCount": "¿Cuántos edificios gestionas?",
     "buildingCountPlaceholder": "Por ejemplo, 3",
-    "interests": "¿Qué quieres ver en la demostración?",
-    "interestsPlaceholder": "Por ejemplo, registro de incidencias de climatización, estacionamiento de visitantes o relevo de turno",
-    "interestsHint": "Omite los datos personales, como los datos de contacto reales de los inquilinos, y los documentos internos.",
+    "interests": "¿Qué te gustaría ver en la demo?",
+    "interestsPlaceholder": "Por ejemplo, cómo registrar un aviso de climatización, gestionar el aparcamiento de visitas o pasar el parte de turno.",
+    "interestsHint": "No incluyas datos personales, como los teléfonos de los inquilinos, ni información de documentos internos.",
     "optional": "Opcional",
     "website": "Sitio web",
-    "consent": "Doy mi consentimiento para que se recojan y utilicen mis datos personales con el fin de tramitar mi solicitud de demostración.",
+    "consent": "Acepto que BigPlanner Partners recoja y utilice mis datos personales para tramitar mi solicitud de demo.",
     "consentRequired": "(Obligatorio)",
-    "submit": "Enviar la solicitud de demostración",
-    "submitting": "Enviando la solicitud",
-    "afterSubmit": "Puedes solicitar una demostración sin aportar manuales ni registros de solicitudes reales de los inquilinos.",
-    "validationSummary": "Revisa los campos resaltados y vuelve a intentarlo.",
+    "submit": "Enviar solicitud",
+    "submitting": "Enviando…",
+    "afterSubmit": "No necesitas enviar manuales ni avisos reales de los inquilinos.",
+    "validationSummary": "Revisa los campos marcados y vuelve a intentarlo.",
     "invalidRequest": "No hemos podido enviar la solicitud. Revisa los datos y vuelve a intentarlo.",
-    "failedRequest": "No hemos podido enviar la solicitud. Tus datos siguen en el formulario. Vuelve a intentarlo en unos instantes o escríbenos al correo que aparece abajo.",
+    "failedRequest": "No se ha podido enviar la solicitud. El formulario conserva los datos que has introducido. Vuelve a intentarlo en unos instantes o escríbenos a la dirección que aparece más abajo.",
     "successLabel": "Solicitud recibida",
-    "successTitle": "Hemos recibido tu solicitud de demostración.",
-    "successText": "Te escribiremos a la dirección de correo electrónico que indicaste para coordinar la demostración.",
+    "successTitle": "Gracias por solicitar una demo.",
+    "successText": "Te escribiremos al correo que has indicado para acordar una fecha.",
     "emailLabel": "Contacto",
-    "reset": "Iniciar otra solicitud",
+    "reset": "Hacer otra solicitud",
     "privacy": {
-      "title": "Cómo recogemos y utilizamos tus datos personales",
+      "title": "Cómo utilizamos tus datos personales",
       "rows": [
         [
-          "Quién recoge y utiliza los datos",
+          "Quién recoge y utiliza tus datos",
           "BigPlanner Partners"
         ],
         [
-          "Para qué utilizamos los datos",
-          "Para tramitar solicitudes de demostración, hablar sobre la implantación del servicio y coordinar las demostraciones en línea."
+          "Para qué los utilizamos",
+          "Para tramitar tu solicitud, comentar contigo la implantación del servicio y programar la demo online."
         ],
         [
           "Qué datos recogemos",
-          "Nombre de la empresa u organización, nombre de la persona de contacto, correo electrónico y función. Solo recogemos el número de edificios que gestionas y los procesos que te interesan si los indicas."
+          "Nombre de la empresa u organización, nombre de la persona de contacto, correo electrónico y función. Solo recogemos el número de edificios que gestionas y los temas de tu interés si nos los indicas."
         ],
         [
-          "Cuánto tiempo conservamos los datos",
-          "Hasta 90 días desde la recepción de tu solicitud. Puedes pedir que eliminemos tus datos escribiendo a la dirección de correo electrónico que figura abajo."
+          "Cuánto tiempo los conservamos",
+          "Hasta 90 días desde que recibimos tu solicitud. Puedes pedirnos que los eliminemos escribiendo a la dirección que figura a continuación."
         ],
         [
-          "Tu elección",
-          "Puedes negarte a dar tu consentimiento. El consentimiento es necesario para enviar una solicitud de demostración en línea."
+          "Consentimiento",
+          "Puedes optar por no dar tu consentimiento. En ese caso, no podrás enviar la solicitud de demo online."
         ]
       ],
       "contact": "Consultas y solicitudes de eliminación de datos"
     }
   },
   "errors": {
-    "company": "Introduce el nombre de la empresa u organización, con un máximo de 120 caracteres.",
-    "name": "Introduce el nombre de la persona de contacto, con un máximo de 80 caracteres.",
-    "email": "Comprueba que la dirección de correo electrónico sea válida.",
-    "role": "Selecciona tu función.",
+    "company": "Introduce el nombre de tu empresa u organización (máximo 120 caracteres).",
+    "name": "Introduce el nombre de la persona de contacto (máximo 80 caracteres).",
+    "email": "Introduce una dirección de correo electrónico válida.",
+    "role": "Selecciona tu equipo.",
     "buildingCount": "Introduce un número entero del 1 al 100 000.",
-    "interests": "Describe en un máximo de 1000 caracteres qué quieres ver en la demostración.",
-    "consent": "Da tu consentimiento para que recojamos y utilicemos tus datos personales con el fin de tramitar tu solicitud de demostración."
+    "interests": "Indica qué te gustaría ver en la demo en un máximo de 1000 caracteres.",
+    "consent": "Para enviar la solicitud, acepta la recogida y el uso de tus datos personales."
   }
 }

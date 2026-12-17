@@ -1,58 +1,73 @@
 {
   "page": {
-    "title": "Bed om en AI-demo til ejendomsdrift | BigPlanner Partners",
-    "description": "Bed om en onlinedemo af BigPlanner Partners’ AI-baserede servicedesk til lejerhenvendelser i erhvervsejendomme.",
-    "back": "Se videoen (27 sek.)",
+    "title": "Book en demo af AI-assistenten til ejendomsdrift | BigPlanner Partners",
+    "description": "Se, hvordan BigPlanner Partners hjælper driftsteamet med at besvare og følge op på lejernes henvendelser.",
+    "back": "Se demovideoen",
     "example": "Prøv et interaktivt eksempel",
-    "heading": "Se den AI-baserede servicedesk i brug",
-    "intro": "Tal med os om sager ved vagtskifte. Vi aftaler servicesproget for hver ejendom. Videoen viser en koreansk brugerflade med danske undertekster."
+    "heading": "Se, hvordan chatbotten kan hjælpe jeres driftsteam",
+    "intro": "Vi viser, hvordan en sag går videre til næste vagt, og taler om jeres arbejdsgange. Videoen viser den koreanske version med danske undertekster."
   },
   "form": {
-    "heading": "Bed om en onlinedemo",
+    "heading": "Book en online demo",
     "required": "Obligatoriske felter",
-    "introduction": "Når du har sendt din anmodning, kontakter vi dig via e-mail for at aftale en onlinedemo.",
-    "legend": "Oplysninger til demoanmodningen",
+    "introduction": "Vi sender dig en mail, så vi kan finde et tidspunkt, der passer dig.",
+    "legend": "Kontaktoplysninger og ønsker til demoen",
     "company": "Virksomhed eller organisation",
-    "companyPlaceholder": "Navn på virksomheden eller bygningen",
-    "name": "Kontaktpersonens navn",
+    "companyPlaceholder": "Skriv navnet på virksomheden eller ejendommen.",
+    "name": "Kontaktperson",
     "namePlaceholder": "Dit navn",
-    "role": "Rolle",
+    "role": "Din rolle",
     "rolePlaceholder": "Vælg din rolle",
     "roles": {
-      "head-office": "Hovedkontor for ejendomsadministration",
-      "site": "Lokal ejendomsadministration eller driftsteam",
+      "head-office": "Hovedkontor",
+      "site": "Drift på stedet",
       "other": "Andet"
     },
     "email": "E-mailadresse",
     "emailPlaceholder": "dig@example.com",
-    "buildingCount": "Antal bygninger, du administrerer",
+    "buildingCount": "Antal ejendomme, I administrerer",
     "buildingCountPlaceholder": "F.eks. 3",
     "interests": "Hvad vil du gerne se i demoen?",
-    "interestsPlaceholder": "F.eks. registrering af køleproblemer, information om gæsteparkering eller overdragelse ved vagtskifte",
-    "interestsHint": "Undlad personoplysninger som faktiske lejeres kontaktoplysninger samt internt materiale.",
+    "interestsPlaceholder": "Fx fejl på køleanlægget, gæsteparkering eller vagtskifte",
+    "interestsHint": "Undlad at dele personoplysninger, fx lejernes kontaktoplysninger, eller internt materiale.",
     "optional": "Valgfrit",
     "website": "Websted",
-    "consent": "Jeg giver samtykke til, at mine personoplysninger indsamles og bruges til at behandle min demoanmodning.",
+    "consent": "Jeg giver samtykke til, at BigPlanner Partners indsamler og bruger mine personoplysninger til at behandle min forespørgsel.",
     "consentRequired": "(Obligatorisk)",
-    "submit": "Send demoanmodning",
-    "submitting": "Sender din anmodning",
-    "afterSubmit": "Du kan bede om en demo uden at vedlægge manualer eller faktiske lejerhenvendelser.",
+    "submit": "Send forespørgsel",
+    "submitting": "Sender …",
+    "afterSubmit": "Du behøver ikke at sende driftsvejledninger eller eksempler på konkrete lejerhenvendelser.",
     "validationSummary": "Kontrollér de markerede felter, og prøv igen.",
-    "invalidRequest": "Vi kunne ikke sende din anmodning. Kontrollér oplysningerne, og prøv igen.",
-    "failedRequest": "Vi kunne ikke sende din anmodning. Dine oplysninger står stadig i formularen. Prøv igen om lidt, eller skriv til os på e-mailadressen nedenfor.",
-    "successLabel": "Anmodning modtaget",
-    "successTitle": "Vi har modtaget din demoanmodning.",
-    "successText": "Vi kontakter dig på den e-mailadresse, du har angivet, for at aftale demoen.",
+    "invalidRequest": "Din forespørgsel blev ikke sendt. Tjek oplysningerne, og prøv igen.",
+    "failedRequest": "Din forespørgsel blev ikke sendt. Oplysningerne står stadig i formularen. Prøv igen om lidt, eller send os en mail på adressen nedenfor.",
+    "successLabel": "Sendt",
+    "successTitle": "Tak for din forespørgsel!",
+    "successText": "Vi skriver til dig for at aftale et tidspunkt for demoen.",
     "emailLabel": "Kontakt",
-    "reset": "Start en ny anmodning",
+    "reset": "Send en ny forespørgsel",
     "privacy": {
       "title": "Sådan indsamler og bruger vi dine personoplysninger",
       "rows": [
-        ["Hvem indsamler og bruger oplysningerne?", "BigPlanner Partners"],
-        ["Hvorfor bruger vi oplysningerne?", "For at behandle demoanmodninger, drøfte indførelse af løsningen og aftale onlinedemoer."],
-        ["Hvilke oplysninger indsamler vi?", "Virksomhedens eller organisationens navn, kontaktpersonens navn, e-mailadresse og rolle. Vi indsamler kun antallet af bygninger, du administrerer, og de arbejdsgange, du er interesseret i, hvis du oplyser dem."],
-        ["Hvor længe opbevarer vi oplysningerne?", "I op til 90 dage fra den dato, vi modtager din anmodning. Du kan bede om sletning via e-mailadressen nedenfor."],
-        ["Dit valg", "Du kan vælge at undlade at give samtykke. Samtykke er påkrævet for at sende en anmodning om en onlinedemo."]
+        [
+          "Hvem indsamler og bruger oplysningerne?",
+          "BigPlanner Partners"
+        ],
+        [
+          "Hvad bruger vi oplysningerne til?",
+          "Vi behandler din forespørgsel, drøfter, hvordan I kan komme i gang, og aftaler en online demo."
+        ],
+        [
+          "Hvilke oplysninger indsamler vi?",
+          "Virksomhedens eller organisationens navn samt kontaktpersonens navn, e-mailadresse og rolle. Vi registrerer kun antallet af ejendomme og dine ønsker til demoen, hvis du oplyser dem."
+        ],
+        [
+          "Hvor længe gemmer vi oplysningerne?",
+          "I op til 90 dage fra modtagelsen af din forespørgsel. Skriv til adressen nedenfor, hvis du ønsker at få oplysningerne slettet."
+        ],
+        [
+          "Dit valg",
+          "Det er frivilligt at give samtykke. Uden samtykke kan du ikke sende formularen for at booke en online demo."
+        ]
       ],
       "contact": "Spørgsmål og anmodninger om sletning"
     }
@@ -60,10 +75,10 @@
   "errors": {
     "company": "Indtast et virksomheds- eller organisationsnavn på højst 120 tegn.",
     "name": "Indtast kontaktpersonens navn på højst 80 tegn.",
-    "email": "Kontrollér, at e-mailadressen er gyldig.",
+    "email": "Indtast en gyldig e-mailadresse.",
     "role": "Vælg din rolle.",
     "buildingCount": "Indtast et helt tal fra 1 til 100.000.",
     "interests": "Beskriv med højst 1.000 tegn, hvad du gerne vil se i demoen.",
-    "consent": "Giv samtykke til indsamling og brug af personoplysninger til behandling af din demoanmodning."
+    "consent": "Du skal give samtykke til, at vi indsamler og bruger dine personoplysninger for at behandle forespørgslen."
   }
 }

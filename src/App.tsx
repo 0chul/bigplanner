@@ -3,14 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { createElement, lazy, Suspense } from 'react';
+import { Fragment, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
-import { fireSafetyHost, fireSafetyPath } from './utils/fireSafetyLanding';
-import { fireSafetyTranslations } from './utils/fireSafetyLocales.js';
+import { fireSafetyHost } from './utils/fireSafetyLanding';
+import { fireSafetyLanguages } from './utils/fireSafetyLocales.js';
 
 // Lazy load routes for PRPL pattern (Lazy-load remaining routes)
 const About = lazy(() => import('./pages/About'));
@@ -31,7 +31,6 @@ const AdminFireSafetyLeads = lazy(() => import('./pages/admin/AdminFireSafetyLea
 const AdminPartnerships = lazy(() => import('./pages/admin/AdminPartnerships'));
 const SharedInquiry = lazy(() => import('./pages/public/SharedInquiry'));
 const FireSafetyAI = lazy(() => import('./pages/FireSafetyAI'));
-const FireSafetyInternationalDemo = lazy(() => import('./pages/FireSafetyInternationalDemo'));
 const AdminFireSafetyDemos = lazy(() => import('./pages/admin/AdminFireSafetyDemos'));
 
 // Loading fallback component
@@ -49,13 +48,14 @@ export default function App() {
           <ScrollToTop />
           <Suspense fallback={<PageLoader />}>
             <Routes>
-              <Route path="/" element={window.location.hostname === fireSafetyHost ? <FireSafetyAI /> : <Home />} />
-              <Route path={fireSafetyPath} element={<FireSafetyAI />} />
-              {fireSafetyTranslations.map((language) => createElement(Route, {
-                key: language.code,
-                path: language.requestPath,
-                element: <FireSafetyInternationalDemo language={language} />,
-              }))}
+              <Route path="/" element={window.location.hostname === fireSafetyHost ? <FireSafetyAI language={fireSafetyLanguages[0]} /> : <Home />} />
+              {fireSafetyLanguages.map(language => (
+                <Fragment key={language.code}>
+                  <Route path={language.path} element={<FireSafetyAI language={language} />} />
+                  <Route path={language.videoPath} element={<FireSafetyAI language={language} page="video" />} />
+                  {language.code !== 'ko' && <Route path={language.requestPath} element={<FireSafetyAI language={language} page="request" />} />}
+                </Fragment>
+              ))}
               <Route path="/about" element={<About />} />
               <Route path="/service" element={<Service />} />
               <Route path="/partners" element={<Partners />} />

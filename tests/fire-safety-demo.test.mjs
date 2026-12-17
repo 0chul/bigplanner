@@ -84,7 +84,7 @@ test('product metadata localizes content and demo links without assuming softwar
       assert.equal(service.offers[key], undefined);
     }
     assert.ok(page.significantLink.includes(siteOrigin + language.videoPath));
-    assert.equal(page.dateModified, '2026-12-12');
+    assert.equal(page.dateModified, '2026-12-17');
     if (language.code === 'ko') {
       assert.equal(service.offers.url, url + '#demo-request');
       assert.equal(videos.length, 0);
