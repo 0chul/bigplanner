@@ -3,20 +3,20 @@
   <channel>
     <title>Kiinteistön ylläpidon tarkistuslista vuoronvaihtoon | BigPlanner Partners</title>
     <link>https://bigplanner.co.kr/fire-safety-ai/fi/</link>
-    <description>Lataa kiinteistön ylläpidon maksuton Excel-pohja vuoronvaihtoon. Tarkistuslista ja jäähdytysesimerkki auttavat siirtämään avoimet palvelupyynnöt seuraavalle vuorolle. Kuvitteellisen esimerkin käyttöliittymä on koreankielinen ja tekstitys suomeksi.</description>
+    <description>Lataa kiinteistön ylläpidon maksuton Excel-pohja vuoronvaihtoon. Tarkistuslista ja jäähdytysesimerkki auttavat siirtämään avoimet palvelupyynnöt seuraavalle vuorolle. Esimerkkitilanne on kuvitteellinen. Käyttöliittymä on koreaksi ja tekstitys suomeksi.</description>
     <language>fi</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fi/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Jäähdytysongelman käsittely 27 sekunnissa · MP4</title>
+      <title>Vikailmoituksesta vuoronvaihtoon 27 sekunnissa · MP4</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/#captioned-video</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/#captioned-video</guid>
       <pubDate>Sat, 12 Dec 2026 12:22:30 GMT</pubDate>
       <enclosure url="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" length="619081" type="video/mp4" />
       <description><![CDATA[<div lang="fi" dir="ltr">
-      <p>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</p>
+      <p>Katso 27 sekunnin esimerkki siitä, miten chatbot kirjaa jäähdytysongelman, vuorovastaava valitsee tekijän ja seuraava vuoro jatkaa asian hoitamista.</p>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a></p>
       <p>Pysäytä äänetön video 12 sekunnin kohdalla. Kerro seuraavalle vuorolle, mitä huonetta ilmoitus koskee, mikä on vikana ja kuka hoitaa asian. Lopun QR-koodi avaa esittelypyyntölomakkeen.</p>
-      <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=mp4_fi">Lähetä esittelypyyntö verkossa</a></p>
+      <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=mp4_fi">Pyydä esittelyä lomakkeella</a></p>
     </div>]]></description>
     </item>
     <item>
@@ -267,8 +267,8 @@
           <div>
             
             <a href="https://bigplanner.co.kr/fire-safety-ai/fi/#product-demo">Kokeile esimerkkipyyntöä</a>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Jäähdytysongelman käsittely 27 sekunnissa</a>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Lähetä esittelypyyntö verkossa</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Vikailmoituksesta vuoronvaihtoon 27 sekunnissa</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä esittelyä lomakkeella</a>
             
           </div>
           
@@ -312,8 +312,8 @@
           
         </article></li>
         <li><article>
-          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Jäähdytysongelman käsittely 27 sekunnissa</a></h3>
-          <p>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</p>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Vikailmoituksesta vuoronvaihtoon 27 sekunnissa</a></h3>
+          <p>Katso 27 sekunnin esimerkki siitä, miten chatbot kirjaa jäähdytysongelman, vuorovastaava valitsee tekijän ja seuraava vuoro jatkaa asian hoitamista.</p>
           
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" download="">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a>
         </article></li>
@@ -334,34 +334,11 @@
       <description><![CDATA[<div lang="fi" dir="ltr"><p>Arvioi vuokralaisten toistuviin kysymyksiin vastaamiseen kuluva kuukausittainen työaika ja se, mikä osa nykyisestä työmäärästä otetaan tarkasteluun kiinteistön palvelukanavan pilotissa.</p><p>Jos työntekijän työaika on 160 tuntia kuukaudessa ja kysymyksiin kuluu 14,7 tuntia, osuus on noin 9,2 % työajasta.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Avaa työmäärälaskuri</a></p></div>]]></description>
     </item>
     <item>
-      <title>Tekoälyavusteinen palvelupyyntö ja vuoronvaihto | BigPlanner Partners</title>
+      <title>Miten huoltopyyntö siirtyy seuraavalle vuorolle?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/</guid>
       <pubDate>Fri, 27 Nov 2026 07:01:12 GMT</pubDate>
-      <description><![CDATA[<h1>Tekoälyavusteinen palvelupyyntö ja vuoronvaihto</h1>
-    <div>
-      <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso demo suomenkielisellä tekstityksellä</a></p>
-      <div>
-        <p><span>Katso 27 sekunnin kuvitteellinen esimerkki jäähdytysongelman ilmoittamisesta, vastuuhenkilön nimeämisestä ja pyynnön siirtämisestä seuraavalle vuorolle. Koreankielinen käyttöliittymä ja suomenkielinen tekstitys.</span><br>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" download="">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a>
-        </p>
-        <section>
-          <h2>Mitä demossa tapahtuu</h2>
-          <ol>
-          <li><time dir="ltr">0:00</time><span>Vuokralainen ilmoittaa 5. kerroksen yhteisen kokoustilan jäähdytysongelmasta.</span></li>
-          <li><time dir="ltr">0:04</time><span>Tekoäly kirjaa sijainnin ja pyynnön tiedot.</span></li>
-          <li><time dir="ltr">0:09</time><span>Vuorovastaava tarkistaa pyynnön DEMO-012 ja nimeää vastuuhenkilön.</span></li>
-          <li><time dir="ltr">0:15</time><span>Seuraava vuoro näkee kirjaukset ja vastuuhenkilön samasta pyynnöstä.</span></li>
-          <li><time dir="ltr">0:21</time><span>BigPlanner Partners. Pyydä etäesittelyä.</span></li>
-          </ol>
-        </section>
-        <div>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Lähetä esittelypyyntö verkossa</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Lataa maksuton Excel-pohja vuoronvaihtoon</a>
-        </div>
-        
-      </div>
-    </div>]]></description>
+      <description><![CDATA[<a href="https://bigplanner.co.kr/fire-safety-ai/fi/">Kiinteistönhuollon tekoälyavustaja</a><div><div><h1>Vikailmoituksesta vuoronvaihtoon 27 sekunnissa</h1><p>Esimerkkitilanne on kuvitteellinen. Käyttöliittymä on koreaksi ja tekstitys suomeksi.</p></div><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso demo suomenkielisellä tekstityksellä</a></p><div><h2>Näin huoltopyyntö etenee</h2><ol><li><time dir="ltr">0:00</time><span>Vuokralaisen mukaan 5. kerroksen yhteisessä kokoustilassa on liian kuuma.</span></li><li><time dir="ltr">0:04</time><span>Avustaja kirjaa tilan ja kuvauksen jäähdytysongelmasta.</span></li><li><time dir="ltr">0:09</time><span>Vuorovastaava tarkistaa pyynnön DEMO-012 ja valitsee tekijän.</span></li><li><time dir="ltr">0:15</time><span>Seuraava vuoro näkee samasta pyynnöstä muistiinpanot ja työn tekijän.</span></li><li><time dir="ltr">0:21</time><span>Pyydä BigPlanner Partnersilta etäesittelyä.</span></li></ol><div><a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä esittelyä lomakkeella</a><a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-fi.mp4" download="">Lataa video kiinteällä suomenkielisellä tekstityksellä (MP4)</a><a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Lataa maksuton Excel-pohja vuoronvaihtoon</a></div></div></div>]]></description>
     </item>
     <item>
       <title>Vuoronvaihdon tarkistuslista ja maksuton Excel-pohja | BigPlanner Partners</title>
@@ -407,7 +384,7 @@
         <p>27 sekunnin videossa tekoäly kirjaa tiedot, vuorovastaava nimeää vastuuhenkilön ja seuraava vuoro näkee saman pyynnön. Käyttöliittymä on koreankielinen ja tekstitys suomeksi.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Katso demo suomenkielisellä tekstityksellä</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi" hreflang="fi">Lähetä esittelypyyntö verkossa</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi" hreflang="fi">Pyydä esittelyä lomakkeella</a>
           
         </div>
       </section>

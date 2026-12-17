@@ -1,186 +1,62 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>방재실 AI 민원 도우미 27초 데모 | 빅플래너파트너스</title>
-  <script defer src="/fire-safety-ai/request-dialog.js"></script>
-  <meta name="description" content="입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.">
-  <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">
-  <link rel="alternate" type="application/rss+xml" title="시설관리 실무 자료 RSS" href="https://bigplanner.co.kr/fire-safety-ai/rss.xml">
-  <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">
-  <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/">
-  <link rel="alternate" hreflang="de" href="https://bigplanner.co.kr/fire-safety-ai/de/demo-video/">
-  <link rel="alternate" hreflang="fr" href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/">
-  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/demo-video/">
-  <link rel="alternate" hreflang="ar" href="https://bigplanner.co.kr/fire-safety-ai/ar/demo-video/">
-  <link rel="alternate" hreflang="nb" href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">
-  <link rel="alternate" hreflang="da" href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">
-  <link rel="alternate" hreflang="nl" href="https://bigplanner.co.kr/fire-safety-ai/nl/demo-video/">
-  <link rel="alternate" hreflang="sv" href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/">
-  <link rel="alternate" hreflang="fi" href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">
-  <link rel="alternate" hreflang="it" href="https://bigplanner.co.kr/fire-safety-ai/it/demo-video/">
-  <link rel="alternate" hreflang="he" href="https://bigplanner.co.kr/fire-safety-ai/he/demo-video/">
-  <link rel="alternate" hreflang="es" href="https://bigplanner.co.kr/fire-safety-ai/es/demo-video/">
-  <link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/demo-video/">
-  <link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/">
-  <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/">
-  <meta property="og:type" content="video.other">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:site_name" content="빅플래너파트너스">
-  <meta property="og:title" content="방재실 AI 민원 도우미 27초 데모">
-  <meta property="og:description" content="입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.">
-  <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/demo-video/">
-  <meta property="og:image" content="https://bigplanner.co.kr/fire-safety-ai/previews/video-ko.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="냉방 민원, 다음 근무자에게 어떻게 넘길까? · 0:27 · 한국어 자막">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bigplanner.co.kr/fire-safety-ai/previews/video-ko.jpg">
-  <meta name="twitter:image:alt" content="냉방 민원, 다음 근무자에게 어떻게 넘길까? · 0:27 · 한국어 자막">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": "방재실 AI 민원 도우미 27초 데모",
-      "description": "입주사 냉방 민원을 접수하고 담당자를 지정한 뒤 다음 근무자가 기록을 확인하는 가상 사례를 27초 영상으로 보여줍니다.",
-      "thumbnailUrl": "https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg",
-      "uploadDate": "2026-11-27T10:26:31+09:00",
-      "duration": "PT27S",
-      "contentUrl": "https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4",
-      "inLanguage": "ko",
-      "caption": {
-        "@type": "MediaObject",
-        "contentUrl": "https://bigplanner.co.kr/fire-safety-ai/demo-video/demo.vtt",
-        "encodingFormat": "text/vtt",
-        "inLanguage": "ko"
-      }
-    }
-  </script>
-  <style>
-    :root { color-scheme: light; --ink: #171c20; --muted: #46535c; --line: #d4dce0; --paper: #f4f6f6; --accent: #246157; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: white; color: var(--ink); font: 1rem/1.65 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
-    .wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; }
-    header { padding-block: .8rem; background: #192326; color: white; }
-    header .wrap { position: relative; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .4rem .7rem; }
-    header a { color: inherit; text-decoration: none; font-weight: 800; }
-    a { color: var(--accent); text-underline-offset: .18em; }
-    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    main { padding-block: clamp(1rem, 3vw, 1.85rem) 2.5rem; }
-    h1, h2 { line-height: 1.24; letter-spacing: -.045em; }
-    h1 { font-size: clamp(1.7rem, 4.2vw, 2.8rem); margin: 0 0 .35rem; }
-    h2 { font-size: 1.3rem; margin: 0 0 .6rem; }
-    .intro { color: var(--muted); margin: 0 0 1rem; }
-    .video-download { display: inline-block; font-weight: 700; padding-block: .55rem; }
-    .watch { --player-width: min(22.5rem, 37.5vh); display: grid; grid-template-columns: var(--player-width) minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 4vw, 3rem); }
-    video { display: block; width: 100%; max-width: var(--player-width); height: auto; aspect-ratio: 9 / 16; border-radius: .55rem; background: #141a16; }
-    .details { padding: 1.05rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: .55rem; }
-    .timeline { list-style: none; margin: 0; padding: 0; }
-    .timeline li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .5rem; padding-block: .65rem; }
-    .timeline li + li { border-top: 1px solid var(--line); }
-    .timeline time { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
-    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1.2rem; }
-    .links a { font-weight: 700; }
-    .button { display: inline-block; padding: .6rem .9rem; border-radius: .35rem; background: var(--accent); color: white; text-decoration: none; }
-    .button:focus-visible { outline-color: var(--accent); }
-    .caption-languages summary { cursor: pointer; font-weight: 700; font-size: .9rem; }
-    .caption-languages .links { position: absolute; z-index: 2; inset-block-start: calc(100% + .7rem); inset-inline-end: 0; width: min(17rem, 78vw); margin: 0; padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #fff; box-shadow: 0 .25rem 1rem #19232624; }
-    .caption-languages .links a { color: var(--accent); }
-    .demo-still { margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: clamp(.75rem, 2vw, 1.2rem); border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); }
-    .demo-still figcaption { margin-bottom: .65rem; color: var(--muted); }
-    .demo-still a { display: block; font-weight: 700; }
-    .demo-still img { display: block; width: 100%; height: auto; margin-bottom: .55rem; border: 1px solid var(--line); border-radius: .4rem; }
-    footer { color: var(--muted); padding-block: 1rem; border-top: 1px solid var(--line); }
-    @supports (height: 1svh) {
-      .watch { --player-width: min(22.5rem, 37.5svh); }
-    }
-    @media (max-width: 42rem) {
-      .watch { grid-template-columns: minmax(0, 1fr); }
-      video { margin-inline: auto; }
-    }
-    @media (max-width: 23rem) {
-      .watch { --player-width: 12rem; }
-    }
-  </style>
-  <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
-</head>
-<body>
-  <header><div class="wrap">
-    <a href="/fire-safety-ai/">빅플래너파트너스</a>
-    <details class="caption-languages">
-      <summary>자막 언어 선택</summary>
-      <nav class="links" aria-label="시연 영상 자막 언어">
-        <a href="/fire-safety-ai/en/demo-video/" lang="en" hreflang="en">English</a>
-        <a href="/fire-safety-ai/de/demo-video/" lang="de" hreflang="de">Deutsch</a>
-        <a href="/fire-safety-ai/fr/demo-video/" lang="fr" hreflang="fr">Français</a>
-        <a href="/fire-safety-ai/ja/demo-video/" lang="ja" hreflang="ja">日本語</a>
-        <a href="/fire-safety-ai/zh-hant/demo-video/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
-        <a href="/fire-safety-ai/ar/demo-video/" lang="ar" hreflang="ar" dir="rtl">العربية</a>
-        <a href="/fire-safety-ai/nb/demo-video/" lang="nb" hreflang="nb">Norsk bokmål</a>
-        <a href="/fire-safety-ai/da/demo-video/" lang="da" hreflang="da">Dansk</a>
-        <a href="/fire-safety-ai/nl/demo-video/" lang="nl" hreflang="nl">Nederlands</a>
-        <a href="/fire-safety-ai/sv/demo-video/" lang="sv" hreflang="sv">Svenska</a>
-        <a href="/fire-safety-ai/fi/demo-video/" lang="fi" hreflang="fi">Suomi</a>
-        <a href="/fire-safety-ai/it/demo-video/" lang="it" hreflang="it">Italiano</a>
-        <a href="/fire-safety-ai/he/demo-video/" lang="he" hreflang="he" dir="rtl">עברית</a>
-        <a href="/fire-safety-ai/es/demo-video/" lang="es" hreflang="es">Español</a>
-        <a href="/fire-safety-ai/is/demo-video/" lang="is" hreflang="is">Íslenska</a>
-        <a href="/fire-safety-ai/pt/demo-video/" lang="pt" hreflang="pt">Português</a>
-      </nav>
-    </details>
-  </div></header>
-  <main class="wrap">
-    <h1>방재실 AI 민원 도우미 27초 데모</h1>
-    <div class="watch">
-      <video controls playsinline preload="metadata" width="1080" height="1920" aria-label="방재실 AI 민원 도우미 27초 데모" aria-describedby="ko-video-description" src="/fire-safety-ai/handoff-checklist/handoff-demo.mp4" poster="/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg">
-        <track kind="captions" src="/fire-safety-ai/demo-video/demo.vtt" srclang="ko" label="한국어" default>
-        <a href="/fire-safety-ai/handoff-checklist/handoff-demo.mp4">데모 영상 파일 열기</a>
-      </video>
-      <div>
-        <p class="intro"><span id="ko-video-description">가상 자료로 재구성한 냉방 민원 접수와 교대 인계</span><br>
-          <a id="captioned-video" class="video-download" href="/fire-safety-ai/demo-captions/tenant-handover-ko.mp4" type="video/mp4" download>한국어 자막 포함 영상 받기 (MP4)</a>
-        </p>
-        <section class="details" aria-labelledby="scene-heading">
-          <h2 id="scene-heading">영상 속 민원 처리 순서</h2>
-          <ol class="timeline">
-            <li><time datetime="PT0S">0:00</time><span>입주사가 5층 공용 회의실의 냉방이 약하다고 문의합니다.</span></li>
-            <li><time datetime="PT4.4S">0:04.4</time><span>AI가 문의 위치와 내용을 접수 정보로 정리합니다.</span></li>
-            <li><time datetime="PT9.8S">0:09.8</time><span>관리자가 접수번호 DEMO-012의 내용을 확인하고 담당자를 지정합니다.</span></li>
-            <li><time datetime="PT15.3S">0:15.3</time><span>다음 근무자가 같은 접수번호에서 접수, 안내, 지정, 전달 이력을 확인합니다.</span></li>
-            <li><time datetime="PT21.4S">0:21.4</time><span>서비스 소개와 온라인 시연 신청 경로를 안내합니다.</span></li>
-          </ol>
-        </section>
-        <nav class="links" aria-label="민원 인계 자료와 시연 신청">
-          <a class="button" href="/fire-safety-ai/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch#demo-request">온라인 시연 신청</a>
-          <a href="/fire-safety-ai/handoff-checklist/">방재실 교대 인계 체크리스트</a>
-          <a href="/fire-safety-ai/en/demo-video/" lang="en" hreflang="en">Watch with English captions</a>
-        </nav>
-        <details class="fs-share share" data-fs-share>
-          <summary>링크 공유</summary>
-          <div class="fs-share-panel">
-            <label class="fs-share-address">페이지 주소<input data-fs-share-url type="url" dir="ltr" readonly value="https://bigplanner.co.kr/fire-safety-ai/demo-video/"></label>
-            <div class="fs-share-actions">
-              <button data-fs-share-native type="button" hidden>앱으로 공유</button>
-              <button data-fs-share-copy type="button" hidden>링크 복사</button>
-              <a href="mailto:?subject=%EB%B0%A9%EC%9E%AC%EC%8B%A4%20AI%20%EB%AF%BC%EC%9B%90%20%EB%8F%84%EC%9A%B0%EB%AF%B8%2027%EC%B4%88%20%EB%8D%B0%EB%AA%A8&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fdemo-video%2F">이메일로 공유</a>
-            </div>
-            <p class="fs-share-status" data-fs-share-status role="status" data-copied="링크를 복사했습니다." data-manual="주소를 선택했습니다. 직접 복사해 주세요."></p>
-          </div>
-        </details>
-      </div>
-    </div>
-    <figure class="demo-still">
-      <figcaption>가상 냉방 민원 DEMO-012의 한국어 입주사·관리자 화면과 교대 인계 이력을 영어 설명과 함께 볼 수 있습니다.</figcaption>
-      <a href="/fire-safety-ai/handoff-checklist/tenant-cooling-request-handover.jpg">
-        <img src="/fire-safety-ai/handoff-checklist/tenant-cooling-request-handover.jpg" width="2826" height="2230" loading="lazy" decoding="async" alt="5층 공용 회의실 냉방 불편을 접수하는 입주사 채팅, 관리자가 담당자를 지정하는 화면, 다음 근무자가 확인하는 접수 이력">
-        냉방 민원 예시 원본 이미지 열기
-      </a>
-    </figure>
-  </main>
-  <footer><div class="wrap">빅플래너파트너스 · <a href="/fire-safety-ai/rss.xml" type="application/rss+xml">시설관리 자료 RSS</a> · <a href="/privacy/">개인정보처리방침</a></div></footer>
-</body>
-</html>
+<!DOCTYPE html><html lang="ko" dir="ltr" data-rh-managed="lang,dir"><head>
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages
+      // MIT License
+      // https://github.com/rafgraph/spa-github-pages
+      (function(l) {
+        if (l.search.startsWith('?p=/')) {
+          var a = l.search.slice(1).split('&').map(function(s) { return s.replace(/~and~/g, '&') })
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + a[0].slice(2) +
+            (a[1] ? '?' + a[1].slice(2) : '') +
+            l.hash
+          );
+        }
+      }(window.location))
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3CBDH2YMCM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-3CBDH2YMCM');
+    </script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="https://injrbniytgtubemniaps.supabase.co/storage/v1/object/public/bigplanner/favicon.ico">
+    
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+    <link rel="preconnect" href="https://injrbniytgtubemniaps.supabase.co">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&amp;w=2070&amp;auto=format&amp;fit=crop">
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="3u8sKZg0zqYDHwLmOUMSfc0WG1UiXJ0eHoKn1DtW4XE">
+    <meta name="naver-site-verification" content="c43d9d7b8680d40652bedda68841b62a854b7721">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <script type="module" crossorigin="" src="/assets/index-CVNlZ0NI.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-DFQBG4Se.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sw.js', { scope: '/' })})}</script><link rel="modulepreload" as="script" crossorigin="" href="/assets/FireSafetyAI-CJ0Ybk61.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/fire-safety-ai-DULeB8sn.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/arrow-left-CPI3ZjLR.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/circle-check-2O66fBeq.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/mail-BoCRG7-o.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/building-2-DSDDD3HW.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/check-DM4JHSj_.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/loader-circle-CtErU7Qf.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/plus-26Ti3P_J.js"><link rel="stylesheet" crossorigin="" href="/assets/fire-safety-ai-CcV-XCgP.css"><link rel="modulepreload" as="script" crossorigin="" href="/assets/arrow-up-right-CYNW4aaG.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/arrow-down-DKPd7fES.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/message-square-CYpH9c_8.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/send-Bcx_I0LS.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/clipboard-list-DjSPtams.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/hard-hat-DhzoF2kl.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/phone-BzN-dWE4.js"><link rel="stylesheet" crossorigin="" href="/assets/FireSafetyAI-CNKPxJQ_.css"><title>방재실 AI 민원 도우미 시연 영상</title><meta name="description" content="방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요."><meta name="keywords" content="방재실 AI 민원 도우미, 건물관리 AI 챗봇, 시설관리 민원 접수, 방재실 인수인계"><meta property="og:type" content="video.other"><meta property="og:title" content="방재실 AI 민원 도우미 시연 영상"><meta property="og:description" content="방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요."><meta property="og:image" content="https://bigplanner.co.kr/fire-safety-ai/previews/video-ko.jpg"><meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/demo-video/"><meta property="og:site_name" content="BIGPLANNER PARTNERS"><meta property="og:locale" content="ko_KR"><meta name="twitter:creator" content="BIGPLANNER PARTNERS"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="방재실 AI 민원 도우미 시연 영상"><meta name="twitter:description" content="방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요."><meta name="twitter:image" content="https://bigplanner.co.kr/fire-safety-ai/previews/video-ko.jpg"><link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/demo-video/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="방재실 AI 민원 도우미 시연 영상 · 0:27 · 한국어"><meta name="twitter:image:alt" content="방재실 AI 민원 도우미 시연 영상 · 0:27 · 한국어"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name="author" content="BIGPLANNER PARTNERS"><link rel="describedby" href="https://bigplanner.co.kr/llms.txt"><link rel="alternate" type="text/plain" href="https://bigplanner.co.kr/llms-full.txt"><link rel="alternate" type="application/rss+xml" title="시설관리 자료실 RSS" href="https://bigplanner.co.kr/fire-safety-ai/rss.xml"><link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/demo-video/"><link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/"><link rel="alternate" hreflang="de" href="https://bigplanner.co.kr/fire-safety-ai/de/demo-video/"><link rel="alternate" hreflang="fr" href="https://bigplanner.co.kr/fire-safety-ai/fr/demo-video/"><link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/demo-video/"><link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/demo-video/"><link rel="alternate" hreflang="ar" href="https://bigplanner.co.kr/fire-safety-ai/ar/demo-video/"><link rel="alternate" hreflang="nb" href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/"><link rel="alternate" hreflang="da" href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/"><link rel="alternate" hreflang="nl" href="https://bigplanner.co.kr/fire-safety-ai/nl/demo-video/"><link rel="alternate" hreflang="sv" href="https://bigplanner.co.kr/fire-safety-ai/sv/demo-video/"><link rel="alternate" hreflang="fi" href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/"><link rel="alternate" hreflang="it" href="https://bigplanner.co.kr/fire-safety-ai/it/demo-video/"><link rel="alternate" hreflang="he" href="https://bigplanner.co.kr/fire-safety-ai/he/demo-video/"><link rel="alternate" hreflang="es" href="https://bigplanner.co.kr/fire-safety-ai/es/demo-video/"><link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/demo-video/"><link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/demo-video/"><link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/demo-video/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"방재실 AI 민원 도우미 시연 영상","description":"방재실에서 5층 공용 회의실 냉방 민원을 접수해 시설팀에 전달하고 다음 근무자에게 인계하는 과정을 27초 영상으로 확인하세요.","thumbnailUrl":"https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg","contentUrl":"https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/handoff-demo.mp4","duration":"PT27S","uploadDate":"2026-11-27T10:26:31+09:00","inLanguage":"ko","caption":{"@type":"MediaObject","contentUrl":"https://bigplanner.co.kr/fire-safety-ai/demo-video/demo.vtt","encodingFormat":"text/vtt","inLanguage":"ko"}}</script></head>
+  <body>
+    <div id="root"><div class="fire-ai fa-standalone" lang="ko" dir="ltr"><a class="fa-skip-link" href="#fa-main">본문으로 바로가기</a><header class="fa-header"><div class="fa-container fa-header-inner"><a href="/fire-safety-ai/" class="fa-brand" aria-label="방재실 AI 민원 도우미 첫 화면"><span class="fa-brand-logo"><img width="280" height="33" alt="BIGPLANNER PARTNERS" src="/images/bigplanner-logo.png"></span></a><div class="fa-header-actions"><div class="fa-languages"><button type="button" class="fa-language-toggle" aria-label="언어 선택 · 한국어" aria-expanded="false" aria-controls="fa-languages"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg><span>한국어</span><bdi>KO</bdi><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><button type="button" class="fa-button fa-button-small fa-header-cta" aria-haspopup="dialog" aria-controls="fa-demo-dialog">온라인 시연 신청</button></div></div></header><main id="fa-main" tabindex="-1" class="fa-container"><a class="fa-text-link fa-back" href="/fire-safety-ai/"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>방재실 AI 민원 도우미</a><div class="fa-video-layout"><div class="fa-video-title"><h1>냉방 민원 접수부터 인수인계까지</h1><p>가상의 냉방 민원 사례를 담은 27초 시연 영상입니다. 한국어 자막을 제공합니다.</p></div><video controls="" playsinline="" preload="metadata" poster="/fire-safety-ai/handoff-checklist/handoff-demo-cover.jpg" src="/fire-safety-ai/handoff-checklist/handoff-demo.mp4" width="1080" height="1920" aria-label="방재실 AI 민원 도우미 시연 영상" dir="ltr"><track kind="captions" default="" src="/fire-safety-ai/demo-video/demo.vtt" srclang="ko" label="한국어"><a href="/fire-safety-ai/handoff-checklist/handoff-demo.mp4">시연 영상 파일 열기</a></video><div class="fa-video-transcript"><h2>민원 처리 과정</h2><ol><li><time datetime="PT0S" dir="ltr">0:00</time><span>5층 공용 회의실에서 냉방 민원이 들어옵니다.</span></li><li><time datetime="PT4.4S" dir="ltr">0:04</time><span>챗봇이 장소와 증상을 기록하고 민원을 접수합니다.</span></li><li><time datetime="PT9.8S" dir="ltr">0:09</time><span>방재실에서 DEMO-012의 담당자를 지정합니다.</span></li><li><time datetime="PT15.3S" dir="ltr">0:15</time><span>다음 근무자가 처리 내역과 담당자를 확인합니다.</span></li><li><time datetime="PT21.4S" dir="ltr">0:21</time><span>빅플래너파트너스 · 온라인 시연 신청</span></li></ol><button type="button" class="fa-button" aria-haspopup="dialog" aria-controls="fa-demo-dialog"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>온라인 시연 신청</button><div class="fa-reference-links"><a class="fa-request-link" href="/fire-safety-ai/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=cooling#demo-request">시연 신청 페이지로 이동</a><a id="captioned-video" href="/fire-safety-ai/demo-captions/tenant-handover-ko.mp4" type="video/mp4" download="">한국어 자막 포함 영상 받기 (MP4)</a><a href="/fire-safety-ai/handoff-checklist/">민원 접수·인수인계 체크리스트</a></div></div></div></main><dialog class="fa-demo-dialog" id="fa-demo-dialog" aria-labelledby="fa-form-title"><details class="fa-request-language-picker"><summary aria-label="신청서 언어 · 한국어"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><span><span class="fa-request-language-label">신청서 언어 · </span><bdi>한국어</bdi></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><nav aria-label="신청서 언어"><span lang="ko" dir="auto" aria-current="page">한국어<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><a lang="en" dir="auto" hreflang="en" href="/fire-safety-ai/en/request/?topic=cooling">English</a><a lang="de" dir="auto" hreflang="de" href="/fire-safety-ai/de/request/?topic=cooling">Deutsch</a><a lang="fr" dir="auto" hreflang="fr" href="/fire-safety-ai/fr/request/?topic=cooling">Français</a><a lang="ja" dir="auto" hreflang="ja" href="/fire-safety-ai/ja/request/?topic=cooling">日本語</a><a lang="zh-Hant" dir="auto" hreflang="zh-Hant" href="/fire-safety-ai/zh-hant/request/?topic=cooling">繁體中文</a><a lang="ar" dir="auto" hreflang="ar" href="/fire-safety-ai/ar/request/?topic=cooling">العربية</a><a lang="nb" dir="auto" hreflang="nb" href="/fire-safety-ai/nb/request/?topic=cooling">Norsk bokmål</a><a lang="da" dir="auto" hreflang="da" href="/fire-safety-ai/da/request/?topic=cooling">Dansk</a><a lang="nl" dir="auto" hreflang="nl" href="/fire-safety-ai/nl/request/?topic=cooling">Nederlands</a><a lang="sv" dir="auto" hreflang="sv" href="/fire-safety-ai/sv/request/?topic=cooling">Svenska</a><a lang="fi" dir="auto" hreflang="fi" href="/fire-safety-ai/fi/request/?topic=cooling">Suomi</a><a lang="it" dir="auto" hreflang="it" href="/fire-safety-ai/it/request/?topic=cooling">Italiano</a><a lang="he" dir="auto" hreflang="he" href="/fire-safety-ai/he/request/?topic=cooling">עברית</a><a lang="es" dir="auto" hreflang="es" href="/fire-safety-ai/es/request/?topic=cooling">Español</a><a lang="is" dir="auto" hreflang="is" href="/fire-safety-ai/is/request/?topic=cooling">Íslenska</a><a lang="pt" dir="auto" hreflang="pt" href="/fire-safety-ai/pt/request/?topic=cooling">Português</a></nav></details><div class="fa-request-form" lang="ko"><div class="fa-form-heading"><h2 id="fa-form-title">온라인 시연 신청</h2><span class="fa-form-count" dir="ltr">1 / 4</span><button type="button" class="fa-form-close" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="fa-form-progress" aria-hidden="true"><div style="width: 25%;"></div></div><div class="fa-form-body"><form method="post" novalidate="" aria-busy="false"><div class="fa-form-honeypot" aria-hidden="true"><label for="fa-demo-website">웹사이트</label><input id="fa-demo-website" tabindex="-1" autocomplete="off" name="website"></div><fieldset class="fa-form-fields" aria-labelledby="fa-form-question" disabled=""><div class="fa-form-question"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot-message-square" aria-hidden="true"><path d="M12 6V2H8"></path><path d="M15 11v2"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"></path><path d="M9 11v2"></path></svg><p id="fa-form-question" tabindex="-1" data-step-focus="true">어디에서 근무하시나요?</p></div><div class="fa-form-roles"><button type="button" name="role" value="head-office" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>건물 관리업체 본사<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><button type="button" name="role" value="site" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphones" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>관리사무소·방재실<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><button type="button" name="role" value="other" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>기타<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div><p class="fa-form-intro"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>시연 일정은 이메일로 조율합니다.</p></fieldset></form></div></div></dialog></div></div>
+  
+
+
+</body></html>

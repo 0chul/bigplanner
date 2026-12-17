@@ -3,20 +3,20 @@
   <channel>
     <title>Sjekkliste for vaktskifte i eiendomsdrift | BigPlanner Partners</title>
     <link>https://bigplanner.co.kr/fire-safety-ai/nb/</link>
-    <description>Last ned en gratis Excel-logg for vaktskifte i næringsbygg. Bruk sjekklisten og kjøleeksempelet til å overføre åpne leietakerhenvendelser til neste vakt. Det simulerte eksempelet har koreansk grensesnitt og norske undertekster.</description>
+    <description>Last ned en gratis Excel-logg for vaktskifte i næringsbygg. Bruk sjekklisten og kjøleeksempelet til å overføre åpne leietakerhenvendelser til neste vakt. Videoen viser et tenkt eksempel. Teksten på skjermen er på koreansk, med norske undertekster.</description>
     <language>nb</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/nb/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>En kjølemelding på 27 sekunder · MP4</title>
+      <title>Fra feilmelding til vaktskifte på 27 sekunder · MP4</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/#captioned-video</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/#captioned-video</guid>
       <pubDate>Sat, 12 Dec 2026 12:22:30 GMT</pubDate>
       <enclosure url="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" length="605425" type="video/mp4" />
       <description><![CDATA[<div lang="nb" dir="ltr">
-      <p>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</p>
+      <p>Se hvordan chatboten registrerer en feil på klimaanlegget, vaktlederen fordeler oppgaven og neste vakt følger opp. Eksempelet varer i 27 sekunder og har norske undertekster.</p>
       <p><a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4">Last ned med innebygde norske undertekster (MP4)</a></p>
       <p>Sett videoen uten lyd på pause etter 12 sekunder. Fortell neste vakt hvilket rom det gjelder, hva problemet er og hvem som følger opp. QR-koden på slutten åpner skjemaet for å bestille en demo.</p>
-      <p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=mp4_nb">Be om en demo på nett</a></p>
+      <p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=mp4_nb">Be om en demo via skjemaet</a></p>
     </div>]]></description>
     </item>
     <item>
@@ -267,8 +267,8 @@
           <div>
             
             <a href="https://bigplanner.co.kr/fire-safety-ai/nb/#product-demo">Prøv en eksempelsak</a>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">En kjølemelding på 27 sekunder</a>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Be om en demo på nett</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Fra feilmelding til vaktskifte på 27 sekunder</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Be om en demo via skjemaet</a>
             
           </div>
           
@@ -312,8 +312,8 @@
           
         </article></li>
         <li><article>
-          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">En kjølemelding på 27 sekunder</a></h3>
-          <p>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</p>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Fra feilmelding til vaktskifte på 27 sekunder</a></h3>
+          <p>Se hvordan chatboten registrerer en feil på klimaanlegget, vaktlederen fordeler oppgaven og neste vakt følger opp. Eksempelet varer i 27 sekunder og har norske undertekster.</p>
           
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" download="">Last ned med innebygde norske undertekster (MP4)</a>
         </article></li>
@@ -334,34 +334,11 @@
       <description><![CDATA[<div lang="nb" dir="ltr"><p>Anslå månedlig tidsbruk på vanlige leietakerhenvendelser og andelen av dagens arbeid som kan vurderes i en pilot.</p><p>Hvis en ansatt jobber 160 timer i måneden og bruker 14,7 timer på henvendelser, tilsvarer det omtrent 9,2 % av arbeidstiden.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/workload-calculator/">Beregn arbeidsmengden for vanlige henvendelser</a></p></div>]]></description>
     </item>
     <item>
-      <title>KI-demo for eiendomsdrift med kjølemelding og vaktskifte | BigPlanner Partners</title>
+      <title>Fra feilmelding til vaktskifte med en KI-assistent</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/</guid>
       <pubDate>Fri, 27 Nov 2026 06:18:48 GMT</pubDate>
-      <description><![CDATA[<h1>KI-demo for eiendomsdrift med kjølemelding og vaktskifte</h1>
-    <div>
-      <p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Se demoen med norske undertekster</a></p>
-      <div>
-        <p><span>KI registrerer leietakerens kjølemelding, og vaktlederen tildeler saken til en medarbeider. Neste vakt leser samme sak. Fiktiv sak på 27 sekunder med koreansk grensesnitt og norske undertekster.</span><br>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" download="">Last ned med innebygde norske undertekster (MP4)</a>
-        </p>
-        <section>
-          <h2>Fra kjølemelding til vaktskifte</h2>
-          <ol>
-          <li><time dir="ltr">0:00</time><span>En leietaker melder om dårlig kjøling i felles møterom i 5. etasje.</span></li>
-          <li><time dir="ltr">0:04</time><span>KI registrerer sted og detaljer i saken.</span></li>
-          <li><time dir="ltr">0:09</time><span>Vaktlederen sjekker DEMO-012 og tildeler saken.</span></li>
-          <li><time dir="ltr">0:15</time><span>Neste vakt ser notater og ansvarlig i samme sak.</span></li>
-          <li><time dir="ltr">0:21</time><span>BigPlanner Partners. Be om en demo på nett.</span></li>
-          </ol>
-        </section>
-        <div>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Be om en demo på nett</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Last ned gratis Excel-mal for vaktskifte</a>
-        </div>
-        
-      </div>
-    </div>]]></description>
+      <description><![CDATA[<a href="https://bigplanner.co.kr/fire-safety-ai/nb/">KI-assistent for byggdrift</a><div><div><h1>Fra feilmelding til vaktskifte på 27 sekunder</h1><p>Videoen viser et tenkt eksempel. Teksten på skjermen er på koreansk, med norske undertekster.</p></div><p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/">Se demoen med norske undertekster</a></p><div><h2>Slik følger driftsteamet opp meldingen</h2><ol><li><time dir="ltr">0:00</time><span>En leietaker melder om dårlig kjøling på fellesmøterommet i 5. etasje.</span></li><li><time dir="ltr">0:04</time><span>Assistenten registrerer hva som er galt og hvor.</span></li><li><time dir="ltr">0:09</time><span>Vaktlederen sjekker sak DEMO-012 og tildeler den til en tekniker.</span></li><li><time dir="ltr">0:15</time><span>Neste vakt ser notatene og hvem som følger opp saken.</span></li><li><time dir="ltr">0:21</time><span>Be om en demo på nett med BigPlanner Partners.</span></li></ol><div><a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=demo_video&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Be om en demo via skjemaet</a><a href="https://bigplanner.co.kr/fire-safety-ai/demo-captions/tenant-handover-nb.mp4" download="">Last ned med innebygde norske undertekster (MP4)</a><a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Last ned gratis Excel-mal for vaktskifte</a></div></div></div>]]></description>
     </item>
     <item>
       <title>Sjekkliste for vaktskifte i eiendomsdrift og gratis Excel-logg | BigPlanner Partners</title>
@@ -407,7 +384,7 @@
         <p>Videoen på 27 sekunder viser hvordan KI registrerer opplysningene, hvordan en vaktleder tildeler saken og hvordan neste vakt åpner samme sak. Grensesnittet er på koreansk, og undertekstene er på norsk.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/nb/demo-video/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb">Se demoen med norske undertekster</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb" hreflang="nb">Be om en demo på nett</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb" hreflang="nb">Be om en demo via skjemaet</a>
           
         </div>
       </section>
