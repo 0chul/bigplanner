@@ -28,6 +28,7 @@ const AdminInterior = lazy(() => import('./pages/admin/AdminInterior'));
 const AdminInquiries = lazy(() => import('./pages/admin/AdminInquiries'));
 const AdminLeads = lazy(() => import('./pages/admin/AdminLeads'));
 const AdminFireSafetyLeads = lazy(() => import('./pages/admin/AdminFireSafetyLeads'));
+const AdminFireSafetyProposals = lazy(() => import('./pages/admin/AdminFireSafetyProposals'));
 const AdminPartnerships = lazy(() => import('./pages/admin/AdminPartnerships'));
 const SharedInquiry = lazy(() => import('./pages/public/SharedInquiry'));
 const FireSafetyAI = lazy(() => import('./pages/FireSafetyAI'));
@@ -74,6 +75,7 @@ export default function App() {
                 <Route path="inquiries" element={<AdminInquiries />} />
                 <Route path="leads" element={<AdminLeads />} />
                 <Route path="fire-safety-leads" element={<AdminFireSafetyLeads />} />
+                <Route path="fire-safety-proposals" element={<AdminFireSafetyProposals />} />
                 <Route path="fire-safety-demos" element={<AdminFireSafetyDemos />} />
                 <Route path="partnerships" element={<AdminPartnerships />} />
               </Route>

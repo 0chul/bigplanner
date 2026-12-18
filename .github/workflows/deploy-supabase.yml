@@ -6,7 +6,7 @@ on:
       - main
       - master
     paths:
-      - 'supabase/functions/**'
+      - 'supabase/functions/send-sms/**'
 
 jobs:
   deploy:

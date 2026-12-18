@@ -4,6 +4,7 @@ import type { LandingCopy } from '../data/fireSafetyLanding';
 import { getProductCopy } from '../data/fireSafetyProduct';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { DemoRequestButton } from './FireSafetyDemoDialog';
+import FireSafetyProposal from './FireSafetyProposal';
 import { demoRequestCopy } from './fireSafetyDemoRequestCopy';
 import './fire-safety-hero.css';
 
@@ -30,6 +31,7 @@ export default function FireSafetyHero({ locale, copy }: { locale: string; copy?
               <MessagesSquare size={20} aria-hidden="true" />{copy?.chat ?? '챗봇 대화 보기'}
             </a>
           </div>
+          {locale === 'ko' && <FireSafetyProposal source="/fire-safety-ai" />}
         </div>
 
         <figure className="fa-intro-incident" aria-label={copy ? product.caption : '가상 민원 접수 예시'}>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../supabase';
 import {
   ShieldCheck,
@@ -700,6 +701,9 @@ export default function AdminFireSafetyLeads() {
             <a href="/admin/fire-safety-demos" className="text-gray-700 underline underline-offset-4">
               데모 일정 관리
             </a>
+            <Link to="/admin/fire-safety-proposals" className="font-medium text-blue-700 underline underline-offset-4">
+              PDF 제안서 신청 내역
+            </Link>
           </p>
         </div>
 

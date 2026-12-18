@@ -1,0 +1,102 @@
+.fa-proposal-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--fa-signal, #fff);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.fa-proposal-open:hover { text-decoration: underline; text-underline-offset: 5px; }
+.fa-proposal-open:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.fa-intro-copy .fa-proposal-open { margin-block: -8px; }
+#services-overview .fa-proposal-open { font-size: 14px; }
+#services-overview .fa-proposal-open svg { color: #93c5fd; }
+
+html:has(.fa-proposal[open]) { overflow: hidden; }
+html:has(.fa-proposal[open][data-gutter]) { scrollbar-gutter: stable; }
+.fire-ai:has(.fa-proposal[open]) .fa-mobile-cta { visibility: hidden; }
+.fa-proposal {
+  --proposal-height: 100dvh;
+  --proposal-top: 0px;
+  inset-block: var(--proposal-top) calc(100dvh - var(--proposal-top) - var(--proposal-height));
+  margin: auto;
+  width: min(504px, 100% - 24px);
+  max-width: none;
+  max-height: calc(var(--proposal-height) - 24px);
+  overscroll-behavior: contain;
+  scroll-padding: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #191d22;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.55;
+  box-shadow: 0 30px 96px #07102240;
+}
+.fa-proposal::backdrop { background: rgb(15 23 37 / 56%); backdrop-filter: blur(4px); }
+.fa-proposal-sheet { padding: 18px clamp(18px, 5vw, 30px) 28px; }
+.fa-proposal button { cursor: pointer; }
+.fa-proposal :is(input, button):focus-visible { outline: 2px solid #2056c7; outline-offset: 2px; }
+.fa-proposal-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.fa-proposal-heading h2 { font-size: clamp(18px, 4.6vw, 22px); font-weight: 730; letter-spacing: -.035em; line-height: 1.35; }
+.fa-proposal-heading button { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; margin-right: -10px; }
+.fa-proposal-heading button:hover { background: #f4f6f8; }
+.fa-proposal p { color: #505963; font-size: 15px; }
+.fa-proposal form > p { margin: 4px 0 20px; text-wrap: balance; }
+.fa-proposal fieldset { min-width: 0; }
+.fa-proposal-fields { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+.fa-proposal-fields label { display: grid; gap: 5px; min-width: 0; font-size: 15px; font-weight: 650; }
+.fa-proposal-fields label:last-child { grid-column: 1 / -1; }
+.fa-proposal-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: 450;
+  border: 1px solid #aeb9c6;
+  border-radius: 9px;
+}
+.fa-proposal-fields input:user-invalid { border-color: #ad2727; }
+.fa-proposal-fields input::placeholder { color: #626c78; }
+#fa-proposal-privacy { font-size: 14px; margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid #dfe4e9; }
+.fa-proposal-consent { display: flex; align-items: center; gap: 9px; min-height: 44px; padding-block: 6px; font-size: 15px; font-weight: 620; cursor: pointer; }
+.fa-proposal-consent input { flex: 0 0 19px; height: 19px; accent-color: #2056c7; }
+.fa-proposal [role="alert"] { margin-top: 6px; color: #ad2727; }
+.fa-proposal-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 8px;
+  min-height: 50px;
+  border-radius: 999px;
+  background: #2056c7;
+  color: #fff;
+  font-weight: 650;
+}
+.fa-proposal-confirm:hover { background: #173f92; }
+.fa-proposal-confirm:disabled { background: #505963; cursor: wait; }
+.fa-proposal-receipt { text-align: center; }
+.fa-proposal-receipt svg { margin: 24px auto 12px; color: #2056c7; }
+.fa-proposal-receipt h3 { font-size: 19px; font-weight: 700; }
+.fa-proposal-receipt p { margin: 8px 0 24px; }
+
+@media (max-width: 510px) {
+  #services-overview .fa-proposal-open { width: 100%; }
+  .fa-proposal-sheet { padding-block: 12px 20px; }
+  .fa-proposal-fields { gap: 10px; }
+  .fa-proposal form > p { margin-bottom: 14px; }
+  #fa-proposal-privacy { margin-top: 16px; padding-top: 12px; }
+  .fa-proposal-consent { font-size: 14px; }
+}
+@media (max-width: 510px) and (min-height: 690px) {
+  .fa-proposal-fields { grid-template-columns: 1fr; }
+}
