@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 
 interface ProposalRequest {
+  locale: string;
   company_name: string;
   contact_name: string;
   email: string;

@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.99.2';
 import { Buffer } from 'node:buffer';
 import nodemailer from 'npm:nodemailer@8.0.11';
 import { handleProposal, sender, type Dependencies } from './handler.ts';
+import { pdfFiles, type ProposalLocale } from './localized.ts';
 
 const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const db = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey, {
@@ -37,20 +38,20 @@ const deps: Dependencies = {
   },
   async submit(lead, ip) {
     const digest = await crypto.subtle.sign('HMAC', ipKey, encoder.encode('proposal:' + ip));
-    const { data, error } = await db.rpc('request_fire_proposal', {
+    const { data, error } = await db.rpc('request_localized_fire_proposal', {
       p_company: lead.company, p_name: lead.name, p_email: lead.email,
-      p_path: lead.path, p_hash: Buffer.from(digest).toString('hex'),
+      p_path: lead.path, p_locale: lead.locale, p_hash: Buffer.from(digest).toString('hex'),
     });
     if (error) throw Error('Registration failed');
     return data;
   },
   async claim(token) {
-    const { data, error } = await db.rpc('claim_fire_proposal', { p_token: token }).maybeSingle();
+    const { data, error } = await db.rpc('claim_localized_fire_proposal', { p_token: token }).maybeSingle();
     if (error) throw Error('Claim failed');
-    return data as { id: string; email: string; attempts: number } | null;
+    return data as { id: string; email: string; attempts: number; locale: ProposalLocale } | null;
   },
-  async attachment() {
-    const { data, error } = await db.storage.from('fire-safety-proposals').download('proposal-v1.pdf');
+  async attachment(locale) {
+    const { data, error } = await db.storage.from('fire-safety-proposals').download(pdfFiles[locale].file);
     if (error || !data) throw Error('PDF unavailable');
     return data.arrayBuffer();
   },

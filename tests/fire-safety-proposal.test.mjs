@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { proposalEmail } from '../supabase/functions/fire-safety-proposal/email.ts';
+import { join } from 'node:path';
+import { pdfFiles, translatedMail } from '../supabase/functions/fire-safety-proposal/localized.ts';
+import { proposalEmail, proposalEmailFor } from '../supabase/functions/fire-safety-proposal/email.ts';
 import { handleProposal, pdfName } from '../supabase/functions/fire-safety-proposal/handler.ts';
 
 const id = '800d12cc-3569-42f6-b5b5-d41a3928bd68';
@@ -16,7 +18,7 @@ const request = (body, source = origin) => new Request('https://example.invalid'
   method: 'POST', headers: { 'Content-Type': 'application/json', Origin: source },
   body: JSON.stringify(body),
 });
-const job = { id, email: 'qa@example.invalid', attempts: 1 };
+const job = { id, email: 'qa@example.invalid', attempts: 1, locale: 'ko' };
 const base = {
   configured: true, reserve: async () => true,
   submit: async () => id, claim: async () => job,
@@ -42,6 +44,7 @@ test('only an explicit valid lead and approved origin reach storage', async () =
     { company_name: '   ' }, { contact_name: 'a'.repeat(81) },
     { email: 'qa@example.invalid,other@example.invalid' }, { email: 'qa@local' },
     { email: 'qa\ncc@example.invalid' }, { source_path: '/admin' },
+    ...['', null, 2, ['en'], 'en-US', 'zh-hant', '__proto__', 'constructor', '../en'].map(locale => ({ locale })),
     { consent_version: '' }, { extra: 'a'.repeat(4096) },
   ]) {
     const result = await handleProposal(request({ ...lead, ...input }), deps);
@@ -72,7 +75,7 @@ test('unconfigured sender saves consented request without calling provider', asy
   assert.equal(result.status, 202);
   assert.deepEqual(await result.json(), { status: 'pending' });
   assert.equal(claimed, false);
-  assert.deepEqual(saved, { company: '테스트 빌딩', name: '테스트 담당자', email: job.email, path: '/' });
+  assert.deepEqual(saved, { company: '테스트 빌딩', name: '테스트 담당자', email: job.email, path: '/', locale: 'ko' });
 });
 
 test('acknowledge a persisted request before the slow Gmail upload finishes', async () => {
@@ -162,4 +165,76 @@ test('Gmail must accept the intended recipient, and uncertain DATA timeouts are 
     assert.equal(saved, recorded);
     assert.deepEqual(await result.json(), { status: expected });
   }
+});
+
+
+test('every application language has matching email parts and a unique private PDF', async () => {
+  const forms = JSON.parse(await readFile(new URL('../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(pdfFiles).sort(), Object.keys(forms).sort());
+  assert.equal(new Set(Object.values(pdfFiles).map(pdf => pdf.sha256)).size, 17);
+  for (const locale of Object.keys(pdfFiles)) {
+    const letter = proposalEmailFor(locale);
+    const dir = ['ar', 'he'].includes(locale) ? 'rtl' : 'ltr';
+    assert.ok(letter.html.includes('lang="' + locale + '" dir="' + dir + '"'));
+    assert.doesNotMatch(letter.html, /undefined|삭제해|직접 신청하지/);
+    if (locale === 'ko') continue;
+    const copy = translatedMail[locale];
+    assert.ok(letter.subject.includes(copy.title));
+    assert.doesNotMatch(letter.subject + letter.text + letter.html, /[가-힣]/);
+    for (const part of [letter.text, letter.html]) {
+      for (const item of [copy.greeting, copy.guide, copy.scope, copy.pilot, copy.cost, copy.regards, '+82 2 790 0799']) {
+        assert.ok(item && part.includes(item), locale + ' missing ' + item);
+      }
+    }
+  }
+});
+
+test('each language sends its own verified PDF and preserves it on a scheduled retry', {
+  skip: !process.env.PROPOSAL_DIR,
+}, async () => {
+  for (const locale of Object.keys(pdfFiles)) {
+    const name = 'Bigplanner-Proposal-' + locale + '.pdf';
+    const original = await readFile(join(process.env.PROPOSAL_DIR, name));
+    let saved;
+    const calls = [], downloads = [], outcomes = [];
+    const deps = {
+      ...base,
+      submit: async record => { saved = record.locale; return id; },
+      claim: async () => ({ ...job, locale: saved }),
+      attachment: async code => { downloads.push(code); return new Uint8Array(original).buffer; },
+      finish: async (_, state) => outcomes.push(state),
+      sendMail: async message => {
+        calls.push(message);
+        if (calls.length === 1) throw { responseCode: 450 };
+        return { accepted: [job.email], messageId: message.messageId };
+      },
+    };
+    await handleProposal(request({ ...lead, locale }), deps);
+    await handleProposal(request({ job: id }, ''), deps);
+    assert.equal(saved, locale);
+    assert.deepEqual(downloads, [locale, locale]);
+    assert.deepEqual(outcomes, ['pending', 'sent'], locale);
+    assert.equal(calls.length, 2);
+    for (const message of calls) {
+      assert.equal(message.to, job.email);
+      assert.equal(message.html, proposalEmailFor(locale).html);
+      assert.equal(message.attachments.length, 1);
+      assert.equal(message.attachments[0].filename, locale === 'ko' ? pdfName : name);
+      assert.ok(message.attachments[0].content.equals(original));
+    }
+  }
+});
+
+test('a valid Korean PDF cannot be sent for an English request', {
+  skip: !process.env.PROPOSAL_PDF,
+}, async () => {
+  const original = await readFile(process.env.PROPOSAL_PDF);
+  let sent = false;
+  const result = await handleProposal(request({ ...lead, locale: 'en' }), {
+    ...base, claim: async () => ({ ...job, locale: 'en' }),
+    attachment: async () => new Uint8Array(original).buffer,
+    sendMail: async () => { sent = true; },
+  });
+  assert.equal(sent, false);
+  assert.equal(result.status, 202);
 });

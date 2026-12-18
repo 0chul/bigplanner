@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, Copy, RefreshCw, Trash2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../supabase';
+import { fireSafetyLanguages } from '../../utils/fireSafetyLocales.js';
 
 const statusLabels = {
   pending: ['발송 대기', 'text-amber-800'],
@@ -17,6 +18,7 @@ interface ProposalRequest {
   contact_name: string;
   email: string;
   source_path: '/' | '/fire-safety-ai';
+  locale: string;
   created_at: string;
   delivery_status: keyof typeof statusLabels;
   sent_at: string | null;
@@ -77,7 +79,7 @@ function ProposalList({ userId }: { userId: string }) {
           return;
         }
         const result = await supabase.from('fire_safety_proposal_requests')
-          .select('id,company_name,contact_name,email,source_path,created_at,delivery_status,sent_at', { count: 'exact' })
+          .select('id,company_name,contact_name,email,source_path,locale,created_at,delivery_status,sent_at', { count: 'exact' })
           .order('created_at', { ascending: false }).order('id', { ascending: false })
           .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1).abortSignal(signal);
         if (signal.aborted) return;
@@ -165,6 +167,7 @@ function ProposalList({ userId }: { userId: string }) {
                     </div>
                     <div className="col-span-full sm:col-auto sm:col-start-1 xl:col-start-auto">
                       {record.source_path === '/' ? '홈페이지' : '방재실 AI 소개'}
+                      <span className="block text-xs text-slate-700">제안서 · <bdi>{fireSafetyLanguages.find(item => item.code === record.locale)?.label ?? record.locale}</bdi></span>
                       <time dateTime={record.created_at} className="mt-1 block text-xs tabular-nums text-gray-600">{dateFormat.format(new Date(record.created_at))} 접수</time>
                     </div>
                     <div className="col-span-full sm:col-auto">

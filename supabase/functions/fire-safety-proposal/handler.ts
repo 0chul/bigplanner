@@ -1,21 +1,22 @@
 import { Buffer } from 'node:buffer';
-import { proposalEmail } from './email.ts';
+import { proposalEmailFor } from './email.ts';
+import { isProposalLocale, pdfFiles, type ProposalLocale } from './localized.ts';
 
 const approvedOrigins = new Set(['https://bigplanner.co.kr', 'https://www.bigplanner.co.kr']);
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const emailAddress = /^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
-export const pdfHash = 'd232cb00ab6ed79188e788c7364a0ce890e6bb1430f6a16b4d2f76fd26e2dee9';
+export const pdfHash = pdfFiles.ko.sha256;
 export const pdfName = '빅플래너파트너스_방재실_AI_민원_도우미_기업제안서.pdf';
 
-type Lead = { company: string; name: string; email: string; path: string };
-type Job = { id: string; email: string; attempts: number };
+type Lead = { company: string; name: string; email: string; path: string; locale: ProposalLocale };
+type Job = { id: string; email: string; attempts: number; locale: ProposalLocale };
 type Outcome = 'sent' | 'pending' | 'failed';
 export interface Dependencies {
   configured: boolean;
   waitUntil?(task: Promise<unknown>): void;
   submit(lead: Lead, ip: string): Promise<string | null>;
   claim(token: string): Promise<Job | null>;
-  attachment(): Promise<ArrayBuffer>;
+  attachment(locale: ProposalLocale): Promise<ArrayBuffer>;
   finish(job: Job, state: Outcome | 'blocked', receipt?: string): Promise<void>;
   reserve(job: Job): Promise<boolean>;
   sendMail(message: ProposalMessage): Promise<{ accepted: string[]; messageId: string }>;
@@ -33,11 +34,13 @@ function parseLead(input: Record<string, unknown>): Lead | null {
   const name = field('contact_name');
   const email = field('email').toLowerCase();
   const path = input.source_path;
-  if (!company || company.length > 120 || !name || name.length > 80 ||
+  // Earlier versions of the Korean form omitted locale.
+  const locale = input.locale === undefined ? 'ko' : input.locale;
+  if (!isProposalLocale(locale) || !company || company.length > 120 || !name || name.length > 80 ||
     /[\x00-\x1f\x7f]/.test(company + name) || !validEmail(email) ||
     (path !== '/' && path !== '/fire-safety-ai') || input.website !== '' ||
     input.consent_granted !== true || input.consent_version !== 'proposal-v1') return null;
-  return { company, name, email, path };
+  return { company, name, email, path, locale };
 }
 
 export const sender = 'bigplanner.mkt@gmail.com';
@@ -52,15 +55,20 @@ export interface ProposalMessage {
 }
 
 async function messageFor(job: Job, deps: Dependencies): Promise<ProposalMessage> {
-  const bytes = await deps.attachment();
+  const { locale } = job;
+  if (!isProposalLocale(locale)) throw Error('Unknown proposal language');
+  const bytes = await deps.attachment(locale);
   const digest = Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex');
-  if (digest !== pdfHash) throw Error('Incorrect attachment');
+  if (digest !== pdfFiles[locale].sha256) throw Error('Incorrect attachment');
   return {
-    from: { name: '빅플래너파트너스', address: sender },
+    from: { name: locale === 'ko' ? '빅플래너파트너스' : 'Bigplanner Partners', address: sender },
     to: job.email,
     messageId: '<proposal-' + job.id + '@bigplanner.co.kr>',
-    ...proposalEmail,
-    attachments: [{ filename: pdfName, content: Buffer.from(bytes), contentType: 'application/pdf' }],
+    ...proposalEmailFor(locale),
+    attachments: [{
+      filename: locale === 'ko' ? pdfName : 'Bigplanner-Proposal-' + locale + '.pdf',
+      content: Buffer.from(bytes), contentType: 'application/pdf',
+    }],
   };
 }
 

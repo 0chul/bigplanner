@@ -189,7 +189,7 @@ export default function Services() {
             <AiTriageFlowGraphic language={language} />
 
             <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pt-1">
-              {language === 'ko' && <FireSafetyProposal source="/" />}
+              <FireSafetyProposal locale={language} source="/" />
               <a href={language === 'ko' ? fireSafetyKoreanResourcesPath : fireSafetyEnglishResourcesPath}
                 className="inline-flex min-h-9 items-center text-sm font-semibold text-blue-200 underline underline-offset-4 hover:text-white">
                 {language === 'ko' ? '시설관리 무료 양식·계산기' : 'Free facilities templates and calculator'}
