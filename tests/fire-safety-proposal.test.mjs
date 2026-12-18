@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { proposalEmail } from '../supabase/functions/fire-safety-proposal/email.ts';
 import { handleProposal, pdfName } from '../supabase/functions/fire-safety-proposal/handler.ts';
 
 const id = '800d12cc-3569-42f6-b5b5-d41a3928bd68';
@@ -22,6 +23,16 @@ const base = {
   attachment: async () => new ArrayBuffer(0), finish: async () => {},
   sendMail: async () => { throw Error('Unexpected network request'); },
 };
+
+test('Korean HTML letterhead and text alternative match the approved proposal', () => {
+  assert.match(proposalEmail.html, /bigplanner-logo\.png/);
+  for (const body of [proposalEmail.text, proposalEmail.html]) {
+    assert.doesNotMatch(body, /삭제해|직접 신청하지/);
+    for (const item of ['빅플래너파트너스', '6주 시범 도입', '월 운영비', '02-790-0799', '회신해 주세요']) {
+      assert.ok(body.includes(item));
+    }
+  }
+});
 
 test('only an explicit valid lead and approved origin reach storage', async () => {
   let calls = 0;
@@ -121,6 +132,9 @@ test('Gmail gets only the recipient and the approved PDF with a consistent Messa
     assert.equal(message.from.address, 'bigplanner.mkt@gmail.com');
     assert.equal(message.messageId, messageId);
     assert.ok(!message.text.includes('테스트'));
+    assert.equal(message.html, proposalEmail.html);
+    assert.equal(message.text, proposalEmail.text);
+    assert.equal(message.attachments.length, 1);
     assert.equal(message.to, job.email);
     assert.equal(message.attachments[0].filename, pdfName);
     assert.ok(message.attachments[0].content.equals(original));

@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { proposalEmail } from './email.ts';
 
 const approvedOrigins = new Set(['https://bigplanner.co.kr', 'https://www.bigplanner.co.kr']);
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
@@ -45,6 +46,7 @@ export interface ProposalMessage {
   to: string;
   subject: string;
   text: string;
+  html: string;
   messageId: string;
   attachments: { filename: string; content: Buffer; contentType: string }[];
 }
@@ -57,14 +59,7 @@ async function messageFor(job: Job, deps: Dependencies): Promise<ProposalMessage
     from: { name: '빅플래너파트너스', address: sender },
     to: job.email,
     messageId: '<proposal-' + job.id + '@bigplanner.co.kr>',
-    subject: '[빅플래너파트너스] 방재실 AI 민원 도우미 기업 도입 제안서',
-    text: [
-      '안녕하세요. 빅플래너파트너스입니다.',
-      '홈페이지에서 신청하신 방재실 AI 민원 도우미 기업 도입 제안서를 PDF로 첨부했습니다.',
-      '현장 적용이나 시연에 관해 궁금한 점이 있으시면 이 메일에 답장해 주세요.',
-      '감사합니다.\n빅플래너파트너스 드림',
-      '직접 신청하지 않으셨다면 이 메일을 삭제해 주세요.',
-    ].join('\n\n'),
+    ...proposalEmail,
     attachments: [{ filename: pdfName, content: Buffer.from(bytes), contentType: 'application/pdf' }],
   };
 }
