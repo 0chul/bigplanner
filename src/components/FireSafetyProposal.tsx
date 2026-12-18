@@ -97,7 +97,9 @@ export default function FireSafetyProposal({ source }: { source: '/' | '/fire-sa
                 <MailCheck size={34} aria-hidden="true" />
                 <div role="status">
                   <h3>{status === 'sent' ? '이메일로 제안서를 보냈습니다.' : '제안서 신청이 접수되었습니다.'}</h3>
-                  <p>{status === 'sent' ? '메일이 보이지 않으면 스팸 메일함도 확인해 주세요.' : '발송 대기 중입니다. 메일이 오지 않으면 bigplanner.mkt@gmail.com으로 문의해 주세요.'}</p>
+                  <p>{status === 'sent' ? '메일이 보이지 않으면 스팸 메일함도 확인해 주세요.'
+                    : delayed ? '발송 대기 중입니다. 메일이 오지 않으면 bigplanner.mkt@gmail.com으로 문의해 주세요.'
+                    : '입력하신 이메일로 PDF를 보내드립니다. 수신까지 몇 분 걸릴 수 있습니다. 메일이 보이지 않으면 스팸 메일함도 확인해 주세요.'}</p>
                 </div>
                 <button autoFocus type="button" className="fa-proposal-confirm" onClick={() => dialogRef.current?.close()}>확인</button>
               </div>

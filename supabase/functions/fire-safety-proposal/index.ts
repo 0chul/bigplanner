@@ -20,7 +20,9 @@ const smtp = nodemailer.createTransport({
   disableFileAccess: true, disableUrlAccess: true,
 });
 
+declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void };
 const deps: Dependencies = {
+  waitUntil: typeof EdgeRuntime !== 'undefined' ? task => EdgeRuntime.waitUntil(task) : undefined,
   configured: /^[a-zA-Z0-9]{16}$/.test(password),
   sendMail: (message) => smtp.sendMail(message),
   async reserve(job) {

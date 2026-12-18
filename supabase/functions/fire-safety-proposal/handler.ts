@@ -11,6 +11,7 @@ type Job = { id: string; email: string; attempts: number };
 type Outcome = 'sent' | 'pending' | 'failed';
 export interface Dependencies {
   configured: boolean;
+  waitUntil?(task: Promise<unknown>): void;
   submit(lead: Lead, ip: string): Promise<string | null>;
   claim(token: string): Promise<Job | null>;
   attachment(): Promise<ArrayBuffer>;
@@ -142,11 +143,21 @@ export async function handleProposal(request: Request, deps: Dependencies) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return reply('invalid', 400);
   } catch { return reply('invalid', 400); }
 
+  // A 4 MB Gmail attachment can outlive the browser or pg_net HTTP request.
+  // Register the task before acknowledging the already durable lead. A worker
+  // interruption before SMTP is recoverable via the scheduled delivery job.
+  const process = async (token: string): Promise<Outcome> => {
+    const delivery = deliver(token, deps);
+    if (!deps.waitUntil) return delivery;
+    deps.waitUntil(delivery.catch(() => undefined));
+    return 'pending';
+  };
+
   // Only the database scheduler has access to the random per-row job token.
   if (!origin) {
     if (typeof input.job !== 'string' || !uuid.test(input.job)) return reply('invalid', 403);
     try {
-      await deliver(input.job, deps);
+      await process(input.job);
       return reply('accepted', 202);
     } catch { return reply('unavailable', 503); }
   }
@@ -160,7 +171,7 @@ export async function handleProposal(request: Request, deps: Dependencies) {
     if (!token) return reply('rate_limited', 429);
   } catch { return reply('unavailable', 503); }
   try {
-    const result = await deliver(token, deps);
+    const result = await process(token);
     return reply(result, result === 'sent' ? 200 : result === 'pending' ? 202 : 502);
   } catch {
     // The lead is persisted. A missing SMTP receipt must never be presented as success.

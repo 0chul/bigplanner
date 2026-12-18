@@ -64,6 +64,22 @@ test('unconfigured sender saves consented request without calling provider', asy
   assert.deepEqual(saved, { company: '테스트 빌딩', name: '테스트 담당자', email: job.email, path: '/' });
 });
 
+test('acknowledge a persisted request before the slow Gmail upload finishes', async () => {
+  const tasks = [];
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  const result = await handleProposal(request(lead), {
+    ...base,
+    claim: async () => { await gate; return null; },
+    waitUntil: task => { tasks.push(task); },
+  });
+  assert.equal(result.status, 202);
+  assert.deepEqual(await result.json(), { status: 'pending' });
+  assert.equal(tasks.length, 1);
+  resume();
+  await tasks[0];
+});
+
 test('incorrect PDF cannot be sent, retries are bounded', async () => {
   let posted = false;
   for (const [attempts, expected] of [[1, 'pending'], [6, 'failed']]) {
