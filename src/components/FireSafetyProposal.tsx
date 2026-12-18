@@ -97,7 +97,7 @@ export default function FireSafetyProposal({ source }: { source: '/' | '/fire-sa
                 <MailCheck size={34} aria-hidden="true" />
                 <div role="status">
                   <h3>{status === 'sent' ? '이메일로 제안서를 보냈습니다.' : '제안서 신청이 접수되었습니다.'}</h3>
-                  <p>{status === 'sent' ? '메일이 보이지 않으면 스팸 메일함도 확인해 주세요.' : '발송 대기 중입니다. 메일이 오지 않으면 bigplanner0799@gmail.com으로 문의해 주세요.'}</p>
+                  <p>{status === 'sent' ? '메일이 보이지 않으면 스팸 메일함도 확인해 주세요.' : '발송 대기 중입니다. 메일이 오지 않으면 bigplanner.mkt@gmail.com으로 문의해 주세요.'}</p>
                 </div>
                 <button autoFocus type="button" className="fa-proposal-confirm" onClick={() => dialogRef.current?.close()}>확인</button>
               </div>
@@ -121,9 +121,9 @@ export default function FireSafetyProposal({ source }: { source: '/' | '/fire-sa
                   </div>
                   <input name="website" type="text" autoComplete="off" tabIndex={-1} hidden />
                   <p id="fa-proposal-privacy">
-                    빅플래너파트너스는 회사·건물명, 담당자 이름, 이메일을 제안서 발송과 관련 문의 대응에만 사용하며,
-                    접수일로부터 90일 이내에 파기합니다. 메일 발송은 Resend에 위탁합니다.
-                    동의를 거부할 수 있으나 이 경우 제안서를 받을 수 없습니다.
+                    빅플래너파트너스는 회사·건물명, 담당자 이름, 이메일을 제안서 발송과 관련 문의 대응에만 사용하고
+                    접수 후 90일 이내에 파기합니다. 발송 시 Gmail에는 수신자 이메일 주소만 전달합니다.
+                    동의를 거부하면 제안서를 받을 수 없습니다.
                   </p>
                   <label className="fa-proposal-consent">
                     <input type="checkbox" name="consent_granted" aria-describedby="fa-proposal-privacy" required />

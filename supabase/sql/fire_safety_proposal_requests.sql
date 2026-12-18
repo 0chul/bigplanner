@@ -62,8 +62,8 @@ $$;
 revoke all on function public.request_fire_proposal(text,text,text,text,text) from public, anon, authenticated;
 grant execute on function public.request_fire_proposal(text,text,text,text,text) to service_role;
 
--- Each accepted attempt holds a short lease. The email idempotency key is
--- constant across retries. Stop before the provider's 24-hour deduplication expires.
+-- Each accepted attempt holds a short lease. Before SMTP, the worker reserves
+-- the job past this retry window so an unconfirmed handoff is never repeated.
 create function public.claim_fire_proposal(p_token uuid)
 returns table(id uuid, email text, attempts int) language sql security invoker set search_path = '' as $$
   update public.fire_safety_proposal_requests as r

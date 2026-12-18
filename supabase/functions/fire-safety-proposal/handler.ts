@@ -10,13 +10,13 @@ type Lead = { company: string; name: string; email: string; path: string };
 type Job = { id: string; email: string; attempts: number };
 type Outcome = 'sent' | 'pending' | 'failed';
 export interface Dependencies {
-  key: string;
-  sender: string;
+  configured: boolean;
   submit(lead: Lead, ip: string): Promise<string | null>;
   claim(token: string): Promise<Job | null>;
   attachment(): Promise<ArrayBuffer>;
   finish(job: Job, state: Outcome | 'blocked', receipt?: string): Promise<void>;
-  post: typeof fetch;
+  reserve(job: Job): Promise<boolean>;
+  sendMail(message: ProposalMessage): Promise<{ accepted: string[]; messageId: string }>;
 }
 
 function validEmail(email: string) {
@@ -38,65 +38,68 @@ function parseLead(input: Record<string, unknown>): Lead | null {
   return { company, name, email, path };
 }
 
-async function send(job: Job, deps: Dependencies) {
+export const sender = 'bigplanner.mkt@gmail.com';
+export interface ProposalMessage {
+  from: { name: string; address: string };
+  to: string;
+  subject: string;
+  text: string;
+  messageId: string;
+  attachments: { filename: string; content: Buffer; contentType: string }[];
+}
+
+async function messageFor(job: Job, deps: Dependencies): Promise<ProposalMessage> {
   const bytes = await deps.attachment();
   const digest = Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex');
   if (digest !== pdfHash) throw Error('Incorrect attachment');
-  // Never interpolate applicant-controlled text into the subject, body, or filenames.
-  const response = await deps.post('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + deps.key,
-      'Content-Type': 'application/json',
-      'Idempotency-Key': 'fire-safety-proposal/' + job.id,
-    },
-    signal: AbortSignal.timeout(15_000),
-    body: JSON.stringify({
-      from: '빅플래너파트너스 <' + deps.sender + '>',
-      reply_to: 'bigplanner0799@gmail.com',
-      to: [job.email],
-      subject: '[빅플래너파트너스] 방재실 AI 민원 도우미 기업 도입 제안서',
-      text: [
-        '안녕하세요. 빅플래너파트너스입니다.',
-        '홈페이지에서 신청하신 방재실 AI 민원 도우미 기업 도입 제안서를 PDF로 첨부했습니다.',
-        '현장 적용이나 시연에 관해 궁금한 점이 있으시면 이 메일에 답장해 주세요.',
-        '감사합니다.\n빅플래너파트너스 드림',
-        '직접 신청하지 않으셨다면 이 메일을 삭제해 주세요.',
-      ].join('\n\n'),
-      attachments: [{ filename: pdfName, content: Buffer.from(bytes).toString('base64') }],
-    }),
-  });
-  if (response.ok) {
-    const { id } = await response.json();
-    if (typeof id === 'string' && uuid.test(id)) return id;
-  }
-  // Do not persist provider responses, which may include personal information.
-  if (response.status === 401 || response.status === 403) return false;
-  if (response.status === 400 || response.status === 422) return null;
-  throw Error('Delivery not confirmed');
+  return {
+    from: { name: '빅플래너파트너스', address: sender },
+    to: job.email,
+    messageId: '<proposal-' + job.id + '@bigplanner.co.kr>',
+    subject: '[빅플래너파트너스] 방재실 AI 민원 도우미 기업 도입 제안서',
+    text: [
+      '안녕하세요. 빅플래너파트너스입니다.',
+      '홈페이지에서 신청하신 방재실 AI 민원 도우미 기업 도입 제안서를 PDF로 첨부했습니다.',
+      '현장 적용이나 시연에 관해 궁금한 점이 있으시면 이 메일에 답장해 주세요.',
+      '감사합니다.\n빅플래너파트너스 드림',
+      '직접 신청하지 않으셨다면 이 메일을 삭제해 주세요.',
+    ].join('\n\n'),
+    attachments: [{ filename: pdfName, content: Buffer.from(bytes), contentType: 'application/pdf' }],
+  };
 }
 
 async function deliver(token: string, deps: Dependencies): Promise<Outcome> {
-  if (!deps.key || !validEmail(deps.sender)) return 'pending';
+  if (!deps.configured) return 'pending';
   const job = await deps.claim(token);
   if (!job) return 'pending';
-  let outcome: Outcome;
-  let receipt: string | null | false = null;
+  let result: Outcome | 'blocked' = 'failed';
+  let receipt: string | undefined;
+  let started = false;
   try {
-    receipt = await send(job, deps);
-    outcome = receipt ? 'sent' : 'failed';
-  } catch {
-    outcome = job.attempts < 6 ? 'pending' : 'failed';
+    const message = await messageFor(job, deps);
+    // SMTP cannot deduplicate a message if the worker dies after acceptance.
+    // Exclude this attempt from automatic reclaims until its result is known.
+    if (!await deps.reserve(job)) return 'failed';
+    started = true;
+    const info = await deps.sendMail(message);
+    if (info.accepted?.includes(job.email) && info.messageId) {
+      receipt = info.messageId;
+      result = 'sent';
+    }
+  } catch (error) {
+    const { code, responseCode, command } = error as {
+      code?: string; responseCode?: number; command?: string;
+    };
+    // Retry only known pre-delivery failures or an explicit temporary rejection.
+    // Never include SMTP responses, credentials or addresses in logs.
+    if (code === 'EAUTH') result = 'blocked';
+    else if (job.attempts < 6 && (!started || (responseCode && responseCode >= 400 && responseCode < 500)
+      || (!responseCode && ['CONN', 'EHLO', 'HELO', 'MAIL FROM', 'RCPT TO'].includes(command ?? '')))) {
+      result = 'pending';
+    }
   }
-  // A first-attempt authorization refusal cannot have delivered a message.
-  // Preserve the original retry window if there was a prior ambiguous attempt.
-  if (receipt === false && job.attempts === 1) {
-    await deps.finish(job, 'blocked');
-    return 'pending';
-  }
-  if (receipt === false && job.attempts < 6) outcome = 'pending';
-  await deps.finish(job, outcome, receipt || undefined);
-  return outcome;
+  await deps.finish(job, result, receipt);
+  return result === 'blocked' ? 'pending' : result;
 }
 
 export async function handleProposal(request: Request, deps: Dependencies) {
@@ -114,7 +117,7 @@ export async function handleProposal(request: Request, deps: Dependencies) {
   if (origin && !allowed) return reply('invalid', 403);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method === 'GET') {
-    return reply(deps.key && validEmail(deps.sender) ? 'configured' : 'pending', 200);
+    return reply(deps.configured ? 'configured' : 'pending', 200);
   }
   if (request.method !== 'POST') return reply('invalid', 405);
   if (!request.headers.get('content-type')?.startsWith('application/json') ||
@@ -160,7 +163,7 @@ export async function handleProposal(request: Request, deps: Dependencies) {
     const result = await deliver(token, deps);
     return reply(result, result === 'sent' ? 200 : result === 'pending' ? 202 : 502);
   } catch {
-    // The lead is persisted, so the scheduled worker can still finish delivery.
+    // The lead is persisted. A missing SMTP receipt must never be presented as success.
     return reply('pending', 202);
   }
 }
