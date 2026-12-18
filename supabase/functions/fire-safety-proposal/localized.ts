@@ -5,68 +5,68 @@ export const pdfFiles = {
     "sha256": "d232cb00ab6ed79188e788c7364a0ce890e6bb1430f6a16b4d2f76fd26e2dee9"
   },
   "en": {
-    "file": "proposal-en-4bf892e4f2a4.pdf",
-    "sha256": "4bf892e4f2a450a46c12ebde47d9acb83dfce3f1e0e58fd1495f21d086067ee2"
+    "file": "proposal-en-c64ddcfd8936.pdf",
+    "sha256": "c64ddcfd8936ee4bf333ed11d291d97309df06d68ef35017a8869eb47826938b"
   },
   "de": {
-    "file": "proposal-de-6ce84ff58a47.pdf",
-    "sha256": "6ce84ff58a47526d5ddc42bef8a98f51aed818f5778e8d6f26e144121a70f823"
+    "file": "proposal-de-7c63cd8de9d2.pdf",
+    "sha256": "7c63cd8de9d2c4b036759e123389d6ba18362f9e787a9bae0a385b86c77ad9b1"
   },
   "fr": {
-    "file": "proposal-fr-ab4221f3576b.pdf",
-    "sha256": "ab4221f3576bab5f1d2f62999f0f5386e1ea92357dd654e999dc53d5b2038162"
+    "file": "proposal-fr-2a00b673ad03.pdf",
+    "sha256": "2a00b673ad038fed5b198a44aa936334eaae2b5d9294cdcf4ab50165b6ad0d21"
   },
   "ja": {
-    "file": "proposal-ja-9cfee944dd88.pdf",
-    "sha256": "9cfee944dd88e7e5b2274dd09c4e901fb31bcccd202f9fbfb9440eb96e7a899a"
+    "file": "proposal-ja-d661fca6d554.pdf",
+    "sha256": "d661fca6d55468e1fea9a9afa1fdb79d997eadade4ec48b6d46abec539914d3d"
   },
   "zh-Hant": {
-    "file": "proposal-zh-Hant-fb03f567d2f5.pdf",
-    "sha256": "fb03f567d2f5c8d0fc2edc552f926bb14a9a00fce1e72cab9c33e26b2c3ccb80"
+    "file": "proposal-zh-Hant-5ad876193b28.pdf",
+    "sha256": "5ad876193b285dad39bd77a0d79a41267eaf13323fb423a5989655d30a7195b0"
   },
   "ar": {
-    "file": "proposal-ar-3a4e3f87407f.pdf",
-    "sha256": "3a4e3f87407ff3dbd8ea77b518a7aa3a3fe6cbda54a9867cbcb8ec52cd4ef9d6"
+    "file": "proposal-ar-d92d35f7a99d.pdf",
+    "sha256": "d92d35f7a99d983848a76884869acfa418030064e49424030d77bc603fa704d2"
   },
   "nb": {
-    "file": "proposal-nb-d16c54c17912.pdf",
-    "sha256": "d16c54c179126622d982a5bd8bde92616b79304c7b13e5823928aa4b321040a2"
+    "file": "proposal-nb-b2c7f6c62260.pdf",
+    "sha256": "b2c7f6c6226093cdbf8ad1607587362c509d8cbeb180e2fcd69cdc2187fb9bb0"
   },
   "da": {
-    "file": "proposal-da-65a32d108d4c.pdf",
-    "sha256": "65a32d108d4c793fa55dfab766e281395eaeda5a28f6e4db847fb80d4119fcfe"
+    "file": "proposal-da-78f3a0cbdf38.pdf",
+    "sha256": "78f3a0cbdf38d1f58d1148a0ebee8892cc2c02970c11f0d1fd0317ceca3bc47b"
   },
   "nl": {
-    "file": "proposal-nl-1b907bea7b50.pdf",
-    "sha256": "1b907bea7b50e65cb7257afec28c3bd051fea740fde1309b07241cf83df22ab5"
+    "file": "proposal-nl-6307b67ef08e.pdf",
+    "sha256": "6307b67ef08eff2cbd6c2fa686a46db907955573939dd6410063f1f81de3bf87"
   },
   "sv": {
-    "file": "proposal-sv-14dd13b5fa06.pdf",
-    "sha256": "14dd13b5fa0631129f6b9401c689a7e880ee511ac5182192a1bcc3d4eb89cfb2"
+    "file": "proposal-sv-5a96bdbb0f0d.pdf",
+    "sha256": "5a96bdbb0f0d457f22cb920d0d265f41f29e0e75e911de087f8cbaf4779990fa"
   },
   "fi": {
-    "file": "proposal-fi-b1d5e7376558.pdf",
-    "sha256": "b1d5e7376558a24ba01e6801b28655cc53c1d9390ff7fdf43283bd309a77f46e"
+    "file": "proposal-fi-efe803807fd0.pdf",
+    "sha256": "efe803807fd01cf0fd076683ffb1a2220d329a02802e6c988a4771102c30c384"
   },
   "it": {
-    "file": "proposal-it-c65fc92a4ca4.pdf",
-    "sha256": "c65fc92a4ca4e3650fddd24d66e0cc0004dc17668bb50410335099112e0b9282"
+    "file": "proposal-it-d6913ae98963.pdf",
+    "sha256": "d6913ae98963ed5077d748541025898d26e9241149ed5b0004e05a3b445cfbaf"
   },
   "he": {
-    "file": "proposal-he-4561ff148db1.pdf",
-    "sha256": "4561ff148db1960ebb598eb303b57900d6eca12c919144e58b7b90e1b0424880"
+    "file": "proposal-he-bd2e3135518c.pdf",
+    "sha256": "bd2e3135518c33927e85a8023e2c9ce08d94eb01792a2998139c3e679b14cd77"
   },
   "es": {
-    "file": "proposal-es-40a636f3daff.pdf",
-    "sha256": "40a636f3daffa4bb9b8769d908266db25bb5391a6e2c49007e59a664e2a0961a"
+    "file": "proposal-es-e1c63333ffcd.pdf",
+    "sha256": "e1c63333ffcd35dd79545f61bbacda05bdc01aff23538114d2f8f95a3955a7fc"
   },
   "is": {
-    "file": "proposal-is-fc802569489c.pdf",
-    "sha256": "fc802569489c82478f78a9354b3a3b1e86c69cbbeb84c5cf0e8dc771fd19909d"
+    "file": "proposal-is-6d94bc0eb462.pdf",
+    "sha256": "6d94bc0eb462619fcb40d9e278973b76ffdbd7db7d13f5dcd69d291f7dcde6d3"
   },
   "pt": {
-    "file": "proposal-pt-59f54f13eeea.pdf",
-    "sha256": "59f54f13eeeaf903a5ca83e4fd35eecdda39f1ce3f0706d3381e9d6cf1c4b4ba"
+    "file": "proposal-pt-37b9aa3ca828.pdf",
+    "sha256": "37b9aa3ca8280c425d516374c979c20c7bdc04ed8aa7f509285c8ab0faad7c4e"
   }
 } as const;
 export type ProposalLocale = keyof typeof pdfFiles;
@@ -76,31 +76,31 @@ export function isProposalLocale(value: unknown): value is ProposalLocale {
 
 export const translatedMail = {
   "en": {
-    "title": "AI assistant for facility requests",
+    "title": "AI assistant for facilities teams",
     "documentType": "Business proposal",
     "greeting": "Thank you for your interest in Bigplanner Partners.",
-    "introduction": "Your requested proposal is attached as a PDF.",
+    "introduction": "The proposal you requested is attached as a PDF.",
     "guide": "Inside the proposal",
     "length": "7 pages",
-    "scope": "Parking guidance and cooling requests",
-    "pilot": "Six-week pilot and staff training",
+    "scope": "Visitor parking and air conditioning requests",
+    "pilot": "A six-week pilot and staff training",
     "cost": "Setup and monthly costs",
-    "invitation": "To discuss your building or arrange an online demo, reply to this email.",
+    "invitation": "To discuss how the chatbot could work in your building or arrange an online demo, please reply to this email.",
     "followUp": "Our team will be in touch.",
     "regards": "Kind regards,",
     "contact": "Consultations and demos"
   },
   "de": {
-    "title": "KI-Assistent für Gebäudeservice",
-    "documentType": "Angebot für Unternehmen",
+    "title": "KI-Assistent für das Gebäudemanagement",
+    "documentType": "Projektvorschlag",
     "greeting": "Vielen Dank für Ihr Interesse an Bigplanner Partners.",
-    "introduction": "Im Anhang finden Sie das gewünschte Angebot als PDF.",
-    "guide": "Inhalt des Angebots",
+    "introduction": "Im Anhang erhalten Sie den angeforderten Projektvorschlag als PDF.",
+    "guide": "Inhalt des Projektvorschlags",
     "length": "7 Seiten",
-    "scope": "Besucherparkplätze und Kühlprobleme",
+    "scope": "Besucherparkplätze und Störungen der Klimaanlage",
     "pilot": "Sechswöchiger Pilotbetrieb und Schulung",
-    "cost": "Einrichtung und monatliche Kosten",
-    "invitation": "Für ein Gespräch über Ihr Gebäude oder eine Online-Vorführung antworten Sie einfach auf diese E-Mail.",
+    "cost": "Einmalige und monatliche Kosten",
+    "invitation": "Möchten Sie den Einsatz in Ihrem Gebäude besprechen oder eine Online-Demo vereinbaren? Antworten Sie einfach auf diese E-Mail.",
     "followUp": "Unser Team meldet sich bei Ihnen.",
     "regards": "Mit freundlichen Grüßen",
     "contact": "Beratung und Vorführungen"
@@ -109,13 +109,13 @@ export const translatedMail = {
     "title": "Assistant IA pour les services techniques",
     "documentType": "Proposition commerciale",
     "greeting": "Merci de l’intérêt que vous portez à Bigplanner Partners.",
-    "introduction": "Vous trouverez en pièce jointe la proposition demandée au format PDF.",
+    "introduction": "Vous trouverez ci-joint la proposition commerciale que vous avez demandée, au format PDF.",
     "guide": "Au sommaire",
     "length": "7 pages",
     "scope": "Stationnement et climatisation",
-    "pilot": "Pilote de six semaines et formation",
+    "pilot": "Essai de six semaines et formation des équipes",
     "cost": "Mise en place et frais mensuels",
-    "invitation": "Pour discuter de votre immeuble ou convenir d’une démonstration en ligne, répondez à cet e-mail.",
+    "invitation": "Pour échanger sur les besoins de votre immeuble ou organiser une démonstration en ligne, répondez à cet e-mail.",
     "followUp": "Notre équipe vous recontactera.",
     "regards": "Cordialement,",
     "contact": "Conseil et démonstrations"
@@ -124,28 +124,28 @@ export const translatedMail = {
     "title": "施設管理AIアシスタント",
     "documentType": "法人向け導入提案書",
     "greeting": "Bigplanner Partnersにご関心をお寄せいただき、ありがとうございます。",
-    "introduction": "ご依頼の導入提案書をPDFで添付いたします。",
+    "introduction": "ご希望の導入提案書をPDFファイルでお送りします。",
     "guide": "提案書の主な内容",
     "length": "全7ページ",
-    "scope": "来客駐車の案内と冷房不具合の受付",
+    "scope": "来客用駐車場の案内と冷房の不具合への対応",
     "pilot": "6週間の試験導入とスタッフ研修",
     "cost": "初期費用と月額運用費",
-    "invitation": "貴社の物件への導入やオンラインデモをご希望の際は、このメールにご返信ください。",
+    "invitation": "導入のご相談やオンラインデモをご希望の際は、このメールにご返信ください。",
     "followUp": "担当者よりご連絡いたします。",
     "regards": "どうぞよろしくお願いいたします。",
     "contact": "導入のご相談・デモのご予約"
   },
   "zh-Hant": {
     "title": "設施管理 AI 助手",
-    "documentType": "企業導入建議書",
-    "greeting": "感謝您關注 Bigplanner Partners 的服務。",
-    "introduction": "隨函附上您索取的 PDF 建議書。",
+    "documentType": "企業應用建議書",
+    "greeting": "感謝您查詢 Bigplanner Partners 的服務。",
+    "introduction": "隨電郵附上您索取的建議書（PDF）。",
     "guide": "建議書重點",
     "length": "共 7 頁",
     "scope": "訪客泊車指引及冷氣問題處理",
     "pilot": "六星期試行計劃及員工培訓",
     "cost": "初期設置及每月營運費用",
-    "invitation": "如欲討論貴公司的物業需要或預約網上示範，請回覆此電郵。",
+    "invitation": "如欲商討貴公司的物業管理需要或預約網上示範，請回覆此電郵。",
     "followUp": "我們會安排專人與您聯絡。",
     "regards": "順祝商祺",
     "contact": "查詢及預約示範"
@@ -154,13 +154,13 @@ export const translatedMail = {
     "title": "مساعد إدارة المرافق بالذكاء الاصطناعي",
     "documentType": "مقترح للشركات",
     "greeting": "نشكركم على اهتمامكم بخدمات Bigplanner Partners.",
-    "introduction": "نرفق المقترح الذي طلبتموه بصيغة PDF.",
+    "introduction": "نرفق لكم المقترح الذي طلبتموه بصيغة PDF.",
     "guide": "محتويات المقترح",
     "length": "7 صفحات",
-    "scope": "إرشادات مواقف الزوار وطلبات التكييف",
+    "scope": "إرشادات مواقف الزوار ومتابعة بلاغات التكييف",
     "pilot": "تجربة لستة أسابيع وتدريب الموظفين",
     "cost": "تكاليف التأسيس والتشغيل الشهري",
-    "invitation": "لمناقشة احتياجات مبناكم أو حجز عرض عبر الإنترنت، يرجى الرد على هذه الرسالة.",
+    "invitation": "لمناقشة احتياجات مبناكم أو ترتيب عرض توضيحي عبر الإنترنت، يرجى الرد على هذه الرسالة.",
     "followUp": "سيتواصل معكم فريقنا.",
     "regards": "مع خالص التحية،",
     "contact": "الاستشارات والعروض التوضيحية"
@@ -168,14 +168,14 @@ export const translatedMail = {
   "nb": {
     "title": "KI-assistent for byggdrift",
     "documentType": "Løsningsforslag",
-    "greeting": "Takk for interessen for Bigplanner Partners.",
+    "greeting": "Takk for at du viser interesse for Bigplanner Partners.",
     "introduction": "Løsningsforslaget du ba om, ligger vedlagt som PDF.",
     "guide": "Innhold i forslaget",
     "length": "7 sider",
     "scope": "Gjesteparkering og kjøleproblemer",
     "pilot": "Seks ukers utprøving og opplæring",
     "cost": "Etablering og månedlige kostnader",
-    "invitation": "Svar på denne e-posten hvis du vil diskutere bygget ditt eller avtale en digital demonstrasjon.",
+    "invitation": "Svar på denne e-posten hvis du vil drøfte behovene i bygget eller avtale en digital demonstrasjon.",
     "followUp": "Vi tar kontakt.",
     "regards": "Med vennlig hilsen",
     "contact": "Rådgivning og demonstrasjon"
@@ -190,22 +190,22 @@ export const translatedMail = {
     "scope": "Gæsteparkering og problemer med køling",
     "pilot": "Seks ugers pilotforløb og oplæring",
     "cost": "Etablering og månedlig drift",
-    "invitation": "Svar på denne mail, hvis du vil drøfte din ejendom eller aftale en online demonstration.",
+    "invitation": "Svar på denne mail, hvis du vil drøfte jeres behov eller aftale en demonstration på nettet.",
     "followUp": "Vi kontakter dig.",
     "regards": "Med venlig hilsen",
     "contact": "Rådgivning og demonstration"
   },
   "nl": {
-    "title": "AI-assistent voor facilitaire meldingen",
+    "title": "AI-assistent voor de facilitaire dienst",
     "documentType": "Zakelijk voorstel",
     "greeting": "Bedankt voor uw belangstelling voor Bigplanner Partners.",
-    "introduction": "U vindt het aangevraagde voorstel als pdf in de bijlage.",
+    "introduction": "In de bijlage vindt u het aangevraagde voorstel als pdf.",
     "guide": "In dit voorstel",
     "length": "7 pagina’s",
-    "scope": "Bezoekersparkeren en meldingen over koeling",
+    "scope": "Bezoekersparkeren en meldingen over de airco",
     "pilot": "Proef van zes weken en personeelstraining",
     "cost": "Inrichting en maandelijkse kosten",
-    "invitation": "Wilt u uw gebouw bespreken of een online demonstratie plannen? Beantwoord dan deze e-mail.",
+    "invitation": "Wilt u bespreken hoe de chatbot in uw gebouw kan werken of een online demonstratie plannen? Reageer dan op deze e-mail.",
     "followUp": "Ons team neemt contact met u op.",
     "regards": "Met vriendelijke groet,",
     "contact": "Advies en demonstraties"
@@ -214,13 +214,13 @@ export const translatedMail = {
     "title": "AI-assistent för fastighetsdrift",
     "documentType": "Lösningsförslag",
     "greeting": "Tack för ditt intresse för Bigplanner Partners.",
-    "introduction": "Det bifogade PDF-dokumentet innehåller det lösningsförslag du bad om.",
+    "introduction": "Vi bifogar lösningsförslaget du bad om som PDF.",
     "guide": "Förslagets innehåll",
     "length": "7 sidor",
-    "scope": "Besöksparkering och problem med kylan",
+    "scope": "Besöksparkering och felanmälningar om kylning",
     "pilot": "Sex veckors pilotprojekt och utbildning",
     "cost": "Startkostnad och månadskostnader",
-    "invitation": "Svara på det här mejlet om du vill diskutera din fastighet eller boka en digital demonstration.",
+    "invitation": "Svara på det här mejlet om du vill diskutera behoven i er fastighet eller boka en digital demonstration.",
     "followUp": "Vi hör av oss.",
     "regards": "Med vänliga hälsningar",
     "contact": "Rådgivning och demonstration"
@@ -235,7 +235,7 @@ export const translatedMail = {
     "scope": "Vieraspysäköinti ja jäähdytysongelmat",
     "pilot": "Kuuden viikon kokeilu ja koulutus",
     "cost": "Käyttöönotto ja kuukausimaksut",
-    "invitation": "Vastaa tähän viestiin, jos haluat keskustella kiinteistöstäsi tai sopia etäesittelyn.",
+    "invitation": "Vastaa tähän viestiin, jos haluat keskustella kiinteistönne tarpeista tai sopia etäesittelystä.",
     "followUp": "Otamme sinuun yhteyttä.",
     "regards": "Ystävällisin terveisin",
     "contact": "Neuvonta ja esittely"
@@ -243,15 +243,15 @@ export const translatedMail = {
   "it": {
     "title": "Assistente IA per i servizi tecnici",
     "documentType": "Proposta commerciale",
-    "greeting": "Grazie per l’interesse dimostrato verso Bigplanner Partners.",
+    "greeting": "Grazie per l’interesse verso Bigplanner Partners.",
     "introduction": "In allegato trova la proposta richiesta in formato PDF.",
     "guide": "Contenuti della proposta",
     "length": "7 pagine",
-    "scope": "Parcheggi e richieste di climatizzazione",
+    "scope": "Parcheggio visitatori e problemi di climatizzazione",
     "pilot": "Sei settimane di prova e formazione",
     "cost": "Costi iniziali e mensili",
     "invitation": "Per parlare delle esigenze del suo edificio o fissare una dimostrazione online, risponda a questa e-mail.",
-    "followUp": "Il nostro team la ricontatterà.",
+    "followUp": "Il nostro team la contatterà.",
     "regards": "Cordiali saluti,",
     "contact": "Consulenza e dimostrazioni"
   },
@@ -260,13 +260,13 @@ export const translatedMail = {
     "documentType": "הצעה עסקית",
     "greeting": "תודה על התעניינותכם בשירותי Bigplanner Partners.",
     "introduction": "ההצעה שביקשתם מצורפת בקובץ PDF.",
-    "guide": "בהצעה",
+    "guide": "עיקרי ההצעה",
     "length": "7 עמודים",
     "scope": "הנחיות לחניית אורחים ופניות בנושא מיזוג",
     "pilot": "פיילוט של שישה שבועות והדרכת הצוות",
     "cost": "עלויות הקמה ותפעול חודשי",
-    "invitation": "לשיחה על צורכי הבניין שלכם או לתיאום הדגמה מקוונת, השיבו למייל זה.",
-    "followUp": "הצוות שלנו ייצור אתכם קשר.",
+    "invitation": "לשיחה על צורכי הבניין שלכם או לתיאום הדגמה מקוונת, השיבו להודעה זו.",
+    "followUp": "נציג מטעמנו ייצור איתכם קשר.",
     "regards": "בברכה,",
     "contact": "ייעוץ והדגמות"
   },
@@ -274,11 +274,11 @@ export const translatedMail = {
     "title": "Asistente de IA para servicios técnicos",
     "documentType": "Propuesta comercial",
     "greeting": "Gracias por su interés en Bigplanner Partners.",
-    "introduction": "Le enviamos adjunta la propuesta solicitada en formato PDF.",
+    "introduction": "Adjuntamos la propuesta comercial que nos ha solicitado en formato PDF.",
     "guide": "Contenido de la propuesta",
     "length": "7 páginas",
     "scope": "Aparcamiento y climatización",
-    "pilot": "Prueba de seis semanas y formación",
+    "pilot": "Proyecto piloto de seis semanas y formación",
     "cost": "Costes iniciales y mensuales",
     "invitation": "Si desea comentar las necesidades de su edificio o concertar una demostración en línea, responda a este correo.",
     "followUp": "Nuestro equipo se pondrá en contacto con usted.",
@@ -288,14 +288,14 @@ export const translatedMail = {
   "is": {
     "title": "Gervigreind í fasteignarekstri",
     "documentType": "Tillaga að lausn",
-    "greeting": "Þökkum áhugann á þjónustu Bigplanner Partners.",
+    "greeting": "Takk fyrir áhugann á þjónustu Bigplanner Partners.",
     "introduction": "Tillagan sem þú óskaðir eftir fylgir með sem PDF-skjal.",
     "guide": "Efni tillögunnar",
     "length": "7 síður",
     "scope": "Gestastæði og beiðnir vegna kælingar",
     "pilot": "Sex vikna tilraun og þjálfun starfsfólks",
     "cost": "Uppsetning og mánaðarlegur kostnaður",
-    "invitation": "Svaraðu þessum tölvupósti ef þú vilt ræða þarfir hússins eða bóka kynningu á netinu.",
+    "invitation": "Svaraðu þessum tölvupósti ef þú vilt ræða hvernig lausnin hentar ykkur eða bóka kynningu á netinu.",
     "followUp": "Við höfum samband.",
     "regards": "Með kveðju,",
     "contact": "Ráðgjöf og kynningar"
@@ -310,7 +310,7 @@ export const translatedMail = {
     "scope": "Estacionamento e climatização",
     "pilot": "Projeto-piloto de seis semanas e formação",
     "cost": "Custos iniciais e mensais",
-    "invitation": "Para falar sobre o seu edifício ou marcar uma demonstração online, responda a este email.",
+    "invitation": "Para falar sobre as necessidades do seu edifício ou marcar uma demonstração online, responda a este email.",
     "followUp": "A nossa equipa entrará em contacto consigo.",
     "regards": "Com os melhores cumprimentos,",
     "contact": "Consultas e demonstrações"
