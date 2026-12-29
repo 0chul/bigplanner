@@ -36,6 +36,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['workload_calculator', [...codes, domestic ? 'ko_site' : 'en_site']],
       ['workload_xlsx', domestic ? ['ko'] : ['en']],
       ['handover_drill', domestic ? ['ko'] : ['en']],
+      ['workshop_pdf', domestic ? ['ko'] : ['en', 'zh-hant']],
       ['handover_time', codes],
       ['maintenance_request_form', codes.flatMap(code => [code, code + '_repeat', code + '_repeat_check'])],
       ['site_handover', domestic ? ['ko'] : ['en', 'de', 'ja', 'zh-hant']],
