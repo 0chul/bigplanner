@@ -221,6 +221,9 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
                   <BookOpen size={18} aria-hidden="true" />{labels.quote}
                 </a>
                 <FireSafetyInquiry locale={code} source="pricing" />
+                {copy && <a className="fa-text-link fa-price-demo" href={requestLink(language, search, false, 'cost')}>
+                  <CalendarDays size={18} aria-hidden="true" />{copy.formAction}
+                </a>}
                 {code === 'ko' && <FacilitiesCallback />}
               </div>
             </div>

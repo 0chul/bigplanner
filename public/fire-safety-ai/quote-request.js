@@ -1,4 +1,4 @@
-// All scope data remains local. Only an explicit copy, file, print or email action uses the brief.
+// Keep edits on the page. Only an opted-in visit to our web form carries draft choices.
 (() => {
   const get = id => document.getElementById(id);
   const doc = get('brief');
@@ -10,6 +10,8 @@
   const locale = document.documentElement.lang;
   const status = get('q-status');
   const copy = get('q-copy');
+  const carry = get('q-carry');
+  const next = get('q-call') || get('q-demo');
   const addr = document.querySelector('.contact bdi').textContent;
   const addressButton = get('q-address');
   if (addressButton && typeof navigator.clipboard?.writeText === 'function') {
@@ -97,7 +99,45 @@
       encodeURIComponent(get('subject').textContent) + '&body=' + encodeURIComponent(body().replace(/\n/g,'\r\n'));
   });
   get('q-print').addEventListener('click', () => { if (update()) window.print(); });
+  // Transfer only normalized numbers and option indices, never text, URL parameters
+  // or personal details. The receiving form checks the route and consumes it once.
+  const key = 'bp:facility-quote:v1';
+  function clearTransfer() {
+    if (!carry) return;
+    carry.checked = false;
+    try {
+      sessionStorage.removeItem(key);
+      carry.parentElement.hidden = false;
+    } catch {
+      carry.parentElement.hidden = true;
+    }
+  }
+  next?.addEventListener('click', event => {
+    if (!carry?.checked || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || next.origin !== location.origin) return;
+    if (!update()) {
+      event.preventDefault();
+      fields.find(field => field.getAttribute('aria-invalid') === 'true')?.focus();
+      return;
+    }
+    const [sites, monthly] = fields.map(field => digits(field.value) === '' ? null : Number(digits(field.value)));
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        created: Date.now(), locale, sites, monthly, tasks: tasks.map(el => el.checked), log: log.selectedIndex,
+      }));
+    } catch {
+      // If tab storage is unavailable, keep the form link and allow manual copy.
+      event.preventDefault();
+      carry.checked = false;
+      carry.parentElement.hidden = true;
+      status.textContent = copy.dataset.manual;
+      doc.focus();
+    }
+  });
+  window.addEventListener('pageshow', clearTransfer);
+  clearTransfer();
   get('q-reset').addEventListener('click', () => {
+    clearTransfer();
     fields.forEach(f => { f.value = ''; });
     tasks.forEach(el => { el.checked = el.defaultChecked; });
     log.selectedIndex = 0;

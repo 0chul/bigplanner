@@ -4,6 +4,7 @@ import { supabase } from '../supabase';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { createRequestId } from '../utils/fireSafetyDemo';
 import { referral } from '../utils/fireSafetyNavigation';
+import { takeQuoteDraft } from '../utils/quoteDraft';
 
 const topics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법'];
 
@@ -18,6 +19,7 @@ function callbackNumber(input: string) {
 export default function FacilitiesCallback() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [validation, setValidation] = useState('');
+  const [brief, setBrief] = useState('');
   const busy = useRef(false);
   const started = useRef(false);
   const attempt = useRef<{id: string; key: string} | null>(null);
@@ -26,6 +28,8 @@ export default function FacilitiesCallback() {
   const source = useRef('pricing');
 
   useEffect(() => {
+    const draft = takeQuoteDraft('ko');
+    if (draft) setBrief(draft.interests);
     let frame = 0;
     function showCallback() {
       cancelAnimationFrame(frame);
@@ -77,13 +81,15 @@ export default function FacilitiesCallback() {
     const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       // This is a voluntary general enquiry, separate from a demo or proposal.
-      const inquiry = {name, phone, message: '[방재실 AI 전화 상담] ' + topic + '에 대해 전화로 안내해 주세요.'};
+      const scope = brief && data.has('includeBrief') ? '\n' + brief : '';
+      const inquiry = {name, phone, message: '[방재실 AI 전화 상담] ' + topic + '에 대해 전화로 안내해 주세요.' + scope};
       const key = JSON.stringify(inquiry);
       if (attempt.current?.key !== key) attempt.current = {key, id: createRequestId()};
       const {error} = await supabase.from('inquiries')
         .insert({...inquiry, id: attempt.current.id}).abortSignal(controller.signal);
       if (error && !(error.code === '23505' && error.message.includes('inquiries_pkey'))) throw error;
       attempt.current = null;
+      setBrief('');
       setStatus('sent');
       trackFireSafetyEvent('callback_success', {source: source.current});
     } catch {
@@ -122,13 +128,20 @@ export default function FacilitiesCallback() {
           <fieldset disabled={status === 'sending'}>
             <label htmlFor="fa-call-topic">궁금한 내용</label>
             <select id="fa-call-topic" name="question">{topics.map(t => <option key={t}>{t}</option>)}</select>
+            {brief && <div className="fa-call-brief">
+              <label className="fa-call-permission">
+                <input id="fa-call-brief" name="includeBrief" type="checkbox" defaultChecked aria-describedby="fa-call-scope" />
+                견적 조건 함께 보내기
+              </label>
+              <div id="fa-call-scope">{brief}</div>
+            </div>}
             <label htmlFor="fa-call-name">이름</label>
             <input id="fa-call-name" name="contact" type="text" autoComplete="name" maxLength={80} required />
             <label htmlFor="fa-call-phone">회신받을 국내 전화번호</label>
             <input id="fa-call-phone" name="callback" type="tel" autoComplete="tel" maxLength={24} required />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
             <div className="fa-call-policy">
-              빅플래너파트너스가 문의에 답하기 위해 이름, 전화번호, 선택한 문의 주제를 접수일부터 최대 1년간 보관합니다.
+              빅플래너파트너스가 문의에 답하기 위해 이름, 전화번호, 문의 내용{brief && '(함께 보내기로 선택한 견적 조건 포함)'}을 접수일부터 최대 1년간 보관합니다.
               동의하지 않으면 전화 회신을 요청할 수 없습니다.{' '}
               <a href="/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
             </div>

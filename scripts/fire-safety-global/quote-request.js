@@ -95,8 +95,11 @@ function render(language) {
         <p>${esc(c.closing)}</p>
       </article>
       <div class="contact">
+        <div class="web-request">
+          <label hidden><input id="q-carry" type="checkbox" autocomplete="off"><span>${esc(c.carry)}</span></label>
+          ${next}
+        </div>
         <button type="button" id="q-email" class="mail" hidden>${esc(c.email)}</button>
-        ${next}
         <div class="contact-address">
           <bdi dir="ltr">${facilitiesEmail}</bdi>
           <button type="button" id="q-address" hidden data-done="${esc(copied)}">${esc(copy)}</button>

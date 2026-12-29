@@ -98,12 +98,14 @@ export function fireSafetyGlobalPages() {
   // Send only the translated link labels to React, not the full guide content.
   const links = Object.fromEntries(fireSafetyLanguages.map(({ code }) => {
     const handover = localizations.find(item => item.language.code === code)?.handover;
+    const { open, sites, monthly, tasks, records, choices, systems, unknown } = readBrief(code);
     return [code, {
       library: code === 'ko' ? '시설관리 자료실' : facilityResourceTitle(code),
       handover: handover?.landingLink ?? '민원 접수·인수인계 체크리스트',
       faq: faqManualFor(code).copy.materialLabel,
       workload: readWorkloadCopy(code).open,
-      quote: readBrief(code).open,
+      quote: open,
+      quoteFields: { sites, monthly, tasks, records, choices, systems, unknown },
       adoption: code === 'ko' ? '도입 체크리스트' : readAdoptionCopy(code).title,
       worksheet: worksheetFor(code),
       download: captionedDownload(code),

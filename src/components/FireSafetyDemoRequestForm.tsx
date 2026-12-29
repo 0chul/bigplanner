@@ -14,6 +14,7 @@ import {
 } from '../utils/fireSafetyDemo';
 import { demoRequestCopy, type DemoRequestFormTranslation } from './fireSafetyDemoRequestCopy';
 import { demoConversation } from './fireSafetyDemoConversation';
+import { takeQuoteDraft } from '../utils/quoteDraft';
 import './fire-safety-demo-form.css';
 
 const steps = ['role', 'company', 'contact', 'review'] as const;
@@ -59,6 +60,12 @@ export default function FireSafetyDemoRequestForm({
   const honeypotRef = useRef<HTMLInputElement>(null);
   const attemptRef = useRef<ReturnType<typeof prepareDemoRequest> | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (locale === 'ko' || onClose) return;
+    const draft = takeQuoteDraft(locale);
+    if (draft) setValues(current => ({ ...current, ...draft }));
+  }, [locale, onClose]);
 
   useEffect(() => () => controllerRef.current?.abort(), []);
   useLayoutEffect(() => {

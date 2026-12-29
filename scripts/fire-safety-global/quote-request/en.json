@@ -38,6 +38,7 @@
   "save": "Save text file",
   "print": "Print",
   "email": "Draft email to BigPlanner",
+  "carry": "Include these details in my demo request",
   "notice": "Your choices stay in this tab. The email button opens a draft with the details shown. Review it before sending.",
   "compare": "Compare quotes for the first year",
   "help": "Ask about pricing",

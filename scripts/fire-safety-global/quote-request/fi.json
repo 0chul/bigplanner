@@ -38,6 +38,7 @@
   "save": "Tallenna tekstitiedosto",
   "print": "Tulosta",
   "email": "Avaa viestiluonnos BigPlannerille",
+  "carry": "Lisää nämä tiedot esittelypyyntöön",
   "notice": "Valintasi säilyvät tässä välilehdessä. Sähköpostipainike avaa luonnoksen, joka sisältää näytetyt tiedot. Tarkista viesti ennen lähettämistä.",
   "compare": "Vertaa ensimmäisen vuoden hintoja",
   "help": "Kysy hintaa",

@@ -23,6 +23,6 @@ export function requestLink(language: Language, search: string, video = false, t
     utm_content: topic && !video ? code.toLowerCase() + '_' + topic : code.toLowerCase(),
   });
   if (video && (tags || code === 'ko')) query.set('topic', 'cooling');
-  else if (tags && topic) query.set('topic', topic);
+  else if (topic && (tags || topic === 'cost')) query.set('topic', topic);
   return code === 'ko' ? path + '?' + query + '#demo-request' : requestPath + '?' + query;
 }
