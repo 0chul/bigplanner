@@ -154,6 +154,9 @@ footer { color: var(--muted); font-size: .9rem; }
 .library-plan { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.3rem 3rem; scroll-margin-block: 1rem; }
 .library-plan h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .library-plan p { margin-block-start: .8rem; color: var(--muted); }
+#demo-scorecard .links { margin-block: 1.1rem .45rem; }
+#demo-scorecard .links a { max-width: 100%; white-space: normal; }
+#demo-scorecard .resource-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .library-plan ol { margin: 0; padding-inline-start: 1.6rem; }
 .library-plan li { padding-inline-start: .4rem; }
 .library-plan li::marker { color: var(--green); font-weight: 750; }
@@ -194,6 +197,7 @@ footer { color: var(--muted); font-size: .9rem; }
           <div class="links">
             
             <a class="button" href="/fire-safety-ai/en/#product-demo">Try a sample request</a>
+            <a href="#demo-scorecard">Facilities AI demo scorecard</a>
             <a href="/fire-safety-ai/en/demo-video/">27-second cooling request demo</a>
             <a href="/fire-safety-ai/en/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en">Request a demo</a>
             
@@ -214,6 +218,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </div>
         <img class="library-lead-image" src="/images/fire-safety-building.webp" width="1672" height="941" alt="Office building with the floor that reported a cooling problem highlighted in blue">
       </div>
+    </section>
+    <section class="wrap library-section library-plan" id="demo-scorecard" aria-labelledby="scorecard-title">
+      <div>
+        <h2 id="scorecard-title">Facilities AI demo scorecard</h2>
+        <p>The desk says a cooling request has been passed to the facilities team. Can the next shift tell what still needs checking? Compare the tenant’s reply with the staff record in three sample scenarios.</p>
+        <div class="links"><a href="/fire-safety-ai/facilities-ai-demo-scorecard.xlsx" class="button" download>Download the scorecard (English and Korean Excel)</a></div>
+        <a class="resource-link" href="/fire-safety-ai/en/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#cost-inquiry">Ask about pricing and integration with your existing log</a>
+      </div>
+      <div><ol><li><a href="/fire-safety-ai/en/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-parking"><strong>Visitor parking</strong></a><br>Which questions can the desk answer from the registration instructions, and which need a local policy check?</li><li><a href="/fire-safety-ai/en/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-cooling"><strong>A warm meeting room</strong></a><br>Can the incoming shift identify the room, the assignee and the outstanding site check?</li><li><a href="/fire-safety-ai/en/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-schedule"><strong>Weekend work</strong></a><br>Can the tenant tell whether the team has received the request or approved the work?</li></ol><p>Check six items in the examples. Ask staff to show the other three, including a manual update and a shift change. Keep real work orders and personal details out of the workbook.</p></div>
     </section>
     
     <section id="pilot-kit" class="wrap library-section" aria-labelledby="pilot-kit-title">

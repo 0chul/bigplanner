@@ -28,6 +28,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
         ...codes.flatMap(code => ['widget_library_' + code, 'cooling_' + code, 'cost_' + code, 'faq_' + code])]],
       ['github', codes], ['workload_embed', codes], ['workload_calculator', codes],
       ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
+      ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en']],
       ['faq_bundle', domestic ? ['ko'] : [...codes, 'zh-Hant']],
     ]);
     const local = new Map([
@@ -51,7 +52,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
     ]);
     allowed = shared.get(source) || (domestic ? local : global).get(source) || [];
   } else if (medium === 'rss' && source === 'facilities_feed') {
-    allowed = codes.flatMap(code => ['mp4_' + code, 'integration_' + code]);
+    allowed = [...codes.flatMap(code => ['mp4_' + code, 'integration_' + code]), domestic ? 'scorecard_ko' : 'scorecard_en'];
   }
   if (allowed.includes(content)) return { utm_source: source, utm_medium: medium, utm_campaign: campaign, utm_content: content };
 }

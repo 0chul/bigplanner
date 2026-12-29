@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/en/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Facilities AI demo scorecard</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/en/resources/#demo-scorecard</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/resources/#demo-scorecard</guid>
+      <pubDate>Tue, 29 Dec 2026 10:09:00 GMT</pubDate>
+      <description><![CDATA[<div lang="en"><p>The desk says a cooling request has been passed to the facilities team. Can the next shift tell what still needs checking? Compare the tenant’s reply with the staff record in three sample scenarios.</p><ol><li><a href="https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-parking"><strong>Visitor parking</strong></a><br>Which questions can the desk answer from the registration instructions, and which need a local policy check?</li><li><a href="https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-cooling"><strong>A warm meeting room</strong></a><br>Can the incoming shift identify the room, the assignee and the outstanding site check?</li><li><a href="https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#sample-schedule"><strong>Weekend work</strong></a><br>Can the tenant tell whether the team has received the request or approved the work?</li></ol><p>Check six items in the examples. Ask staff to show the other three, including a manual update and a shift change. Keep real work orders and personal details out of the workbook.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/facilities-ai-demo-scorecard.xlsx">Download the scorecard (English and Korean Excel)</a></p><p><a class="resource-link" href="https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_global&amp;utm_content=scorecard_en#cost-inquiry">Ask about pricing and integration with your existing log</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Can an AI helpdesk work with our existing maintenance log?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/resources/#integration-review</guid>
