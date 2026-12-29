@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Facility Maintenance Staffing Calculator and Excel Planner | BigPlanner Partners</title>
-  <meta name="description" content="Calculate tenant enquiry hours and FTE online. Download the free Excel planner to include inspections and repairs, then compare team capacity in two months.">
+  <title>Facility Maintenance Staffing Calculator + Excel | BigPlanner Partners</title>
+  <meta name="description" content="Estimate staff hours and FTE for inspections, repairs and tenant enquiries. Compare busy and typical months in your browser or download the free Excel planner.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
@@ -28,14 +28,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Facility Maintenance Staffing Calculator and Excel Planner | BigPlanner Partners">
-  <meta property="og:description" content="Calculate tenant enquiry hours and FTE online. Download the free Excel planner to include inspections and repairs, then compare team capacity in two months.">
+  <meta property="og:title" content="Facility Maintenance Staffing Calculator + Excel | BigPlanner Partners">
+  <meta property="og:description" content="Estimate staff hours and FTE for inspections, repairs and tenant enquiries. Compare busy and typical months in your browser or download the free Excel planner.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261230a"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -254,11 +254,24 @@ footer { color: var(--muted); font-size: .9rem; }
   #maintenance-staffing .button { white-space: normal; overflow-wrap: anywhere; }
   #maintenance-staffing .staffing-note { color: var(--muted); font-size: .92rem; }
   #maintenance-staffing .staffing-demo { display: inline-block; padding-block: .45rem; }
+  #maintenance-staffing [hidden] { display: none; }
+  #maintenance-staffing [data-state="short"] { color: #983512; background: #fff0e3; }
+  #maintenance-staffing .staffing-insight { border-inline-start: .22rem solid var(--green); padding: .5rem .9rem; margin-block: 1rem; }
+  #maintenance-staffing .staffing-links { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; align-items: center; }
+  #maintenance-staffing .staffing-links a { color: var(--green); padding-block: .5rem; }
+  @media (min-width: 54rem) {
+    #maintenance-staffing .calculator-fields { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
   @media (max-width: 32rem) {
     #maintenance-staffing table { font-size: .9rem; table-layout: fixed; }
     #maintenance-staffing th, #maintenance-staffing td { padding: .55rem .2rem; overflow-wrap: anywhere; }
   }
-  @media print { #maintenance-staffing, .staffing-jump { display: none !important; } }
+  @media print {
+    .staffing-jump, #maintenance-staffing .staffing-links, #maintenance-staffing .button, #maintenance-staffing .staffing-demo { display: none !important; }
+    #maintenance-staffing { margin: .8rem 0; }
+    #maintenance-staffing th, #maintenance-staffing td { padding: .28rem; }
+    #maintenance-staffing .staffing-note { font-size: 9pt; }
+  }
 
   </style>
 </head>
@@ -293,14 +306,14 @@ footer { color: var(--muted); font-size: .9rem; }
   <main>
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
-        <h1 id="calculator-title">Can your team cover tenant enquiries on busy days?</h1>
-        <p class="intro">Compare the hours your team can set aside for tenant enquiries with the time they take in a typical month and a busier one. Check any shortfall and the workload in full-time equivalents (FTE). Your inputs stay in this browser.</p>
+        <h1 id="calculator-title">Facility maintenance staffing calculator</h1>
+        <p class="intro">Will the team have time for tenant enquiries after inspections and repairs? Compare two months in hours and full-time equivalents (FTE). Your inputs stay in this browser.</p>
         <div class="calculator-quick">
           <a data-quick="compare" href="#busy-days">Compare busy days <span aria-hidden="true">↓</span></a>
           <a data-quick="demo" class="button" href="/fire-safety-ai/en/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en">Request an AI demo</a>
           <a data-quick="contact" href="/fire-safety-ai/en/quote-request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en">Quote worksheet</a>
         </div>
-        <a class="staffing-jump" href="#maintenance-staffing">Include inspections and repairs in Excel <span aria-hidden="true">↓</span></a>
+        <a class="staffing-jump" href="#maintenance-staffing">Add inspections and repairs · Get Excel <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -443,16 +456,51 @@ footer { color: var(--muted); font-size: .9rem; }
     </div>
   </section>
       <section class="calculator-panel" id="maintenance-staffing" aria-labelledby="staffing-title">
-    <h2 id="staffing-title">Facility maintenance staffing calculator in Excel</h2>
+    <h2 id="staffing-title">How many hours are left after inspections and repairs?</h2>
+    <div data-site-live hidden>
+      <p id="site-hint">Two people working one hour each count as two staff hours. Enter the hours available for all three tasks. This comparison is independent of the enquiry-only allowance above.</p>
+      <div class="staffing-links"><a href="#workload">Edit enquiry volume and time ↑</a><a href="#staff-hours">Edit monthly hours per employee ↑</a></div>
+      <div class="calculator-fields"><label>
+      <span>Inspections per month</span>
+      <input type="text" inputmode="numeric" name="inspectionJobs" form="workload" value="40" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>Staff hours per inspection</span>
+      <input type="text" inputmode="decimal" name="inspectionHours" form="workload" value="2" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>Repairs per month</span>
+      <input type="text" inputmode="numeric" name="repairJobs" form="workload" value="32" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>Staff hours per repair</span>
+      <input type="text" inputmode="decimal" name="repairHours" form="workload" value="2" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>Total team hours available per month</span>
+      <input type="text" inputmode="decimal" name="siteCapacity" form="workload" value="160" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label></div>
+      <p role="status" class="calculator-invalid" id="site-invalid" hidden>Check the inputs for enquiries, working hours and site work. This section accepts 0 to 100,000. Use whole job counts and up to one decimal place for hours.</p>
+      <table aria-labelledby="staffing-title"><thead><tr><th scope="col">Monthly workload</th><th scope="col">Usual</th><th scope="col">Busier</th></tr></thead><tbody><tr><th scope="row">Enquiry hours</th><td data-site="typical-enquiry"></td><td data-site="peak-enquiry"></td></tr><tr><th scope="row">Inspection and repair hours</th><td data-site="typical-jobs"></td><td data-site="peak-jobs"></td></tr><tr><th scope="row">Total hours</th><td data-site="typical-total"></td><td data-site="peak-total"></td></tr><tr><th scope="row">Total workload in FTE</th><td data-site="typical-fte"></td><td data-site="peak-fte"></td></tr><tr><th scope="row">Team capacity balance</th><td data-site="typical-balance"></td><td data-site="peak-balance"></td></tr></tbody></table>
+      <p class="staffing-insight" aria-live="polite" data-gap="To close the busy-month gap through the enquiries under review alone, you would need to save about {seconds} seconds per enquiry on average. Time the staff checks in a demo, too." data-exceeds="Even removing all the enquiry time under review would leave a shortfall in the busier month. Check site tasks and staffing together." data-covered="The busier month fits within the total hours available. Check who can handle enquiries that arrive at the same time."></p>
+      <div class="scenario-copy">
+        <button type="button" class="calculator-reset" data-site-copy>Copy summary with site work</button>
+        <span role="status"></span>
+        <textarea readonly hidden rows="8" aria-label="Copy summary with site work"></textarea>
+      </div>
+    </div>
+    <div data-site-static>
     <p>At two staff hours per job, 40 inspections and 32 repairs take 144 hours a month. That leaves 16 of the team’s 160 hours for tenant enquiries.</p>
     <p id="staffing-example">This example uses 22 working days and two minutes per enquiry. Only enquiry volume changes.</p>
     <table aria-labelledby="staffing-title" aria-describedby="staffing-example">
       <thead><tr><th scope="col">Monthly workload</th><th scope="col">Usual</th><th scope="col">Busier</th></tr></thead>
       <tbody><tr><th scope="row">Enquiries</th><td>440</td><td>540</td></tr><tr><th scope="row">Enquiry time</th><td>14 h 40 min</td><td>18 h</td></tr><tr><th scope="row">Total with site work</th><td>158 h 40 min</td><td>162 h</td></tr><tr><th scope="row">Against 160 hours</th><td>1 h 20 min left</td><td>2 h short</td></tr></tbody>
     </table>
-    <p class="staffing-note">The workbook starts with this example. Your browser inputs stay here. Plan shift coverage and emergency staffing separately.</p>
+    </div>
+    <p>See which details the AI can collect and what the person taking the next shift needs to verify. <a class="staffing-demo" href="/fire-safety-ai/en/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en_site">Request a tenant service demo</a></p>
+    <p class="staffing-note">The Excel workbook uses sample figures. Your browser inputs stay here. Plan shift coverage and emergency staffing separately.</p>
     <a class="button" download href="/fire-safety-ai/facility-maintenance-staffing.xlsx">Download the free workbook <bdi dir="ltr">(XLSX · English / 한국어)</bdi></a>
-    <p>See which details the AI can collect and what the person taking the next shift needs to verify. <a class="staffing-demo" href="/fire-safety-ai/en/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en">Request a tenant service demo</a></p>
   </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Choose inputs for a pilot review</h2>
@@ -475,7 +523,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="fs-share-actions">
         <button data-fs-share-native type="button" hidden>Share to an app</button>
         <button data-fs-share-copy type="button" hidden>Copy link</button>
-        <a href="mailto:?subject=Facility%20Maintenance%20Staffing%20Calculator%20and%20Excel%20Planner&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fen%2Fworkload-calculator%2F">Share by email</a>
+        <a href="mailto:?subject=Facility%20Maintenance%20Staffing%20Calculator%20%2B%20Excel&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fen%2Fworkload-calculator%2F">Share by email</a>
       </div>
       <p class="fs-share-status" data-fs-share-status role="status" data-copied="Link copied." data-manual="Select and copy the page address above."></p>
     </div>
@@ -483,7 +531,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <details class="calculator-embedding" id="embed-calculator">
           <summary>Embed this calculator</summary>
           <label>Copy this HTML into a page that accepts iframes.
-            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/embed/&quot; title=&quot;Facility Maintenance Staffing Calculator and Excel Planner&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
+            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/embed/&quot; title=&quot;Facility Maintenance Staffing Calculator + Excel&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
 &lt;a href=&quot;https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/?utm_source=workload_embed&amp;amp;utm_medium=referral&amp;amp;utm_campaign=fire_safety_global&amp;amp;utm_content=en&quot;&gt;Facilities enquiry workload calculator · BigPlanner Partners&lt;/a&gt;</textarea>
           </label>
         </details>

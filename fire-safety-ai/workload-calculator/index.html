@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시설관리 업무량 계산기와 인력 산정 엑셀 | BigPlanner Partners</title>
-  <meta name="description" content="방재실과 관리사무소의 월간 문의 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 무료 엑셀에서는 현장 점검과 수리까지 더해 평소와 바쁜 달의 여유 시간 또는 부족한 시간을 비교할 수 있습니다.">
+  <meta name="description" content="방재실과 관리사무소의 점검·수리·민원 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 평소와 바쁜 달의 부족 시간을 비교하고 무료 엑셀 계산표도 받을 수 있습니다.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
@@ -29,13 +29,13 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="시설관리 업무량 계산기와 인력 산정 엑셀 | BigPlanner Partners">
-  <meta property="og:description" content="방재실과 관리사무소의 월간 문의 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 무료 엑셀에서는 현장 점검과 수리까지 더해 평소와 바쁜 달의 여유 시간 또는 부족한 시간을 비교할 수 있습니다.">
+  <meta property="og:description" content="방재실과 관리사무소의 점검·수리·민원 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 평소와 바쁜 달의 부족 시간을 비교하고 무료 엑셀 계산표도 받을 수 있습니다.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261230a"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -254,11 +254,24 @@ footer { color: var(--muted); font-size: .9rem; }
   #maintenance-staffing .button { white-space: normal; overflow-wrap: anywhere; }
   #maintenance-staffing .staffing-note { color: var(--muted); font-size: .92rem; }
   #maintenance-staffing .staffing-demo { display: inline-block; padding-block: .45rem; }
+  #maintenance-staffing [hidden] { display: none; }
+  #maintenance-staffing [data-state="short"] { color: #983512; background: #fff0e3; }
+  #maintenance-staffing .staffing-insight { border-inline-start: .22rem solid var(--green); padding: .5rem .9rem; margin-block: 1rem; }
+  #maintenance-staffing .staffing-links { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; align-items: center; }
+  #maintenance-staffing .staffing-links a { color: var(--green); padding-block: .5rem; }
+  @media (min-width: 54rem) {
+    #maintenance-staffing .calculator-fields { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
   @media (max-width: 32rem) {
     #maintenance-staffing table { font-size: .9rem; table-layout: fixed; }
     #maintenance-staffing th, #maintenance-staffing td { padding: .55rem .2rem; overflow-wrap: anywhere; }
   }
-  @media print { #maintenance-staffing, .staffing-jump { display: none !important; } }
+  @media print {
+    .staffing-jump, #maintenance-staffing .staffing-links, #maintenance-staffing .button, #maintenance-staffing .staffing-demo { display: none !important; }
+    #maintenance-staffing { margin: .8rem 0; }
+    #maintenance-staffing th, #maintenance-staffing td { padding: .28rem; }
+    #maintenance-staffing .staffing-note { font-size: 9pt; }
+  }
 
   </style>
 </head>
@@ -293,14 +306,14 @@ footer { color: var(--muted); font-size: .9rem; }
   <main>
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
-        <h1 id="calculator-title">시설관리 반복 문의 응대 업무량 계산기</h1>
-        <p class="intro">평소와 문의가 몰리는 달에 팀의 응대 시간이 얼마나 남거나 부족한지 비교하세요. 전일제 환산 인원(FTE)도 확인할 수 있습니다. 입력한 숫자는 이 브라우저에서만 계산에 사용합니다.</p>
+        <h1 id="calculator-title">시설관리 인력·업무량 계산기</h1>
+        <p class="intro">현장 점검과 수리를 마치면 입주사 문의에 응대할 시간이 얼마나 남을까요? 평소와 바쁜 달의 업무량을 시간과 전일제 환산 인원(FTE)으로 비교하세요. 입력값은 브라우저에서만 사용합니다.</p>
         <div class="calculator-quick">
           <a data-quick="compare" href="#busy-days">문의가 몰리는 날 비교 <span aria-hidden="true">↓</span></a>
           <a data-quick="demo" class="button" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">AI 시연 신청</a>
           <a data-quick="contact" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화 상담 신청</a>
         </div>
-        <a class="staffing-jump" href="#maintenance-staffing">점검·수리까지 포함한 엑셀 계산표 보기 <span aria-hidden="true">↓</span></a>
+        <a class="staffing-jump" href="#maintenance-staffing">점검·수리 시간 더하기 · 엑셀 내려받기 <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -443,16 +456,51 @@ footer { color: var(--muted); font-size: .9rem; }
     </div>
   </section>
       <section class="calculator-panel" id="maintenance-staffing" aria-labelledby="staffing-title">
-    <h2 id="staffing-title">시설관리 인력 계산표로 점검·수리 시간까지 비교하기</h2>
+    <h2 id="staffing-title">점검과 수리를 더하면 몇 시간이 남을까요?</h2>
+    <div data-site-live hidden>
+      <p id="site-hint">두 명이 한 시간씩 일했다면 2시간으로 입력하세요. 팀 전체 시간에는 점검·수리·응대를 모두 포함합니다. 위의 문의 전용 시간과 별도로 비교합니다.</p>
+      <div class="staffing-links"><a href="#workload">문의 건수·응대 시간 수정 ↑</a><a href="#staff-hours">1인당 월 근무시간 수정 ↑</a></div>
+      <div class="calculator-fields"><label>
+      <span>월 점검 건수</span>
+      <input type="text" inputmode="numeric" name="inspectionJobs" form="workload" value="40" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>점검 한 건당 투입 시간</span>
+      <input type="text" inputmode="decimal" name="inspectionHours" form="workload" value="2" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>월 수리 건수</span>
+      <input type="text" inputmode="numeric" name="repairJobs" form="workload" value="32" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>수리 한 건당 투입 시간</span>
+      <input type="text" inputmode="decimal" name="repairHours" form="workload" value="2" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label><label>
+      <span>팀 전체 월 가용 시간</span>
+      <input type="text" inputmode="decimal" name="siteCapacity" form="workload" value="160" required
+        autocomplete="off" data-workload-max="100000" aria-describedby="site-hint site-invalid">
+    </label></div>
+      <p role="status" class="calculator-invalid" id="site-invalid" hidden>문의·근무시간과 현장 업무 입력값을 확인하세요. 이 표는 0~100,000 범위에서 건수는 정수로, 시간은 소수점 첫째 자리까지 입력합니다.</p>
+      <table aria-labelledby="staffing-title"><thead><tr><th scope="col">월간 업무량</th><th scope="col">평소</th><th scope="col">문의 집중</th></tr></thead><tbody><tr><th scope="row">문의 응대 시간</th><td data-site="typical-enquiry"></td><td data-site="peak-enquiry"></td></tr><tr><th scope="row">점검·수리 시간</th><td data-site="typical-jobs"></td><td data-site="peak-jobs"></td></tr><tr><th scope="row">월 합계 시간</th><td data-site="typical-total"></td><td data-site="peak-total"></td></tr><tr><th scope="row">전일제 환산 인원</th><td data-site="typical-fte"></td><td data-site="peak-fte"></td></tr><tr><th scope="row">팀 전체 시간 대비</th><td data-site="typical-balance"></td><td data-site="peak-balance"></td></tr></tbody></table>
+      <p class="staffing-insight" aria-live="polite" data-gap="바쁜 달의 부족분을 검토 대상 문의에서만 메우려면 건당 평균 약 {seconds}초를 줄여야 합니다. 시연에서 직원의 확인 시간까지 재 보세요." data-exceeds="바쁜 달에는 검토 대상 문의 시간을 모두 빼도 시간이 부족합니다. 현장 업무와 인력 배치를 함께 살펴보세요." data-covered="바쁜 달도 총시간 범위 안에 들어옵니다. 문의가 동시에 몰릴 때 누가 응대할 수 있는지 확인하세요."></p>
+      <div class="scenario-copy">
+        <button type="button" class="calculator-reset" data-site-copy>점검·수리 포함 회의 요약 복사</button>
+        <span role="status"></span>
+        <textarea readonly hidden rows="8" aria-label="점검·수리 포함 회의 요약 복사"></textarea>
+      </div>
+    </div>
+    <div data-site-static>
     <p>한 달에 점검 40건과 수리 32건을 처리하고, 한 건에 한 사람이 2시간씩 일하면 현장에만 144시간이 듭니다. 월 160시간을 쓸 수 있다면 문의 응대에 16시간이 남습니다.</p>
     <p id="staffing-example">월 22일, 건당 2분을 가정한 예시입니다. 점검과 수리 시간은 두 달 모두 같습니다.</p>
     <table aria-labelledby="staffing-title" aria-describedby="staffing-example">
       <thead><tr><th scope="col">월간 업무량</th><th scope="col">평소</th><th scope="col">문의 집중</th></tr></thead>
       <tbody><tr><th scope="row">문의 건수</th><td>440건</td><td>540건</td></tr><tr><th scope="row">문의 응대</th><td>14시간 40분</td><td>18시간</td></tr><tr><th scope="row">현장 업무 포함</th><td>158시간 40분</td><td>162시간</td></tr><tr><th scope="row">160시간 기준</th><td>1시간 20분 여유</td><td>2시간 부족</td></tr></tbody>
     </table>
-    <p class="staffing-note">엑셀은 위의 가상 수치로 시작합니다. 웹 입력값은 옮겨지지 않습니다. 근무조 편성과 비상 대응 인력은 별도로 검토하세요.</p>
+    </div>
+    <p>시연에서 AI가 접수할 항목과 직원이 직접 확인할 항목을 비교해 보세요. <a class="staffing-demo" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko_site#demo-request">민원 접수 시연 신청</a></p>
+    <p class="staffing-note">엑셀은 가상 예시로 시작하며 웹 입력값은 옮겨지지 않습니다. 근무조 편성과 비상 대응 인력은 별도로 검토하세요.</p>
     <a class="button" download href="/fire-safety-ai/facility-maintenance-staffing.xlsx">엑셀 무료 다운로드 <bdi dir="ltr">(XLSX · English / 한국어)</bdi></a>
-    <p>AI가 접수할 내용과 직원이 확인할 내용을 시연으로 비교하려면 온라인 시연을 신청하세요. <a class="staffing-demo" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">민원 접수 시연 신청</a></p>
   </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">현장에서 입력값을 정하는 방법</h2>

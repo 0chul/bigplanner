@@ -19,11 +19,11 @@
           </div>]]></description>
     </item>
     <item>
-      <title>Facility maintenance staffing calculator in Excel</title>
+      <title>How many hours are left after inspections and repairs?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/#maintenance-staffing</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/#maintenance-staffing</guid>
       <pubDate>Tue, 29 Dec 2026 18:32:00 GMT</pubDate>
-      <description><![CDATA[<div lang="en"><p>At two staff hours per job, 40 inspections and 32 repairs take 144 hours a month. That leaves 16 of the team’s 160 hours for tenant enquiries.</p><p>This example uses 22 working days and two minutes per enquiry. Only enquiry volume changes. At 20 enquiries a day, doubling the volume on five days brings enquiry time to 18 hours. That puts the team two hours over capacity.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/#maintenance-staffing">Include inspections and repairs in Excel</a> · <a href="https://bigplanner.co.kr/fire-safety-ai/facility-maintenance-staffing.xlsx">Excel (English / 한국어)</a></p></div>]]></description>
+      <description><![CDATA[<div lang="en"><p>At two staff hours per job, 40 inspections and 32 repairs take 144 hours a month. That leaves 16 of the team’s 160 hours for tenant enquiries.</p><p>This example uses 22 working days and two minutes per enquiry. Only enquiry volume changes. At 20 enquiries a day, doubling the volume on five days leaves a two-hour gap. To cover it by reviewing 60% of the 540 enquiries, the team would need to save about 22.2 seconds per reviewed enquiry. Measure actual time saved in a pilot.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/#maintenance-staffing">Add inspections and repairs · Get Excel</a> · <a href="https://bigplanner.co.kr/fire-safety-ai/facility-maintenance-staffing.xlsx">Excel (English / 한국어)</a></p></div>]]></description>
     </item>
     <item>
       <title>Visitor parking notice template for apartment buildings</title>
@@ -308,11 +308,11 @@
       <description><![CDATA[<p>Get the quick-start guide, shift handover workbook, building FAQ worksheet, after-hours HVAC request form and one-page overview in one file.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/facilities-pilot-kit-en.zip">Get the English kit (ZIP)</a></p>]]></description>
     </item>
     <item>
-      <title>Facility Maintenance Staffing Calculator and Excel Planner</title>
+      <title>Facility Maintenance Staffing Calculator + Excel</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/</guid>
       <pubDate>Fri, 27 Nov 2026 07:53:42 GMT</pubDate>
-      <description><![CDATA[<div lang="en" dir="ltr"><p>Calculate tenant enquiry hours and FTE online. Download the free Excel planner to include inspections and repairs, then compare team capacity in two months.</p><p>For example, 14.7 hours of enquiries in a 160-hour month take up about 9.2% of one person’s time.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">Facilities enquiry workload calculator</a></p></div>]]></description>
+      <description><![CDATA[<div lang="en" dir="ltr"><p>Estimate staff hours and FTE for inspections, repairs and tenant enquiries. Compare busy and typical months in your browser or download the free Excel planner.</p><p>For example, 14.7 hours of enquiries in a 160-hour month take up about 9.2% of one person’s time.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">Facilities enquiry workload calculator</a></p></div>]]></description>
     </item>
     <item>
       <title>Facilities FAQ template and free Excel worksheet for tenant helpdesks</title>
