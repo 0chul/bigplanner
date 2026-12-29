@@ -19,7 +19,10 @@ page.on('request', r => {
   return r.url().startsWith(origin + '/') && r.method() === 'GET' ? r.continue() : r.abort();
 });
 const mobile = { width: 390, height: 844 };
-const hotelWords = { ko: /호텔|객실/, en: /hotel|guest room/i, ja: /客室/, 'zh-Hant': /客房/ };
+const hotelWords = { ko: /호텔|객실/, en: /hotel|guest room/i, ja: /客室/, 'zh-Hant': /客房/,
+  de: /Hotelzimmer/i, fr: /chambre/, it: /camera/, es: /habitación/, pt: /quarto/, nl: /hotelkamer/,
+  he: /חדר המלון/, ar: /الغرفة/, nb: /hotellrom/i, da: /hotelværel/i, sv: /hotellrum/i,
+  fi: /hotellihuone/i, is: /hótelherbergi/i };
 const links = () => page.$$eval('a', anchors => anchors.map(a => a.href));
 async function openLocal(href) {
   assert.equal(new URL(href).origin, origin);
@@ -29,7 +32,7 @@ await page.evaluateOnNewDocument(()=>{
  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async note=>{window.fakeNote=note;}}});
  window.print=()=>{window.requestPrint=true};
 });
-for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja','zh-Hant'].includes(x.code))){
+for (const {code,path,feedPath,direction='ltr'} of langs){
  const hotel=path+'hotel-maintenance-handover/';
  const c=JSON.parse(readFileSync('scripts/fire-safety-global/hotel-desk/'+code.toLowerCase()+'.json','utf8'));
  assert.ok(readFileSync('dist'+feedPath,'utf8').includes(hotel));
@@ -46,11 +49,21 @@ for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja'
      getComputedStyle(a).visibility === 'visible' && a.textContent.trim() ? a.href : null;
  });
  assert.ok(demo, code + ' hotel demo must be visible without scrolling');
+ assert.equal(await page.$eval('html', el => el.dir), direction);
+ await page.click('header summary');
+ const choices = await page.$$eval('nav a', els=>els.map(a=>[a.hreflang, a.pathname, a.offsetHeight>0]));
+ assert.deepEqual(choices, langs.map(l=>[l.code, l.path+'hotel-maintenance-handover/', true]));
+ await page.keyboard.press('Escape');
+ assert.equal(await page.$eval('details', el => el.open), false);
  assert.equal(demo, await page.$eval('.business .primary', a => a.href));
  const callbacks = await page.$$eval('a[href$="#callback-request"]', els => els.map(a => a.href));
  assert.deepEqual(callbacks, code === 'ko' ? [callbacks[0], callbacks[0]] : []);
  assert.equal(await page.$$eval('.follow li:not([hidden])',els=>els.length),3);
  await page.click('#sample');
+ if (direction === 'rtl') {
+   assert.equal(await page.$eval('#desk-3', el=>el.dir), 'ltr');
+   assert.equal(await page.$$eval('#note dd', els=>els[3].dir), 'ltr');
+ }
  assert.deepEqual(await page.$$eval('.follow li:not([hidden])',els=>els.map(el=>el.textContent)),[c.flags[0],c.flags[3],c.recheck]);
  await page.click('#copy');
  const note=await page.evaluate(()=>window.fakeNote);
@@ -58,8 +71,10 @@ for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja'
  assert.ok(!/PrivateQA|bigplanner0799/.test(note));assert.equal(await page.$eval('.notice',n=>n.textContent),c.copied);
  for (const width of [320,390,1200]){
    await page.setViewport({width,height:980});
+   await page.click('header summary');
    const size=await page.evaluate(()=>({wide:document.documentElement.scrollWidth>innerWidth,cut:[...document.querySelectorAll('a,button,select')].some(x=>x.getBoundingClientRect().right>innerWidth+1||x.getBoundingClientRect().left< -1||!x.offsetHeight)}));
    assert.deepEqual(size,{wide:false,cut:false},code+' '+width);
+   await page.keyboard.press('Escape');
 
  }
  const count=await page.evaluate(()=>{

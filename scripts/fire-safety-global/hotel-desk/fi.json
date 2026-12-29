@@ -1,0 +1,93 @@
+{
+  "title": "Hotellin vastaanoton vuoronvaihtolomake huoltoasioihin",
+  "heading": "Siirrä huoneen vikailmoitus seuraavalle vuorolle",
+  "intro": "Tee huonekohtainen muistio. Valitse asiakkaan ilmoittama vika ja huollon vahvistamat tiedot. Muistio päivittyy valintojesi mukaan.",
+  "badge": "Hotellin arki",
+  "short": "Huoltoasiat vuoronvaihdossa",
+  "description": "Tee tulostettava muistio hotellihuoneen viasta. Kirjaa erikseen asiakkaalle sopiva aika, lupa mennä huoneeseen ja huollon vahvistama käyntiaika.",
+  "language": "Kieli",
+  "library": "Materiaalit",
+  "form": "Vastaanoton muistilista",
+  "step": [
+    "Mistä asiakas ilmoitti?",
+    "Milloin käynti sopii asiakkaalle?",
+    "Onko asiakas antanut luvan käyntiin?",
+    "Onko huolto vahvistanut ajan?",
+    "Kuka seuraa asian etenemistä?"
+  ],
+  "options": [
+    [
+      "Heikko jäähdytys",
+      "Lämmin vesi on haaleaa",
+      "Kylpyhuoneen viemäri vetää huonosti",
+      "Huoneen valo ei syty"
+    ],
+    [
+      "Aika ei ole tiedossa",
+      "Nyt",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Klo 18:00 jälkeen"
+    ],
+    [
+      "Kysy ensin asiakkaalta",
+      "Vain asiakkaan läsnä ollessa",
+      "Saattajasta on sovittu"
+    ],
+    [
+      "Aikaa ei ole vahvistettu",
+      "Nyt",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Klo 18:00 jälkeen"
+    ],
+    [
+      "Vastaanotto",
+      "Huolto",
+      "Vuoropäällikkö"
+    ]
+  ],
+  "repeat": "Samasta viasta on ilmoitettu aiemmin",
+  "record": "Seuraavalle vuorolle",
+  "labels": [
+    "Vika",
+    "Asiakkaalle sopiva aika",
+    "Käynnin ehdot",
+    "Huollon käyntiaika",
+    "Seurantavastuu",
+    "Seuraava vaihe"
+  ],
+  "flags": [
+    "Kysy asiakkaalta lupa käyntiin ennen kuin järjestät pääsyn huoneeseen.",
+    "Varmista, milloin käynti sopii asiakkaalle.",
+    "Pyydä huollolta aikaehdotus. Jätä käynti odottamaan vahvistusta.",
+    "Ajat eivät täsmää. Sopikaa uusi aika ennen käynnin vahvistamista.",
+    "Ajat täsmäävät. Tarkista sovitut käynnin ehdot vielä molemmilta osapuolilta."
+  ],
+  "recheck": "Etsi aiempi vikailmoitus ja lisää siihen uusin kuvaus viasta.",
+  "missing": "Kirjaa rakennus, huone, päivämäärä ja seuraavan tarkistuksen aika hotellin omaan lokiin.",
+  "privacy": "Valinnat säilyvät vain tässä välilehdessä. Asiakastietoja ei tarvita. Työkalu ei lähetä henkilökuntaa paikalle, myönnä pääsyä huoneeseen eikä varaa käyntiä.",
+  "alert": "Noudata hätätilanteessa heti hotellin omia toimintaohjeita.",
+  "copy": "Kopioi muistio",
+  "copied": "Muistio kopioitu",
+  "copyFailed": "Valitse yllä oleva muistio ja kopioi se käsin.",
+  "print": "Tulosta muistio",
+  "reset": "Tyhjennä",
+  "clock": "Kaikki ajat ovat paikallista aikaa ja koskevat samaa päivää.",
+  "pitch": "Miten tämä toimisi hotelleissanne?",
+  "detail": "BigPlannerin tekoälyavustaja vastaa tavallisiin kysymyksiin kiinteistön ohjeiden perusteella ja kirjaa vikailmoitukset henkilökunnalle. Voitte verrata kuvitteellisen tapauksen käsittelyä oman vastaanottonne käytäntöihin 20 minuutin esittelyssä. Mahdollinen liitäntä hotellijärjestelmäänne arvioidaan erikseen.",
+  "demo": "Pyydä esittely hotellille",
+  "quote": "Laadi tarjouspyyntö",
+  "email": "Lähetä sähköpostia tiimille",
+  "subject": "Hotellin vikailmoitusten käsittelyn esittely",
+  "ask": "Näyttäisittekö, miten vastaanotto voi välittää huoneen vikailmoituksen huoltoon? Pyydämme erilliset hinnat käyttöönotosta ja mahdollisesta liitännästä nykyiseen huoltokirjaamme.",
+  "callback": "Pyydä soittoa",
+  "example": "Kokeile esimerkkitilannetta",
+  "sample": "”Ilmastointi viilentää edelleen heikosti. Olen huoneessa klo 18:00 jälkeen.” Huolto on ehdottanut aikaa 16:00–18:00. Mitä seuraavan vuoron pitää tehdä?",
+  "load": "Avaa esimerkki",
+  "blank": [
+    "Rakennus / huone",
+    "Käyntipäivä",
+    "Seuraava tarkistus"
+  ]
+}

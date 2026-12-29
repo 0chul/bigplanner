@@ -1,0 +1,93 @@
+{
+  "title": "Overdrachtsformulier voor technische meldingen bij de hotelreceptie",
+  "heading": "Geef een kamermelding door aan de volgende dienst",
+  "intro": "Maak een notitie voor één kamer. Kies wat de gast heeft gemeld en wat de technische dienst heeft bevestigd. De notitie wordt meteen bijgewerkt.",
+  "badge": "Hotelbeheer",
+  "short": "Dienstoverdracht in het hotel",
+  "description": "Maak een afdrukbare notitie over een reparatie in een hotelkamer. Noteer apart wanneer de gast beschikbaar is, of u de kamer in mag en welk tijdstip de technische dienst heeft bevestigd.",
+  "language": "Taal",
+  "library": "Hulpmiddelen",
+  "form": "Checklist voor de receptie",
+  "step": [
+    "Wat heeft de gast gemeld?",
+    "Wanneer is de gast beschikbaar?",
+    "Heeft de gast toestemming gegeven voor het bezoek?",
+    "Heeft de technische dienst een tijd bevestigd?",
+    "Wie volgt de melding op?"
+  ],
+  "options": [
+    [
+      "De airco koelt onvoldoende",
+      "Het warme water blijft lauw",
+      "Trage afvoer in de badkamer",
+      "De kamerlamp gaat niet aan"
+    ],
+    [
+      "Tijd nog onbekend",
+      "Nu",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Na 18:00 uur"
+    ],
+    [
+      "Vraag het eerst aan de gast",
+      "Alleen met de gast erbij",
+      "Begeleiding afgesproken"
+    ],
+    [
+      "Nog geen tijd bevestigd",
+      "Nu",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Na 18:00 uur"
+    ],
+    [
+      "Receptie",
+      "Technische dienst",
+      "Dienstdoende manager"
+    ]
+  ],
+  "repeat": "Dit probleem is al eerder gemeld",
+  "record": "Dienstoverdracht",
+  "labels": [
+    "Probleem",
+    "Beschikbaarheid gast",
+    "Voorwaarden voor toegang",
+    "Tijd technische dienst",
+    "Opvolging door",
+    "Volgende stap"
+  ],
+  "flags": [
+    "Vraag de gast om toestemming voordat u toegang tot de kamer regelt.",
+    "Ga na wanneer de gast beschikbaar is.",
+    "Vraag de technische dienst wanneer er iemand kan komen. Bevestig het bezoek nog niet.",
+    "De tijden komen niet overeen. Spreek een nieuwe tijd af voordat u het bezoek bevestigt.",
+    "De tijden komen overeen. Controleer de toegangsafspraken nogmaals met de gast en de technische dienst."
+  ],
+  "recheck": "Zoek de eerdere melding op en voeg de nieuwste klacht toe.",
+  "missing": "Vul het gebouw, de kamer, de datum en het tijdstip van de volgende controle in het logboek van uw hotel in.",
+  "privacy": "Uw keuzes blijven in dit tabblad. U hoeft geen gastgegevens in te vullen. Het formulier stuurt niemand op pad, verleent geen toegang en maakt geen afspraak.",
+  "alert": "Volg in noodgevallen onmiddellijk de noodprocedures van uw hotel.",
+  "copy": "Notitie kopiëren",
+  "copied": "Notitie gekopieerd",
+  "copyFailed": "Selecteer de notitie hierboven en kopieer deze handmatig.",
+  "print": "Notitie afdrukken",
+  "reset": "Opnieuw beginnen",
+  "clock": "Alle tijden gelden voor dezelfde dag en zijn in de lokale tijd van het hotel.",
+  "pitch": "Hoe werkt dit in uw hotels?",
+  "detail": "De AI-chatbot van BigPlanner beantwoordt veelgestelde vragen op basis van uw hotelhandboek en legt technische meldingen vast voor medewerkers. Vergelijk in een demo van 20 minuten een fictieve situatie met de werkwijze van uw receptie. Een eventuele koppeling met uw hotelbeheersysteem bekijken we apart.",
+  "demo": "Hoteldemo aanvragen",
+  "quote": "Offerteaanvraag voorbereiden",
+  "email": "Mail het facilitaire team",
+  "subject": "Demo van de registratie van technische meldingen in het hotel",
+  "ask": "Wilt u laten zien hoe de receptie een probleem in een kamer doorgeeft aan de technische dienst? Vermeld de kosten voor de inrichting en voor een eventuele koppeling met ons onderhoudslogboek afzonderlijk.",
+  "callback": "Terugbelverzoek",
+  "example": "Probeer een voorbeeldoverdracht",
+  "sample": "“De airco koelt nog steeds niet goed. Ik ben na 18:00 uur op mijn kamer.” De technische dienst heeft 16:00–18:00 uur voorgesteld. Ga na wat de volgende dienst moet doen.",
+  "load": "Voorbeeld laden",
+  "blank": [
+    "Gebouw / kamer",
+    "Datum van het bezoek",
+    "Volgende controle"
+  ]
+}

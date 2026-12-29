@@ -1,0 +1,93 @@
+{
+  "title": "Fiche de relève pour la maintenance des chambres d’hôtel",
+  "heading": "Transmettez le signalement à la relève",
+  "intro": "Indiquez le problème signalé par le client et les éléments confirmés par le service technique. La fiche de la chambre se met à jour à chaque sélection.",
+  "badge": "Exploitation hôtelière",
+  "short": "Fiche de relève à l’hôtel",
+  "description": "Préparez une fiche de maintenance à imprimer. Distinguez la disponibilité du client, son autorisation d’accès et le créneau confirmé par le service technique.",
+  "language": "Langue",
+  "library": "Ressources",
+  "form": "Vérifications à la réception",
+  "step": [
+    "Quel problème le client a-t-il signalé ?",
+    "Quand le client est-il disponible ?",
+    "Le client a-t-il autorisé la visite ?",
+    "Le service technique a-t-il confirmé un créneau ?",
+    "Qui assure le suivi ?"
+  ],
+  "options": [
+    [
+      "Climatisation insuffisante",
+      "Eau chaude à peine tiède",
+      "Salle de bains, évacuation lente",
+      "Éclairage de la chambre en panne"
+    ],
+    [
+      "Horaire à préciser",
+      "Maintenant",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Après 18:00"
+    ],
+    [
+      "Consulter d’abord le client",
+      "En présence du client uniquement",
+      "Visite accompagnée convenue"
+    ],
+    [
+      "Aucun créneau confirmé",
+      "Maintenant",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Après 18:00"
+    ],
+    [
+      "Réception",
+      "Service technique",
+      "Responsable de permanence"
+    ]
+  ],
+  "repeat": "Le même problème a déjà été signalé",
+  "record": "Consignes de relève",
+  "labels": [
+    "Problème",
+    "Disponibilité du client",
+    "Conditions d’accès",
+    "Créneau du service technique",
+    "Responsable du suivi",
+    "Prochaine étape"
+  ],
+  "flags": [
+    "Demandez l’accord du client avant d’organiser l’accès à la chambre.",
+    "Vérifiez les disponibilités du client.",
+    "Demandez un créneau au service technique. Laissez la visite en attente.",
+    "Les horaires diffèrent. Convenez d’un autre créneau avant de confirmer la visite.",
+    "Les horaires concordent. Revoyez les conditions d’accès avec le client et le service technique."
+  ],
+  "recheck": "Retrouvez la demande précédente et ajoutez le dernier symptôme signalé.",
+  "missing": "Dans le registre de l’hôtel, notez le bâtiment, la chambre, la date et l’heure du prochain contrôle.",
+  "privacy": "Vos choix restent dans cet onglet. Aucune donnée client n’est nécessaire. Cet outil n’envoie pas de technicien, n’autorise pas l’entrée et ne réserve aucun créneau.",
+  "alert": "En cas d’urgence, appliquez immédiatement les procédures d’urgence de l’hôtel.",
+  "copy": "Copier la fiche",
+  "copied": "Fiche copiée",
+  "copyFailed": "Sélectionnez la fiche ci-dessus et copiez-la manuellement.",
+  "print": "Imprimer la fiche",
+  "reset": "Réinitialiser",
+  "clock": "Les horaires sont indiqués en heure locale de l’hôtel pour une même journée.",
+  "pitch": "Comment procéder dans vos hôtels ?",
+  "detail": "Le chatbot IA de BigPlanner s’appuie sur le manuel de l’hôtel pour répondre aux questions courantes et consigne les incidents pour le service technique. Lors d’une démonstration de 20 minutes, comparez le traitement d’un cas fictif avec les pratiques de votre réception. Nous étudions séparément l’intégration à votre logiciel de gestion hôtelière.",
+  "demo": "Demander une démo pour mon hôtel",
+  "quote": "Préparer une demande de devis",
+  "email": "Écrire à l’équipe BigPlanner",
+  "subject": "Demande de démonstration pour le suivi des incidents en chambre",
+  "ask": "Nous souhaitons voir comment la réception transmet un incident en chambre au service technique. Merci de chiffrer séparément la mise en service et la connexion à notre registre de maintenance actuel.",
+  "callback": "Demander à être rappelé",
+  "example": "Essayer un cas de relève",
+  "sample": "« La climatisation reste trop faible. Je serai dans ma chambre après 18:00. » Le service technique propose le créneau 16:00–18:00. Vérifiez les consignes à transmettre à la relève.",
+  "load": "Charger l’exemple",
+  "blank": [
+    "Bâtiment / chambre",
+    "Date de l’intervention",
+    "Prochain contrôle"
+  ]
+}

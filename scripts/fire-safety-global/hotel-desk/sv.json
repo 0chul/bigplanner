@@ -1,0 +1,93 @@
+{
+  "title": "Skiftbyte i hotellreceptionen – mall för felanmälan",
+  "heading": "Lämna över ett rumsärende till nästa pass",
+  "intro": "Skapa en anteckning för ett rum. Välj vad gästen har anmält och vad teknikern har bekräftat. Anteckningen uppdateras direkt.",
+  "badge": "Hotelldrift",
+  "short": "Felanmälan vid skiftbyte",
+  "description": "Skapa en utskrivbar anteckning om ett fel på hotellrummet. Skilj på när gästen är tillgänglig, tillstånd att gå in och tiden som teknikern har bekräftat.",
+  "language": "Språk",
+  "library": "Material",
+  "form": "Checklista för receptionen",
+  "step": [
+    "Vad har gästen anmält?",
+    "När passar det gästen?",
+    "Har gästen godkänt ett besök?",
+    "Har teknikern bekräftat en tid?",
+    "Vem följer upp?"
+  ],
+  "options": [
+    [
+      "Svag kylning i rummet",
+      "Varmvattnet är ljummet",
+      "Trögt avlopp i badrummet",
+      "Lampan i rummet tänds inte"
+    ],
+    [
+      "Tiden är okänd",
+      "Nu",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Efter 18:00"
+    ],
+    [
+      "Fråga gästen först",
+      "Bara när gästen är på plats",
+      "Besök med följe avtalat"
+    ],
+    [
+      "Ingen bekräftad tid",
+      "Nu",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Efter 18:00"
+    ],
+    [
+      "Receptionen",
+      "Fastighetsteknikern",
+      "Jouransvarig"
+    ]
+  ],
+  "repeat": "Felet har anmälts tidigare",
+  "record": "Till nästa pass",
+  "labels": [
+    "Fel",
+    "När gästen kan",
+    "Villkor för besöket",
+    "Teknikerns tid",
+    "Följs upp av",
+    "Nästa steg"
+  ],
+  "flags": [
+    "Fråga gästen om besöket innan du ordnar tillträde till rummet.",
+    "Kontrollera när det passar gästen.",
+    "Be teknikern föreslå en tid. Vänta med att bekräfta besöket.",
+    "Tiderna stämmer inte överens. Kom överens om en ny tid innan du bekräftar besöket.",
+    "Tiderna stämmer överens. Stäm av villkoren för besöket med båda parter igen."
+  ],
+  "recheck": "Leta upp den tidigare felanmälan och lägg till det senaste som gästen har rapporterat.",
+  "missing": "Ange byggnad, rum, datum och tid för nästa kontroll i hotellets egen logg.",
+  "privacy": "Valen stannar i den här fliken. Inga gästuppgifter behövs. Verktyget skickar inte ut personal, ger inte tillträde till rummet och bokar inga besök.",
+  "alert": "Följ genast hotellets nödrutiner i en nödsituation.",
+  "copy": "Kopiera anteckning",
+  "copied": "Anteckningen har kopierats",
+  "copyFailed": "Markera anteckningen ovan och kopiera den manuellt.",
+  "print": "Skriv ut",
+  "reset": "Återställ",
+  "clock": "Alla tider anges i lokal tid för samma datum.",
+  "pitch": "Hur skulle det fungera på era hotell?",
+  "detail": "BigPlanners AI-chattbot besvarar vanliga frågor utifrån byggnadens handbok och registrerar fel som personalen kan följa upp. Under en demo på 20 minuter kan ni jämföra ett fiktivt fall med era rutiner i receptionen. Vi bedömer eventuell integration med ert hotellsystem separat.",
+  "demo": "Be om en hotelldemo",
+  "quote": "Skapa offertförfrågan",
+  "email": "Mejla driftteamet",
+  "subject": "Demo av felanmälan på hotell",
+  "ask": "Visa oss hur receptionen kan lämna över en felanmälan från ett rum till fastighetsteknikern. Ange separata priser för installation och eventuell koppling till vår befintliga underhållslogg.",
+  "callback": "Be att bli uppringd",
+  "example": "Prova ett skiftbyte",
+  "sample": "”Luftkonditioneringen kyler fortfarande dåligt. Jag är på rummet efter 18:00.” Teknikern har föreslagit 16:00–18:00. Vad behöver nästa pass göra?",
+  "load": "Visa exempel",
+  "blank": [
+    "Byggnad / rum",
+    "Besöksdatum",
+    "Nästa kontroll"
+  ]
+}

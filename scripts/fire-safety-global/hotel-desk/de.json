@@ -1,0 +1,93 @@
+{
+  "title": "Übergabeprotokoll für die Hotelrezeption bei Störungen im Zimmer",
+  "heading": "Störungen im Zimmer an die nächste Schicht übergeben",
+  "intro": "Erstellen Sie eine Notiz für ein Zimmer. Wählen Sie aus, was der Gast gemeldet und die Haustechnik bestätigt hat. Die Notiz aktualisiert sich automatisch.",
+  "badge": "Hotelbetrieb",
+  "short": "Schichtübergabe im Hotel",
+  "description": "Erstellen Sie eine druckbare Notiz zur Reparatur im Hotelzimmer. Erfassen Sie getrennt, wann der Gast Zeit hat, ob er dem Zutritt zustimmt und welchen Termin die Haustechnik bestätigt hat.",
+  "language": "Sprache",
+  "library": "Vorlagen",
+  "form": "Checkliste für die Rezeption",
+  "step": [
+    "Was hat der Gast gemeldet?",
+    "Wann hat der Gast Zeit?",
+    "Hat der Gast dem Zutritt zugestimmt?",
+    "Hat die Haustechnik einen Termin bestätigt?",
+    "Wer kümmert sich um die Rückmeldung?"
+  ],
+  "options": [
+    [
+      "Klimaanlage kühlt zu wenig",
+      "Warmwasser ist nur lauwarm",
+      "Wasser im Bad läuft langsam ab",
+      "Zimmerlicht geht nicht an"
+    ],
+    [
+      "Zeit noch offen",
+      "Jetzt",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Nach 18:00 Uhr"
+    ],
+    [
+      "Erst den Gast fragen",
+      "Nur wenn der Gast da ist",
+      "Begleitung vereinbart"
+    ],
+    [
+      "Kein Termin bestätigt",
+      "Jetzt",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Nach 18:00 Uhr"
+    ],
+    [
+      "Rezeption",
+      "Haustechnik",
+      "Diensthabende Leitung"
+    ]
+  ],
+  "repeat": "Die Störung wurde bereits gemeldet",
+  "record": "Schichtübergabe",
+  "labels": [
+    "Störung",
+    "Zeitfenster des Gastes",
+    "Zutrittsbedingungen",
+    "Termin der Haustechnik",
+    "Zuständig für Rückmeldung",
+    "Nächster Schritt"
+  ],
+  "flags": [
+    "Holen Sie die Zustimmung des Gastes ein, bevor Sie den Zutritt organisieren.",
+    "Klären Sie, wann der Gast Zeit hat.",
+    "Fragen Sie die Haustechnik nach einem Termin. Lassen Sie den Besuch vorerst offen.",
+    "Die Zeiten stimmen nicht überein. Vereinbaren Sie ein neues Zeitfenster, bevor Sie den Besuch bestätigen.",
+    "Die Zeiten stimmen überein. Klären Sie die Zutrittsbedingungen nochmals mit dem Gast und der Haustechnik."
+  ],
+  "recheck": "Rufen Sie die frühere Meldung auf und ergänzen Sie die aktuelle Beobachtung.",
+  "missing": "Ergänzen Sie Gebäude, Zimmer, Datum und Uhrzeit der nächsten Kontrolle im hoteleigenen Protokoll.",
+  "privacy": "Ihre Auswahl bleibt in diesem Tab. Gästedaten sind nicht erforderlich. Die Vorlage löst keinen Einsatz aus, erteilt keine Zutrittsfreigabe und bucht keinen Termin.",
+  "alert": "Befolgen Sie in Notfällen sofort den Notfallplan Ihres Hotels.",
+  "copy": "Notiz kopieren",
+  "copied": "Notiz kopiert",
+  "copyFailed": "Markieren Sie die Notiz oben und kopieren Sie sie von Hand.",
+  "print": "Notiz drucken",
+  "reset": "Zurücksetzen",
+  "clock": "Alle Zeiten beziehen sich auf denselben Tag in der Ortszeit des Hotels.",
+  "pitch": "Wie würde die Übergabe in Ihren Hotels ablaufen?",
+  "detail": "Der KI-Chatbot von BigPlanner beantwortet häufige Fragen anhand Ihres Hotelhandbuchs und erfasst Störungen für die Haustechnik. Vergleichen Sie in einer 20-minütigen Demo einen fiktiven Fall mit dem Ablauf an Ihrer Rezeption. Eine Anbindung an Ihre Hotelsoftware prüfen wir gesondert.",
+  "demo": "Demo für Ihr Hotel anfragen",
+  "quote": "Angebotsanfrage vorbereiten",
+  "email": "E-Mail an das Gebäudemanagement",
+  "subject": "Demo zur Störungsmeldung im Hotel",
+  "ask": "Bitte zeigen Sie uns, wie die Rezeption eine Störung im Zimmer an die Haustechnik weitergibt. Bitte weisen Sie die Kosten für die Ersteinrichtung und eine mögliche Anbindung an unser Wartungsprotokoll getrennt aus.",
+  "callback": "Rückruf anfragen",
+  "example": "Übergabe am Beispiel testen",
+  "sample": "„Die Klimaanlage kühlt immer noch zu wenig. Ich bin nach 18:00 Uhr im Zimmer.“ Die Haustechnik hat 16:00–18:00 Uhr angeboten. Prüfen Sie, was die nächste Schicht tun sollte.",
+  "load": "Beispiel laden",
+  "blank": [
+    "Gebäude / Zimmer",
+    "Einsatzdatum",
+    "Nächste Kontrolle"
+  ]
+}

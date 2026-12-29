@@ -1,0 +1,93 @@
+{
+  "title": "Parte de mantenimiento para el cambio de turno en la recepción del hotel",
+  "heading": "Pasa el aviso al siguiente turno",
+  "intro": "Elige qué problema comunicó el huésped y qué confirmó el equipo de mantenimiento. El parte de la habitación se actualiza con cada selección.",
+  "badge": "Operaciones del hotel",
+  "short": "Parte de mantenimiento del hotel",
+  "description": "Prepara un parte de mantenimiento para imprimir. Distingue la disponibilidad del huésped, el permiso de entrada y el horario confirmado por mantenimiento.",
+  "language": "Idioma",
+  "library": "Recursos",
+  "form": "Comprobaciones en recepción",
+  "step": [
+    "¿Qué problema comunicó el huésped?",
+    "¿Cuándo está disponible el huésped?",
+    "¿Ha autorizado el huésped la visita?",
+    "¿Ha confirmado mantenimiento un horario?",
+    "¿Quién hará el seguimiento?"
+  ],
+  "options": [
+    [
+      "El aire acondicionado enfría poco",
+      "El agua caliente sale tibia",
+      "El baño desagua muy despacio",
+      "No se enciende la luz del cuarto"
+    ],
+    [
+      "Hora por confirmar",
+      "Ahora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Después de las 18:00"
+    ],
+    [
+      "Consultar primero al huésped",
+      "Solo en presencia del huésped",
+      "Visita con acompañante acordada"
+    ],
+    [
+      "Sin horario confirmado",
+      "Ahora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Después de las 18:00"
+    ],
+    [
+      "Recepción",
+      "Mantenimiento",
+      "Responsable de turno"
+    ]
+  ],
+  "repeat": "Ya se había comunicado el mismo problema",
+  "record": "Cambio de turno",
+  "labels": [
+    "Incidencia",
+    "Disponibilidad del huésped",
+    "Condiciones de acceso",
+    "Horario de mantenimiento",
+    "Responsable del seguimiento",
+    "Siguiente paso"
+  ],
+  "flags": [
+    "Pide permiso al huésped antes de organizar la entrada.",
+    "Confirma cuándo estará disponible el huésped.",
+    "Pide un horario a mantenimiento. Deja la visita pendiente.",
+    "Los horarios no coinciden. Acuerda otro horario antes de confirmar la visita.",
+    "Los horarios coinciden. Verifica con ambas partes las condiciones de acceso acordadas."
+  ],
+  "recheck": "Busca el aviso anterior y añade el último síntoma comunicado.",
+  "missing": "Anota el edificio, la habitación, la fecha y la hora de la próxima revisión en el registro del hotel.",
+  "privacy": "Las opciones se guardan solo en esta pestaña. No se necesitan datos del huésped. Esta herramienta no envía personal, no autoriza la entrada ni programa visitas.",
+  "alert": "En caso de emergencia, sigue de inmediato el protocolo del hotel.",
+  "copy": "Copiar parte",
+  "copied": "Parte copiado",
+  "copyFailed": "Selecciona el parte de arriba y cópialo manualmente.",
+  "print": "Imprimir parte",
+  "reset": "Restablecer",
+  "clock": "Todos los horarios corresponden al mismo día y a la hora local del hotel.",
+  "pitch": "¿Cómo funcionaría en tus hoteles?",
+  "detail": "El chatbot con IA de BigPlanner responde a preguntas frecuentes según el manual del hotel y registra las incidencias para el equipo de mantenimiento. En una demostración de 20 minutos puedes comparar un caso ficticio con el proceso que sigue tu recepción. Evaluamos por separado la integración con el sistema de gestión hotelera.",
+  "demo": "Solicitar una demo para hoteles",
+  "quote": "Preparar una solicitud de presupuesto",
+  "email": "Escribir al equipo de BigPlanner",
+  "subject": "Demostración de la gestión de incidencias en habitaciones",
+  "ask": "Nos gustaría ver cómo se comunica una incidencia de una habitación desde recepción al equipo de mantenimiento. Por favor, indiquen por separado el precio de la puesta en marcha y el de la integración con nuestro registro de mantenimiento.",
+  "callback": "Solicitar una llamada",
+  "example": "Prueba un cambio de turno",
+  "sample": "«El aire acondicionado sigue enfriando poco. Estaré en la habitación después de las 18:00». Mantenimiento propone la franja de 16:00–18:00. Comprueba qué debe hacer el siguiente turno.",
+  "load": "Cargar ejemplo",
+  "blank": [
+    "Edificio / habitación",
+    "Fecha del servicio",
+    "Próxima revisión"
+  ]
+}

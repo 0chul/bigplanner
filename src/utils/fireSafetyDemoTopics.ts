@@ -97,6 +97,19 @@ const hotelCooling: Record<string, string> = {
   en: 'Handing a hotel room cooling issue from the front desk to engineering',
   ja: '客室の冷房トラブルをフロントから設備担当へ引き継ぐ',
   'zh-Hant': '客房冷氣報修及前台與工程部的交接',
+  de: 'Klimaanlage im Hotelzimmer – Übergabe an die Haustechnik',
+  fr: 'Climatisation en chambre – relais entre la réception et la maintenance',
+  ar: 'إحالة بلاغ ضعف تبريد الغرفة من الاستقبال إلى صيانة الفندق',
+  nb: 'Svak kjøling på hotellrommet – fra resepsjonen til teknisk avdeling',
+  da: 'Utilstrækkelig køling på hotelværelset – fra reception til teknisk afdeling',
+  nl: 'Een slecht werkende airco in de hotelkamer doorgeven aan de technische dienst',
+  sv: 'Svag kylning på hotellrummet – från receptionen till fastighetsteknikern',
+  fi: 'Hotellihuoneen heikko jäähdytys – vastaanotosta huollolle',
+  it: 'Climatizzazione in camera – passaggio dalla reception alla manutenzione',
+  he: 'העברת תלונה על קירור חלש בחדר המלון מהקבלה לצוות התחזוקה',
+  es: 'Cómo pasar un aviso de climatización en la habitación a mantenimiento',
+  is: 'Lítil kæling á hótelherbergi – frá móttöku til viðhaldsteymis',
+  pt: 'Como encaminhar uma falha no ar condicionado do quarto para a manutenção',
 };
 
 export function topicCopy(locale: string, source?: string) {

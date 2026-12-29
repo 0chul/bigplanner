@@ -20,10 +20,17 @@ a { color: var(--teal); text-underline-offset: .25em; }
 .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
 header { border-bottom: 1px solid var(--line); }
 .bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
-.bar { justify-content: space-between; padding: .95rem 0; }
+.bar { justify-content: space-between; padding: .6rem 0; position: relative; }
 .brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
 .brand span { font-weight: 400; }
-nav a { font-size: .91rem; padding: .45rem 0; text-decoration: none; }
+details { margin-inline-start: auto; }
+summary { font-weight: 650; color: var(--teal); cursor: pointer; padding: .6rem 0; }
+nav { display: grid; position: absolute; inset-inline-end: 0; top: 100%; z-index: 2;
+  grid-template-columns: repeat(2, minmax(0,1fr)); gap: .1rem; width: min(100%, 21rem);
+  background: white; border: 1px solid var(--line); box-shadow: 0 .75rem 1.8rem #132f361f;
+  max-height: 65vh; overflow: auto; padding: .5rem; }
+nav a { font-size: .96rem; padding: .65rem .5rem; text-decoration: none; }
+nav a[aria-current], nav a:focus, nav a:hover { background: var(--sea); }
 nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
 .lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
 .lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
@@ -56,7 +63,7 @@ dt { color: var(--quiet); font-size: .93rem; }
 dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 .follow { padding: 1.3rem 0 .2rem; }
 .follow h3 { color: var(--rust); }
-ul { padding-left: 1.2rem; }
+ul { padding-inline-start: 1.2rem; }
 li { margin-top: .4rem; }
 .actions { padding-top: 1.1rem; }
 .paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
@@ -69,8 +76,7 @@ li { margin-top: .4rem; }
 @media (max-width: 49rem) {
   .desk { grid-template-columns: 100%; }
   .docket { margin-inline: -1.2rem; }
-  .bar { flex-direction: column; align-items: start; }
-  nav { gap: .4rem .85rem; }
+  .brand { font-size: 1rem; }
 }
 @media (max-width: 25rem) {
   dl > div { grid-template-columns: 1fr; gap: .12rem; }

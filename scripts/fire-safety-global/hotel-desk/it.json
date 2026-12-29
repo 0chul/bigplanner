@@ -1,0 +1,93 @@
+{
+  "title": "Scheda di manutenzione per il cambio turno alla reception dell’hotel",
+  "heading": "Passa la segnalazione al turno successivo",
+  "intro": "Indica il problema segnalato dall’ospite e cosa ha confermato la manutenzione. La scheda della camera si aggiorna a ogni scelta.",
+  "badge": "Gestione alberghiera",
+  "short": "Cambio turno in hotel",
+  "description": "Prepara una scheda di manutenzione da stampare. Distingui la disponibilità dell’ospite, il permesso di entrare in camera e l’orario confermato dai tecnici.",
+  "language": "Lingua",
+  "library": "Risorse",
+  "form": "Verifiche alla reception",
+  "step": [
+    "Quale problema ha segnalato l’ospite?",
+    "Quando è disponibile l’ospite?",
+    "L’ospite ha autorizzato la visita?",
+    "La manutenzione ha confermato un orario?",
+    "Chi segue la richiesta?"
+  ],
+  "options": [
+    [
+      "Il climatizzatore raffredda poco",
+      "L’acqua calda esce tiepida",
+      "Lo scarico del bagno è lento",
+      "La luce in camera non si accende"
+    ],
+    [
+      "Orario da verificare",
+      "Ora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Dopo le 18:00"
+    ],
+    [
+      "Chiedere prima all’ospite",
+      "Solo in presenza dell’ospite",
+      "Visita accompagnata concordata"
+    ],
+    [
+      "Nessun orario confermato",
+      "Ora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Dopo le 18:00"
+    ],
+    [
+      "Reception",
+      "Manutenzione",
+      "Responsabile di turno"
+    ]
+  ],
+  "repeat": "Il problema era già stato segnalato",
+  "record": "Passaggio di consegne",
+  "labels": [
+    "Problema",
+    "Disponibilità dell’ospite",
+    "Condizioni di accesso",
+    "Orario dei tecnici",
+    "Responsabile della richiesta",
+    "Prossimo passo"
+  ],
+  "flags": [
+    "Chiedi il consenso dell’ospite prima di organizzare l’accesso.",
+    "Verifica quando è disponibile l’ospite.",
+    "Chiedi un orario alla manutenzione. Lascia la visita in sospeso.",
+    "Gli orari non coincidono. Concorda un nuovo orario prima di confermare la visita.",
+    "Gli orari coincidono. Ricontrolla con l’ospite e i tecnici le condizioni di accesso concordate."
+  ],
+  "recheck": "Recupera la segnalazione precedente e aggiungi l’ultimo sintomo riferito.",
+  "missing": "Nel registro dell’hotel indica edificio, camera, data e ora della prossima verifica.",
+  "privacy": "Le scelte restano in questa scheda del browser. Non servono dati dell’ospite. Lo strumento non invia personale, non autorizza l’ingresso e non prenota interventi.",
+  "alert": "In caso di emergenza, segui subito le procedure di emergenza dell’hotel.",
+  "copy": "Copia scheda",
+  "copied": "Scheda copiata",
+  "copyFailed": "Seleziona la scheda qui sopra e copiala manualmente.",
+  "print": "Stampa scheda",
+  "reset": "Azzera",
+  "clock": "Tutti gli orari si riferiscono allo stesso giorno e all’ora locale dell’hotel.",
+  "pitch": "Come funzionerebbe nei tuoi hotel?",
+  "detail": "Il chatbot IA di BigPlanner usa il manuale dell’hotel per rispondere alle domande frequenti e registra le segnalazioni per la manutenzione. In una demo di 20 minuti puoi confrontare la gestione di un caso fittizio con la procedura della tua reception. Valutiamo a parte l’integrazione con il gestionale alberghiero.",
+  "demo": "Richiedi una demo per hotel",
+  "quote": "Prepara la richiesta di preventivo",
+  "email": "Scrivi al team di BigPlanner",
+  "subject": "Richiesta di demo per le segnalazioni di guasti in camera",
+  "ask": "Vorremmo vedere come la reception passa alla manutenzione una segnalazione relativa a una camera. Vi chiediamo di indicare separatamente i costi di avvio e quelli di integrazione con il nostro registro di manutenzione.",
+  "callback": "Chiedi di essere richiamato",
+  "example": "Prova un passaggio di consegne",
+  "sample": "«Il climatizzatore raffredda ancora poco. Sarò in camera dopo le 18:00». La manutenzione ha proposto la fascia 16:00–18:00. Verifica cosa deve fare il turno successivo.",
+  "load": "Carica esempio",
+  "blank": [
+    "Edificio / camera",
+    "Data del servizio",
+    "Prossima verifica"
+  ]
+}

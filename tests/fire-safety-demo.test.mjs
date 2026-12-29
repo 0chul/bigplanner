@@ -14,13 +14,13 @@ import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
 test('Only published hotel locales suggest the room handover example and preserve existing topics', () => {
-  for (const code of ['ko', 'en', 'ja', 'zh-Hant', 'de']) {
+  for (const code of ['ko', ...fireSafetyTranslations.map(lang => lang.code), 'unpublished']) {
     const tags = new URLSearchParams({utm_source: 'hotel_desk', utm_medium: 'referral',
       utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase()});
     const source = publishedCampaign(tags)?.utm_source;
     const normal = topicCopy(code);
     const hotel = topicCopy(code, source);
-    if (code === 'de') {
+    if (code === 'unpublished') {
       assert.equal(source, undefined);
       assert.deepEqual(hotel, normal);
     } else {

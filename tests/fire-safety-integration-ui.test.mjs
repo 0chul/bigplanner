@@ -5,6 +5,8 @@ import puppeteer from 'puppeteer';
 import { fireSafetyLanguages, siteOrigin } from '../src/utils/fireSafetyLocales.js';
 import { integrationCopy } from '../scripts/fire-safety-global/integration.js';
 import { hotelDesks } from '../scripts/fire-safety-global/hotel-desk.js';
+import { parkingLanguages } from '../scripts/fire-safety-global/visitor-parking.js';
+import { publicationDate } from '../scripts/fire-safety-global/publication-dates.js';
 import { scorecardFile, scorecardText } from '../scripts/fire-safety-global/demo-scorecard.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 
@@ -48,8 +50,11 @@ try {
     const scorecard = entries.filter(item => item.includes('<link>' + siteOrigin + resourcesPath + '#demo-scorecard</link>'));
     assert.equal(scorecard.length, scorecardText[code] ? 1 : 0);
     const hotel = hotelDesks.find(item => item.code === code);
-    if (hotel) assert.ok(entries[0].includes('<link>' + siteOrigin + hotel.hotelPath + '</link>'));
-    const quoteIndex = hotel ? 1 : 0;
+    const parking = parkingLanguages.find(item => item.code === code);
+    const latest = [hotel.hotelPath, parking?.parkingPath].filter(Boolean)
+      .sort((a,b) => publicationDate(siteOrigin + b) - publicationDate(siteOrigin + a));
+    latest.forEach((route,i) => assert.ok(entries[i].includes('<link>' + siteOrigin + route + '</link>')));
+    const quoteIndex = latest.length;
     assert.ok(entries[quoteIndex].includes('<link>' + siteOrigin + lang.quotePath + '</link>'));
     if (scorecard.length) {
       assert.equal(scorecard[0], entries[quoteIndex + 1]);

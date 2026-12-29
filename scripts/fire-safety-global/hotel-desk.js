@@ -4,7 +4,6 @@ import { escapeHtml as esc } from './sharing.js';
 import { guideActions, guideActionStyles, guideLinks } from './guide-actions.js';
 
 export const hotelDesks = fireSafetyLanguages
-  .filter(({ code }) => ['ko', 'en', 'ja', 'zh-Hant'].includes(code))
   .map(language => ({
     ...language,
     hotelPath: language.path + 'hotel-maintenance-handover/',
@@ -23,7 +22,7 @@ const bell = `<svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-
 </svg>`;
 
 function render(desk) {
-  const { code, locale, path, hotelPath, resourcesPath, quotePath, copy: c } = desk;
+  const { code, locale, direction = 'ltr', label, path, hotelPath, resourcesPath, quotePath, copy: c } = desk;
   const { demo, call } = guideLinks(desk, 'hotel_desk');
   const canonical = siteOrigin + hotelPath;
   const mail = 'mailto:' + facilitiesEmail + '?subject=' + encodeURIComponent(c.subject)
@@ -31,11 +30,11 @@ function render(desk) {
   const options = c.step.map((label, i) => `
         <label for="desk-${i}">${esc(label)}</label>
         <select id="desk-${i}">${c.options[i].map((item, j) =>
-          `<option value="${j}">${esc(item)}</option>`).join('')}</select>
+          `<option value="${j}"${/^\d/.test(item) ? ' dir="ltr"' : ''}>${esc(item)}</option>`).join('')}</select>
         ${i === 0 ? `<label class="repeat"><input type="checkbox" id="repeat">${esc(c.repeat)}</label>` : ''}`).join('');
   const localized = [...hotelDesks, { code: 'x-default', hotelPath: defaultPage }];
   return `<!doctype html>
-<html lang="${code}" dir="ltr">
+<html lang="${code}" dir="${direction}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,9 +53,12 @@ function render(desk) {
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="${path}" lang="en">BigPlanner <span>Partners</span></a>
-      <nav aria-label="${esc(c.language)}">${hotelDesks.map(d =>
-        `<a href="${d.hotelPath}" lang="${d.code}" hreflang="${d.code}"${d.code === code ? ' aria-current="page"' : ''}>${esc(d.label)}</a>`).join('')}</nav>
+      <a class="brand" href="${path}" lang="en" dir="ltr">BigPlanner <span>Partners</span></a>
+      <details>
+        <summary aria-label="${esc(c.language)} · ${esc(label)}">${esc(label)}</summary>
+        <nav aria-label="${esc(c.language)}">${hotelDesks.map(d =>
+          `<a href="${d.hotelPath}" lang="${d.code}" dir="${d.direction || 'ltr'}" hreflang="${d.code}"${d.code === code ? ' aria-current="page"' : ''}>${esc(d.label)}</a>`).join('')}</nav>
+      </details>
     </div>
   </header>
   <main class="wrap">

@@ -1,0 +1,93 @@
+{
+  "title": "Vaktskifte i hotellresepsjonen – skjema for tekniske feil",
+  "heading": "Gi neste vakt beskjed om feil på rommet",
+  "intro": "Lag et notat for ett rom. Velg hva gjesten har meldt, og hva teknisk avdeling har bekreftet. Notatet oppdateres underveis.",
+  "badge": "Hotelldrift",
+  "short": "Tekniske feil ved vaktskifte",
+  "description": "Lag et notat om feil på hotellrommet og skriv det ut. Skill mellom når det passer for gjesten, tillatelse til å gå inn og tidspunktet teknisk avdeling har bekreftet.",
+  "language": "Språk",
+  "library": "Ressurser",
+  "form": "Sjekkliste for resepsjonen",
+  "step": [
+    "Hva har gjesten meldt?",
+    "Når passer det for gjesten?",
+    "Har gjesten sagt ja til et besøk?",
+    "Har teknisk avdeling bekreftet et tidspunkt?",
+    "Hvem følger opp?"
+  ],
+  "options": [
+    [
+      "Klimaanlegget kjøler dårlig",
+      "Varmtvannet er lunkent",
+      "Tregt avløp på badet",
+      "Lyset på rommet virker ikke"
+    ],
+    [
+      "Ukjent tidspunkt",
+      "Nå",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Etter 18:00"
+    ],
+    [
+      "Spør gjesten først",
+      "Kun når gjesten er til stede",
+      "Besøk med følge er avtalt"
+    ],
+    [
+      "Ikke bekreftet",
+      "Nå",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Etter 18:00"
+    ],
+    [
+      "Resepsjonen",
+      "Teknisk avdeling",
+      "Vakthavende leder"
+    ]
+  ],
+  "repeat": "Samme feil er meldt tidligere",
+  "record": "Til neste vakt",
+  "labels": [
+    "Feil",
+    "Når det passer for gjesten",
+    "Vilkår for besøket",
+    "Tid for teknisk avdeling",
+    "Ansvarlig for oppfølging",
+    "Neste steg"
+  ],
+  "flags": [
+    "Spør gjesten om besøket før du avtaler adgang til rommet.",
+    "Avklar når det passer for gjesten.",
+    "Be teknisk avdeling foreslå et tidspunkt. Vent med å bekrefte besøket.",
+    "Tidene passer ikke sammen. Avtal et nytt tidspunkt før du bekrefter besøket.",
+    "Tidene stemmer overens. Sjekk vilkårene for besøket med begge parter på nytt."
+  ],
+  "recheck": "Finn den tidligere feilmeldingen og legg til det siste gjesten har meldt.",
+  "missing": "Før opp bygning, rom, dato og tidspunkt for neste kontroll i hotellets egen logg.",
+  "privacy": "Valgene blir i denne fanen. Du trenger ingen gjesteopplysninger. Verktøyet sender ikke ut personell, gir ikke adgang til rom og bestiller ikke besøk.",
+  "alert": "Ved en nødsituasjon skal du straks følge hotellets beredskapsrutiner.",
+  "copy": "Kopier notat",
+  "copied": "Notatet er kopiert",
+  "copyFailed": "Marker notatet ovenfor og kopier det manuelt.",
+  "print": "Skriv ut notat",
+  "reset": "Nullstill",
+  "clock": "Alle klokkeslett gjelder samme dato og er oppgitt i lokal tid.",
+  "pitch": "Hvordan vil dette fungere på hotellene deres?",
+  "detail": "KI-chatboten fra BigPlanner svarer på vanlige spørsmål ut fra byggets håndbok og registrerer feil for de ansatte. I en 20 minutters demo kan dere sammenligne et tenkt tilfelle med rutinene i resepsjonen. Vi vurderer eventuell integrasjon med hotellsystemet separat.",
+  "demo": "Be om en hotelldemo",
+  "quote": "Lag en tilbudsforespørsel",
+  "email": "Send e-post til driftsteamet",
+  "subject": "Demonstrasjon av feilmeldinger på hotell",
+  "ask": "Vis oss gjerne hvordan resepsjonen kan melde en feil på rommet til teknisk avdeling. Oppgi egne priser for oppsett og eventuell tilkobling til vedlikeholdsloggen vår.",
+  "callback": "Be om å bli oppringt",
+  "example": "Prøv et vaktskifte",
+  "sample": "«Klimaanlegget kjøler fortsatt dårlig. Jeg er på rommet etter 18:00.» Teknisk avdeling har foreslått 16:00–18:00. Hva bør neste vakt gjøre?",
+  "load": "Vis eksempel",
+  "blank": [
+    "Bygning / rom",
+    "Dato for besøk",
+    "Neste kontroll"
+  ]
+}

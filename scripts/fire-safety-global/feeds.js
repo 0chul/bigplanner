@@ -343,7 +343,7 @@ export async function writeResourceFeeds(browser, distPath) {
         items.push({
           title: c.title,
           url: siteOrigin + hotelPath,
-          body: `<div lang="${hotel.code}"><p>${escapeHtml(c.description)}</p><p>${escapeHtml(c.sample)}</p><p><a href="${siteOrigin + hotelPath}">${escapeHtml(c.short)}</a></p></div>`,
+          body: `<div lang="${hotel.code}" dir="${direction}"><p>${escapeHtml(c.description)}</p><p>${escapeHtml(c.sample)}</p><p><a href="${siteOrigin + hotelPath}">${escapeHtml(c.short)}</a></p></div>`,
         });
       }
       if (scorecardText[feed.language]) {

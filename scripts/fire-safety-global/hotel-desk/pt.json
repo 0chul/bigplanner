@@ -1,0 +1,93 @@
+{
+  "title": "Ficha de manutenção para a passagem de turno na receção do hotel",
+  "heading": "Passe o pedido ao turno seguinte",
+  "intro": "Indique o problema relatado pelo hóspede e o que a equipa de manutenção confirmou. A ficha do quarto é atualizada a cada escolha.",
+  "badge": "Operações do hotel",
+  "short": "Passagem de turno no hotel",
+  "description": "Prepare uma ficha de manutenção para imprimir. Separe a disponibilidade do hóspede, a autorização de entrada e o horário confirmado pela manutenção.",
+  "language": "Idioma",
+  "library": "Recursos",
+  "form": "Lista de verificação da receção",
+  "step": [
+    "O que relatou o hóspede?",
+    "Quando está disponível o hóspede?",
+    "O hóspede autorizou a visita?",
+    "A manutenção confirmou um horário?",
+    "Quem acompanha o pedido?"
+  ],
+  "options": [
+    [
+      "O ar condicionado arrefece pouco",
+      "A água quente sai morna",
+      "O ralo escoa a água lentamente",
+      "A luz do quarto não acende"
+    ],
+    [
+      "Horário por confirmar",
+      "Agora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Após as 18:00"
+    ],
+    [
+      "Consultar primeiro o hóspede",
+      "Só na presença do hóspede",
+      "Visita acompanhada autorizada"
+    ],
+    [
+      "Sem horário confirmado",
+      "Agora",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Após as 18:00"
+    ],
+    [
+      "Receção",
+      "Manutenção",
+      "Responsável de turno"
+    ]
+  ],
+  "repeat": "O mesmo problema já foi comunicado",
+  "record": "Passagem de turno",
+  "labels": [
+    "Problema",
+    "Disponibilidade do hóspede",
+    "Condições de acesso",
+    "Horário da manutenção",
+    "Responsável pelo pedido",
+    "Próximo passo"
+  ],
+  "flags": [
+    "Peça autorização ao hóspede antes de organizar a entrada.",
+    "Confirme quando o hóspede está disponível.",
+    "Peça um horário à manutenção. Mantenha a visita pendente.",
+    "Os horários não coincidem. Combine outro horário antes de confirmar a visita.",
+    "Os horários coincidem. Confirme com ambas as partes as condições de acesso acordadas."
+  ],
+  "recheck": "Consulte o pedido anterior e acrescente o sintoma mais recente.",
+  "missing": "Anote o edifício, o quarto, a data e a hora da próxima verificação no registo do hotel.",
+  "privacy": "As escolhas ficam apenas neste separador. Não são necessários dados do hóspede. A ferramenta não envia funcionários, não autoriza a entrada nem agenda visitas.",
+  "alert": "Em caso de emergência, siga imediatamente o protocolo do hotel.",
+  "copy": "Copiar ficha",
+  "copied": "Ficha copiada",
+  "copyFailed": "Selecione a ficha acima e copie o texto manualmente.",
+  "print": "Imprimir ficha",
+  "reset": "Repor",
+  "clock": "Todos os horários referem-se ao mesmo dia e à hora local do hotel.",
+  "pitch": "Como funcionaria nos seus hotéis?",
+  "detail": "O chatbot de IA da BigPlanner responde a perguntas frequentes com base no manual do hotel e regista os pedidos de manutenção. Numa demonstração de 20 minutos, compare um caso fictício com o processo da sua receção. A integração com o sistema de gestão hoteleira é avaliada à parte.",
+  "demo": "Pedir uma demonstração para hotéis",
+  "quote": "Preparar pedido de orçamento",
+  "email": "Enviar email à BigPlanner",
+  "subject": "Demonstração da gestão de pedidos de manutenção no hotel",
+  "ask": "Gostaríamos de ver como a receção encaminha um problema num quarto para a manutenção. Pedimos um orçamento com valores separados para a instalação inicial e a ligação ao nosso registo de manutenção.",
+  "callback": "Solicitar uma chamada",
+  "example": "Experimente uma passagem de turno",
+  "sample": "«O ar condicionado continua fraco. Vou estar no quarto após as 18:00.» A manutenção propôs o horário das 16:00–18:00. Veja o que o próximo turno deve fazer.",
+  "load": "Carregar exemplo",
+  "blank": [
+    "Edifício / quarto",
+    "Data do serviço",
+    "Próxima verificação"
+  ]
+}

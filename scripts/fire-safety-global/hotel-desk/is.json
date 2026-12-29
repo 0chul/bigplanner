@@ -1,0 +1,93 @@
+{
+  "title": "Vaktaskipti í hótelmóttöku – eyðublað fyrir bilanir",
+  "heading": "Láttu næstu vakt vita af bilun á herbergi",
+  "intro": "Gerðu minnispunkt fyrir eitt herbergi. Veldu hvað gesturinn tilkynnti og hvað viðhaldsteymið hefur staðfest. Textinn uppfærist um leið.",
+  "badge": "Hótelrekstur",
+  "short": "Bilanir við vaktaskipti",
+  "description": "Útbúðu minnispunkt um bilun á hótelherbergi til útprentunar. Skráðu sérstaklega hvenær gestinum hentar, hvort hann hafi leyft aðgang og hvaða tíma viðhaldsteymið hefur staðfest.",
+  "language": "Tungumál",
+  "library": "Gögn",
+  "form": "Gátlisti móttöku",
+  "step": [
+    "Hvað tilkynnti gesturinn?",
+    "Hvenær hentar gestinum að fá heimsókn?",
+    "Hefur gesturinn samþykkt heimsókn?",
+    "Hefur viðhaldsteymið staðfest tíma?",
+    "Hver fylgir málinu eftir?"
+  ],
+  "options": [
+    [
+      "Loftkælingin kælir illa",
+      "Heita vatnið er volgt",
+      "Hægt rennsli í niðurfalli á baði",
+      "Ljós í herbergi kviknar ekki"
+    ],
+    [
+      "Tími óþekktur",
+      "Núna",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Eftir kl. 18:00"
+    ],
+    [
+      "Spyrja gestinn fyrst",
+      "Aðeins í viðurvist gestsins",
+      "Samið um heimsókn með fylgd"
+    ],
+    [
+      "Tími óstaðfestur",
+      "Núna",
+      "14:00–16:00",
+      "16:00–18:00",
+      "Eftir kl. 18:00"
+    ],
+    [
+      "Móttaka",
+      "Viðhaldsteymi",
+      "Vaktstjóri"
+    ]
+  ],
+  "repeat": "Áður hefur verið tilkynnt um sömu bilun",
+  "record": "Til næstu vaktar",
+  "labels": [
+    "Bilun",
+    "Tími sem hentar gestinum",
+    "Skilyrði fyrir heimsókn",
+    "Tími viðhaldsteymis",
+    "Ábyrgð á eftirfylgni",
+    "Næsta skref"
+  ],
+  "flags": [
+    "Fáðu samþykki gestsins fyrir heimsókn áður en þú skipuleggur aðgang að herberginu.",
+    "Kannaðu hvenær gestinum hentar að fá heimsókn.",
+    "Biddu viðhaldsteymið um að leggja til tíma. Bíddu með að staðfesta heimsóknina.",
+    "Tímasetningarnar passa ekki saman. Finndu nýjan tíma með báðum aðilum áður en þú staðfestir heimsóknina.",
+    "Tímasetningarnar passa saman. Farðu aftur yfir skilyrði heimsóknarinnar með báðum aðilum."
+  ],
+  "recheck": "Finndu fyrri tilkynningu og bættu við nýjustu lýsingu á biluninni.",
+  "missing": "Skráðu byggingu, herbergi, dagsetningu og tíma næstu athugunar í dagbók hótelsins.",
+  "privacy": "Valið helst á þessum flipa. Engar upplýsingar um gestinn þarf að skrá. Verkfærið sendir ekki starfsfólk á staðinn, veitir ekki aðgang að herberginu og bókar ekki heimsókn.",
+  "alert": "Í neyðartilvikum skaltu strax fylgja neyðaráætlun hótelsins.",
+  "copy": "Afrita texta",
+  "copied": "Texti afritaður",
+  "copyFailed": "Veldu textann hér að ofan og afritaðu hann handvirkt.",
+  "print": "Prenta",
+  "reset": "Hreinsa",
+  "clock": "Allir tímar miðast við sama dag að staðartíma.",
+  "pitch": "Hvernig myndi þetta virka á hótelunum ykkar?",
+  "detail": "Spjallmenni BigPlanner notar gervigreind til að svara algengum spurningum út frá handbók hússins og skráir bilanir fyrir starfsfólk. Í 20 mínútna kynningu getið þið borið meðferð ímyndaðs máls saman við verklagið í móttökunni. Við metum sérstaklega hvort hægt sé að tengja lausnina við hótelkerfið ykkar.",
+  "demo": "Óska eftir kynningu fyrir hótel",
+  "quote": "Útbúa tilboðsbeiðni",
+  "email": "Senda teyminu tölvupóst",
+  "subject": "Kynning á móttöku bilanatilkynninga á hóteli",
+  "ask": "Vinsamlegast sýnið okkur hvernig móttakan getur tilkynnt viðhaldsteyminu um bilun á herbergi. Við óskum eftir sundurliðuðu tilboði í uppsetningu og mögulega tengingu við núverandi viðhaldsskrá.",
+  "callback": "Óska eftir símtali",
+  "example": "Prófaðu dæmi um vaktaskipti",
+  "sample": "„Loftkælingin kælir enn illa. Ég verð á herberginu eftir kl. 18:00.“ Viðhaldsteymið hefur boðið tímann 16:00–18:00. Hvað þarf næsta vakt að gera?",
+  "load": "Sækja dæmi",
+  "blank": [
+    "Bygging / herbergi",
+    "Dagur heimsóknar",
+    "Næsta athugun"
+  ]
+}

@@ -9,9 +9,8 @@ import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const built = path => read('../dist' + path);
 const hotelScript = '/fire-safety-ai/hotel-desk.js';
-const locales = ['ko', 'en', 'ja', 'zh-Hant'].map(code => {
-  const language = fireSafetyLanguages.find(item => item.code === code);
-  assert.ok(language, 'Missing locale ' + code);
+assert.equal(fireSafetyLanguages.length, 17);
+const locales = fireSafetyLanguages.map(language => {
   return { ...language, hotelPath: language.path + 'hotel-maintenance-handover/' };
 });
 const alternate = Object.fromEntries(locales.map(({ code, hotelPath }) => [code, siteOrigin + hotelPath]));
@@ -27,7 +26,8 @@ for (const { code, path, hotelPath, resourcesPath, quotePath, requestPath } of l
     const canonical = siteOrigin + hotelPath;
     assert.deepEqual(head.filter(tag => attr(tag, 'rel') === 'canonical').map(tag => attr(tag, 'href')), [canonical]);
     const translations = head.filter(tag => attr(tag, 'rel') === 'alternate' && attr(tag, 'hreflang'));
-    assert.equal(translations.length, 5);
+    assert.equal(translations.length, locales.length + 1);
+    assert.equal(attr(html.match(/<html\b[^>]*>/)[0], 'dir'), ['he', 'ar'].includes(code) ? 'rtl' : 'ltr');
     assert.deepEqual(Object.fromEntries(translations.map(tag => [attr(tag, 'hreflang'), attr(tag, 'href')])), alternate);
     assert.ok(built('/sitemap.xml').includes('<loc>' + canonical + '</loc>'), 'Missing sitemap entry');
     assert.ok(hrefs(built(resourcesPath + 'index.html')).includes(hotelPath), 'Missing local resources link');
