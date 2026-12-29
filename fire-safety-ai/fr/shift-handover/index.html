@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,7 +221,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">En cas d’urgence, utilisez les contacts prévus par l’immeuble et suivez ses procédures d’urgence.</p>
       </section>
-      
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">Nettoyage terminé, contrôle technique en attente</h2>
+        <p>Le sol des sanitaires est de nouveau mouillé après le nettoyage. Chronométrez deux fois la même passation de consignes, appels de suivi compris. Remplacez les valeurs fictives par vos relevés. Les chiffres restent dans ce navigateur.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;Méthode actuelle&quot;,&quot;assisted&quot;:&quot;Avec l’IA&quot;,&quot;intake&quot;:&quot;Prise en charge (s)&quot;,&quot;check&quot;:&quot;Suivi (s)&quot;,&quot;cases&quot;:&quot;Cas similaires par mois&quot;,&quot;less&quot;:&quot;Moins de temps avec l’IA&quot;,&quot;more&quot;:&quot;Plus de temps avec l’IA&quot;,&quot;equal&quot;:&quot;Durée totale identique&quot;,&quot;per&quot;:&quot;Par cas&quot;,&quot;month&quot;:&quot;Par mois&quot;,&quot;error&quot;:&quot;Indiquez les durées en secondes entières, sans valeur négative. Le nombre de cas par mois doit être un entier supérieur ou égal à 1.&quot;,&quot;reset&quot;:&quot;Rétablir l’exemple&quot;}"></div>
+        <div class="links">
+          <a class="button" href="/fire-safety-ai/fr/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr&amp;topic=repeat" hreflang="fr">Ouvrir le formulaire de demande</a>
+          
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">Exemple d’entrée dans le registre</h2>
         <p>L’immeuble et le signalement sont fictifs. Les heures indiquées sont celles du site.</p>

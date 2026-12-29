@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,10 +221,12 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">For emergencies, follow the building’s established contacts and procedures.</p>
       </section>
-      <section class="screen-only" aria-labelledby="practice-title">
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
         <h2 id="practice-title">Cleaning complete, maintenance inspection pending</h2>
-        <p>Time the handover and follow-up call for a fictional report of a wet floor in a shared washroom.</p>
+        <p>A washroom floor is wet again after cleaning. Time the same handover twice, including follow-up calls. Replace the fictional figures with your own. The numbers stay in this browser.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;Current process&quot;,&quot;assisted&quot;:&quot;With AI&quot;,&quot;intake&quot;:&quot;Intake (s)&quot;,&quot;check&quot;:&quot;Follow-up (s)&quot;,&quot;cases&quot;:&quot;Similar cases per month&quot;,&quot;less&quot;:&quot;Less time with AI&quot;,&quot;more&quot;:&quot;More time with AI&quot;,&quot;equal&quot;:&quot;Same total time&quot;,&quot;per&quot;:&quot;Per case&quot;,&quot;month&quot;:&quot;Per month&quot;,&quot;error&quot;:&quot;Enter whole seconds and a monthly case count of at least one. Times cannot be negative.&quot;,&quot;reset&quot;:&quot;Restore example&quot;}"></div>
         <div class="links">
+          <a class="button" href="/fire-safety-ai/en/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en&amp;topic=repeat" hreflang="en">Open the demo request form</a>
           <a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
           <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>
         </div>

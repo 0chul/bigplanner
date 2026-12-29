@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,7 +221,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">Nutzen Sie bei einem Notfall die vorgesehenen Notfallkontakte und Verfahren des Gebäudes.</p>
       </section>
-      
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">Reinigung erledigt, Prüfung durch die Haustechnik steht aus</h2>
+        <p>Der Boden im Waschraum ist nach der Reinigung wieder nass. Messen Sie die Übergabe desselben Falls einmal wie bisher und einmal mit KI. Zählen Sie telefonische Rückfragen mit. Ersetzen Sie die fiktiven Beispielwerte durch Ihre Messwerte. Die Zahlen bleiben in diesem Browser.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;Bisheriger Ablauf&quot;,&quot;assisted&quot;:&quot;Mit KI&quot;,&quot;intake&quot;:&quot;Aufnahme (Sek.)&quot;,&quot;check&quot;:&quot;Rückfragen (Sek.)&quot;,&quot;cases&quot;:&quot;Ähnliche Fälle pro Monat&quot;,&quot;less&quot;:&quot;Zeitersparnis mit KI&quot;,&quot;more&quot;:&quot;Zeitmehraufwand mit KI&quot;,&quot;equal&quot;:&quot;Gleiche Gesamtdauer&quot;,&quot;per&quot;:&quot;Pro Fall&quot;,&quot;month&quot;:&quot;Pro Monat&quot;,&quot;error&quot;:&quot;Geben Sie ganze Sekunden ab 0 und eine ganze Fallzahl von mindestens 1 pro Monat ein.&quot;,&quot;reset&quot;:&quot;Beispiel wiederherstellen&quot;}"></div>
+        <div class="links">
+          <a class="button" href="/fire-safety-ai/de/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de&amp;topic=repeat" hreflang="de">Zum Anfrageformular</a>
+          
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">Beispiel für einen Übergabeeintrag</h2>
         <p>Das Gebäude und die Meldung in diesem Beispiel sind frei erfunden. Alle Zeitangaben beziehen sich auf die Ortszeit.</p>

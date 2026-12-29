@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,7 +221,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">Em caso de emergência, siga os procedimentos do edifício e use os contactos indicados para esse fim.</p>
       </section>
-      
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">Limpeza concluída, vistoria da equipe de manutenção pendente</h2>
+        <p>O piso do banheiro voltou a ficar molhado após a limpeza. Cronometre duas vezes a mesma passagem de turno, incluindo as ligações de acompanhamento. Substitua os valores fictícios pelos seus. Os números ficam neste navegador.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;Processo atual&quot;,&quot;assisted&quot;:&quot;Com IA&quot;,&quot;intake&quot;:&quot;Registro do chamado (s)&quot;,&quot;check&quot;:&quot;Acompanhamento (s)&quot;,&quot;cases&quot;:&quot;Chamados semelhantes por mês&quot;,&quot;less&quot;:&quot;Menos tempo com IA&quot;,&quot;more&quot;:&quot;Mais tempo com IA&quot;,&quot;equal&quot;:&quot;Mesmo tempo total&quot;,&quot;per&quot;:&quot;Por chamado&quot;,&quot;month&quot;:&quot;Por mês&quot;,&quot;error&quot;:&quot;Informe os tempos em segundos inteiros, sem valores negativos. O número de chamados por mês deve ser inteiro e igual ou superior a 1.&quot;,&quot;reset&quot;:&quot;Restaurar exemplo&quot;}"></div>
+        <div class="links">
+          <a class="button" href="/fire-safety-ai/pt/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=pt&amp;topic=repeat" hreflang="pt">Abrir o formulário de pedido</a>
+          
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">Exemplo de registo para a passagem de turno</h2>
         <p>O edifício e o pedido são fictícios. Todas as horas são locais.</p>

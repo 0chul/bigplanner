@@ -1,0 +1,88 @@
+#handover-time { scroll-margin-block-start: 1.5rem; }
+[data-handover-time] {
+  --intake: #195c4f;
+  --check: #a65319;
+  margin: 1.2rem 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+[data-handover-time] fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  min-inline-size: 0;
+}
+[data-handover-time] legend { font-weight: 700; padding: 0; }
+.ht-row, .ht-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .55rem 1.4rem;
+}
+.ht-row { margin-block: .45rem; }
+.ht-row label, .ht-controls label {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  gap: .45rem;
+  max-width: 100%;
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+.ht-row span::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: .4rem;
+  width: .7rem;
+  height: .7rem;
+  background: var(--intake);
+}
+.ht-row label + label span::before { background: var(--check); }
+[data-handover-time] input {
+  width: 6.5rem;
+  max-width: 100%;
+  font: inherit;
+  padding: .45rem;
+  min-height: 2.7rem;
+  text-align: end;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #799089;
+  border-radius: .28rem;
+}
+.ht-controls input { width: 8.2rem; }
+[data-handover-time] input:invalid { border-color: #a53b1a; }
+[data-handover-time] :focus-visible { outline: 3px solid #367e71; outline-offset: 3px; }
+.ht-row bdi { font-size: 1.25rem; font-weight: 700; margin-inline-start: auto; align-self: center; }
+.ht-line { display: flex; height: .66rem; background: #e2ebe7; border-radius: .15rem; overflow: hidden; }
+.ht-line i { background: var(--intake); }
+.ht-line i + i { background: var(--check); }
+.ht-controls { align-items: center; justify-content: space-between; }
+.ht-controls button {
+  font: inherit;
+  color: var(--intake);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+  border: none;
+  cursor: pointer;
+  padding: .45rem 0;
+}
+[data-handover-time] [role=status] {
+  display: flex;
+  gap: .3rem 1.3rem;
+  flex-wrap: wrap;
+  padding: .9rem 1rem;
+  margin-top: .8rem;
+  align-items: baseline;
+  background: var(--paper);
+  color: #134338;
+}
+[data-handover-time] [role=status] bdi { font-size: 1.22rem; font-weight: 700; }
+@media (max-width: 39rem) {
+  .ht-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem .9rem; }
+  .ht-row label { display: grid; gap: .2rem; min-width: 0; }
+  .ht-row input { width: 100%; min-width: 0; }
+  .ht-row bdi { grid-column: 1 / -1; }
+}
+@media print { #handover-time { display: none; } }

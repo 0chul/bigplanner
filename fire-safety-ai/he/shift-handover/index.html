@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,7 +221,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">במקרה חירום פעלו לפי נוהלי החירום של המבנה ופנו לגורמים שנקבעו בהם.</p>
       </section>
-      
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">הניקיון הסתיים, ממתינים לבדיקת צוות התחזוקה</h2>
+        <p>רצפת השירותים נרטבה שוב אחרי הניקיון. מדדו כמה זמן נדרש להעברת אותה פנייה פעמיים, פעם בתהליך הקיים ופעם בסיוע בינה מלאכותית. כללו גם את שיחות המעקב. החליפו את הנתונים הפיקטיביים בדוגמה במדידות שלכם. המספרים נשארים בדפדפן הזה בלבד.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;התהליך הקיים&quot;,&quot;assisted&quot;:&quot;בסיוע בינה מלאכותית&quot;,&quot;intake&quot;:&quot;קבלת הפנייה (שניות)&quot;,&quot;check&quot;:&quot;מעקב (שניות)&quot;,&quot;cases&quot;:&quot;מספר פניות דומות בחודש&quot;,&quot;less&quot;:&quot;זמן שנחסך בסיוע בינה מלאכותית&quot;,&quot;more&quot;:&quot;זמן נוסף שנדרש בסיוע בינה מלאכותית&quot;,&quot;equal&quot;:&quot;הזמן הכולל זהה&quot;,&quot;per&quot;:&quot;לפנייה&quot;,&quot;month&quot;:&quot;לחודש&quot;,&quot;error&quot;:&quot;הזינו את הזמן בשניות שלמות מאפס ומעלה ואת מספר הפניות בחודש כמספר שלם מ־1 ומעלה.&quot;,&quot;reset&quot;:&quot;שחזור נתוני הדוגמה&quot;}"></div>
+        <div class="links">
+          <a class="button" href="/fire-safety-ai/he/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=he&amp;topic=repeat" hreflang="he">לתיאום הדגמה בטופס</a>
+          
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">דוגמה לקריאת שירות בחפיפה</h2>
         <p>המבנה וקריאת השירות בדוגמה הם בדויים. השעות מוצגות לפי השעה המקומית באתר.</p>

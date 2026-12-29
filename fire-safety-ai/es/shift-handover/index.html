@@ -35,6 +35,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     :root {
   color-scheme: light;
@@ -219,7 +221,15 @@ footer { color: var(--muted); font-size: .9rem; }
         </ol>
         <p class="note">En caso de emergencia, sigue los procedimientos y utiliza los contactos establecidos para el edificio.</p>
       </section>
-      
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">Limpieza terminada, revisión de mantenimiento pendiente</h2>
+        <p>El suelo del baño vuelve a estar mojado después de la limpieza. Cronometra dos veces el mismo relevo de turno, incluidas las llamadas de seguimiento. Sustituye los datos ficticios por los tuyos. Las cifras se quedan en este navegador.</p>
+        <div data-handover-time hidden data-labels="{&quot;current&quot;:&quot;Proceso actual&quot;,&quot;assisted&quot;:&quot;Con IA&quot;,&quot;intake&quot;:&quot;Registro del aviso (s)&quot;,&quot;check&quot;:&quot;Seguimiento (s)&quot;,&quot;cases&quot;:&quot;Casos similares al mes&quot;,&quot;less&quot;:&quot;Menos tiempo con IA&quot;,&quot;more&quot;:&quot;Más tiempo con IA&quot;,&quot;equal&quot;:&quot;Mismo tiempo total&quot;,&quot;per&quot;:&quot;Por caso&quot;,&quot;month&quot;:&quot;Al mes&quot;,&quot;error&quot;:&quot;Introduce los tiempos en segundos enteros, sin valores negativos. El número de casos al mes debe ser un entero de al menos 1.&quot;,&quot;reset&quot;:&quot;Restablecer el ejemplo&quot;}"></div>
+        <div class="links">
+          <a class="button" href="/fire-safety-ai/es/request/?utm_source=handover_time&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=es&amp;topic=repeat" hreflang="es">Abrir el formulario de solicitud</a>
+          
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">Ejemplo de anotación para el relevo</h2>
         <p>El edificio y la solicitud son ficticios. Todas las horas son locales.</p>
