@@ -141,10 +141,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-next .links a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
-.intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
-.intake-repeat summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
-.intake-repeat summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.intake-repeat[open] summary { background: var(--paper); }
+:is(.intake-repeat, .site-handover) { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
+:is(.intake-repeat, .site-handover) summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
+:is(.intake-repeat, .site-handover) summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+:is(.intake-repeat, .site-handover)[open] summary { background: var(--paper); }
+#site-handover { scroll-margin-block-start: 7rem; }
 .repeat-body { padding: 1rem; }
 .repeat-report { font-weight: 650; font-size: 1.16rem; }
 .repeat-body ol { margin: 1rem 0; padding-inline-start: 1.45rem; }
@@ -287,6 +288,18 @@ footer { color: var(--muted); font-size: .9rem; }
             <p data-repeat="ask">시연에서 AI가 기록할 수 있는 내용과 담당자가 직접 확인할 항목을 나란히 살펴보세요.</p>
             <div class="links">
               <a class="button" href="/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko_repeat&amp;topic=repeat#demo-request">온라인 시연 신청</a>
+            </div>
+          </div>
+        </details>
+        <details class="site-handover">
+          <summary>스터디카페 예시 · 자리를 옮긴 뒤에도 남는 조명 고장</summary>
+          <div class="repeat-body" id="site-handover">
+            <p class="repeat-report">“어제 점검한 12번 자리 조명이 또 깜빡여서 15번으로 옮겼어요.”</p>
+            <ol><li>가상 인계 기록 S-12 · 19시 10분, 가람점 A구역. 점검 대상은 원래 좌석인 12번이다. 15번은 이용자가 옮겨 간 자리다.</li><li>좌석 이동 안내는 끝났다. 조명 점검은 처리 중으로 둔다. 다음 근무자는 전날 작업 내역을 확인하고 20시까지 지점장에게 진행 상황을 알린다. 이용자 이름이나 결제 내역은 필요 없다.</li></ol>
+            <p>지점 운영팀과 함께 AI가 정리한 내용과 담당자가 확인할 항목을 비교해 보세요.</p>
+            <div class="links">
+              <a class="button" href="/fire-safety-ai/?utm_source=site_handover&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=repeat#demo-request" data-guide-demo="repeat">좌석 고장 인계 시연 신청</a>
+              <a href="/fire-safety-ai/?utm_source=site_handover&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화로 시연 일정 문의</a>
             </div>
           </div>
         </details>

@@ -141,10 +141,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-next .links a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
-.intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
-.intake-repeat summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
-.intake-repeat summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.intake-repeat[open] summary { background: var(--paper); }
+:is(.intake-repeat, .site-handover) { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
+:is(.intake-repeat, .site-handover) summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
+:is(.intake-repeat, .site-handover) summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+:is(.intake-repeat, .site-handover)[open] summary { background: var(--paper); }
+#site-handover { scroll-margin-block-start: 7rem; }
 .repeat-body { padding: 1rem; }
 .repeat-report { font-weight: 650; font-size: 1.16rem; }
 .repeat-body ol { margin: 1rem 0; padding-inline-start: 1.45rem; }
@@ -287,6 +288,18 @@ footer { color: var(--muted); font-size: .9rem; }
             <p data-repeat="ask">デモでは、AIが記録できる内容と、管理担当者が確認する項目を一緒に見ていきます。</p>
             <div class="links">
               <a class="button" href="/fire-safety-ai/ja/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja_repeat&amp;topic=repeat">オンラインデモを申し込む</a>
+            </div>
+          </div>
+        </details>
+        <details class="site-handover">
+          <summary>シェアオフィスの例｜受付時間外に再発した照明の不具合</summary>
+          <div class="repeat-body" id="site-handover">
+            <p class="repeat-report">「昨日直してもらった会議室前の照明が、また消えています。」</p>
+            <ol><li>架空の引き継ぎ記録 O-19。19時10分、南館3階、会議室Bの前の廊下。受付スタッフの勤務は18時まで。前日の作業記録を確認する必要がある。</li><li>受付済みのまま翌朝の施設担当者に引き継ぐ。担当者は前回の修理内容を確認し、10時までに入居者へ経過を連絡する。点灯を確認してから対応を完了する。</li></ol>
+            <p>AIが聞き取った内容と、翌朝の担当者が確認する項目をデモで見比べられます。</p>
+            <div class="links">
+              <a class="button" href="/fire-safety-ai/ja/request/?utm_source=site_handover&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=repeat" data-guide-demo="repeat">夜間の不具合を引き継ぐデモを申し込む</a>
+              
             </div>
           </div>
         </details>

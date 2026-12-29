@@ -141,10 +141,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-next .links a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
-.intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
-.intake-repeat summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
-.intake-repeat summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.intake-repeat[open] summary { background: var(--paper); }
+:is(.intake-repeat, .site-handover) { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
+:is(.intake-repeat, .site-handover) summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
+:is(.intake-repeat, .site-handover) summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+:is(.intake-repeat, .site-handover)[open] summary { background: var(--paper); }
+#site-handover { scroll-margin-block-start: 7rem; }
 .repeat-body { padding: 1rem; }
 .repeat-report { font-weight: 650; font-size: 1.16rem; }
 .repeat-body ol { margin: 1rem 0; padding-inline-start: 1.45rem; }
@@ -287,6 +288,18 @@ footer { color: var(--muted); font-size: .9rem; }
             <p data-repeat="ask">In der Demo sehen Sie, was der KI-Assistent erfassen kann und was Ihr Team noch prüfen muss.</p>
             <div class="links">
               <a class="button" href="/fire-safety-ai/de/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de_repeat&amp;topic=repeat">Online-Demo anfragen</a>
+            </div>
+          </div>
+        </details>
+        <details class="site-handover">
+          <summary>Beispiel aus dem Flughafenterminal · Die Kühlung im Laden lässt wieder nach</summary>
+          <div class="repeat-body" id="site-handover">
+            <p class="repeat-report">„Seit der letzten Wartung ist es im Laden immer noch zu warm. Ab 18:30 Uhr können wir jemanden empfangen.“</p>
+            <ol><li>Fiktiver Vorgang R-12. Um 17:50 Uhr meldet ein Laden in der Einkaufspassage des Terminals, dass die Kühlung seit 17:30 Uhr zu schwach ist.</li><li>Um 18 Uhr prüft die nächste Schicht den letzten Arbeitsauftrag und fragt nach einem neuen Termin. Der Vorgang bleibt offen. Das Team muss den Zutritt noch freigeben und den Termin bestätigen.</li></ol>
+            <p>In der Demo sehen Sie, welche Angaben der Chatbot erfasst und was der technische Dienst noch prüfen muss.</p>
+            <div class="links">
+              <a class="button" href="/fire-safety-ai/de/request/?utm_source=site_handover&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de&amp;topic=repeat" data-guide-demo="repeat">Demo zur Schichtübergabe anfragen</a>
+              
             </div>
           </div>
         </details>

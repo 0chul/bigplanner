@@ -34,6 +34,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
         ...codes.flatMap(code => ['widget_library_' + code, 'cooling_' + code, 'cost_' + code, 'faq_' + code, 'rfq_' + code])]],
       ['github', codes], ['quote_request', codes], ['workload_embed', codes], ['workload_calculator', codes],
       ['maintenance_request_form', codes.flatMap(code => [code, code + '_repeat'])],
+      ['site_handover', domestic ? ['ko'] : ['en', 'de', 'ja', 'zh-hant']],
       ['faq_manual_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
       ['visitor_parking', domestic ? ['ko'] : ['en', 'de', 'fr', 'ja', 'zh-hant']],
       ['hotel_desk', codes],

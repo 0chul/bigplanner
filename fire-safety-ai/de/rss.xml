@@ -169,6 +169,18 @@
             </div>
           </div>
         </details>
+        <details>
+          <summary>Beispiel aus dem Flughafenterminal · Die Kühlung im Laden lässt wieder nach</summary>
+          <div>
+            <p>„Seit der letzten Wartung ist es im Laden immer noch zu warm. Ab 18:30 Uhr können wir jemanden empfangen.“</p>
+            <ol><li>Fiktiver Vorgang R-12. Um 17:50 Uhr meldet ein Laden in der Einkaufspassage des Terminals, dass die Kühlung seit 17:30 Uhr zu schwach ist.</li><li>Um 18 Uhr prüft die nächste Schicht den letzten Arbeitsauftrag und fragt nach einem neuen Termin. Der Vorgang bleibt offen. Das Team muss den Zutritt noch freigeben und den Termin bestätigen.</li></ol>
+            <p>In der Demo sehen Sie, welche Angaben der Chatbot erfasst und was der technische Dienst noch prüfen muss.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/de/request/?utm_source=site_handover&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=de&amp;topic=repeat">Demo zur Schichtübergabe anfragen</a>
+              
+            </div>
+          </div>
+        </details>
         <div>
           <p>Sehen Sie, wie aus einer Mietermeldung ein Vorgang wird, den die nächste Schicht weiterbearbeiten kann.</p>
           <div>
