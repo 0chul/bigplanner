@@ -75,6 +75,11 @@
       
       <h1>입주사 시설보수 요청서 양식</h1>
       <p>상업용 건물에서 냉난방, 조명, 배관 등 일반 시설보수를 요청할 때 쓰는 무료 양식입니다. 이상이 발생한 위치와 증상, 확인 가능한 시간을 남길 수 있습니다.</p>
+      <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#sample-cooling">냉방 민원 AI 접수 보기</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=cooling#demo-request">온라인 시연 신청</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화 상담 요청</a>
+        </div>
     </section>
     <section>
       <h2>빈 시설보수 요청서</h2>
@@ -185,7 +190,11 @@
         <p>방문객 주차와 같이 자주 들어오는 문의를 한 건씩 정리하세요. 무료 엑셀 양식에 답변, 근거 문서, 적용 범위, 승인 역할과 검토일을 기록하고 현장 책임자 확인을 거쳐 운영에 반영합니다.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/faq-manual/building-faq-worksheet.xlsx" download="">FAQ 매뉴얼 작성용 무료 엑셀 받기</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/">교대 인계 체크리스트 보기</a>
+        </div>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#sample-parking">방문 주차 AI 응답 보기</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=parking#demo-request">온라인 시연 신청</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화 상담 요청</a>
         </div>
         
       </div>
@@ -225,6 +234,7 @@
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">온라인 시연 신청</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 시연 영상 보기</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/">교대 인계 체크리스트 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">반복 문의 응대 업무량 계산기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review">방재실 AI와 기존 관리대장, 어디까지 연동할까요?</a>
         </div>

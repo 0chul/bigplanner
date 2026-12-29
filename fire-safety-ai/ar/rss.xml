@@ -64,7 +64,11 @@
         <p>اكتبوا إجابات قصيرة استنادًا إلى دليل المبنى الساري. سجّلوا في ملف Excel مرجع كل إجابة وموعد مراجعتها المقبلة والجهة التي تتولّى الحالات الاستثنائية. احصلوا على موافقة المسؤول قبل استخدام الإجابات.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/faq-manual/building-faq-worksheet.xlsx" download="">تنزيل نموذج Excel المجاني للأسئلة الشائعة</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/shift-handover/">اطلعوا على قائمة تسليم المناوبات</a>
+        </div>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar#sample-parking">مثال لردّ الذكاء الاصطناعي على سؤال عن مواقف الزوّار</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar&amp;topic=parking">طلب عرض توضيحي عبر الإنترنت</a>
+          
         </div>
         
       </div>
@@ -103,6 +107,7 @@
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar">طلب عرض توضيحي عبر الإنترنت</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/demo-video/">مشاهدة العرض في 27 ثانية بترجمة نصية عربية</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/shift-handover/">اطلعوا على قائمة تسليم المناوبات</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/workload-calculator/">احسبوا وقت العمل للاستفسارات المتكررة</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/resources/#integration-review">هل يمكن ربط مساعد الذكاء الاصطناعي بسجل الصيانة الحالي؟</a>
         </div>
@@ -118,6 +123,11 @@
       
       <h1>نموذج طلب صيانة للمستأجرين في المباني التجارية</h1>
       <p>نموذج مجاني للإبلاغ عن الأعطال المعتادة في أنظمة التدفئة والتهوية والتكييف أو الإضاءة أو السباكة في المباني التجارية. حدّد الموقع بدقة، وصف ما لاحظته، واذكر متى يمكن لفريق الصيانة معاينة المكان.</p>
+      <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar#sample-cooling">مثال لتسجيل بلاغ عن ضعف التبريد بالذكاء الاصطناعي</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar&amp;topic=cooling">طلب عرض توضيحي عبر الإنترنت</a>
+          
+        </div>
     </section>
     <section>
       <h2>نموذج طلب صيانة فارغ</h2>
@@ -401,6 +411,11 @@
         <p>سلّموا بلاغات المستأجرين المفتوحة إلى المناوبة التالية مع تحديد الموقع بدقة والمسؤول الحالي وموعد المتابعة. يحتوي ملف Excel على سجل فارغ قابل للتعبئة ومثال مكتمل لمبنى تجاري.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/shift-handover/facilities-shift-handover-log.xlsx" download="">تنزيل سجل Excel المجاني</a>
+          
+        </div>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar#sample-cooling">مثال لتسجيل بلاغ عن ضعف التبريد بالذكاء الاصطناعي</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/ar/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar&amp;topic=cooling">تعبئة نموذج طلب العرض</a>
           
         </div>
         <div></div>

@@ -115,6 +115,14 @@ footer { color: var(--muted); font-size: .9rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: .22rem; }
 }
 
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.35rem; margin-block-start: .85rem; border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .guide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; font-size: .96rem; line-height: 1.45; font-weight: 650; color: var(--green); overflow-wrap: anywhere; }
+  .guide-actions a[data-guide-case] { font-weight: 500; }
+  @media (max-width: 33rem) {
+    .guide-actions:lang(ko) a[data-guide-case] { flex-basis: 100%; }
+  }
+  @media print { .guide-actions { display: none; } }
+
     .manual { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
     .manual-picker summary { cursor: pointer; font-weight: 600; color: var(--green); padding-block: .5rem; }
     .manual-picker[open] { flex-basis: 100%; }
@@ -192,7 +200,11 @@ footer { color: var(--muted); font-size: .9rem; }
         <p class="intro">Parti dalle domande che arrivano più spesso in portineria. Per ciascuna, riporta nel foglio Excel la risposta approvata, il documento di riferimento, la data del prossimo controllo e chi si occupa delle eccezioni.</p>
         <div class="links">
           <a class="button" href="building-faq-worksheet.xlsx" download>Scarica il modello Excel gratuito per le FAQ</a>
-          <a href="/fire-safety-ai/it/shift-handover/">Consulta la lista di controllo per il passaggio di consegne</a>
+        </div>
+        <div class="guide-actions">
+          <a data-guide-case href="/fire-safety-ai/it/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=it#sample-parking">Vedi la risposta dell’IA sul parcheggio visitatori</a>
+          <a data-guide-demo="parking" href="/fire-safety-ai/it/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=it&amp;topic=parking">Richiedi una demo online</a>
+          
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>Condividi il link</summary>
@@ -242,6 +254,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/it/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=it">Richiedi una demo online</a>
           <a href="/fire-safety-ai/it/demo-video/">Guarda la demo di 27 secondi con sottotitoli in italiano</a>
+          <a href="/fire-safety-ai/it/shift-handover/">Consulta la lista di controllo per il passaggio di consegne</a>
           <a href="/fire-safety-ai/it/workload-calculator/">Calcola il carico delle richieste ricorrenti</a>
           <a href="/fire-safety-ai/it/resources/#integration-review">Possiamo collegare l’assistente IA al nostro registro di manutenzione?</a>
         </div>

@@ -115,6 +115,14 @@ footer { color: var(--muted); font-size: .9rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: .22rem; }
 }
 
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.35rem; margin-block-start: .85rem; border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .guide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; font-size: .96rem; line-height: 1.45; font-weight: 650; color: var(--green); overflow-wrap: anywhere; }
+  .guide-actions a[data-guide-case] { font-weight: 500; }
+  @media (max-width: 33rem) {
+    .guide-actions:lang(ko) a[data-guide-case] { flex-basis: 100%; }
+  }
+  @media print { .guide-actions { display: none; } }
+
     .manual { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
     .manual-picker summary { cursor: pointer; font-weight: 600; color: var(--green); padding-block: .5rem; }
     .manual-picker[open] { flex-basis: 100%; }
@@ -192,7 +200,11 @@ footer { color: var(--muted); font-size: .9rem; }
         <p class="intro">建物の最新の運用マニュアルをもとに、よくある問い合わせへの回答を短くまとめます。根拠となる資料、次の見直し日、例外時の引き継ぎ先をExcelに記入し、責任者の承認を受けてから案内に使います。</p>
         <div class="links">
           <a class="button" href="building-faq-worksheet.xlsx" download>無料のFAQテンプレート（Excel）をダウンロード</a>
-          <a href="/fire-safety-ai/ja/shift-handover/">設備管理の引き継ぎチェックリストを見る</a>
+        </div>
+        <div class="guide-actions">
+          <a data-guide-case href="/fire-safety-ai/ja/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja#sample-parking">来訪者の駐車案内をAIで試す</a>
+          <a data-guide-demo="parking" href="/fire-safety-ai/ja/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=parking">オンラインデモを申し込む</a>
+          
         </div>
         <details class="fs-share share" data-fs-share>
     <summary>リンクを共有</summary>
@@ -242,6 +254,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <div class="links">
           <a class="button" href="/fire-safety-ai/ja/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja">オンラインデモを申し込む</a>
           <a href="/fire-safety-ai/ja/demo-video/">日本語字幕付きの27秒デモを見る</a>
+          <a href="/fire-safety-ai/ja/shift-handover/">設備管理の引き継ぎチェックリストを見る</a>
           <a href="/fire-safety-ai/ja/workload-calculator/">問い合わせ対応工数を試算する</a>
           <a href="/fire-safety-ai/ja/resources/#integration-review">設備管理の台帳を残したままAIを導入できますか？</a>
         </div>

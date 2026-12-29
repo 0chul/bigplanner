@@ -64,7 +64,11 @@
         <p>Kirjoita lyhyet vastaukset kiinteistön voimassa olevien ohjeiden perusteella. Merkitse jokaisen vastauksen yhteyteen lähde, seuraava tarkistuspäivä ja tieto siitä, kuka käsittelee poikkeukset. Pyydä vastauksille hyväksyntä ennen käyttöönottoa.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/faq-manual/building-faq-worksheet.xlsx" download="">Lataa maksuton Excel-pohja</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Avaa vuoronvaihdon tarkistuslista</a>
+        </div>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi#sample-parking">Katso tekoälyn vastaus vieraspysäköinnistä</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=parking">Pyydä verkkoesittely</a>
+          
         </div>
         
       </div>
@@ -103,6 +107,7 @@
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä verkkoesittely</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/demo-video/">Katso 27 sekunnin esittely suomeksi tekstitettynä</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Avaa vuoronvaihdon tarkistuslista</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/workload-calculator/">Avaa työmäärälaskuri</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/resources/#integration-review">Voiko tekoälyavustajan yhdistää nykyiseen huoltokirjaamme?</a>
         </div>
@@ -118,6 +123,11 @@
       
       <h1>Liikekiinteistön vuokralaisen vikailmoituslomake</h1>
       <p>Maksuton lomake liikekiinteistön tavanomaisten LVI- tai valaistusvikojen ilmoittamiseen. Kirjaa tarkka sijainti, havaitsemasi ongelma ja aika, jolloin huolto pääsee tarkastamaan tilan.</p>
+      <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi#sample-cooling">Katso, miten tekoäly kirjaa jäähdytysongelman</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cooling">Pyydä verkkoesittely</a>
+          
+        </div>
     </section>
     <section>
       <h2>Tyhjä vikailmoituslomake</h2>
@@ -401,6 +411,11 @@
         <p>Välitä avoimet palvelupyynnöt seuraavalle vuorolle. Kerro tarkka sijainti, nykyinen vastuuhenkilö ja seuraavan tarkistuksen ajankohta. Excel-tiedosto sisältää tyhjän pohjan ja täytetyn esimerkin toimitilakiinteistöstä.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/facilities-shift-handover-log.xlsx" download="">Lataa maksuton Excel-pohja</a>
+          
+        </div>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi#sample-cooling">Katso, miten tekoäly kirjaa jäähdytysongelman</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=handover_template&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cooling">Pyydä esittelyä lomakkeella</a>
           
         </div>
         <div></div>

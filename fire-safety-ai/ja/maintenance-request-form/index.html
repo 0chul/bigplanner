@@ -188,6 +188,14 @@ footer { color: var(--muted); font-size: .9rem; }
   .intake-source img { width: 24mm; height: 24mm; image-rendering: pixelated; }
   .intake-source a { color: inherit; }
 }
+
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.35rem; margin-block-start: .85rem; border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .guide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; font-size: .96rem; line-height: 1.45; font-weight: 650; color: var(--green); overflow-wrap: anywhere; }
+  .guide-actions a[data-guide-case] { font-weight: 500; }
+  @media (max-width: 33rem) {
+    .guide-actions:lang(ko) a[data-guide-case] { flex-basis: 100%; }
+  }
+  @media print { .guide-actions { display: none; } }
 </style>
 </head>
 <body>
@@ -225,6 +233,11 @@ footer { color: var(--muted); font-size: .9rem; }
       </nav>
       <h1 id="page-title">商業ビル向けテナント設備修繕依頼書</h1>
       <p>商業ビルの空調・照明・給排水設備の不具合を報告するための無料テンプレートです。詳しい場所、気付いた症状、設備管理スタッフが現地を確認できる時間を記入します。</p>
+      <div class="guide-actions">
+          <a data-guide-case href="/fire-safety-ai/ja/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja#sample-cooling">冷房の不具合をAIで受け付ける例を見る</a>
+          <a data-guide-demo="cooling" href="/fire-safety-ai/ja/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=cooling">オンラインデモを申し込む</a>
+          
+        </div>
     </section>
     <section class="intake-form" id="blank-form" aria-labelledby="fields-title">
       <h2 id="fields-title">設備修繕依頼書（空欄）</h2>
