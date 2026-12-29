@@ -41,7 +41,11 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['maintenance_plan', domestic ? [] : ['da', 'sv']],
       ['handover_template', domestic ? [] : codes],
       ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
-      ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en']],
+      // Directory links use the destination campaign. The two Nordic plan
+      // examples have their own source for the main request link.
+      ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en',
+        ...codes.filter(code => code !== 'da' && code !== 'sv'),
+        ...codes.flatMap(code => ['ko_list_' + code, 'en_list_' + code])]],
       ['shift_samples', domestic ? ['ko'] : ['ja', 'en']],
       ['faq_bundle', domestic ? ['ko'] : [...codes, 'zh-Hant']],
     ]);
