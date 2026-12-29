@@ -7,6 +7,18 @@
     <language>ko</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>같은 조명이 다시 꺼졌을까요? 가상 신고 12건</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/maintenance-request-form/#repeat-check</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/maintenance-request-form/#repeat-check</guid>
+      <pubDate>Tue, 29 Dec 2026 19:29:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ko" dir="ltr">
+            <p>이전 점검 기록과 새 신고에 적힌 조명 위치를 비교하세요. 연습용 답변은 전송되지 않습니다.</p>
+            <p><strong>이전 점검</strong><br>B동 3층 · 엘리베이터 옆</p>
+            <p><strong>새 신고</strong><br>엘리베이터 옆 불이 꺼졌어요. B동 2층이에요.</p>
+            <p><a href="https://bigplanner.co.kr/fire-safety-ai/maintenance-request-form/#repeat-check">같은 조명이 다시 꺼졌을까요? 가상 신고 12건</a></p>
+          </div>]]></description>
+    </item>
+    <item>
       <title>시설관리 인력 계산표로 점검·수리 시간까지 비교하기</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/workload-calculator/#maintenance-staffing</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/workload-calculator/#maintenance-staffing</guid>
@@ -121,6 +133,7 @@
             </div>
           </div>
         </details>
+        
         <details>
           <summary>스터디카페 예시 · 자리를 옮긴 뒤에도 남는 조명 고장</summary>
           <div>
