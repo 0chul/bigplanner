@@ -17,6 +17,8 @@
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-building.webp">
   <meta name="twitter:card" content="summary_large_image">
   {{shareAssets}}
+  <link rel="stylesheet" href="/fire-safety-ai/handover-time.css">
+  <script type="module" src="/fire-safety-ai/handover-time.js"></script>
   <style>
     {{styles}}
     .handout { max-width: 58rem; }
@@ -81,7 +83,15 @@
         </ol>
         <p class="note">{{note}}</p>
       </section>
-      {{cleaningPractice}}
+      <section id="handover-time" class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">{{practiceTitle}}</h2>
+        <p>{{practiceNote}}</p>
+        <div data-handover-time hidden data-labels="{{practiceLabels}}"></div>
+        <div class="links">
+          <a class="button" href="{{practiceRequest}}" hreflang="{{code}}">{{formAction}}</a>
+          {{cleaningDownloads}}
+        </div>
+      </section>
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">{{exampleTitle}}</h2>
         <p>{{exampleIntro}}</p>

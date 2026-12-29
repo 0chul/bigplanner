@@ -120,8 +120,29 @@ const handoverTopics: Record<string, string> = {
   de: 'Schichtübergabe bei erneuter Kühlstörung im Laden am Flughafen',
 };
 
+const cleaningTopics: Record<string, string> = {
+  en: 'Cleaning completed, maintenance check pending. Compare handover times including follow-up calls.',
+  ko: '미화 완료 후 설비 점검이 남은 민원 인계와 재확인 시간 비교',
+  sv: 'Städat, kontroll kvar. Jämför överlämningstider inklusive uppföljande samtal.',
+  nb: 'Vasket, kontroll gjenstår. Sammenlign tid ved vaktskifte med oppfølgingssamtaler.',
+  da: 'Rengjort, eftersyn mangler. Sammenlign overdragelsestider inkl. opfølgende opkald.',
+  is: 'Þrifum lokið, skoðun eftir. Berum saman tíma við vaktaskipti með eftirfylgnisímtölum.',
+  fi: 'Siivottu, tarkastus puuttuu. Vertaa vuoronvaihdon kestoa tarkistuspuheluineen.',
+  ja: '清掃完了・設備点検待ちの引き継ぎ時間を、確認の電話も含めて比較',
+  'zh-Hant': '清潔完成、待維修人員檢查。比較含電話追蹤在內的交接時間。',
+  ar: 'اكتمل التنظيف والفحص لا يزال معلقًا. مقارنة وقت تسليم البلاغ بما فيه مكالمات المتابعة.',
+  he: 'הניקיון הסתיים וממתינים לבדיקה. השוואת זמני העברת הפנייה כולל שיחות מעקב.',
+  de: 'Reinigung erledigt, Prüfung offen. Übergabezeiten inklusive telefonischer Rückfragen vergleichen.',
+  fr: 'Nettoyage terminé, contrôle en attente. Comparer les durées de passation, rappels inclus.',
+  nl: 'Schoonmaak klaar, controle nodig. Overdrachtstijden vergelijken, inclusief nabellen.',
+  it: 'Pulizia finita, verifica in attesa. Tempi di cambio turno a confronto, telefonate incluse.',
+  es: 'Limpieza hecha, revisión pendiente. Comparar tiempos de relevo con llamadas de seguimiento.',
+  pt: 'Limpeza feita, vistoria pendente. Comparar tempos de passagem de turno com ligações de retorno.',
+};
+
 export function topicCopy(locale: string, source?: string) {
   const copy = labels[locale] ?? labels.ko;
+  if (source === 'handover_time' && cleaningTopics[locale]) return { ...copy, repeat: cleaningTopics[locale] };
   if (source === 'site_handover' && handoverTopics[locale]) return { ...copy, repeat: handoverTopics[locale] };
   if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
   if (source === 'maintenance_plan') {

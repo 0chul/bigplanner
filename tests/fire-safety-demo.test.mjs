@@ -11,6 +11,7 @@ import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-int
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
 import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
+import { compareHandover } from '../public/fire-safety-ai/handover-time.js';
 import { staffingArticle, staffingDownload, staffingFile, staffingJump, staffingSection } from '../scripts/fire-safety-global/maintenance-staffing.js';
 import { publicationDate } from '../scripts/fire-safety-global/publication-dates.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
@@ -140,6 +141,33 @@ test('staffing planner downloads disclose tab languages and only those tabs can 
     assert.ok(article.body.includes(siteOrigin + staffingFile));
     assert.ok(section.includes('id="maintenance-staffing"') && section.includes('download href="' + staffingFile + '"'));
     assert.ok(section.includes('158') && section.includes('162') && section.includes('ref=test&amp;lang=' + code));
+  }
+});
+
+test('handover time counts follow-up work, including increases, ties and bad entries', () => {
+  assert.deepEqual(compareHandover([80,40,50,60], 324), {current:120, assisted:110, per:-10, month:-3240});
+  assert.deepEqual(compareHandover([80,40,50,75], 2), {current:120, assisted:125, per:5, month:10});
+  assert.equal(compareHandover([80,40,50,70], 324).per, 0);
+  assert.equal(compareHandover([0,0,0,0], 1).month, 0);
+  for (const invalid of [NaN, 0.5, -1, Infinity, Number.MAX_SAFE_INTEGER]) {
+    assert.equal(compareHandover([80,40,50,invalid], 324), null);
+    assert.equal(compareHandover([80,40,50,60], invalid), null);
+  }
+  assert.equal(compareHandover([1,1,1,1], 0), null);
+});
+
+test('handover calculator only suggests localized copy and carries no timings into attribution', () => {
+  for (const code of ['ko', ...fireSafetyTranslations.map(item => item.code)]) {
+    const tags = {utm_source: 'handover_time', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase()};
+    const query = new URLSearchParams({ ...tags, topic: 'repeat', cases: '324', seconds: '80' });
+    assert.deepEqual(publishedCampaign(query), tags);
+    assert.equal(suggestedTopic('?' + query), 'repeat');
+    const topic = topicCopy(code, tags.utm_source).repeat;
+    assert.ok(topic && topic !== topicCopy(code).repeat);
+    assert.equal(appendDemoTopic('existing', topic).next, 'existing\n' + topic);
+    query.set('utm_content', code === 'ko' ? 'en' : 'ko');
+    assert.equal(publishedCampaign(query), undefined);
   }
 });
 

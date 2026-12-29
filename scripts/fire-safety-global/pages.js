@@ -30,14 +30,9 @@ const styles = readFileSync(new URL('./landing.css', import.meta.url), 'utf8');
 const handoverTemplate = readFileSync(new URL('./shift-handover.html', import.meta.url), 'utf8');
 const cueTimes = ['00:00:00.000', '00:00:04.400', '00:00:09.800', '00:00:15.300', '00:00:21.400', '00:00:27.000'];
 const englishOverviewDownload = `<a href="${fireSafetyEnglishOverviewPdf}" download="bigplanner-facilities-ai-en.pdf">Download the facilities AI overview (PDF)</a>`;
-const englishCleaningPractice = `<section class="screen-only" aria-labelledby="practice-title">
-        <h2 id="practice-title">Cleaning complete, maintenance inspection pending</h2>
-        <p>Time the handover and follow-up call for a fictional report of a wet floor in a shared washroom.</p>
-        <div class="links">
-          <a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
-          <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>
-        </div>
-      </section>`;
+const handoverTime = JSON.parse(readFileSync(new URL('./handover-time.json', import.meta.url), 'utf8'));
+const cleaningDownloads = `<a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
+          <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>`;
 
 function resourceFeedTags({ code, feedPath }, guideTitle) {
   const title = code === 'en' ? 'Facilities operations resources RSS' : escapeHtml(`${guideTitle} RSS`);
@@ -53,6 +48,11 @@ function renderHandover(language, content, formAction) {
   const { code, path, handoverPath, requestPath, videoPath, locale, direction = 'ltr' } = language;
   const url = siteOrigin + handoverPath;
   const tracking = 'utm_source=handover_template&utm_medium=referral&utm_campaign=fire_safety_global';
+  const { title, note, ...labels } = handoverTime[code];
+  const drillTags = new URLSearchParams({
+    utm_source: 'handover_time', utm_medium: 'referral', utm_campaign: 'fire_safety_global',
+    utm_content: code.toLowerCase(), topic: 'repeat',
+  });
   const demoUrl = `${videoPath}?${tracking}&utm_content=${code.toLowerCase()}`;
   const requestUrl = `${requestPath}?${tracking}&utm_content=${code.toLowerCase()}`;
   const values = {
@@ -60,6 +60,9 @@ function renderHandover(language, content, formAction) {
       .filter(([, value]) => typeof value === 'string')
       .map(([key, value]) => [key, escapeHtml(value)])),
     code, direction, locale, url, productPath: path, styles: styles + guideActionStyles, ...resourceFeedTags(language, content.h1),
+    practiceTitle: escapeHtml(title), practiceNote: escapeHtml(note),
+    practiceLabels: escapeHtml(JSON.stringify(labels)),
+    practiceRequest: escapeHtml(requestPath + '?' + drillTags),
     guideActions: guideActions(language, 'handover_template', formAction),
     alternates: fireSafetyHandoverAlternates.map(({ code, path }) =>
       `  <link rel="alternate" hreflang="${code}" href="${siteOrigin}${path}">`).join('\n'),
@@ -78,7 +81,7 @@ function renderHandover(language, content, formAction) {
   };
   const template = handoverTemplate
     .replace('{{overviewDownload}}', code === 'en' ? englishOverviewDownload : '')
-    .replace('{{cleaningPractice}}', code === 'en' ? englishCleaningPractice : '');
+    .replace('{{cleaningDownloads}}', code === 'en' ? cleaningDownloads : '');
   return template.replace(/{{(\w+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key) || !values[key]) throw new Error(`Missing handover ${code} value for ${key}`);
     return values[key];
