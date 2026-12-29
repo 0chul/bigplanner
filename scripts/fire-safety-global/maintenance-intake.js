@@ -10,6 +10,7 @@ import { readBrief } from './quote-request.js';
 import { intakeCosts } from './maintenance-cost.js';
 import { intakeDemoUrl, renderCommonArea } from './common-area.js';
 import { renderSiteHandover } from './site-handover.js';
+import { renderRepeatCheck, lightCheckStyles } from './repeat-exercise.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -132,6 +133,7 @@ function renderPage(language, copy, baseStyles) {
   const { share, request } = readWorkloadCopy(code);
   const tour = readWalkthrough(code);
   const demoRequestUrl = intakeDemoUrl(language);
+  const exercise = renderRepeatCheck(language);
   const english = maintenanceRequestLanguages.find(item => item.code === 'en').maintenancePath;
   const linkTags = [...maintenanceRequestLanguages, { code: 'x-default', maintenancePath: english }]
     .map(item => `  <link rel="alternate" hreflang="${item.code}" href="${siteOrigin + item.maintenancePath}">`).join('\n');
@@ -169,7 +171,7 @@ ${linkTags}
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${breadcrumbs}</script>
   ${shareAssets}
-  <style>${baseStyles}${styles}${guideActionStyles}</style>
+  <style>${baseStyles}${styles}${guideActionStyles}${exercise ? lightCheckStyles : ''}</style>
 </head>
 <body>
   <header class="site-header">
@@ -204,6 +206,7 @@ ${linkTags}
         </div>
         ${pair.shortcut}
         ${renderCommonArea(language)}
+        ${exercise}
         ${renderSiteHandover(language)}
         <div class="intake-tour">
           <p>${escapeHtml(tour.intro)}</p>
@@ -253,6 +256,7 @@ ${linkTags}
   </div></footer>
   ${pair.data}
   <script src="/fire-safety-ai/maintenance-languages.js"></script>
+  ${exercise ? '<script src="/fire-safety-ai/repeat-check.js"></script>' : ''}
 </body>
 </html>
 `;

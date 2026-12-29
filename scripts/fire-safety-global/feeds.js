@@ -19,6 +19,8 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
+import { repeatExerciseCopy } from './repeat-exercise-copy.js';
+import { lightReports } from './repeat-exercise.js';
 import { hotelDesks } from './hotel-desk.js';
 import { parkingLanguages } from './visitor-parking.js';
 import { maintenancePlanArticle } from './resource-library.js';
@@ -200,7 +202,7 @@ function extractArticle({ html, url, language, watchLabel }, origin) {
   }
 
   const discard = 'script, style, template, noscript, iframe, object, embed, svg, math, audio, source, track, ' +
-    'header, footer, nav.languages, .intake-trail, .manual-trail, [aria-labelledby="library-languages"], .library-lead-image, ' +
+    'header, footer, nav.languages, .intake-trail, .manual-trail, #repeat-check, [aria-labelledby="library-languages"], .library-lead-image, ' +
     '.share, #integration-review, #demo-scorecard, .calculator-embedding, form, button, input, select, textarea, [hidden], [aria-hidden="true"]';
   for (const element of main.querySelectorAll(discard)) element.remove();
 
@@ -332,6 +334,24 @@ export async function writeResourceFeeds(browser, distPath) {
         body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(brief.intro)}</p><ol>${brief.items.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}</ol><p><a href="${briefUrl}">${escapeHtml(brief.open)}</a></p></div>`,
       };
       const items = [rfq, review, clip, practiceArticle(feed, direction), calculator, ...articles];
+      const exercise = repeatExerciseCopy[feed.language];
+      if (exercise) {
+        const exerciseUrl = siteOrigin + maintenance.url + '#repeat-check';
+        const [prior, report] = lightReports[0];
+        const place = (pattern, [block, floor, zone]) => escapeHtml(
+          pattern.replace('{b}', block).replace('{f}', floor).replace('{z}', exercise.zones[zone]),
+        );
+        items.push({
+          title: exercise.title,
+          url: exerciseUrl,
+          body: `<div lang="${feed.language}" dir="${direction}">
+            <p>${escapeHtml(exercise.help)}</p>
+            <p><strong>${escapeHtml(exercise.prior)}</strong><br>${place(exercise.place, prior)}</p>
+            <p><strong>${escapeHtml(exercise.now)}</strong><br>${place(exercise.report, report)}</p>
+            <p><a href="${exerciseUrl}">${escapeHtml(exercise.title)}</a></p>
+          </div>`,
+        });
+      }
       const example = staffingArticle(feed.language, url);
       if (example) items.push(example);
       const plan = maintenancePlanArticle(feed.language, feed.home);
