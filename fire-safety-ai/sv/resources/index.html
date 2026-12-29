@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Underhållsplan för fastigheter i Excel | BigPlanner Partners</title>
-  <meta name="description" content="Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.">
+  <meta name="description" content="Se ett exempel på en underhållsplan i Excel med två åtgärder. Ladda ner en gratis mall med 32 tomma rader för ansvar, datum och kostnader i kronor.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/sv/resources/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/resources/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/resources/">
@@ -29,7 +29,7 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="Underhållsplan för fastigheter i Excel">
-  <meta property="og:description" content="Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.">
+  <meta property="og:description" content="Se ett exempel på en underhållsplan i Excel med två åtgärder. Ladda ner en gratis mall med 32 tomma rader för ansvar, datum och kostnader i kronor.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/sv/resources/">
   <meta property="og:image" content="https://bigplanner.co.kr/fire-safety-ai/previews/library-sv.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -183,6 +183,30 @@ footer { color: var(--muted); font-size: .9rem; }
   .library-lead-inner, .library-grid, .library-languages, .library-plan { grid-template-columns: minmax(0, 1fr); }
   .library-lead-image { display: none; }
 }
+
+.plan-preview { container-type: inline-size; margin: 0; min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: .65rem; scroll-margin-block-start: 1rem; }
+.plan-preview figcaption { padding: 1rem 1.2rem; background: var(--ink); color: white; border-radius: .6rem .6rem 0 0; }
+.plan-preview figcaption strong { display: block; font-size: 1.1rem; }
+.plan-preview figcaption span { font-size: .9rem; color: #cce6dc; }
+.plan-preview table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; line-height: 1.4; font-size: .9rem; }
+.plan-preview th, .plan-preview td { text-align: left; border-bottom: 1px solid var(--rule); padding: .57rem .52rem; vertical-align: top; }
+.plan-preview th { color: var(--muted); font-weight: 550; }
+.plan-preview thead th { background: var(--paper); color: var(--green); }
+.plan-preview th span, .plan-preview td strong { display: block; }
+.plan-preview tbody td { width: 36%; }
+.plan-preview p { padding: .75rem 1rem; color: var(--muted); font-size: .87rem; }
+.plan-preview a { display: inline-block; padding-top: .35rem; font-weight: 650; }
+.plan-shift { padding: 1rem 1.25rem; border-inline-start: 3px solid var(--green); background: var(--paper); margin-top: 1.2rem; }
+.plan-shift h3 { font-size: 1.08rem; }
+.plan-shift a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+@container (max-width: 28rem) {
+  .plan-preview table, .plan-preview tbody, .plan-preview thead { display: block; }
+  .plan-preview tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-preview tbody th { grid-column: 1/-1; padding-bottom: 0; border: 0; font-size: .8rem; }
+  .plan-preview tbody td { width: auto; padding-top: .22rem; }
+  .plan-preview td, .plan-preview thead th { font-size: clamp(.78rem, 4.35cqi, .9rem); }
+  .plan-preview thead td { display: none; }
+}
 </style>
 </head>
 <body>
@@ -197,14 +221,14 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="wrap library-lead-inner">
         <div>
           <h1 id="resources-title">Underhållsplan för fastigheter i Excel</h1>
-          <p class="intro">Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.</p>
+          <p class="intro">Se ett exempel på en underhållsplan i Excel med två åtgärder. Ladda ner en gratis mall med 32 tomma rader för ansvar, datum och kostnader i kronor.</p>
           <p class="audience">Se hur ett meddelande från en hyresgäst blir ett ärende som nästa skift kan följa upp.</p>
           <div class="links">
-            <a class="button" href="/fire-safety-ai/sv/resources/underhallsplan-fastighet.xlsx" download>Ladda ner Excel-mallen (XLSX)</a><a href="#maintenance-plan">Så använder du planen</a>
+            <a class="button" href="/fire-safety-ai/sv/resources/underhallsplan-fastighet.xlsx" download>Ladda ner Excel-mallen (XLSX)</a><a href="#plan-example">Se båda exemplen</a>
             <a href="/fire-safety-ai/sv/#product-demo">Prova ett exempelärende</a>
             
             <a href="/fire-safety-ai/sv/demo-video/">Från felanmälan till skiftbyte på 27 sekunder</a>
-            <a href="/fire-safety-ai/sv/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv">Boka via formuläret</a>
+            <a href="/fire-safety-ai/sv/request/?utm_source=maintenance_plan&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv&amp;topic=cooling" data-guide-demo="cooling">Be om en demo av skiftöverlämningen</a>
             
           </div>
           <p><a class="resource-link" href="#integration-review">Kan vi koppla en AI-assistent till vår driftjournal?</a></p>
@@ -221,7 +245,14 @@ footer { color: var(--muted); font-size: .9rem; }
     </div>
   </details>
         </div>
-        <img class="library-lead-image" src="/images/fire-safety-building.webp" width="1672" height="941" alt="Kontorsbyggnad där våningen som anmält ett problem med kylningen är markerad i blått">
+        <figure class="plan-preview" id="plan-example" aria-labelledby="plan-caption">
+    <figcaption id="plan-caption"><strong>Exempel på en underhållsplan</strong><span>Exempelhuset · maj 2027</span></figcaption>
+    <table aria-labelledby="plan-caption">
+      <thead><tr><td></td><th scope="col">EX-017<span>Utförd</span></th><th scope="col">EX-018<span>Pågår</span></th></tr></thead>
+      <tbody><tr><th scope="row">Plats och åtgärd</th><td><strong>Entré A</strong>Byt ut namnskylten</td><td><strong>Rum 5</strong>Kontrollera solskyddet</td></tr><tr><th scope="row">Ansvarig roll</th><td>Fastighetsskötare</td><td>Drifttekniker</td></tr><tr><th scope="row">Måldatum</th><td>2027-05-11</td><td>2027-05-18</td></tr><tr><th scope="row">Uppföljning</th><td>2027-05-12</td><td>2027-05-20</td></tr><tr><th scope="row">Beräknat</th><td>620 SEK</td><td>1 250 SEK</td></tr><tr><th scope="row">Utfall</th><td>585 SEK</td><td>Ej angivet</td></tr></tbody>
+    </table>
+    <p>Fiktiva ärenden. Beloppen är exempel.<br><a href="#maintenance-plan">Vad behöver nästa skift veta om rum 5?</a></p>
+  </figure>
       </div>
     </section>
     
@@ -230,6 +261,11 @@ footer { color: var(--muted); font-size: .9rem; }
         <h2 id="plan-title">Från felanmälan till planerad åtgärd</h2>
         <p>Börja på det tomma bladet Plan. De två fiktiva exemplen på bladet Exempel räknas inte in i summorna.</p>
         <div class="links"><a class="button" href="/fire-safety-ai/sv/resources/underhallsplan-fastighet.xlsx" download>Ladda ner Excel-mallen (XLSX)</a></div>
+        <div class="plan-shift">
+          <h3>Vad behöver nästa skift veta om rum 5?</h3>
+          <p>Fråga hyresgästen i rum 5 om solskyddet fungerar. Anteckna svaret i ärende EX-018.</p>
+          <a href="/fire-safety-ai/sv/request/?utm_source=maintenance_plan&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv&amp;topic=cooling" data-guide-demo="cooling">Be om en demo av skiftöverlämningen</a>
+        </div>
       </div>
       <div>
         <ol><li>Ange ärendenummer och plats. Om flera hyresgäster anmäler dålig kyla i samma rum, kontrollera först om det gäller samma fel.</li><li>Skriv en åtgärd per rad. Ange datum, ansvarig roll, status och beräknad kostnad i SEK. Fyll i den faktiska kostnaden när den är känd.</li><li>Bestäm när ärendet ska följas upp. Använd samma ärendenummer i överlämningsloggen om ärendet är öppet vid skiftbytet.</li></ol>

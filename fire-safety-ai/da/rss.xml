@@ -7,6 +7,16 @@
     <language>da</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/da/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Eksempel på en vedligeholdelsesplan · Excel</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/da/resources/#plan-example</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/resources/#plan-example</guid>
+      <pubDate>Tue, 29 Dec 2026 17:22:00 GMT</pubDate>
+      <description><![CDATA[<div lang="da"><p>Eksempelhuset · maj 2027. Fiktive sager. Beløbene er eksempler.</p>
+      <p>Hvad skal den næste vagt vide om lokale 5? Spørg lejeren i lokale 5, om solafskærmningen virker. Notér svaret i sag EX-018.</p>
+      <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#plan-example">Se de to eksempler</a> · <a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx">Hent Excel-skabelonen (XLSX)</a></p>
+      <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=maintenance_plan&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da&amp;topic=cooling">Bed om en demo af vagtskiftet</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Vagtskifte i hotelreceptionen – skema til fejlmeldinger</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/</guid>
@@ -325,20 +335,27 @@
       <div>
         <div>
           <h1>Drifts- og vedligeholdelsesplan i Excel</h1>
-          <p>Hent en gratis skabelon til erhvervsejendomme. Hold styr på opgaver, ansvar, frister og omkostninger i DKK, og giv åbne sager videre til næste vagt.</p>
+          <p>Sammenlign to opgaver i en vedligeholdelsesplan for en erhvervsejendom. Hent den gratis Excel-skabelon med 32 tomme rækker til opgaver, frister og udgifter i DKK.</p>
           <p>Se, hvordan en besked fra en lejer bliver til en sag, som næste vagt kan arbejde videre med.</p>
           <div>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx" download="">Hent Excel-skabelonen (XLSX)</a><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#maintenance-plan">Sådan bruger du planen</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx" download="">Hent Excel-skabelonen (XLSX)</a><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#plan-example">Se de to eksempler</a>
             <a href="https://bigplanner.co.kr/fire-safety-ai/da/#product-demo">Prøv en eksempelsag</a>
             
             <a href="https://bigplanner.co.kr/fire-safety-ai/da/demo-video/">Fra fejlmelding til vagtskifte på 27 sekunder</a>
-            <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=resource_library&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da">Book en demo via formularen</a>
+            <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=maintenance_plan&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da&amp;topic=cooling">Bed om en demo af vagtskiftet</a>
             
           </div>
           <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#integration-review">Kan vi koble en AI-assistent til vores driftslog?</a></p>
           
         </div>
-        
+        <figure>
+    <figcaption><strong>Eksempel på en vedligeholdelsesplan</strong><span>Eksempelhuset · maj 2027</span></figcaption>
+    <table>
+      <thead><tr><td></td><th scope="col">EX-017<span>Udført</span></th><th scope="col">EX-018<span>I gang</span></th></tr></thead>
+      <tbody><tr><th scope="row">Sted og opgave</th><td><strong>Indgang A</strong>Udskift navneskiltet</td><td><strong>Lokale 5</strong>Tjek solafskærmningen</td></tr><tr><th scope="row">Ansvarlig rolle</th><td>Ejendomsfunktionær</td><td>Driftstekniker</td></tr><tr><th scope="row">Måldato</th><td>11-05-2027</td><td>18-05-2027</td></tr><tr><th scope="row">Opfølgning</th><td>12-05-2027</td><td>20-05-2027</td></tr><tr><th scope="row">Anslået</th><td>410 DKK</td><td>825 DKK</td></tr><tr><th scope="row">Faktisk</th><td>385 DKK</td><td>Ikke oplyst</td></tr></tbody>
+    </table>
+    <p>Fiktive sager. Beløbene er eksempler.<br><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/#maintenance-plan">Hvad skal den næste vagt vide om lokale 5?</a></p>
+  </figure>
       </div>
     </section>
     
@@ -347,6 +364,11 @@
         <h2>Fra lejerhenvendelse til planlagt opgave</h2>
         <p>Start med det tomme ark Plan. De to fiktive eksempler på arket Eksempler indgår ikke i totalerne.</p>
         <div><a href="https://bigplanner.co.kr/fire-safety-ai/da/resources/drifts-og-vedligeholdelsesplan.xlsx" download="">Hent Excel-skabelonen (XLSX)</a></div>
+        <div>
+          <h3>Hvad skal den næste vagt vide om lokale 5?</h3>
+          <p>Spørg lejeren i lokale 5, om solafskærmningen virker. Notér svaret i sag EX-018.</p>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=maintenance_plan&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da&amp;topic=cooling">Bed om en demo af vagtskiftet</a>
+        </div>
       </div>
       <div>
         <ol><li>Notér sagsnummer og sted. Hvis flere lejere melder om dårlig køling i samme lokale, så tjek først, om det er den samme sag.</li><li>Aftal én opgave pr. række. Angiv dato, ansvarlig funktion, status og forventet udgift i DKK. Udfyld den faktiske udgift, når den er kendt.</li><li>Aftal næste opfølgning. Er sagen åben ved vagtskiftet, så brug samme sagsnummer i vagtskifteloggen.</li></ol>
