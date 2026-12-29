@@ -4,9 +4,6 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fireSafetyGlobalPages } from './scripts/fire-safety-global/pages.js';
-import { fireSafetyTranslations } from './src/utils/fireSafetyLocales.js';
-
-const fireSafetyStaticSlugs = ['handoff-checklist', 'adoption-guide', 'after-hours-hvac-request', 'faq-manual', 'demo-video', 'resources', 'quote-request', 'workload-calculator', ...fireSafetyTranslations.map(({ code }) => code.toLowerCase())];
 
 export default defineConfig(() => {
   return {
@@ -27,7 +24,9 @@ export default defineConfig(() => {
           // installed worker's HTML. Let the library's network route run first.
           globIgnores: ['fire-safety-ai/**/resources/index.html', 'fire-safety-ai/resources/index.html', '**/node_modules/**/*'],
           navigateFallbackDenylist: [
-            new RegExp(`^/fire-safety-ai/(?:${fireSafetyStaticSlugs.join('|')})(?:/|\\?|$)`),
+            // Child pages have their own published HTML. A referral query or a
+            // newly released path can miss precache and must not return the SPA home.
+            /^\/fire-safety-ai\/[^/?]+(?:\/|\?|$)/,
             /^\/robots\.txt$/i,
             /^\/sitemap\.xml$/i,
             /^\/llms[^/]*\.txt$/i,
