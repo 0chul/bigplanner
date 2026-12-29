@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/maintenance-request-form.txt" download="">Lataa tyhjä lomake (TXT)</a>
           
         </div>
+        <details>
+          <summary>Esimerkki · Käytävän valo on taas sammunut</summary>
+          <div>
+            <p>”Hissin vieressä oleva valo on taas sammunut.”</p>
+            <ol>
+              <li>B-talo, 3. kerros, hissin viereinen valaisin. Huoltoteknikko kävi paikalla 11. toukokuuta. Sama valo sammui uudelleen 12. toukokuuta klo 18:00. Aiemman vikailmoituksen tunnus on E-17.</li>
+              <li>Pidä vikailmoitus avoinna. Isännöitsijä tarkistaa edellisen työmääräyksen ja tiedottaa asukkaille tilanteesta viimeistään 13. toukokuuta klo 10:00. Varmista ennen ilmoituksen sulkemista, että valo toimii.</li>
+            </ol>
+            <p>Esittelyssä näytämme, mitä tekoälyavustaja voi kirjata ja mitä työntekijän on vielä tarkistettava.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/fi/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi_repeat&amp;topic=repeat">Pyydä verkkoesittely</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Katso, miten vuokralaisen viestistä syntyy palvelupyyntö, jonka käsittelyä seuraava vuoro voi jatkaa.</p>
           <div>

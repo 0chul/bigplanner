@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/maintenance-request-form.txt" download="">Ladda ner den tomma blanketten (TXT)</a>
           
         </div>
+        <details>
+          <summary>Exempel · Ljuset i korridoren har slocknat igen</summary>
+          <div>
+            <p>”Lampan vid hissen har slocknat igen.”</p>
+            <ol>
+              <li>Hus B, våning 3, lampan vid hissen. En tekniker var på plats den 11 maj. Samma lampa slocknade igen den 12 maj kl. 18:00. Föregående felanmälan hade nummer E-17.</li>
+              <li>Håll ärendet öppet. Fastighetsförvaltaren går igenom den tidigare arbetsordern och ger de boende en lägesrapport senast kl. 10:00 den 13 maj. Kontrollera att lampan fungerar innan ärendet avslutas.</li>
+            </ol>
+            <p>I en demo visar vi vad AI-assistenten kan registrera och vad en medarbetare fortfarande behöver kontrollera.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/sv/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv_repeat&amp;topic=repeat">Be om en demo online</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Se hur ett meddelande från en hyresgäst blir ett ärende som nästa skift kan följa upp.</p>
           <div>

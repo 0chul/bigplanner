@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/maintenance-request-form.txt" download="">Descarregar o modelo gratuito</a>
           
         </div>
+        <details>
+          <summary>Exemplo · A luz do corredor voltou a falhar</summary>
+          <div>
+            <p>«A luz ao lado do elevador está outra vez avariada.»</p>
+            <ol>
+              <li>Bloco B, 3.º andar, lâmpada ao lado do elevador. Um técnico deslocou-se ao local a 11 de maio. A mesma lâmpada voltou a falhar a 12 de maio, às 18:00. Pedido anterior E-17.</li>
+              <li>Mantenha o pedido em aberto. A administração do condomínio vai verificar a ordem de trabalho anterior e informar os moradores até às 10:00 de 13 de maio. Antes de fechar o pedido, confirme que a lâmpada funciona.</li>
+            </ol>
+            <p>Na demonstração, veja o que o assistente de IA pode registar e o que a equipa ainda tem de verificar.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/pt/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=pt_repeat&amp;topic=repeat">Pedir uma demonstração em linha</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Veja como a mensagem de um ocupante fica registada para que a equipa do turno seguinte lhe possa dar seguimento.</p>
           <div>

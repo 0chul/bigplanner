@@ -137,6 +137,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/maintenance-request-form.txt" download="">空欄の依頼書をダウンロード（TXT）</a>
           
         </div>
+        <details>
+          <summary>事例 · 共用廊下の照明が再び消えたとき</summary>
+          <div>
+            <p>「エレベーターの横の照明がまた消えています」</p>
+            <ol>
+              <li>B棟3階、エレベーター横の照明。5月11日に技術員が現地を訪問。5月12日18:00に同じ照明が再び消灯。前回の受付番号はE-17。</li>
+              <li>対応中のままにします。管理員が前回の作業指示書を確認し、5月13日10:00までに入居者に状況を報告します。照明が正常に点灯することを確認してから対応を完了します。</li>
+            </ol>
+            <p>デモでは、AIが記録できる内容と、管理担当者が確認する項目を一緒に見ていきます。</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/ja/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja_repeat&amp;topic=repeat">オンラインデモを申し込む</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>テナントからの問い合わせを受付記録にまとめ、次のシフトに引き継ぐ流れを確認できます。</p>
           <div>

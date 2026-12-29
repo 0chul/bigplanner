@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/he/maintenance-request-form/maintenance-request-form.txt" download="">הורדת טופס ריק (TXT)</a>
           
         </div>
+        <details>
+          <summary>דוגמה · האור במסדרון כבה שוב</summary>
+          <div>
+            <p>״האור ליד המעלית שוב לא עובד.״</p>
+            <ol>
+              <li>בניין B, קומה 3, גוף התאורה ליד המעלית. טכנאי הגיע למקום ב־11 במאי. אותו גוף תאורה כבה שוב ב־12 במאי בשעה 18:00. מספר הקריאה הקודמת הוא E-17.</li>
+              <li>יש להשאיר את הקריאה פתוחה. מנהל הבניין יבדוק את הזמנת העבודה הקודמת ויעדכן את הדיירים עד השעה 10:00 ב־13 במאי. לפני סגירת הקריאה יש לוודא שהתאורה פועלת.</li>
+            </ol>
+            <p>בהדגמה נראה מה עוזר הבינה המלאכותית יכול לתעד ומה עדיין דורש בדיקה של איש צוות.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/he/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=he_repeat&amp;topic=repeat">בקשה להדגמה מקוונת</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>ראו איך הודעה של שוכר הופכת לפנייה מתועדת שהמשמרת הבאה יכולה להמשיך לטפל בה.</p>
           <div>

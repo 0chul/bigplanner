@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/ar/maintenance-request-form/maintenance-request-form.txt" download="">تنزيل النموذج الفارغ (TXT)</a>
           
         </div>
+        <details>
+          <summary>مثال · انطفأ مصباح الممر مرة أخرى</summary>
+          <div>
+            <p>«المصباح بجوار المصعد انطفأ مرة أخرى.»</p>
+            <ol>
+              <li>المبنى B، الطابق 3، المصباح بجوار المصعد. حضر فني إلى الموقع يوم 11 مايو. انطفأ المصباح نفسه مجددًا يوم 12 مايو الساعة 18:00. رقم البلاغ السابق E-17.</li>
+              <li>يُترك البلاغ مفتوحًا. سيراجع مدير المبنى أمر العمل السابق ويُطلع السكان على المستجدات بحلول الساعة 10:00 من يوم 13 مايو. يجب التأكد من أن المصباح يعمل قبل إغلاق البلاغ.</li>
+            </ol>
+            <p>سنوضّح في عرض عملي ما يمكن لمساعد الذكاء الاصطناعي تسجيله وما يحتاج الموظف إلى التحقق منه.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/ar/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ar_repeat&amp;topic=repeat">طلب عرض توضيحي عبر الإنترنت</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>شاهدوا كيف تتحوّل رسالة المستأجر إلى سجلّ يتيح لفريق المناوبة التالية مواصلة المتابعة.</p>
           <div>

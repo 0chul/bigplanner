@@ -29,15 +29,20 @@ import { publishedCampaign } from './campaign.js';
       } else if (previous === 'adoption_guide' || link.closest('#integration-review, #busy-days') ||
         (previous === 'quote_request' && link.id === 'q-demo')) next.set('topic', 'cost');
       else if (previous === 'demo_video') next.set('topic', 'cooling');
+      else if (link.closest('.intake-repeat')) next.set('topic', 'repeat');
       url.search = next;
       link.href = url.href;
     }
     document.querySelectorAll('a[href]').forEach(carry);
-    // The second-language example is rebuilt when a visitor changes the pair.
+    // The second-language links are rebuilt when a visitor changes the pair.
     const second = document.querySelector('.intake-second-example');
     if (second) {
-      document.querySelector('#second-language')?.addEventListener('change', () => carry(second));
-      window.addEventListener('hashchange', () => carry(second));
+      const carryPair = () => {
+        carry(second);
+        document.querySelectorAll('[data-repeat-link]').forEach(carry);
+      };
+      document.querySelector('#second-language')?.addEventListener('change', carryPair);
+      window.addEventListener('hashchange', carryPair);
     }
   }
 

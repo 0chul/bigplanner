@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/maintenance-request-form.txt" download="">Download den tomme blanket (TXT)</a>
           
         </div>
+        <details>
+          <summary>Eksempel · Lyset på gangen er gået igen</summary>
+          <div>
+            <p>»Lyset ved elevatoren er gået igen.«</p>
+            <ol>
+              <li>Blok B, 3. sal, lampen ved elevatoren. En tekniker var på stedet den 11. maj. Den samme lampe gik ud igen den 12. maj kl. 18:00. Den tidligere fejlmelding havde nummer E-17.</li>
+              <li>Hold sagen åben. Ejendomsinspektøren gennemgår den tidligere arbejdsordre og giver beboerne en status senest den 13. maj kl. 10:00. Tjek, at lyset virker, før sagen lukkes.</li>
+            </ol>
+            <p>I en demo viser vi, hvad AI-assistenten kan registrere, og hvad en medarbejder stadig skal tjekke.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/da/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=da_repeat&amp;topic=repeat">Bed om en onlinedemo</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Se, hvordan en besked fra en lejer bliver til en sag, som næste vagt kan arbejde videre med.</p>
           <div>

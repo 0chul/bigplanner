@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/fr/maintenance-request-form/maintenance-request-form.txt" download="">Télécharger le modèle gratuit</a>
           
         </div>
+        <details>
+          <summary>Exemple · La lumière du couloir est de nouveau en panne</summary>
+          <div>
+            <p>« La lampe à côté de l’ascenseur est encore en panne. »</p>
+            <ol>
+              <li>Bloc B, 3e étage, lampe à côté de l’ascenseur. Un technicien est passé le 11 mai. La même lampe est retombée en panne le 12 mai à 18:00. Signalement précédent E-17.</li>
+              <li>Gardez le dossier ouvert. Le syndic vérifiera le bon d’intervention précédent et informera les résidents au plus tard le 13 mai à 10:00. Avant de clôturer le dossier, vérifiez que la lampe fonctionne.</li>
+            </ol>
+            <p>La démonstration permet de voir ce que l’assistant IA peut consigner et ce que le syndic doit encore vérifier.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/fr/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fr_repeat&amp;topic=repeat">Demander une démonstration en ligne</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Découvrez comment le message d’un locataire devient un dossier que l’équipe de relève peut reprendre.</p>
           <div>

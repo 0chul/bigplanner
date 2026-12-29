@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/maintenance-request-form.txt" download="">Descargar el formulario en blanco (TXT)</a>
           
         </div>
+        <details>
+          <summary>Ejemplo · La luz del pasillo vuelve a fallar</summary>
+          <div>
+            <p>«Otra vez se ha apagado la luz junto al ascensor».</p>
+            <ol>
+              <li>Bloque B, 3.ª planta, lámpara junto al ascensor. Un técnico acudió el 11 de mayo. El 12 de mayo a las 18:00 volvió a fallar la misma lámpara. Aviso anterior E-17.</li>
+              <li>Mantenga abierta la incidencia. El administrador de la finca revisará la orden de trabajo anterior e informará a los residentes a más tardar el 13 de mayo a las 10:00. Compruebe que la lámpara funciona antes de cerrar la incidencia.</li>
+            </ol>
+            <p>En la demostración verá qué datos puede registrar el asistente de IA y qué debe comprobar el personal.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/es/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=es_repeat&amp;topic=repeat">Solicitar una demostración en línea</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Descubre cómo se registra el mensaje de un inquilino para que el siguiente turno pueda darle seguimiento.</p>
           <div>

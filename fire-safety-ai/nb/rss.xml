@@ -130,6 +130,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/nb/maintenance-request-form/maintenance-request-form.txt" download="">Last ned gratis mal</a>
           
         </div>
+        <details>
+          <summary>Eksempel · Lyset i gangen har gått igjen</summary>
+          <div>
+            <p>«Lyset ved heisen har gått igjen.»</p>
+            <ol>
+              <li>Blokk B, 3. etasje, lampen ved heisen. En tekniker var på stedet 11. mai. Den samme lampen slukket igjen 12. mai kl. 18:00. Forrige feilmelding var E-17.</li>
+              <li>Hold saken åpen. Driftslederen går gjennom den forrige arbeidsordren og gir beboerne en oppdatering innen kl. 10:00 den 13. mai. Sjekk at lyset virker før saken lukkes.</li>
+            </ol>
+            <p>I en demo viser vi hva KI-assistenten kan registrere, og hva en medarbeider fortsatt må sjekke.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/nb/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nb_repeat&amp;topic=repeat">Be om en demo på nett</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>Se hvordan en melding fra en leietaker blir til en sak som neste vakt kan følge opp.</p>
           <div>

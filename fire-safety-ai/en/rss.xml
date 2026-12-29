@@ -87,6 +87,20 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/en/maintenance-request-form/maintenance-request-form.txt" download="">Download blank form (TXT)</a>
           
         </div>
+        <details>
+          <summary>Apartment example · The hallway light is out again</summary>
+          <div>
+            <p>“The light next to the lift is out again.”</p>
+            <ol>
+              <li>Block B, level 3, light next to the lift. A technician visited on 11 May. The same light went out again on 12 May at 18:00. Previous request E-17.</li>
+              <li>Keep the case open. The building manager will check the previous work order and update residents by 10:00 on 13 May. Confirm the light works before closing the case.</li>
+            </ol>
+            <p>See what the AI assistant can record and what your team still needs to check in a live demo.</p>
+            <div>
+              <a href="https://bigplanner.co.kr/fire-safety-ai/en/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en_repeat&amp;topic=repeat">Request an online demo</a>
+            </div>
+          </div>
+        </details>
         <div>
           <p>See how a tenant’s message becomes a record the next shift can pick up.</p>
           <div>
