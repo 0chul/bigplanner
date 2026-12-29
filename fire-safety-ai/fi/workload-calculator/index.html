@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -193,12 +193,20 @@ footer { color: var(--muted); font-size: .9rem; }
   #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
   #busy-days tbody td { font-size: 1.15rem; }
   #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  #busy-days #team-hint { margin-block: -.4rem 1rem; }
+  @media (min-width: 44rem) { .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 43.99rem) { .scenario-inputs label:last-child { grid-column: 1 / -1; } }
+  #busy-days .scenario-balance td { font-weight: 700; color: var(--green); font-size: 1rem; }
+  #busy-days .scenario-balance [data-state="short"] { color: #923d0a; background: #fff2dc; }
+  #busy-days .scenario-balance bdi { font-size: 1.17em; }
+  .scenario-pricing { display: inline-block; margin-top: .8rem; color: var(--green); font-weight: 650; text-underline-offset: .2em; }
   .scenario-copy { margin-block: .8rem; }
   .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
   .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
   .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
   .scenario-next .links { margin-block-start: .85rem; }
   @media (max-width: 38rem) {
+    #busy-days .scenario-balance td { font-size: .88rem; }
     #busy-days td, #busy-days th { padding: .6rem .32rem; }
     #busy-days th { font-size: .86rem; }
     #busy-days tbody td { font-size: 1rem; }
@@ -217,8 +225,10 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-fields input { padding: 0; min-height: 0; border: none; }
     .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
     #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
-    .scenario-print { display: block; margin-top: .25rem; }
-    .scenario-edit { display: none; }
+    .calculator-panel .scenario-print { display: block !important; margin-top: .25rem; }
+    .scenario-edit, .scenario-pricing, #team-hint { display: none; }
+    #busy-days .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #busy-days .scenario-inputs label:last-child { grid-column: auto; }
   }
   </style>
 </head>
@@ -333,7 +343,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
     <h2 id="comparison-heading">Miten kiireiset päivät vaikuttavat työmäärään?</h2>
     <p>Vaihda osa tavallisista päivistä kiireisiksi. Yhden kysymyksen käsittelyaika ja tarkasteltavien kysymysten osuus pysyvät samoina. <a class="scenario-edit" href="#workload">Kuukausittaisen työmäärän lähtötiedot <span aria-hidden="true">↑</span></a></p>
-    <div class="calculator-fields"><label>
+    <div class="calculator-fields scenario-inputs"><label>
       <span>Kiireisiä päiviä tässä kuussa</span>
       <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
         autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
@@ -343,7 +353,15 @@ footer { color: var(--muted); font-size: .9rem; }
       <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
         autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
       <small id="busyCount-range"><bdi>20–100 000</bdi></small>
-    </label></div>
+    </label>
+      <label>
+        <span>Tiimin käytettävissä olevat tunnit tässä kuussa</span>
+        <input type="text" inputmode="decimal" name="teamHours" form="workload" value="16" required disabled
+          autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="100000" aria-describedby="team-hours-range team-hint scenario-invalid">
+        <small id="team-hours-range"><bdi>0–100 000</bdi></small>
+      </label>
+    </div>
+    <p class="scenario-note" id="team-hint">Ilmoita, montako tuntia tiimille jää muilta töiltä toistuviin kysymyksiin vastaamiseen. Sama tuntimäärä koskee molempia kuukausia.</p>
     <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>Syötä kuhunkin kenttään ilmoitetun vaihteluvälin mukainen luku.</p>
     <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
       <colgroup><col style="width:42%"><col><col></colgroup>
@@ -364,7 +382,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <th scope="row">Kokoaikavastaavuus (FTE)</th>
       <td><bdi data-scenario="typical-fte">0,092</bdi></td>
       <td><bdi data-scenario="peak-fte">0,113</bdi></td>
-    </tr></tbody>
+    </tr>
+        <tr class="scenario-balance" data-remaining="h jäljellä" data-short="h liian vähän" data-even="Kaikki tunnit käytetty">
+          <th scope="row">Aikaa jäljellä tai puuttuu</th>
+          <td data-balance="typical" data-state="remaining"><bdi>1,3</bdi> h jäljellä</td>
+          <td data-balance="peak" data-state="short"><bdi>2</bdi> h liian vähän</td>
+        </tr>
+      </tbody>
     </table>
     <p class="scenario-note">Jaa kysymysten käsittelyyn kuluvat tunnit yhden kokoaikaisen työntekijän kuukausittaisella tuntimäärällä. Kohdekäyntejä ja työvuorojen henkilöstötarvetta ei lasketa mukaan. Tarkasteltavien kysymysten määrä ei kerro mahdollisista säästöistä.</p>
     <div class="scenario-copy">
@@ -373,12 +397,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <textarea readonly hidden rows="8" aria-label="Kopioi yhteenveto kokousta varten"></textarea>
     </div>
     <div class="scenario-next">
-      <p>Selvitä esittelyssä, mitkä kysymykset tekoäly voisi hoitaa, mihin tarvitaan yhä työntekijää ja mitä järjestelmien yhdistäminen maksaisi.</p>
+      <p>Selvitä, mihin kysymyksiin tekoäly voisi vastata, mitkä jäisivät tiimille ja miten tekoälyn voisi yhdistää nykyiseen huoltokirjaan.</p>
       <div class="links">
         <a class="button" href="/fire-safety-ai/fi/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cost#demo-request">Pyydä verkkoesittely</a>
         <a href="/fire-safety-ai/fi/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cost#proposal-request">Lähetä ehdotus sähköpostiini <bdi dir="ltr">(PDF)</bdi></a>
       </div>
-      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/fi/</small>
+      <a class="scenario-pricing" href="/fire-safety-ai/fi/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cost#cost-inquiry">Kysy hintaa ilman esittelyvarausta</a>
+      <small class="scenario-print">Kysy hintaa ilman esittelyvarausta · <bdi dir="ltr">bigplanner.co.kr/fire-safety-ai/fi/#cost-inquiry</bdi></small>
     </div>
   </section>
       <section class="calculator-method" aria-labelledby="method-title">

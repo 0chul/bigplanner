@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -193,12 +193,20 @@ footer { color: var(--muted); font-size: .9rem; }
   #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
   #busy-days tbody td { font-size: 1.15rem; }
   #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  #busy-days #team-hint { margin-block: -.4rem 1rem; }
+  @media (min-width: 44rem) { .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 43.99rem) { .scenario-inputs label:last-child { grid-column: 1 / -1; } }
+  #busy-days .scenario-balance td { font-weight: 700; color: var(--green); font-size: 1rem; }
+  #busy-days .scenario-balance [data-state="short"] { color: #923d0a; background: #fff2dc; }
+  #busy-days .scenario-balance bdi { font-size: 1.17em; }
+  .scenario-pricing { display: inline-block; margin-top: .8rem; color: var(--green); font-weight: 650; text-underline-offset: .2em; }
   .scenario-copy { margin-block: .8rem; }
   .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
   .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
   .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
   .scenario-next .links { margin-block-start: .85rem; }
   @media (max-width: 38rem) {
+    #busy-days .scenario-balance td { font-size: .88rem; }
     #busy-days td, #busy-days th { padding: .6rem .32rem; }
     #busy-days th { font-size: .86rem; }
     #busy-days tbody td { font-size: 1rem; }
@@ -217,8 +225,10 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-fields input { padding: 0; min-height: 0; border: none; }
     .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
     #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
-    .scenario-print { display: block; margin-top: .25rem; }
-    .scenario-edit { display: none; }
+    .calculator-panel .scenario-print { display: block !important; margin-top: .25rem; }
+    .scenario-edit, .scenario-pricing, #team-hint { display: none; }
+    #busy-days .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #busy-days .scenario-inputs label:last-child { grid-column: auto; }
   }
   </style>
 </head>
@@ -333,7 +343,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
     <h2 id="comparison-heading">問い合わせが集中する日は、月の業務量にどう影響しますか？</h2>
     <p>月の稼働日の一部を繁忙日に置き換えて比較します。1件あたりの対応時間と検討対象の割合は同じです。 <a class="scenario-edit" href="#workload">月間業務量の試算に使う値 <span aria-hidden="true">↑</span></a></p>
-    <div class="calculator-fields"><label>
+    <div class="calculator-fields scenario-inputs"><label>
       <span>今月の繁忙日数</span>
       <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
         autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
@@ -343,7 +353,15 @@ footer { color: var(--muted); font-size: .9rem; }
       <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
         autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
       <small id="busyCount-range"><bdi>20–100,000</bdi></small>
-    </label></div>
+    </label>
+      <label>
+        <span>チーム全体で月に確保できる対応時間</span>
+        <input type="text" inputmode="decimal" name="teamHours" form="workload" value="16" required disabled
+          autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="100000" aria-describedby="team-hours-range team-hint scenario-invalid">
+        <small id="team-hours-range"><bdi>0–100,000</bdi></small>
+      </label>
+    </div>
+    <p class="scenario-note" id="team-hint">他の業務を除き、定型的な問い合わせに充てられる時間を入力します。両方の月に同じ時間を適用します。</p>
     <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>各項目に表示された範囲内で数値を入力してください。</p>
     <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
       <colgroup><col style="width:42%"><col><col></colgroup>
@@ -364,7 +382,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <th scope="row">常勤換算人数（FTE）</th>
       <td><bdi data-scenario="typical-fte">0.092</bdi></td>
       <td><bdi data-scenario="peak-fte">0.113</bdi></td>
-    </tr></tbody>
+    </tr>
+        <tr class="scenario-balance" data-remaining="時間の余裕" data-short="時間の不足" data-even="確保した時間と一致">
+          <th scope="row">対応時間の過不足</th>
+          <td data-balance="typical" data-state="remaining"><bdi>1.3</bdi> 時間の余裕</td>
+          <td data-balance="peak" data-state="short"><bdi>2</bdi> 時間の不足</td>
+        </tr>
+      </tbody>
     </table>
     <p class="scenario-note">対応時間を常勤者1人の月間勤務時間で割った値です。現場対応や交代勤務の人員は別途ご検討ください。削減できる時間は試験導入でご確認ください。</p>
     <div class="scenario-copy">
@@ -373,12 +397,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <textarea readonly hidden rows="8" aria-label="会議用の要約をコピー"></textarea>
     </div>
     <div class="scenario-next">
-      <p>デモでAIが回答できる内容、担当者の確認が必要な内容、既存システムとの連携費用をご確認ください。</p>
+      <p>AIで回答できる質問と担当者の確認が必要な質問を切り分け、既存の管理台帳との連携方法を確認できます。</p>
       <div class="links">
         <a class="button" href="/fire-safety-ai/ja/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=cost#demo-request">オンラインデモを申し込む</a>
         <a href="/fire-safety-ai/ja/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=cost#proposal-request">提案書をメールで受け取る <bdi dir="ltr">(PDF)</bdi></a>
       </div>
-      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/ja/</small>
+      <a class="scenario-pricing" href="/fire-safety-ai/ja/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja&amp;topic=cost#cost-inquiry">デモを予約せずに費用を確認できます</a>
+      <small class="scenario-print">デモを予約せずに費用を確認できます · <bdi dir="ltr">bigplanner.co.kr/fire-safety-ai/ja/#cost-inquiry</bdi></small>
     </div>
   </section>
       <section class="calculator-method" aria-labelledby="method-title">

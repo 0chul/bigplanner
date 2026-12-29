@@ -24,6 +24,8 @@
   const comparison = document.querySelector('#busy-days');
   const busyDays = form.elements.namedItem('busyDays');
   const busyCount = form.elements.namedItem('busyCount');
+  const teamHours = form.elements.namedItem('teamHours');
+  const balanceLabels = comparison?.querySelector('.scenario-balance')?.dataset;
   const meeting = comparison?.querySelector('[data-meeting-copy]');
   const fullTime = new Intl.NumberFormat(numberLocales, { maximumFractionDigits: 3 });
   const smallNumber = new Intl.NumberFormat(numberLocales, { maximumSignificantDigits: 2 });
@@ -31,15 +33,36 @@
   const manual = new Set();
   let revision = 0;
 
-  function showScenario(prefix, total, minutes, review, staffHours) {
+  function showScenario(prefix, total, minutes, review, staffHours, available) {
     // Work with unrounded inputs, especially when comparing small shares of a full-time schedule.
-    const duration = total * Math.round(minutes * 10) / 600;
+    const tenthsOfMinutes = total * Math.round(minutes * 10);
+    const duration = tenthsOfMinutes / 600;
     const row = { total, hours: duration, review: total * review / 100, fte: duration / staffHours };
     for (const [key, value] of Object.entries(row)) {
       const precision = key === 'fte' ? 0.001 : 0.1;
       const fmt = value > 0 && value < precision ? smallNumber : key === 'fte' ? fullTime : formatter;
       comparison.querySelector('[data-scenario="' + prefix + '-' + key + '"]').textContent =
         Number.isFinite(value) ? fmt.format(value) : '—';
+    }
+    if (!balanceLabels) return;
+    // Compare integer tenths of a minute so an exact match cannot look like a shortfall.
+    const difference = Math.round(available * 10) * 60 - tenthsOfMinutes;
+    const cell = comparison.querySelector('[data-balance="' + prefix + '"]');
+    if (!Number.isFinite(difference)) {
+      cell.dataset.state = 'invalid';
+      cell.textContent = '—';
+    } else if (difference === 0) {
+      cell.dataset.state = 'even';
+      cell.textContent = balanceLabels.even;
+    } else {
+      const size = Math.abs(difference) / 600;
+      const number = document.createElement('bdi');
+      number.textContent = (size < 0.1 ? smallNumber : formatter).format(size);
+      cell.dataset.state = difference > 0 ? 'remaining' : 'short';
+      const suffix = balanceLabels[cell.dataset.state];
+      const unit = document.documentElement.lang === 'en' && number.textContent === '1'
+        ? suffix.replace('hours ', 'hour ') : suffix;
+      cell.replaceChildren(number, ' ' + unit);
     }
   }
 
@@ -66,29 +89,32 @@
     const peakDays = readInput(busyDays);
     const onBusyDay = readInput(busyCount);
     const peakValid = Number.isFinite(peakDays) && Number.isFinite(onBusyDay);
-    comparison.querySelector('#scenario-invalid').hidden = peakValid;
+    const available = teamHours ? readInput(teamHours) : 0;
+    const teamValid = Number.isFinite(available);
+    comparison.querySelector('#scenario-invalid').hidden = peakValid && teamValid;
     const usual = valid ? requests * days : NaN;
     const peak = usual + (onBusyDay - requests) * peakDays;
-    showScenario('typical', usual, minutes, eligible, staffHours);
-    showScenario('peak', peak, minutes, eligible, staffHours);
-    meeting.disabled = !valid || !peakValid || !Number.isFinite(staffHours);
+    showScenario('typical', usual, minutes, eligible, staffHours, available);
+    showScenario('peak', peak, minutes, eligible, staffHours, available);
+    meeting.disabled = !valid || !peakValid || !teamValid || !Number.isFinite(staffHours);
   }
 
   function meetingSummary() {
     const title = document.querySelector('#calculator-title').textContent;
-    const assumptions = [...inputs, hours, busyDays, busyCount].map(input =>
+    const assumptions = [...inputs, hours, busyDays, busyCount, teamHours].filter(Boolean).map(input =>
       input.labels[0].querySelector('span').textContent + ' · ' + input.value.trim());
     const columns = Array.from(comparison.querySelectorAll('thead th'), (head, i) => {
       const entries = Array.from(comparison.querySelectorAll('tbody tr'), row =>
         row.cells[0].textContent + ' · ' + row.cells[i + 1].textContent);
       return [head.textContent, ...entries].join('\n');
     });
-    const pdf = comparison.querySelector('a[href$="#proposal-request"]');
     const canonical = document.querySelector('link[rel="canonical"]').href;
-    const address = new URL(pdf.pathname + pdf.hash, canonical);
-    return [title, assumptions.join('\n'), ...columns, comparison.querySelector('.scenario-note').textContent,
+    const contacts = Array.from(comparison.querySelectorAll('a[href$="#proposal-request"], a[href$="#cost-inquiry"]'),
+      link => link.textContent + ' · ' + new URL(link.pathname + link.hash, canonical).href);
+    const notes = Array.from(comparison.querySelectorAll('.scenario-note'), el => el.textContent);
+    return [title, assumptions.join('\n'), ...columns, ...notes,
       comparison.querySelector('.scenario-next p').textContent, 'BigPlanner Partners · ' + canonical + '#busy-days',
-      pdf.textContent + ' · ' + address.href].join('\n\n');
+      ...contacts].join('\n\n');
   }
 
   function readInput(input) {
@@ -138,6 +164,10 @@
     hours.addEventListener('input', render);
   }
   if (comparison) {
+    if (teamHours) {
+      teamHours.disabled = false;
+      teamHours.addEventListener('input', render);
+    }
     for (const input of [busyDays, busyCount]) {
       input.disabled = false;
       input.addEventListener('input', () => {

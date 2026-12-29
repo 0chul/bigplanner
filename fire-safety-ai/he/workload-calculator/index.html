@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -193,12 +193,20 @@ footer { color: var(--muted); font-size: .9rem; }
   #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
   #busy-days tbody td { font-size: 1.15rem; }
   #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  #busy-days #team-hint { margin-block: -.4rem 1rem; }
+  @media (min-width: 44rem) { .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 43.99rem) { .scenario-inputs label:last-child { grid-column: 1 / -1; } }
+  #busy-days .scenario-balance td { font-weight: 700; color: var(--green); font-size: 1rem; }
+  #busy-days .scenario-balance [data-state="short"] { color: #923d0a; background: #fff2dc; }
+  #busy-days .scenario-balance bdi { font-size: 1.17em; }
+  .scenario-pricing { display: inline-block; margin-top: .8rem; color: var(--green); font-weight: 650; text-underline-offset: .2em; }
   .scenario-copy { margin-block: .8rem; }
   .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
   .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
   .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
   .scenario-next .links { margin-block-start: .85rem; }
   @media (max-width: 38rem) {
+    #busy-days .scenario-balance td { font-size: .88rem; }
     #busy-days td, #busy-days th { padding: .6rem .32rem; }
     #busy-days th { font-size: .86rem; }
     #busy-days tbody td { font-size: 1rem; }
@@ -217,8 +225,10 @@ footer { color: var(--muted); font-size: .9rem; }
     .calculator-fields input { padding: 0; min-height: 0; border: none; }
     .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
     #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
-    .scenario-print { display: block; margin-top: .25rem; }
-    .scenario-edit { display: none; }
+    .calculator-panel .scenario-print { display: block !important; margin-top: .25rem; }
+    .scenario-edit, .scenario-pricing, #team-hint { display: none; }
+    #busy-days .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #busy-days .scenario-inputs label:last-child { grid-column: auto; }
   }
   </style>
 </head>
@@ -333,7 +343,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
     <h2 id="comparison-heading">איך ימים עמוסים משפיעים על היקף העבודה החודשי?</h2>
     <p>מחליפים חלק מימי העבודה הרגילים בימים עמוסים. משך הטיפול בפנייה ושיעור הפניות שנבחרו לבדיקה נשארים קבועים. <a class="scenario-edit" href="#workload">נתוני עומס העבודה החודשי <span aria-hidden="true">↑</span></a></p>
-    <div class="calculator-fields"><label>
+    <div class="calculator-fields scenario-inputs"><label>
       <span>מספר הימים העמוסים החודש</span>
       <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
         autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
@@ -343,7 +353,15 @@ footer { color: var(--muted); font-size: .9rem; }
       <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
         autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
       <small id="busyCount-range"><bdi>20–100,000</bdi></small>
-    </label></div>
+    </label>
+      <label>
+        <span>שעות הצוות הפנויות למענה לפניות בחודש</span>
+        <input type="text" inputmode="decimal" name="teamHours" form="workload" value="16" required disabled
+          autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="100000" aria-describedby="team-hours-range team-hint scenario-invalid">
+        <small id="team-hours-range"><bdi>0–100,000</bdi></small>
+      </label>
+    </div>
+    <p class="scenario-note" id="team-hint">הזינו את מספר השעות שנותרות לצוות לטיפול בפניות שגרתיות אחרי שאר המשימות. בשני החודשים ייעשה שימוש באותו מספר שעות.</p>
     <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>הזינו בכל שדה מספר בטווח שמוצג לצידו.</p>
     <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
       <colgroup><col style="width:42%"><col><col></colgroup>
@@ -364,7 +382,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <th scope="row">שווה ערך למשרה מלאה (FTE)</th>
       <td><bdi data-scenario="typical-fte">0.092</bdi></td>
       <td><bdi data-scenario="peak-fte">0.113</bdi></td>
-    </tr></tbody>
+    </tr>
+        <tr class="scenario-balance" data-remaining="שעות פנויות" data-short="שעות חסרות" data-even="התאמה מלאה">
+          <th scope="row">שעות פנויות או חסרות</th>
+          <td data-balance="typical" data-state="remaining"><bdi>1.3</bdi> שעות פנויות</td>
+          <td data-balance="peak" data-state="short"><bdi>2</bdi> שעות חסרות</td>
+        </tr>
+      </tbody>
     </table>
     <p class="scenario-note">מחלקים את שעות הטיפול בפניות בשעות העבודה החודשיות של עובד במשרה מלאה. יש לתכנן בנפרד ביקורים בשטח ואיוש משמרות. את החיסכון בפועל יש לבדוק בתקופת ניסיון.</p>
     <div class="scenario-copy">
@@ -373,12 +397,13 @@ footer { color: var(--muted); font-size: .9rem; }
       <textarea readonly hidden rows="8" aria-label="העתקת סיכום לישיבה"></textarea>
     </div>
     <div class="scenario-next">
-      <p>בהדגמה אפשר לבדוק לאילו פניות הבינה המלאכותית יכולה לענות, מתי נדרשת התערבות הצוות וכמה יעלה החיבור למערכת הקיימת.</p>
+      <p>בדקו אילו פניות מתאימות למענה באמצעות בינה מלאכותית, אילו מצריכות טיפול של הצוות ואיך אפשר להתחבר ליומן הקיים.</p>
       <div class="links">
         <a class="button" href="/fire-safety-ai/he/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=he&amp;topic=cost#demo-request">בקשה להדגמה מקוונת</a>
         <a href="/fire-safety-ai/he/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=he&amp;topic=cost#proposal-request">שלחו לי את ההצעה בדוא״ל <bdi dir="ltr">(PDF)</bdi></a>
       </div>
-      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/he/</small>
+      <a class="scenario-pricing" href="/fire-safety-ai/he/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=he&amp;topic=cost#cost-inquiry">אפשר לברר מחירים גם בלי לתאם הדגמה</a>
+      <small class="scenario-print">אפשר לברר מחירים גם בלי לתאם הדגמה · <bdi dir="ltr">bigplanner.co.kr/fire-safety-ai/he/#cost-inquiry</bdi></small>
     </div>
   </section>
       <section class="calculator-method" aria-labelledby="method-title">
