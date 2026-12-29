@@ -30,6 +30,14 @@ const styles = readFileSync(new URL('./landing.css', import.meta.url), 'utf8');
 const handoverTemplate = readFileSync(new URL('./shift-handover.html', import.meta.url), 'utf8');
 const cueTimes = ['00:00:00.000', '00:00:04.400', '00:00:09.800', '00:00:15.300', '00:00:21.400', '00:00:27.000'];
 const englishOverviewDownload = `<a href="${fireSafetyEnglishOverviewPdf}" download="bigplanner-facilities-ai-en.pdf">Download the facilities AI overview (PDF)</a>`;
+const englishCleaningPractice = `<section class="screen-only" aria-labelledby="practice-title">
+        <h2 id="practice-title">Cleaning complete, maintenance inspection pending</h2>
+        <p>Time the handover and follow-up call for a fictional report of a wet floor in a shared washroom.</p>
+        <div class="links">
+          <a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
+          <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>
+        </div>
+      </section>`;
 
 function resourceFeedTags({ code, feedPath }, guideTitle) {
   const title = code === 'en' ? 'Facilities operations resources RSS' : escapeHtml(`${guideTitle} RSS`);
@@ -68,7 +76,9 @@ function renderHandover(language, content, formAction) {
     requestUrl: escapeHtml(requestUrl),
     formAction: escapeHtml(formAction),
   };
-  const template = handoverTemplate.replace('{{overviewDownload}}', code === 'en' ? englishOverviewDownload : '');
+  const template = handoverTemplate
+    .replace('{{overviewDownload}}', code === 'en' ? englishOverviewDownload : '')
+    .replace('{{cleaningPractice}}', code === 'en' ? englishCleaningPractice : '');
   return template.replace(/{{(\w+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key) || !values[key]) throw new Error(`Missing handover ${code} value for ${key}`);
     return values[key];

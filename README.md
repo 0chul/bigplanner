@@ -4,6 +4,12 @@
 
 BigPlanner Partners' AI tenant service desk uses building manuals to answer routine questions and records requests that facilities staff need to follow up across shifts.
 
+## 미화 후 남은 점검 · Cleaning and repair handover
+
+바닥을 닦은 뒤 같은 자리에 물이 다시 고였습니다. 다음 근무자가 확인할 일은 무엇일까요? [한영 실습지](https://bigplanner.co.kr/fire-safety-ai/cleaning-repair-handover.pdf)로 접수와 후속 확인에 걸린 시간을 따로 재고 [인계대장·인력 계산표·시연 평가표 묶음](https://bigplanner.co.kr/fire-safety-ai/cleaning-repair-kit.zip)을 내려받으세요.
+
+The cleaner has finished, but a puddle has returned. Use [the English drill on page 2](https://bigplanner.co.kr/fire-safety-ai/cleaning-repair-handover.pdf#page=2) to practise the handover and time the follow-up calls. [Download the drill and four Excel workbooks](https://bigplanner.co.kr/fire-safety-ai/cleaning-repair-kit.zip) or [request a demo using a fictional case](https://bigplanner.co.kr/fire-safety-ai/en/request/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=en).
+
 ## 시연에서 확인할 세 가지 · Three checks for a facilities AI demo
 
 [한·영 Excel 평가표](https://bigplanner.co.kr/fire-safety-ai/facilities-ai-demo-scorecard.xlsx)로 방문 주차 안내, 냉방 민원 인계, 주말 작업 승인을 점검하세요. [가상 사례 열기](https://bigplanner.co.kr/fire-safety-ai/resources/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko#demo-scorecard) · [비용·연동 문의](https://bigplanner.co.kr/fire-safety-ai/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko#cost-inquiry)

@@ -143,6 +143,19 @@ test('staffing planner downloads disclose tab languages and only those tabs can 
   }
 });
 
+test('the printed cleaning drill accepts the two published referral links only', () => {
+  for (const [campaign,lang] of [['launch','ko'], ['global','en']]) {
+    const tags = { utm_source:'handover_drill', utm_medium:'referral',
+      utm_campaign:'fire_safety_' + campaign, utm_content:lang };
+    const input = new URLSearchParams({ ...tags, task: 'fictional', minutes: '10' });
+    assert.deepEqual(publishedCampaign(input), tags);
+    input.set('utm_content', 'ja');
+    assert.equal(publishedCampaign(input), undefined);
+    input.set('utm_content', lang === 'en' ? 'ko' : 'en');
+    assert.equal(publishedCampaign(input), undefined);
+  }
+});
+
 test('pricing links propagate only known campaign fields', () => {
   for (const [source, campaign, content] of [
     ['github_release', 'launch', 'pilot_cost_ko'], ['github_release', 'global', 'pilot_cost_en'],
