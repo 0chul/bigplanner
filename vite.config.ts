@@ -23,6 +23,9 @@ export default defineConfig(() => {
           skipWaiting: true,
           clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          // A link from a feed can target a section that did not exist in the
+          // installed worker's HTML. Let the library's network route run first.
+          globIgnores: ['fire-safety-ai/**/resources/index.html', 'fire-safety-ai/resources/index.html', '**/node_modules/**/*'],
           navigateFallbackDenylist: [
             new RegExp(`^/fire-safety-ai/(?:${fireSafetyStaticSlugs.join('|')})(?:/|\\?|$)`),
             /^\/robots\.txt$/i,
@@ -33,6 +36,18 @@ export default defineConfig(() => {
             /\.txt$/i,
           ],
           runtimeCaching: [
+            {
+              // Cache only the public, parameter-free library pages, never referrals or form data.
+              urlPattern: ({ request, url, sameOrigin }) =>
+                sameOrigin && request.mode === 'navigate' && !url.search &&
+                /^\/fire-safety-ai\/(?:[a-zA-Z-]+\/)?resources\/(?:index\.html)?$/.test(url.pathname),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'facilities-resource-library',
+                networkTimeoutSeconds: 5,
+                cacheableResponse: { statuses: [200] },
+              }
+            },
             {
               // Storage(이미지 등) 요청만 캐싱하도록 정규식 수정 (REST API는 캐싱 제외)
               urlPattern: /^https:\/\/injrbniytgtubemniaps\.supabase\.co\/storage\/v1\/object\/public\/.*/i,
