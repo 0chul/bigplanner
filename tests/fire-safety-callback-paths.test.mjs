@@ -140,6 +140,21 @@ try {
   for (const lang of ['ko','en']) {
     const root = base + (lang === 'ko' ? '' : 'en/');
     await page.goto(root + 'after-hours-hvac-request/?private=PrivateQA');
+    await page.click('a[href="#compare-hvac"]');
+    await page.waitForSelector('#compare-hvac:target');
+    const cases = await page.$$('.hvac-cases details');
+    assert.equal(cases.length, 2);
+    for (const item of cases) {
+      await item.$eval('summary', button => button.click());
+      assert.ok(await item.evaluate(el => el.open && el.querySelectorAll('p').length === 2));
+    }
+    const email = new URL(await page.$eval('.hvac-contact a', a => a.href));
+    assert.equal(email.protocol, 'mailto:');
+    assert.equal(email.pathname, 'bigplanner0799@gmail.com');
+    assert.ok(!email.href.includes('PrivateQA'));
+    assert.match(email.searchParams.get('subject'), lang === 'ko' ? /냉난방/ : /HVAC/);
+    assert.match(email.searchParams.get('body'), lang === 'ko' ? /연동/ : /compatibility/);
+    assert.equal(await page.$(link), null);
     const demos = await page.$$eval('a[href*="topic=cooling"]', links => links.map(a => a.href));
     assert.equal(demos.length,2);
     assert.equal(demos[0],demos[1]);
@@ -149,11 +164,15 @@ try {
     const pdf = await page.pdf({format:'A4',preferCSSPageSize:true});
     assert.equal((Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1);
     if (lang === 'ko') {
-      const url = await page.$eval(link, a => a.href);
-      await page.goto(url);
+      assert.equal(await page.$eval('#compare-hvac a[href^="tel:"]', a => a.href), 'tel:+8227900799');
+      // Older shared callback URLs should still open the right topic.
+      const saved = new URL(demos[0]);
+      saved.searchParams.delete('topic');
+      saved.hash = callback;
+      await page.goto(saved.href);
       await clear();
       assert.equal(await page.$eval('#fa-call-topic', el => el.value), '냉난방 연장 신청과 고장 접수');
-    } else assert.equal(await page.$(link), null);
+    }
     await page.goto(demos[0]);
     await page.locator('button[name=role][value=site]').click();
     await page.locator('#fa-demo-company').fill('SampleQA');

@@ -53,6 +53,15 @@
     .fields dd { margin: 0; min-height: 1.4rem; color: #40574d; }
     footer { border-block-start: 1px solid var(--line); border-block-end: 0; }
     @media (max-width: 29rem) { .fields > div { grid-template-columns: 1fr; gap: .1rem; } }
+    .hvac-cases { margin-block: 1.1rem; border-block-start: 1px solid #cbd8d2; }
+    .hvac-cases details { border-block-end: 1px solid #cbd8d2; }
+    .hvac-cases summary { cursor: pointer; font-weight: 680; color: var(--green); padding: .85rem .1rem; }
+    .hvac-cases summary::marker { color: var(--green); }
+    .hvac-cases details[open] { background: var(--paper); }
+    .hvac-cases details[open] summary, .hvac-cases details p { padding-inline: .85rem; }
+    .hvac-cases details p { margin: 0; padding-block-end: .75rem; }
+    .hvac-contact { font-size: .95rem; margin-block: .65rem 1rem; }
+    #compare-hvac { scroll-margin-top: 1rem; }
     @media print {
       @page { margin: 15mm; }
       body { color: #000; font-size: 11pt; }
@@ -77,6 +86,7 @@
           <a class="button" href="after-hours-hvac-request.txt" download>무료 텍스트 양식 받기</a>
           <button class="button secondary" id="print-request" type="button" hidden>빈 양식 인쇄</button>
           <a href="#blank-form">신청 항목 보기</a>
+          <a href="#compare-hvac">냉방 민원 인계 예시 2건</a>
         </div>
         <details class="fs-share share screen-only" data-fs-share>
           <summary>링크 공유</summary>
@@ -93,14 +103,27 @@
       </div>
     </section>
     <div class="wrap">
-      <section class="screen-only" aria-labelledby="route-title">
+      <section id="compare-hvac" class="screen-only" aria-labelledby="route-title">
         <h2 id="route-title">연장 운전과 냉난방 불편을 구분하기</h2>
         <p>야간 회의나 휴일 행사처럼 미리 예정된 사용은 연장 운전으로 접수합니다. 평상시 운전 시간에 실내가 계속 덥거나 냉난방 설비가 작동하지 않는 경우는 고장·불편 접수로 전달합니다. 긴급 상황은 건물의 기존 신고 절차를 따릅니다.</p>
-        <p>“오늘만 저녁 9시까지 냉방을 연장해 주세요”와 “가동 시간인데도 회의실이 더워요”를 예로 들어, AI가 접수한 뒤 운영팀과 시설팀이 각각 확인할 내용을 비교해 보세요.</p>
+        <p>같은 5층 회의실에서 들어온 두 가지 가상 문의입니다. 문장을 펼쳐 입주사에 할 질문과 다음 근무자에게 남길 기록을 비교해 보세요.</p>
+        <div class="hvac-cases">
+          <details>
+            <summary>“토요일에도 회의실 냉방을 켜 주세요.”</summary>
+            <p><strong>입주사에 물어볼 내용</strong>　토요일 몇 시부터 몇 시까지 필요하신가요? 5층 회의실만 사용하시나요?</p>
+            <p><strong>인계 기록</strong>　연장 운전 요청 접수. 운영팀이 대상 구역과 시간을 확인하고 비용 승인 필요 여부를 검토한 뒤 입주사에 회신합니다. 운전 일정은 아직 미확정입니다.</p>
+          </details>
+          <details>
+            <summary>“지금 냉방이 켜져 있는데 회의실이 더워요.”</summary>
+            <p><strong>입주사에 물어볼 내용</strong>　언제부터 더웠나요? 회의실 전체가 더운가요, 일부 자리만 그런가요?</p>
+            <p><strong>인계 기록</strong>　5층 회의실 냉방 불편 접수. 시설팀이 증상과 위치를 확인하고 현장 점검 담당자와 회신 예정 시각을 정합니다. 원인은 점검 전까지 미확인으로 남깁니다.</p>
+          </details>
+        </div>
         <div class="actions">
           <a href="/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=cooling#demo-request">냉난방 문의 구분 시연 신청</a>
-          <a href="/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">AI 도입 전화 상담 요청</a>
+          <a href="tel:+8227900799">도입 상담 전화 02-790-0799</a>
         </div>
+        <p class="hvac-contact">비용부터 확인하려면 <a href="mailto:bigplanner0799@gmail.com?subject=%EB%83%89%EB%82%9C%EB%B0%A9%20%EB%AF%BC%EC%9B%90%20%EA%B4%80%EB%A6%AC%20AI%20%EB%8F%84%EC%9E%85%20%EB%B9%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98&amp;body=%ED%9A%8C%EC%9D%98%EC%8B%A4%20%EB%83%89%EB%B0%A9%20%EC%97%B0%EC%9E%A5%20%EC%8B%A0%EC%B2%AD%EA%B3%BC%20%EA%B3%A0%EC%9E%A5%20%EC%8B%A0%EA%B3%A0%EB%A5%BC%20%EA%B5%AC%EB%B6%84%ED%95%B4%20%EC%A0%91%EC%88%98%ED%95%98%EB%8A%94%20AI%20%EC%B1%97%EB%B4%87%EC%9D%84%20%EA%B2%80%ED%86%A0%ED%95%98%EA%B3%A0%20%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%B4%88%EA%B8%B0%20%EB%B9%84%EC%9A%A9%EA%B3%BC%20%EC%9B%94%20%EC%9D%B4%EC%9A%A9%EB%A3%8C%20%EC%82%B0%EC%A0%95%20%EA%B8%B0%EC%A4%80%2C%20%EA%B8%B0%EC%A1%B4%20%EA%B4%80%EB%A6%AC%EB%8C%80%EC%9E%A5%EA%B3%BC%20%EC%97%B0%EB%8F%99%ED%95%A0%20%EB%95%8C%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%82%AC%ED%95%AD%EC%9D%84%20%EC%9D%B4%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%A8%BC%EC%A0%80%20%EC%95%8C%EB%A0%A4%20%EC%A3%BC%EC%84%B8%EC%9A%94.">견적 문의 메일 쓰기</a> · <bdi>bigplanner0799@gmail.com</bdi></p>
         <ol>
           <li><strong>입주사 담당자가 신청합니다.</strong> 건물·층·호실 또는 공조 구역, 냉방·난방 구분, 시작일과 종료일 및 건물 현지 시각을 적습니다. 자정을 넘기면 종료 날짜도 별도로 씁니다.</li>
           <li><strong>관리자가 일정을 확인합니다.</strong> 정규 운전 시간, 접수 마감, 휴일 기준, 취소 조건과 비용 승인 필요 여부를 건물의 운영 기준과 대조합니다. 반복 요청은 적용 날짜를 건별로 확인합니다.</li>
