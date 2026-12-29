@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { facilitiesEmail, fireSafetyLanguages, siteOrigin } from '../src/utils/fireSafetyLocales.js';
 import { escapeHtml } from '../scripts/fire-safety-global/sharing.js';
+import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const built = path => read('../dist' + path);
@@ -19,7 +20,7 @@ alternate['x-default'] = alternate.en;
 const attr = (tag, key) => tag.match(new RegExp('\\s' + key + '="([^"]*)"', 'i'))?.[1]?.replaceAll('&amp;', '&');
 const hrefs = html => [...html.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attr(tag, 'href')).filter(Boolean);
 
-for (const { code, hotelPath, resourcesPath, quotePath, requestPath } of locales) {
+for (const { code, path, hotelPath, resourcesPath, quotePath, requestPath } of locales) {
   test(code + ' hotel handover is discoverable and linked to the local product', () => {
     const html = built(hotelPath + 'index.html');
     const head = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => tag);
@@ -32,7 +33,26 @@ for (const { code, hotelPath, resourcesPath, quotePath, requestPath } of locales
     assert.ok(hrefs(built(resourcesPath + 'index.html')).includes(hotelPath), 'Missing local resources link');
     const links = hrefs(html);
     assert.ok(links.includes(quotePath), 'Missing quote link');
-    assert.ok(links.includes(code === 'ko' ? '/fire-safety-ai/#demo-request' : requestPath), 'Missing demo link');
+    const tags = {
+      utm_source: 'hotel_desk', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global',
+      utm_content: code.toLowerCase(),
+    };
+    const actions = links.filter(href => !href.startsWith('mailto:')).map(href => new URL(href, siteOrigin));
+    function checkAction(target, count, extra = {}) {
+      const matches = actions.filter(url => url.pathname + url.hash === target);
+      assert.equal(matches.length, count, target);
+      for (const url of matches) {
+        assert.equal(url.origin, siteOrigin);
+        const params = { ...tags, ...extra };
+        assert.equal(url.searchParams.size, Object.keys(params).length);
+        assert.deepEqual(Object.fromEntries(url.searchParams), params);
+        assert.deepEqual(publishedCampaign(url.searchParams), tags);
+      }
+    }
+    checkAction(path + '#sample-cooling', 1);
+    checkAction(requestPath, 2, { topic: 'cooling' });
+    checkAction(path + '#callback-request', code === 'ko' ? 2 : 0);
   });
 
   test(code + ' hotel handover renders all local choices and a fixed public email draft', () => {

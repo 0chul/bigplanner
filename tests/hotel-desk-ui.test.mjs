@@ -11,9 +11,20 @@ const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH || 
 try{
 const page=await browser.newPage();
 page.setDefaultTimeout(7000);
+await page.setCacheEnabled(false);
 await page.setBypassServiceWorker(true);await page.setRequestInterception(true);
 const problems=[];page.on('pageerror',e=>problems.push(e.message));
-page.on('request',r=>r.url().startsWith(origin+'/')&&r.method()==='GET'?r.continue():r.abort());
+page.on('request', r => {
+  if (r.method() !== 'GET') problems.push(r.method());
+  return r.url().startsWith(origin + '/') && r.method() === 'GET' ? r.continue() : r.abort();
+});
+const mobile = { width: 390, height: 844 };
+const hotelWords = { ko: /호텔|객실/, en: /hotel|guest room/i, ja: /客室/, 'zh-Hant': /客房/ };
+const links = () => page.$$eval('a', anchors => anchors.map(a => a.href));
+async function openLocal(href) {
+  assert.equal(new URL(href).origin, origin);
+  assert.equal((await page.goto(href, { waitUntil: 'load' })).status(), 200);
+}
 await page.evaluateOnNewDocument(()=>{
  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async note=>{window.fakeNote=note;}}});
  window.print=()=>{window.requestPrint=true};
@@ -22,9 +33,22 @@ for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja'
  const hotel=path+'hotel-maintenance-handover/';
  const c=JSON.parse(readFileSync('scripts/fire-safety-global/hotel-desk/'+code.toLowerCase()+'.json','utf8'));
  assert.ok(readFileSync('dist'+feedPath,'utf8').includes(hotel));
- const current=await page.goto(origin+hotel+'?probe=PrivateQA',{waitUntil:'domcontentloaded'});
- assert.equal(current.status(),200);
+ await page.setViewport(mobile);
+ await openLocal(origin + hotel + '?probe=PrivateQA&topic=parking');
  await page.waitForSelector('button#copy:enabled');
+ const before = await links();
+ assert.ok(before.every(href => !/PrivateQA|topic=parking/.test(href)));
+ const sample = await page.$eval('.lead .guide-actions a[data-guide-case]', a => a.href);
+ const demo = await page.$eval('.lead .guide-actions a[data-guide-demo]', async a => {
+   await document.fonts.ready;
+   const rect = a.getBoundingClientRect();
+   return rect.top >= 0 && rect.bottom <= innerHeight && rect.height > 0 &&
+     getComputedStyle(a).visibility === 'visible' && a.textContent.trim() ? a.href : null;
+ });
+ assert.ok(demo, code + ' hotel demo must be visible without scrolling');
+ assert.equal(demo, await page.$eval('.business .primary', a => a.href));
+ const callbacks = await page.$$eval('a[href$="#callback-request"]', els => els.map(a => a.href));
+ assert.deepEqual(callbacks, code === 'ko' ? [callbacks[0], callbacks[0]] : []);
  assert.equal(await page.$$eval('.follow li:not([hidden])',els=>els.length),3);
  await page.click('#sample');
  assert.deepEqual(await page.$$eval('.follow li:not([hidden])',els=>els.map(el=>el.textContent)),[c.flags[0],c.flags[3],c.recheck]);
@@ -50,6 +74,7 @@ for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja'
    return count;
  });
  assert.equal(count,150);
+ assert.deepEqual(await links(), before, 'Worksheet choices must stay local');
  await page.click('#sample');await page.click('#print');
  assert.equal(await page.evaluate(()=>window.requestPrint),true);
  await page.emulateMediaType('print');
@@ -60,7 +85,35 @@ for (const {code,path,feedPath,resourcesPath} of langs.filter(x=>['ko','en','ja'
  assert.equal(await page.$eval('#sample-caption',el=>el.hidden),true);
  await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:undefined});});
  await page.click('#copy');assert.equal(await page.$eval('.notice',n=>n.textContent),c.copyFailed);
- console.log(code,'150 combinations, A4, copy, reset OK');
+ await page.setViewport(mobile);
+ await openLocal(sample);
+ await page.waitForSelector('#fa-scenario-1[aria-current="step"]', { visible: true });
+ assert.equal(new URL(page.url()).hash, '#sample-cooling');
+ await openLocal(demo);
+ await page.locator('button[name="role"][value="site"]').click();
+ await page.waitForFunction(() => window.dataLayer?.some(e =>
+   e[1] === 'fire_safety_demo_form_start' && e[2]?.source === 'hotel_desk'));
+ await page.locator('#fa-demo-company').fill('QA');
+ await page.locator('.fa-form-next').click();
+ await page.locator('#fa-demo-name').fill('QA');
+ await page.locator('#fa-demo-email').fill('qa@example.invalid');
+ await page.locator('.fa-form-next').click();
+ const suggestion = '.fa-topic-suggestion [data-topic="cooling"]';
+ await page.waitForSelector(suggestion, { visible: true });
+ assert.match(await page.$eval(suggestion, el => el.textContent), hotelWords[code]);
+ assert.equal(await page.$eval('#fa-demo-interests', el => el.value), '');
+ await page.click(suggestion);
+ const chosen = await page.$eval('#fa-demo-interests', el => el.value);
+ assert.match(chosen, hotelWords[code]);
+ assert.equal(chosen, await page.$eval(suggestion, el => el.getAttribute('aria-label')));
+ assert.equal(await page.$eval('#fa-demo-consent', el => el.checked), false);
+ if (code === 'ko') {
+   await openLocal(callbacks[0]);
+   await page.waitForSelector('#callback-request[open]', { visible: true });
+   await page.waitForFunction(() => window.dataLayer?.some(e =>
+     e[1] === 'fire_safety_callback_open' && e[2]?.source === 'hotel_desk'));
+ }
+ console.log(code,'150 combinations, A4, copy, reset, mobile hotel demo OK');
 }
 assert.deepEqual(problems,[]);console.log('PASS');
 }finally{await browser.close();await web.close()}

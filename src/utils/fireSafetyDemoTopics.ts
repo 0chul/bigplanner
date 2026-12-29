@@ -92,8 +92,17 @@ const labels: Record<string, TopicCopy> = {
   },
 };
 
-export function topicCopy(locale: string) {
-  return labels[locale] ?? labels.ko;
+const hotelCooling: Record<string, string> = {
+  ko: '호텔 객실 냉방 불편 접수와 프런트·시설팀 인계',
+  en: 'Handing a hotel room cooling issue from the front desk to engineering',
+  ja: '客室の冷房トラブルをフロントから設備担当へ引き継ぐ',
+  'zh-Hant': '客房冷氣報修及前台與工程部的交接',
+};
+
+export function topicCopy(locale: string, source?: string) {
+  const copy = labels[locale] ?? labels.ko;
+  if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
+  return copy;
 }
 
 export function directTopic(search: string): DemoTopic | undefined {

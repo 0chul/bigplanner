@@ -13,6 +13,27 @@ import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
+test('Only published hotel locales suggest the room handover example and preserve existing topics', () => {
+  for (const code of ['ko', 'en', 'ja', 'zh-Hant', 'de']) {
+    const tags = new URLSearchParams({utm_source: 'hotel_desk', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase()});
+    const source = publishedCampaign(tags)?.utm_source;
+    const normal = topicCopy(code);
+    const hotel = topicCopy(code, source);
+    if (code === 'de') {
+      assert.equal(source, undefined);
+      assert.deepEqual(hotel, normal);
+    } else {
+      assert.equal(source, 'hotel_desk');
+      assert.notEqual(hotel.cooling, normal.cooling);
+      assert.deepEqual({ ...hotel, cooling: normal.cooling }, normal);
+    }
+    tags.append('utm_source', 'private');
+    assert.equal(publishedCampaign(tags), undefined);
+    assert.deepEqual(topicCopy(code, 'other'), normal);
+  }
+});
+
 test('ToolsBot single source stays attached to its Japanese listing across languages', () => {
   const source = 'utm_source=toolsbot-com';
   const expected = {

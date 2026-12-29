@@ -50,6 +50,8 @@ export default function FacilitiesCallback() {
           source.current = 'faq_manual_guide';
         } else if (campaign?.utm_source === 'visitor_parking') {
           source.current = 'visitor_parking';
+        } else if (campaign?.utm_source === 'hotel_desk') {
+          source.current = 'hotel_desk';
         } else if (campaign?.utm_source === 'maintenance_request_form') {
           source.current = 'maintenance_request_form';
         } else {

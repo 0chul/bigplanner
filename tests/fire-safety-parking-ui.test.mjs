@@ -88,6 +88,7 @@ try {
     await p.waitForSelector('#fa-scenario-0[aria-current="step"]');
     await open(demo);
     await p.locator('button[name="role"][value="site"]').click();
+    await p.waitForFunction(()=>window.dataLayer?.some(e=>e[1]==='fire_safety_demo_form_start' && e[2]?.source==='visitor_parking'));
     await p.locator('#fa-demo-company').fill('QA');
     await p.locator('.fa-form-next').click();
     await p.locator('#fa-demo-name').fill('QA');

@@ -4,6 +4,7 @@ import {
   ChevronDown, ChevronRight, Ellipsis, Headphones, LoaderCircle, Mail, Pencil, Plus, X,
 } from 'lucide-react';
 import { appendDemoTopic, demoTopics, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
+import { referral } from '../utils/fireSafetyNavigation';
 import { supabase } from '../supabase';
 import FireSafetyInquiry from './FireSafetyInquiry';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
@@ -42,7 +43,11 @@ export default function FireSafetyDemoRequestForm({
 }: { locale?: string; translation?: DemoRequestFormTranslation; topic?: DemoTopic; onClose?: () => void } = {}) {
   const copy = translation?.form ?? demoRequestCopy.ko;
   const chat = demoConversation[locale];
-  const topics = topicCopy(locale);
+  const source = typeof window !== 'undefined'
+    ? referral(window.location.search, locale)?.utm_source : undefined;
+  const topics = topicCopy(locale, topic === 'cooling' ? source : undefined);
+  const worksheet: Record<string, string> =
+    source === 'hotel_desk' || source === 'visitor_parking' ? { source } : {};
   const [step, setStep] = useState<Step>('role');
   const [editing, setEditing] = useState<Answer>();
   const index = steps.indexOf(step);
@@ -89,7 +94,7 @@ export default function FireSafetyDemoRequestForm({
   function update<K extends keyof DemoFormValues>(key: K, value: DemoFormValues[K]) {
     if (!startedRef.current) {
       startedRef.current = true;
-      trackFireSafetyEvent('demo_form_start');
+      trackFireSafetyEvent('demo_form_start', worksheet);
     }
     setValues(current => ({ ...current, [key]: value }));
     setErrors(current => ({ ...current, [key]: undefined }));
@@ -109,7 +114,7 @@ export default function FireSafetyDemoRequestForm({
     if (Object.values(nextErrors).some(Boolean)) {
       if (!validationTrackedRef.current) {
         validationTrackedRef.current = true;
-        trackFireSafetyEvent('demo_form_invalid');
+        trackFireSafetyEvent('demo_form_invalid', worksheet);
       }
       if ((nextErrors.buildingCount || nextErrors.interests) && extrasRef.current) extrasRef.current.open = true;
       requestAnimationFrame(() => {
@@ -147,7 +152,7 @@ export default function FireSafetyDemoRequestForm({
       setComplete(true);
       setValues({ ...EMPTY_DEMO_FORM });
       attemptRef.current = null;
-      trackFireSafetyEvent('demo_request_success', { role: payload.role });
+      trackFireSafetyEvent('demo_request_success', { ...worksheet, role: payload.role });
       trackLeadConversion({
         leadType: 'fire_safety_demo',
         leadSource: locale === 'ko' ? 'fire_safety_landing' : 'fire_safety_international',
@@ -157,7 +162,7 @@ export default function FireSafetyDemoRequestForm({
     } catch {
       setSubmitError('failedRequest');
       requestAnimationFrame(() => bodyRef.current?.querySelector<HTMLElement>('[role="alert"]')?.focus());
-      trackFireSafetyEvent('demo_request_error');
+      trackFireSafetyEvent('demo_request_error', worksheet);
     } finally {
       window.clearTimeout(timeout);
       controllerRef.current = null;

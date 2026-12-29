@@ -32,7 +32,7 @@ export const guideActionStyles = `
   @media print { .guide-actions { display: none; } }
 `;
 
-export function guideActions({ code, path, requestPath }, source, requestLabel) {
+export function guideLinks({ code, path, requestPath }, source) {
   const parking = source === 'faq_manual_guide' || source === 'visitor_parking';
   const topic = parking ? 'parking' : 'cooling';
   const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
@@ -41,9 +41,15 @@ export function guideActions({ code, path, requestPath }, source, requestLabel) 
   });
   const sample = path + '?' + tags + '#sample-' + topic;
   const demo = (code === 'ko' ? path : requestPath) + '?' + tags + '&topic=' + topic + (code === 'ko' ? '#demo-request' : '');
-  const callback = code === 'ko' ? `<a href="${esc(path + '?' + tags + '#callback-request')}">전화 상담 요청</a>` : '';
+  const call = code === 'ko' ? path + '?' + tags + '#callback-request' : '';
+  return { sample, demo, call, topic };
+}
+
+export function guideActions(language, source, requestLabel) {
+  const { sample, demo, call, topic } = guideLinks(language, source);
+  const callback = call ? `<a href="${esc(call)}">전화 상담 요청</a>` : '';
   return `<div class="guide-actions">
-          <a data-guide-case href="${esc(sample)}">${esc(labels[code][parking ? 0 : 1])}</a>
+          <a data-guide-case href="${esc(sample)}">${esc(labels[language.code][topic === 'parking' ? 0 : 1])}</a>
           <a data-guide-demo="${topic}" href="${esc(demo)}">${esc(requestLabel)}</a>
           ${callback}
         </div>`;

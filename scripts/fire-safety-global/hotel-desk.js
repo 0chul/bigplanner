@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { facilitiesEmail, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml as esc } from './sharing.js';
+import { guideActions, guideActionStyles, guideLinks } from './guide-actions.js';
 
 export const hotelDesks = fireSafetyLanguages
   .filter(({ code }) => ['ko', 'en', 'ja', 'zh-Hant'].includes(code))
@@ -21,7 +22,9 @@ const bell = `<svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-
   <path d="M5 40h62M10 33a26 26 0 0 1 52 0ZM36 7V3m-5 0h10M20 22q3-6 10-8"/><path d="M11 46h51" stroke-width="2"/>
 </svg>`;
 
-function render({ code, locale, path, hotelPath, resourcesPath, requestPath, quotePath, copy: c }) {
+function render(desk) {
+  const { code, locale, path, hotelPath, resourcesPath, quotePath, copy: c } = desk;
+  const { demo, call } = guideLinks(desk, 'hotel_desk');
   const canonical = siteOrigin + hotelPath;
   const mail = 'mailto:' + facilitiesEmail + '?subject=' + encodeURIComponent(c.subject)
     + '&body=' + encodeURIComponent(c.ask + '\n\n' + canonical);
@@ -45,7 +48,7 @@ function render({ code, locale, path, hotelPath, resourcesPath, requestPath, quo
   <meta property="og:title" content="${esc(c.title)}">
   <meta property="og:description" content="${esc(c.description)}">
   <meta property="og:url" content="${canonical}">
-  <style>${css}</style>
+  <style>${guideActionStyles}\n${css}</style>
   <script src="/fire-safety-ai/hotel-desk.js" defer></script>
 </head>
 <body>
@@ -62,6 +65,7 @@ function render({ code, locale, path, hotelPath, resourcesPath, requestPath, quo
       <h1>${esc(c.heading)}</h1>
       <p>${esc(c.intro)}</p>
       <p class="warning">${esc(c.alert)}</p>
+      ${guideActions(desk, 'hotel_desk', c.demo)}
     </div>
     <div class="desk">
       <section class="choices" aria-labelledby="desk-title">
@@ -101,10 +105,10 @@ function render({ code, locale, path, hotelPath, resourcesPath, requestPath, quo
       <h2 id="vendor-title">${esc(c.pitch)}</h2>
       <p>${esc(c.detail)}</p>
       <div class="actions">
-        <a class="primary" href="${requestPath}">${esc(c.demo)}</a>
+        <a class="primary" href="${esc(demo)}">${esc(c.demo)}</a>
         <a href="${quotePath}">${esc(c.quote)}</a>
         <a href="${esc(mail)}">${esc(c.email)}</a>
-        ${code === 'ko' ? `<a href="/fire-safety-ai/#callback-request">${esc(c.callback)}</a>` : ''}
+        ${call ? `<a href="${esc(call)}">${esc(c.callback)}</a>` : ''}
       </div>
     </section>
   </main>
