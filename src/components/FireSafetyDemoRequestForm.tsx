@@ -47,7 +47,7 @@ export default function FireSafetyDemoRequestForm({
     ? referral(window.location.search, locale)?.utm_source : undefined;
   const topics = topicCopy(locale, topic === 'cooling' ? source : undefined);
   const worksheet: Record<string, string> =
-    source === 'hotel_desk' || source === 'visitor_parking' ? { source } : {};
+    source === 'hotel_desk' || source === 'visitor_parking' || source === 'after_hours_hvac_guide' ? { source } : {};
   const [step, setStep] = useState<Step>('role');
   const [editing, setEditing] = useState<Answer>();
   const index = steps.indexOf(step);

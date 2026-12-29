@@ -122,6 +122,42 @@ try {
       [base + tags('blog_header_video') + callback,'_blank','noopener']);
   }
   await page.setViewport({width:320, height:760});
+  for (const lang of ['ko','en']) {
+    const root = base + (lang === 'ko' ? '' : 'en/');
+    await page.goto(root + 'after-hours-hvac-request/?private=PrivateQA');
+    const demos = await page.$$eval('a[href*="topic=cooling"]', links => links.map(a => a.href));
+    assert.equal(demos.length,2);
+    assert.equal(demos[0],demos[1]);
+    assert.ok(!demos[0].includes('PrivateQA'));
+    assert.ok(demos[0].startsWith(lang === 'ko' ? root + '?' : root + 'request/?'));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true);
+    const pdf = await page.pdf({format:'A4',preferCSSPageSize:true});
+    assert.equal((Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1);
+    if (lang === 'ko') {
+      const url = await page.$eval(link, a => a.href);
+      await page.goto(url);
+      await clear();
+      assert.equal(await page.$eval('#fa-call-topic', el => el.value), '냉난방 연장 신청과 고장 접수');
+    } else assert.equal(await page.$(link), null);
+    await page.goto(demos[0]);
+    await page.locator('button[name=role][value=site]').click();
+    await page.locator('#fa-demo-company').fill('SampleQA');
+    await page.locator('.fa-form-next').click();
+    await page.locator('#fa-demo-name').fill('QA');
+    await page.locator('#fa-demo-email').fill('qa@example.invalid');
+    assert.equal(!!(await page.$('[data-source=demo_contact]')),lang === 'ko');
+    await page.locator('.fa-form-next').click();
+    const suggestion = '.fa-topic-suggestion [data-topic=cooling]';
+    await page.waitForSelector(suggestion, { visible: true });
+    const label = lang === 'ko' ? '냉난방 연장 신청과 고장 접수를 구분하는 방법'
+      : 'Distinguishing after-hours HVAC requests from equipment faults';
+    assert.ok((await page.$eval(suggestion, el => el.getAttribute('aria-label'))).endsWith(label));
+    assert.equal(await page.$eval('#fa-demo-interests', el => el.value),'');
+    await page.click(suggestion);
+    assert.equal(await page.$eval(suggestion, el => el.getAttribute('aria-pressed')), 'true');
+    assert.equal(await page.$eval('#fa-demo-interests', el => el.value),label);
+    assert.equal(await page.$eval('#fa-demo-consent', el => el.checked),false);
+  }
   const campaign = source => '?utm_source=' + source + '&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko';
   for (const [search, topic] of [
     [campaign('visitor_parking'), '방문차량 등록과 장애 접수'],

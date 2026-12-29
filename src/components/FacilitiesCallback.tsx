@@ -14,6 +14,7 @@ function topicFor(source: string) {
   switch (source) {
     case 'naver_demo': return demoTopic;
     case 'hotel_desk': return '호텔 객실 점검 인계';
+    case 'after_hours_hvac_guide': return '냉난방 연장 신청과 고장 접수';
     case 'visitor_parking': return '방문차량 등록과 장애 접수';
     case 'maintenance_request_form': return '시설보수 접수와 재점검 인계';
     case 'naver_faq':
@@ -72,6 +73,8 @@ export default function FacilitiesCallback() {
           source.current = 'visitor_parking';
         } else if (campaign?.utm_source === 'hotel_desk') {
           source.current = 'hotel_desk';
+        } else if (campaign?.utm_source === 'after_hours_hvac_guide' && campaign.utm_content === 'ko') {
+          source.current = 'after_hours_hvac_guide';
         } else if (campaign?.utm_source === 'maintenance_request_form') {
           source.current = 'maintenance_request_form';
         } else {

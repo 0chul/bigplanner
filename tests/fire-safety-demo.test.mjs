@@ -34,6 +34,26 @@ test('Only published hotel locales suggest the room handover example and preserv
   }
 });
 
+test('HVAC worksheet tags accept only the two public language pairs and fixed local copy', () => {
+  for (const code of ['ko', 'en', 'fr', 'ja']) {
+    const tags = new URLSearchParams({utm_source: 'after_hours_hvac_guide', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code});
+    const source = publishedCampaign(tags)?.utm_source;
+    const normal = topicCopy(code);
+    const next = topicCopy(code, source);
+    if (code === 'ko' || code === 'en') {
+      assert.equal(source, 'after_hours_hvac_guide');
+      assert.match(next.cooling, /냉난방 연장 신청과 고장 접수|after-hours HVAC requests/);
+      assert.deepEqual({ ...next, cooling: normal.cooling }, normal);
+    } else {
+      assert.equal(source, undefined);
+      assert.deepEqual(next, normal);
+    }
+    tags.set('utm_campaign', code === 'ko' ? 'fire_safety_global' : 'fire_safety_launch');
+    assert.equal(publishedCampaign(tags), undefined);
+  }
+});
+
 test('ToolsBot single source stays attached to its Japanese listing across languages', () => {
   const source = 'utm_source=toolsbot-com';
   const expected = {
