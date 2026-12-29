@@ -125,6 +125,9 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-page section + section { border-block-start: 1px solid var(--rule); }
 .intake-page section > p { max-width: 66ch; margin-block-start: .55rem; }
 .intake-notice { padding: .7rem .9rem; border-inline-start: 3px solid var(--green); background: var(--paper); }
+.intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
+.intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -301,6 +304,15 @@ footer { color: var(--muted); font-size: .9rem; }
         <a href="/fire-safety-ai/fi/demo-video/">Katso 27 sekunnin esittely jäähdytysilmoituksesta (koreankielinen käyttöliittymä, suomenkielinen tekstitys)</a>
         <a href="/fire-safety-ai/fi/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä verkkoesittely</a>
       </div>
+      <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
+        <h3 id="intake-cost-title">Mitä vikailmoitusten vastaanotto tekoälychatbotilla maksaa?</h3>
+        <p>Mitkä lomakkeen kahdeksasta kohdasta chatbot käy läpi vuokralaisten kanssa ja mitkä huoltohenkilöstö täyttää? Pyydämme erilliset hinnat käyttöönotolle ja liitännälle nykyiseen vikailmoitusjärjestelmäämme.</p>
+        <div class="links">
+          <a href="/fire-safety-ai/fi/quote-request/">Laadi tarjouspyyntö</a>
+          <a href="mailto:bigplanner0799@gmail.com?subject=Tarjouspyynt%C3%B6%20kiinteist%C3%B6nhoidon%20teko%C3%A4lyavustajasta&amp;body=Mitk%C3%A4%20lomakkeen%20kahdeksasta%20kohdasta%20chatbot%20k%C3%A4y%20l%C3%A4pi%20vuokralaisten%20kanssa%20ja%20mitk%C3%A4%20huoltohenkil%C3%B6st%C3%B6%20t%C3%A4ytt%C3%A4%C3%A4%3F%20Pyyd%C3%A4mme%20erilliset%20hinnat%20k%C3%A4ytt%C3%B6%C3%B6notolle%20ja%20liit%C3%A4nn%C3%A4lle%20nykyiseen%20vikailmoitusj%C3%A4rjestelm%C3%A4%C3%A4mme.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Ffi%2Fmaintenance-request-form%2F%23example-title">Avaa viestiluonnos BigPlannerille</a>
+          
+        </div>
+      </aside>
     </section>
   </main>
   <footer><div class="wrap">

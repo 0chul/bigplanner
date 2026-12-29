@@ -125,6 +125,9 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-page section + section { border-block-start: 1px solid var(--rule); }
 .intake-page section > p { max-width: 66ch; margin-block-start: .55rem; }
 .intake-notice { padding: .7rem .9rem; border-inline-start: 3px solid var(--green); background: var(--paper); }
+.intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
+.intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -301,6 +304,15 @@ footer { color: var(--muted); font-size: .9rem; }
         <a href="/fire-safety-ai/zh-hant/demo-video/">觀看 27 秒冷氣報修示範（韓文介面、繁體中文字幕）</a>
         <a href="/fire-safety-ai/zh-hant/request/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=zh-hant">申請網上示範</a>
       </div>
+      <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
+        <h3 id="intake-cost-title">用 AI 聊天機器人受理報修，需要多少費用？</h3>
+        <p>這份報修單的八個欄位，哪些由聊天機器人詢問租戶，哪些由物業人員填寫？請分別提供初期建置費用及串接現有報修紀錄系統的費用。</p>
+        <div class="links">
+          <a href="/fire-safety-ai/zh-hant/quote-request/">製作詢價單</a>
+          <a href="mailto:bigplanner0799@gmail.com?subject=%E7%89%A9%E6%A5%AD%E7%AE%A1%E7%90%86%20AI%20%E8%81%8A%E5%A4%A9%E6%A9%9F%E5%99%A8%E4%BA%BA%E8%A9%A2%E5%83%B9&amp;body=%E9%80%99%E4%BB%BD%E5%A0%B1%E4%BF%AE%E5%96%AE%E7%9A%84%E5%85%AB%E5%80%8B%E6%AC%84%E4%BD%8D%EF%BC%8C%E5%93%AA%E4%BA%9B%E7%94%B1%E8%81%8A%E5%A4%A9%E6%A9%9F%E5%99%A8%E4%BA%BA%E8%A9%A2%E5%95%8F%E7%A7%9F%E6%88%B6%EF%BC%8C%E5%93%AA%E4%BA%9B%E7%94%B1%E7%89%A9%E6%A5%AD%E4%BA%BA%E5%93%A1%E5%A1%AB%E5%AF%AB%EF%BC%9F%E8%AB%8B%E5%88%86%E5%88%A5%E6%8F%90%E4%BE%9B%E5%88%9D%E6%9C%9F%E5%BB%BA%E7%BD%AE%E8%B2%BB%E7%94%A8%E5%8F%8A%E4%B8%B2%E6%8E%A5%E7%8F%BE%E6%9C%89%E5%A0%B1%E4%BF%AE%E7%B4%80%E9%8C%84%E7%B3%BB%E7%B5%B1%E7%9A%84%E8%B2%BB%E7%94%A8%E3%80%82%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fzh-hant%2Fmaintenance-request-form%2F%23example-title">撰寫給 BigPlanner 的郵件草稿</a>
+          
+        </div>
+      </aside>
     </section>
   </main>
   <footer><div class="wrap">
