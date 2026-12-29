@@ -8,6 +8,7 @@ import {
 } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { faqManualFor } from './faq-authoring.js';
+import { readBrief } from './quote-request.js';
 
 const styles = readFileSync(new URL('./adoption-guide/pilot.css', import.meta.url), 'utf8');
 const proposalCopy = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
@@ -156,6 +157,7 @@ ${alternates}
       </section>
       <section class="section" id="compare-costs" aria-labelledby="compare-heading">
         <h2 id="compare-heading">${escapeHtml(compareTitle)}</h2>
+        <p><a href="${language.quotePath}">${escapeHtml(readBrief(code).open)}</a></p>
         <p>${escapeHtml(lead)}</p>
         <p class="quote-formula">${escapeHtml(calc)}</p>
         <div class="quote-comparison" hidden ${inputCopy}></div>

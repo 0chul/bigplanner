@@ -46,8 +46,9 @@ try {
     assert.ok(feed, code + ' missing review article');
     const scorecard = entries.filter(item => item.includes('<link>' + siteOrigin + resourcesPath + '#demo-scorecard</link>'));
     assert.equal(scorecard.length, scorecardText[code] ? 1 : 0);
+    assert.ok(entries[0].includes('<link>' + siteOrigin + lang.quotePath + '</link>'));
     if (scorecard.length) {
-      assert.equal(scorecard[0], entries[0]);
+      assert.equal(scorecard[0], entries[1]);
       assert.ok(scorecard[0].includes(siteOrigin + scorecardFile));
       const questions = [...scorecard[0].matchAll(/href="([^"]+)"/g)].map(x => new URL(x[1].replaceAll('&amp;', '&'))).filter(u => u.hash);
       assert.deepEqual(questions.map(u => u.hash), ['#sample-parking','#sample-cooling','#sample-schedule','#cost-inquiry']);

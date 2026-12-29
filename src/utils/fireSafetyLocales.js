@@ -54,6 +54,7 @@ export const fireSafetyLanguages = [
   workloadPath: `${language.path}workload-calculator/`,
   workloadEmbedPath: `${language.path}workload-calculator/embed/`,
   adoptionPath: `${language.path}adoption-guide/`,
+  quotePath: `${language.path}quote-request/`,
 }));
 
 export const fireSafetyTranslations = fireSafetyLanguages.filter(({ code }) => code !== 'ko');

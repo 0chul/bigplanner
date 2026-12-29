@@ -25,6 +25,7 @@ import { pilotKits } from './pilot-kits.js';
 import { publicationDate } from './publication-dates.js';
 import { captionedDownload, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { readBrief } from './quote-request.js';
 import { readWalkthrough, worksheetFor } from './walkthrough.js';
 import { integrationCopy, integrationReview } from './integration.js';
 import { renderScorecard, scorecardFile, scorecardText } from './demo-scorecard.js';
@@ -318,7 +319,13 @@ export async function writeResourceFeeds(browser, distPath) {
         url: siteOrigin + feed.home + 'resources/#integration-review',
         body: integrationReview(feed.language, feed.language === 'ko' ? '온라인 시연 신청' : readLocalizedProduct(feed.language).formAction, true),
       };
-      const items = [review, clip, practiceArticle(feed, direction), calculator, ...articles];
+      const brief = readBrief(feed.language);
+      const briefUrl = siteOrigin + feed.home + 'quote-request/';
+      const rfq = {
+        url: briefUrl, title: brief.title,
+        body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(brief.intro)}</p><ol>${brief.items.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}</ol><p><a href="${briefUrl}">${escapeHtml(brief.open)}</a></p></div>`,
+      };
+      const items = [rfq, review, clip, practiceArticle(feed, direction), calculator, ...articles];
       if (scorecardText[feed.language]) {
         items.unshift({
           title: scorecardText[feed.language].title,

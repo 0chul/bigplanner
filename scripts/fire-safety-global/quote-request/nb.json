@@ -1,0 +1,45 @@
+{
+  "title": "Tilbudsforespørsel for en KI-chatbot til eiendomsdrift",
+  "description": "Lag en forespørsel til leverandører av programvare for eiendomsdrift. Sammenlign oppstartskostnader, månedspriser og kostnader for å koble til vedlikeholdsloggen på samme grunnlag.",
+  "open": "Lag en tilbudsforespørsel",
+  "intro": "Velg hvilke oppgaver tilbudet skal dekke. Kopier samme forespørsel til hver leverandør og sammenlign kostnadene for det første året.",
+  "sites": "Antall bygg",
+  "monthly": "Henvendelser per måned",
+  "unknown": "Avklares senere",
+  "tasks": "Oppgaver som skal inngå",
+  "choices": [
+    "Spørsmål om besøksparkering",
+    "Feilmeldinger og overlevering ved vaktskifte",
+    "Godkjenning av helgearbeid"
+  ],
+  "records": "Dagens vedlikeholdslogg",
+  "systems": [
+    "Regneark",
+    "FDV-system",
+    "Papir eller e-post",
+    "Nytt servicesenter"
+  ],
+  "preview": "Se gjennom forespørselen",
+  "reset": "Nullstill",
+  "invalid": "Oppgi et heltall fra 0 til 9999999 for henvendelser og fra 1 til 99999 for bygg, eller la feltene stå tomme.",
+  "subject": "Tilbudsforespørsel for en KI-assistent til eiendomsdrift",
+  "opening": "Vi ber om et tilbud på en KI-assistent som kan håndtere henvendelser fra leietakere på følgende vilkår.",
+  "requirements": "Vi ber om en spesifikasjon av følgende",
+  "items": [
+    "Oppstart, utarbeiding av byggets brukerveiledning og opplæring av ansatte.",
+    "Månedspriser, antall meldinger og varsler som er inkludert, og priser for forbruk utover grensene.",
+    "Integrasjonskostnader, gjenværende manuelle oppgaver og hvordan åpne saker kan eksporteres når avtalen utløper.",
+    "Totalkostnad for de første 12 månedene, valuta, hvordan avgifter er beregnet og forventet oppstartsdato."
+  ],
+  "closing": "Oppgi hva assistenten kan svare på direkte, og hva de ansatte må kontrollere eller godkjenne.",
+  "copy": "Kopier forespørselen",
+  "copied": "Forespørselen er kopiert",
+  "manual": "Merk og kopier forespørselen nedenfor.",
+  "save": "Lagre tekstfil",
+  "print": "Skriv ut",
+  "email": "Åpne e-postutkast til BigPlanner",
+  "notice": "Valgene dine blir i denne fanen. E-postknappen åpner et utkast med opplysningene som vises. Se gjennom utkastet før du sender det.",
+  "compare": "Sammenlign tilbud for det første året",
+  "help": "Spør om pris",
+  "back": "Ressurser for eiendomsdrift"
+}

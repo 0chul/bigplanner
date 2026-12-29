@@ -36,6 +36,7 @@ const releases = [
   ['2026-12-12T12:22:30Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', 'demo-video/#captioned-video'], // 48973649889, captioned MP4s
   ['2026-12-29T08:47:00Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', 'resources/#integration-review'],
   ['2026-12-29T10:09:00Z', 'ko en', 'resources/#demo-scorecard'],
+  ['2026-12-29T11:26:00Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', 'quote-request/'],
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

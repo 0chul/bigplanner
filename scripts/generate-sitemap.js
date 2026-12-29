@@ -47,6 +47,7 @@ async function generateSitemap() {
       { path: fireSafetyEnglishAfterHoursPath, priority: 0.8, changefreq: 'monthly' },
       ...faqManuals.map(({ faqPath }) => ({ path: faqPath, priority: 0.8, changefreq: 'monthly' })),
       ...fireSafetyLanguages.map(({ resourcesPath }) => ({ path: resourcesPath, priority: 0.8, changefreq: 'monthly' })),
+      ...fireSafetyLanguages.map(({ quotePath }) => ({ path: quotePath, priority: 0.8, changefreq: 'monthly' })),
       ...fireSafetyLanguages.map(({ workloadPath }) => ({ path: workloadPath, priority: 0.8, changefreq: 'monthly' })),
       {
         path: fireSafetyKoreanVideoPath,

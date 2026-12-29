@@ -1,0 +1,45 @@
+{
+  "title": "Angebotsanfrage für einen KI-Chatbot im Gebäudemanagement",
+  "description": "Erstellen Sie eine Anfrage an Anbieter von Gebäudemanagementsoftware. Vergleichen Sie Einrichtungskosten, monatliche Gebühren und die Anbindung an Ihr Wartungsprotokoll zu gleichen Bedingungen.",
+  "open": "Angebotsanfrage erstellen",
+  "intro": "Wählen Sie die gewünschten Aufgaben aus. Senden Sie allen Anbietern dieselbe Anfrage und vergleichen Sie anschließend die Gesamtkosten für das erste Jahr.",
+  "sites": "Anzahl der Gebäude",
+  "monthly": "Anfragen pro Monat",
+  "unknown": "Noch offen",
+  "tasks": "Gewünschte Aufgaben",
+  "choices": [
+    "Fragen zu Besucherparkplätzen",
+    "Reparaturmeldungen und Schichtübergaben",
+    "Freigaben für Arbeiten am Wochenende"
+  ],
+  "records": "Bisherige Wartungsdokumentation",
+  "systems": [
+    "Tabellenkalkulation",
+    "Software für Gebäudemanagement",
+    "Papier oder E-Mail",
+    "Neue Servicestelle einrichten"
+  ],
+  "preview": "Anfrage prüfen",
+  "reset": "Zurücksetzen",
+  "invalid": "Geben Sie für monatliche Anfragen eine ganze Zahl von 0 bis 9999999 und für Gebäude von 1 bis 99999 ein. Sie können die Felder auch leer lassen.",
+  "subject": "Angebotsanfrage für einen KI-Chatbot im Gebäudemanagement",
+  "opening": "Bitte erstellen Sie uns ein Angebot für einen KI-Assistenten zur Bearbeitung von Mieteranfragen unter den folgenden Bedingungen.",
+  "requirements": "Bitte führen Sie diese Punkte einzeln auf",
+  "items": [
+    "Kosten für die Einrichtung, die Aufbereitung des Gebäudehandbuchs und die Schulung des Personals.",
+    "Monatliche Gebühren, darin enthaltene Nachrichten und Benachrichtigungen sowie die Preise bei Überschreitung der jeweiligen Kontingente.",
+    "Kosten für die Systemanbindung, verbleibende manuelle Schritte und Möglichkeiten zum Export offener Vorgänge bei Vertragsende.",
+    "Gesamtkosten für die ersten 12 Monate, Währung, Angabe der Steuern und voraussichtlicher Betriebsbeginn."
+  ],
+  "closing": "Bitte geben Sie an, welche Fragen der Assistent direkt beantworten kann und wann eine Prüfung oder Freigabe durch das Personal erforderlich ist.",
+  "copy": "Anfrage kopieren",
+  "copied": "Anfrage kopiert",
+  "manual": "Markieren und kopieren Sie den folgenden Anfragetext.",
+  "save": "Als Textdatei speichern",
+  "print": "Drucken",
+  "email": "E-Mail an BigPlanner entwerfen",
+  "notice": "Ihre Auswahl bleibt in diesem Tab. Die E-Mail-Schaltfläche öffnet einen Entwurf mit den angezeigten Angaben. Prüfen Sie ihn vor dem Versand.",
+  "compare": "Angebote für das erste Jahr vergleichen",
+  "help": "Preise erfragen",
+  "back": "Materialien zum Gebäudemanagement"
+}

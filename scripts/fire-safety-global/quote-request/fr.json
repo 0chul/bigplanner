@@ -1,0 +1,45 @@
+{
+  "title": "Demande de devis pour un chatbot IA de gestion d’immeubles",
+  "description": "Préparez votre demande de devis pour les éditeurs de logiciels de gestion d’immeubles. Comparez à périmètre égal les frais de mise en service, l’abonnement mensuel et le raccordement à votre registre de maintenance.",
+  "open": "Préparer une demande de devis",
+  "intro": "Sélectionnez les tâches à couvrir. Copiez la même demande pour chaque fournisseur, puis comparez les coûts de la première année.",
+  "sites": "Nombre d’immeubles",
+  "monthly": "Demandes par mois",
+  "unknown": "À confirmer",
+  "tasks": "Prestations à inclure",
+  "choices": [
+    "Questions sur le stationnement des visiteurs",
+    "Demandes de réparation et consignes à la relève",
+    "Autorisation des travaux le week-end"
+  ],
+  "records": "Suivi actuel de la maintenance",
+  "systems": [
+    "Tableur",
+    "Logiciel de gestion des installations",
+    "Papier ou e-mail",
+    "Nouveau service d’assistance"
+  ],
+  "preview": "Relire la demande",
+  "reset": "Réinitialiser",
+  "invalid": "Saisissez un nombre entier de 0 à 9999999 pour les demandes et de 1 à 99999 pour les immeubles, ou laissez les champs vides.",
+  "subject": "Demande de devis pour un assistant IA de gestion d’immeubles",
+  "opening": "Nous souhaitons un devis pour un assistant IA chargé de traiter les demandes des locataires selon les conditions suivantes.",
+  "requirements": "Merci de détailler les éléments suivants.",
+  "items": [
+    "La mise en service, la préparation du guide de l’immeuble et la formation du personnel.",
+    "Le tarif mensuel, les volumes de messages et de notifications inclus et le prix des dépassements.",
+    "Les frais d’intégration, les tâches qui resteront manuelles et les modalités d’export des demandes en cours à la fin du contrat.",
+    "Le coût total des 12 premiers mois, la devise, les taxes applicables et la date de mise en service prévue."
+  ],
+  "closing": "Merci de préciser les demandes auxquelles l’assistant peut répondre directement et celles qui nécessitent une vérification ou une autorisation du personnel.",
+  "copy": "Copier la demande",
+  "copied": "Demande copiée",
+  "manual": "Sélectionnez et copiez le texte de la demande ci-dessous.",
+  "save": "Enregistrer au format texte",
+  "print": "Imprimer",
+  "email": "Préparer un e-mail à BigPlanner",
+  "notice": "Vos choix restent dans cet onglet. Le bouton d’e-mail ouvre un brouillon avec les informations affichées. Relisez-le avant de l’envoyer.",
+  "compare": "Comparer les devis sur la première année",
+  "help": "Demander les tarifs",
+  "back": "Ressources pour la gestion d’immeubles"
+}

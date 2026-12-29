@@ -1,0 +1,45 @@
+{
+  "title": "Solicitud de presupuesto para un chatbot con IA para la gestión de instalaciones",
+  "description": "Prepara una solicitud para proveedores de software de gestión de instalaciones. Compara en igualdad de condiciones los costes de puesta en marcha, las cuotas mensuales y la integración con tu registro de mantenimiento.",
+  "open": "Preparar una solicitud de presupuesto",
+  "intro": "Elige las tareas que necesitas cubrir. Copia la misma solicitud para cada proveedor y compara los costes del primer año.",
+  "sites": "Número de edificios",
+  "monthly": "Solicitudes al mes",
+  "unknown": "Por confirmar",
+  "tasks": "Tareas que se deben incluir",
+  "choices": [
+    "Consultas sobre aparcamiento de visitantes",
+    "Solicitudes de reparación y traspaso de incidencias entre turnos",
+    "Autorización de trabajos en fin de semana"
+  ],
+  "records": "Registro de mantenimiento actual",
+  "systems": [
+    "Hoja de cálculo",
+    "Software de gestión de instalaciones",
+    "Papel o correo electrónico",
+    "Nuevo servicio de atención al inquilino"
+  ],
+  "preview": "Revisar la solicitud",
+  "reset": "Restablecer",
+  "invalid": "Introduce un número entero de 0 a 9999999 para las solicitudes y de 1 a 99999 para los edificios, o deja los campos en blanco.",
+  "subject": "Presupuesto para un asistente de IA en la gestión de instalaciones",
+  "opening": "Solicitamos un presupuesto para un asistente de IA que atienda las consultas de los inquilinos en las siguientes condiciones.",
+  "requirements": "Les rogamos que desglosen los siguientes conceptos.",
+  "items": [
+    "Puesta en marcha, preparación del manual del edificio y formación del personal.",
+    "Cuota mensual, cantidad de mensajes y notificaciones incluidos y cargos por superar esos límites.",
+    "Costes de integración, tareas que seguirán siendo manuales y procedimiento para exportar las incidencias abiertas al finalizar el contrato.",
+    "Coste total de los primeros 12 meses, moneda, impuestos aplicables y fecha prevista de puesta en marcha."
+  ],
+  "closing": "Indiquen a qué consultas puede responder directamente el asistente y cuáles requieren la revisión o aprobación del personal.",
+  "copy": "Copiar solicitud",
+  "copied": "Solicitud copiada",
+  "manual": "Selecciona y copia el texto de la solicitud que aparece a continuación.",
+  "save": "Guardar como archivo de texto",
+  "print": "Imprimir",
+  "email": "Preparar un correo para BigPlanner",
+  "notice": "Tus selecciones se quedan en esta pestaña. El botón de correo abre un borrador con los datos que ves en pantalla. Revísalo antes de enviarlo.",
+  "compare": "Comparar presupuestos del primer año",
+  "help": "Consultar precios",
+  "back": "Recursos para la gestión de instalaciones"
+}

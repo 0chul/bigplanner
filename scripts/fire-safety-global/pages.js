@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyEnglishOverviewPdf, fireSafetyHandoverAlternates, fireSafetyLanguages, fireSafetyTranslations, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
+import { renderQuoteRequests } from './quote-request.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { integrationCopy } from './integration.js';
@@ -17,6 +18,7 @@ const pagePaths = new Set([
   ...fireSafetyLanguages.flatMap(({ resourcesPath, workloadPath, workloadEmbedPath }) => [resourcesPath, workloadPath, workloadEmbedPath]),
   ...fireSafetyTranslations.flatMap(({ path, handoverPath, videoPath }) => [path, handoverPath, videoPath]),
   ...fireSafetyTranslations.map(({ adoptionPath }) => adoptionPath),
+  ...fireSafetyLanguages.map(({ quotePath }) => quotePath),
 ]);
 const contentTypes = { '.vtt': 'text/vtt', '.txt': 'text/plain', '.html': 'text/html', '.svg': 'image/svg+xml' };
 const styles = readFileSync(new URL('./landing.css', import.meta.url), 'utf8');
@@ -83,6 +85,7 @@ export function fireSafetyGlobalPages() {
     ['/llms.txt', renderFacilitiesIndex()],
     ['/llms-full.txt', renderFacilitiesFullIndex()],
     ...renderAdoptionPages(),
+    ...renderQuoteRequests(),
     ...renderFaqManualPages(styles),
     ...renderMaintenanceRequestPages(styles),
     ...renderFacilityResourcePages(styles, localizations),

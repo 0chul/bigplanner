@@ -1,0 +1,45 @@
+{
+  "title": "Pedido de orçamento para um chatbot de IA para gestão de edifícios",
+  "description": "Prepare um pedido para fornecedores de software de gestão de edifícios. Compare em condições idênticas os custos de instalação, as mensalidades e a ligação ao seu registo de manutenção.",
+  "open": "Preparar pedido de orçamento",
+  "intro": "Escolha as tarefas a incluir. Copie o mesmo pedido para cada fornecedor e compare os custos do primeiro ano.",
+  "sites": "Número de edifícios",
+  "monthly": "Pedidos por mês",
+  "unknown": "A confirmar",
+  "tasks": "Tarefas a incluir",
+  "choices": [
+    "Dúvidas sobre o estacionamento de visitantes",
+    "Pedidos de reparação e passagem de ocorrências entre turnos",
+    "Autorização de trabalhos ao fim de semana"
+  ],
+  "records": "Registo de manutenção atual",
+  "systems": [
+    "Folha de cálculo",
+    "Software de gestão de edifícios",
+    "Papel ou correio eletrónico",
+    "Novo serviço de assistência"
+  ],
+  "preview": "Rever o pedido",
+  "reset": "Repor",
+  "invalid": "Introduza um número inteiro de 0 a 9999999 para os pedidos e de 1 a 99999 para os edifícios, ou deixe os campos em branco.",
+  "subject": "Pedido de orçamento para um assistente de IA na gestão de edifícios",
+  "opening": "Solicitamos um orçamento para um assistente de IA que responda aos pedidos dos arrendatários nas condições indicadas abaixo.",
+  "requirements": "Agradecemos que discriminem os seguintes pontos.",
+  "items": [
+    "Instalação, preparação do manual do edifício e formação da equipa.",
+    "Mensalidade, número de mensagens e notificações incluídas e custos adicionais quando se ultrapassam esses limites.",
+    "Custos de integração, tarefas que continuarão a ser manuais e forma de exportar os pedidos em aberto no fim do contrato.",
+    "Custo total dos primeiros 12 meses, moeda, impostos aplicáveis e data prevista de entrada em funcionamento."
+  ],
+  "closing": "Indiquem a que pedidos o assistente pode responder diretamente e quais exigem verificação ou aprovação da equipa.",
+  "copy": "Copiar pedido",
+  "copied": "Pedido copiado",
+  "manual": "Selecione e copie o texto do pedido abaixo.",
+  "save": "Guardar como ficheiro de texto",
+  "print": "Imprimir",
+  "email": "Preparar um email para a BigPlanner",
+  "notice": "As suas escolhas ficam neste separador. O botão de email abre um rascunho com os dados apresentados. Reveja o texto antes de enviar.",
+  "compare": "Comparar orçamentos para o primeiro ano",
+  "help": "Consultar preços",
+  "back": "Recursos para a gestão de edifícios"
+}

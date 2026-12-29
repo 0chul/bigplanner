@@ -36,6 +36,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough, worksheetLink } from './walkthrough.js';
 import { integrationCopy, integrationReview } from './integration.js';
+import { readBrief } from './quote-request.js';
 import { renderScorecard, scorecardText } from './demo-scorecard.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
@@ -322,6 +323,7 @@ ${alternates}
     <section class="wrap library-section" aria-labelledby="library-files">
       <h2 id="library-files">${escapeHtml(copy.cardsHeading)}</h2>
       <div class="library-file-links">
+        <a class="resource-link" href="${copy.product}quote-request/">${escapeHtml(readBrief(copy.code).open)}</a>
         ${worksheetLink(copy.code)}
         ${copy.workloadPath ? `<a class="resource-link" href="${copy.workloadPath}">${escapeHtml(copy.workloadLabel)}</a>` : ''}
         <a class="resource-link" href="${requestHandoverBundleUrl}">${escapeHtml(copy.bundleLabel)}</a>

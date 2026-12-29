@@ -1,0 +1,45 @@
+{
+  "title": "Tarjouspyyntö kiinteistönhoidon tekoälychatbotista",
+  "description": "Laadi tarjouspyyntö kiinteistönhallintaohjelmistojen toimittajille. Vertaa käyttöönoton, kuukausimaksujen ja huoltokirjaan liittämisen kustannuksia samoin perustein.",
+  "open": "Laadi tarjouspyyntö",
+  "intro": "Valitse, mitä tehtäviä tarjouksen tulee kattaa. Kopioi sama tarjouspyyntö kaikille toimittajille ja vertaa ensimmäisen vuoden kustannuksia.",
+  "sites": "Rakennusten määrä",
+  "monthly": "Yhteydenottoja kuukaudessa",
+  "unknown": "Vahvistetaan myöhemmin",
+  "tasks": "Tarjoukseen sisällytettävät tehtävät",
+  "choices": [
+    "Vieraspaikkoja koskevat kysymykset",
+    "Vikailmoitukset ja tehtävien siirto seuraavalle vuorolle",
+    "Viikonlopputöiden hyväksyminen"
+  ],
+  "records": "Nykyinen huoltokirja",
+  "systems": [
+    "Taulukkolaskenta",
+    "Kiinteistönhallintaohjelmisto",
+    "Paperi tai sähköposti",
+    "Uusi palvelupiste"
+  ],
+  "preview": "Tarkista tarjouspyyntö",
+  "reset": "Tyhjennä",
+  "invalid": "Syötä yhteydenottojen määräksi kokonaisluku väliltä 0–9999999 ja rakennusten määräksi kokonaisluku väliltä 1–99999 tai jätä kentät tyhjiksi.",
+  "subject": "Tarjouspyyntö kiinteistönhoidon tekoälyavustajasta",
+  "opening": "Pyydämme tarjousta tekoälyavustajasta, joka käsittelee vuokralaisten yhteydenottoja seuraavin ehdoin.",
+  "requirements": "Pyydämme erittelemään seuraavat tiedot",
+  "items": [
+    "Käyttöönotto, kiinteistön ohjeiden laatiminen ja henkilöstön koulutus.",
+    "Kuukausimaksut, hintaan sisältyvien viestien ja ilmoitusten määrät sekä rajojen ylittämisestä perittävät maksut.",
+    "Integraation kustannukset, käsin tehtäviksi jäävät työvaiheet ja tapa, jolla avoimet palvelupyynnöt voi viedä järjestelmästä sopimuksen päättyessä.",
+    "Ensimmäisten 12 kuukauden kokonaiskustannukset, valuutta, verojen käsittely ja arvioitu aloituspäivä."
+  ],
+  "closing": "Kertokaa, mihin kysymyksiin avustaja voi vastata suoraan ja mitkä asiat henkilöstön on tarkistettava tai hyväksyttävä.",
+  "copy": "Kopioi tarjouspyyntö",
+  "copied": "Tarjouspyyntö kopioitu",
+  "manual": "Valitse ja kopioi alla oleva tarjouspyyntö.",
+  "save": "Tallenna tekstitiedosto",
+  "print": "Tulosta",
+  "email": "Avaa viestiluonnos BigPlannerille",
+  "notice": "Valintasi säilyvät tässä välilehdessä. Sähköpostipainike avaa luonnoksen, joka sisältää näytetyt tiedot. Tarkista viesti ennen lähettämistä.",
+  "compare": "Vertaa ensimmäisen vuoden hintoja",
+  "help": "Kysy hintaa",
+  "back": "Kiinteistönhoidon aineistot"
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Request a quote for an AI tenant helpdesk",
+  "description": "Prepare a brief for facilities software providers. Compare setup fees, monthly charges and the cost of connecting your maintenance log on the same terms.",
+  "open": "Create a quote request",
+  "intro": "Choose the work you need covered. Copy the same brief to each supplier, then compare their first-year costs.",
+  "sites": "Buildings",
+  "monthly": "Requests per month",
+  "unknown": "To be confirmed",
+  "tasks": "Work to include",
+  "choices": [
+    "Visitor parking enquiries",
+    "Repair requests and shift handovers",
+    "Weekend work approvals"
+  ],
+  "records": "Current maintenance log",
+  "systems": [
+    "Spreadsheet",
+    "Facilities management software",
+    "Paper or email",
+    "New service desk"
+  ],
+  "preview": "Review the request",
+  "reset": "Reset",
+  "invalid": "Enter a whole number from 0 to 9999999 for requests and from 1 to 99999 for buildings, or leave blank.",
+  "subject": "Quotation request for a facilities AI helpdesk",
+  "opening": "Please quote for an AI assistant to handle tenant enquiries under the following conditions.",
+  "requirements": "Please itemise",
+  "items": [
+    "Setup, handbook preparation and staff training.",
+    "Monthly fees, included messages and notifications, and charges above those limits.",
+    "Integration costs, remaining manual steps and how open tickets can be exported at the end of the contract.",
+    "Total cost for the first 12 months, currency, tax treatment and expected start date."
+  ],
+  "closing": "Please indicate what the assistant can answer directly and what staff must check or approve.",
+  "copy": "Copy request",
+  "copied": "Request copied",
+  "manual": "Select and copy the request text below.",
+  "save": "Save text file",
+  "print": "Print",
+  "email": "Draft email to BigPlanner",
+  "notice": "Your choices stay in this tab. The email button opens a draft with the details shown. Review it before sending.",
+  "compare": "Compare quotes for the first year",
+  "help": "Ask about pricing",
+  "back": "Facilities resources"
+}

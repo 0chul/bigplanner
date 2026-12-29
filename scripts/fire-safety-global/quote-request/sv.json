@@ -1,0 +1,45 @@
+{
+  "title": "Begär offert på en AI-chattbot för fastighetsdrift",
+  "description": "Ta fram ett underlag till leverantörer av fastighetssystem. Jämför startavgifter, månadsavgifter och kostnaden för att ansluta underhållsloggen på samma villkor.",
+  "open": "Skapa en offertförfrågan",
+  "intro": "Välj vilka arbetsuppgifter offerten ska omfatta. Kopiera samma underlag till varje leverantör och jämför kostnaderna för det första året.",
+  "sites": "Antal byggnader",
+  "monthly": "Ärenden per månad",
+  "unknown": "Bekräftas senare",
+  "tasks": "Arbetsuppgifter som ska ingå",
+  "choices": [
+    "Frågor om besöksparkering",
+    "Felanmälningar och överlämning vid skiftbyte",
+    "Godkännande av helgarbete"
+  ],
+  "records": "Nuvarande underhållslogg",
+  "systems": [
+    "Kalkylblad",
+    "Fastighetssystem",
+    "Papper eller e-post",
+    "Ny servicedesk"
+  ],
+  "preview": "Granska offertförfrågan",
+  "reset": "Återställ",
+  "invalid": "Ange ett heltal från 0 till 9999999 för antalet ärenden och från 1 till 99999 för antalet byggnader, eller lämna fälten tomma.",
+  "subject": "Offertförfrågan om en AI-assistent för fastighetsdrift",
+  "opening": "Vi önskar en offert på en AI-assistent som hanterar ärenden från hyresgäster enligt följande villkor.",
+  "requirements": "Vi ber er att specificera följande",
+  "items": [
+    "Uppstart, framtagning av fastighetens handbok och utbildning av personal.",
+    "Månadsavgifter, antal meddelanden och aviseringar som ingår samt kostnader för att överskrida dessa gränser.",
+    "Integrationskostnader, kvarvarande manuella arbetsmoment och hur öppna ärenden kan exporteras när avtalet upphör.",
+    "Totalkostnad för de första 12 månaderna, valuta, hur moms hanteras och beräknat startdatum."
+  ],
+  "closing": "Ange vad assistenten kan svara på direkt och vad personalen måste kontrollera eller godkänna.",
+  "copy": "Kopiera offertförfrågan",
+  "copied": "Offertförfrågan kopierad",
+  "manual": "Markera och kopiera texten i offertförfrågan nedan.",
+  "save": "Spara textfil",
+  "print": "Skriv ut",
+  "email": "Öppna mejlutkast till BigPlanner",
+  "notice": "Dina val stannar i den här fliken. E-postknappen öppnar ett utkast med de uppgifter som visas. Läs igenom utkastet innan du skickar det.",
+  "compare": "Jämför offerter för det första året",
+  "help": "Fråga om pris",
+  "back": "Resurser för fastighetsdrift"
+}

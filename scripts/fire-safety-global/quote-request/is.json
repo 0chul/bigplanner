@@ -1,0 +1,45 @@
+{
+  "title": "Tilboðsbeiðni fyrir gervigreindarspjallmenni í fasteignarekstri",
+  "description": "Útbúðu tilboðsbeiðni vegna hugbúnaðar fyrir fasteignarekstur. Berðu saman uppsetningargjöld, mánaðargjöld og kostnað við tengingu við viðhaldsskrá á sama grundvelli.",
+  "open": "Útbúa tilboðsbeiðni",
+  "intro": "Veldu hvaða verkefni tilboðið á að ná til. Afritaðu sömu beiðni fyrir alla birgja og berðu saman kostnaðinn fyrsta árið.",
+  "sites": "Fjöldi bygginga",
+  "monthly": "Erindi á mánuði",
+  "unknown": "Verður staðfest síðar",
+  "tasks": "Verkefni sem tilboðið á að ná til",
+  "choices": [
+    "Fyrirspurnir um gestastæði",
+    "Tilkynningar um bilanir og afhending mála á vaktaskiptum",
+    "Samþykki fyrir vinnu um helgar"
+  ],
+  "records": "Núverandi viðhaldsskrá",
+  "systems": [
+    "Töflureiknir",
+    "Hugbúnaður fyrir fasteignarekstur",
+    "Pappír eða tölvupóstur",
+    "Ný þjónustumiðstöð"
+  ],
+  "preview": "Fara yfir tilboðsbeiðni",
+  "reset": "Endurstilla",
+  "invalid": "Sláðu inn heila tölu frá 0 til 9999999 fyrir fjölda erinda og frá 1 til 99999 fyrir fjölda bygginga eða hafðu reitina auða.",
+  "subject": "Tilboðsbeiðni vegna gervigreindaraðstoðar í fasteignarekstri",
+  "opening": "Við óskum eftir tilboði í gervigreindaraðstoð við afgreiðslu erinda leigjenda á eftirfarandi forsendum.",
+  "requirements": "Vinsamlegast sundurliðið eftirfarandi",
+  "items": [
+    "Uppsetningu, gerð handbókar fyrir bygginguna og þjálfun starfsfólks.",
+    "Mánaðargjöld, fjölda skilaboða og tilkynninga sem eru innifalin og gjöld fyrir notkun umfram þau mörk.",
+    "Kostnað við samtengingu, hvaða verk þarf enn að vinna handvirkt og hvernig má flytja út óafgreidd mál við samningslok.",
+    "Heildarkostnað fyrstu 12 mánuðina, gjaldmiðil, meðferð skatta og áætlaðan upphafsdag."
+  ],
+  "closing": "Vinsamlegast tilgreinið hverju spjallmennið getur svarað beint og hvað starfsfólk þarf að kanna eða samþykkja.",
+  "copy": "Afrita tilboðsbeiðni",
+  "copied": "Tilboðsbeiðni afrituð",
+  "manual": "Veldu og afritaðu texta tilboðsbeiðninnar hér að neðan.",
+  "save": "Vista textaskrá",
+  "print": "Prenta",
+  "email": "Opna drög að tölvupósti til BigPlanner",
+  "notice": "Val þitt helst í þessum flipa. Tölvupósthnappurinn opnar drög með upplýsingunum sem hér birtast. Farðu yfir drögin áður en þú sendir póstinn.",
+  "compare": "Bera saman tilboð fyrir fyrsta árið",
+  "help": "Spyrjast fyrir um verð",
+  "back": "Efni um fasteignarekstur"
+}

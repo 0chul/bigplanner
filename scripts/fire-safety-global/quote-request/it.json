@@ -1,0 +1,45 @@
+{
+  "title": "Richiesta di preventivo per un chatbot IA per la gestione degli edifici",
+  "description": "Prepara una richiesta per i fornitori di software per la gestione degli edifici. Confronta a parità di servizi i costi di avvio, i canoni mensili e i costi di integrazione con il registro di manutenzione.",
+  "open": "Prepara la richiesta di preventivo",
+  "intro": "Scegli le attività da includere. Copia la stessa richiesta per ciascun fornitore, poi confronta i costi del primo anno.",
+  "sites": "Numero di edifici",
+  "monthly": "Richieste al mese",
+  "unknown": "Da confermare",
+  "tasks": "Attività da includere",
+  "choices": [
+    "Domande sul parcheggio per i visitatori",
+    "Richieste di riparazione e passaggio di consegne tra turni",
+    "Autorizzazione dei lavori nel fine settimana"
+  ],
+  "records": "Registro di manutenzione in uso",
+  "systems": [
+    "Foglio di calcolo",
+    "Software di gestione degli edifici",
+    "Registro cartaceo o email",
+    "Nuovo servizio di assistenza"
+  ],
+  "preview": "Rivedi la richiesta",
+  "reset": "Reimposta",
+  "invalid": "Inserisci un numero intero da 0 a 9999999 per le richieste e da 1 a 99999 per gli edifici, oppure lascia i campi vuoti.",
+  "subject": "Richiesta di preventivo per un assistente IA nella gestione degli edifici",
+  "opening": "Vi chiediamo un preventivo per un assistente IA che gestisca le richieste dei locatari alle condizioni indicate di seguito.",
+  "requirements": "Vi chiediamo di specificare separatamente le seguenti voci.",
+  "items": [
+    "Avvio del servizio, preparazione del manuale dell’edificio e formazione del personale.",
+    "Canone mensile, numero di messaggi e notifiche inclusi e tariffe per il superamento delle soglie.",
+    "Costi di integrazione, operazioni che resteranno manuali e modalità di esportazione delle richieste ancora aperte alla scadenza del contratto.",
+    "Costo complessivo per i primi 12 mesi, valuta, trattamento fiscale e data di avvio prevista."
+  ],
+  "closing": "Indicate a quali richieste l’assistente può rispondere direttamente e quali richiedono una verifica o un’autorizzazione del personale.",
+  "copy": "Copia la richiesta",
+  "copied": "Richiesta copiata",
+  "manual": "Seleziona e copia il testo della richiesta qui sotto.",
+  "save": "Salva come file di testo",
+  "print": "Stampa",
+  "email": "Prepara un’email per BigPlanner",
+  "notice": "Le tue scelte restano in questa scheda. Il pulsante per l’email apre una bozza con i dati visualizzati. Controllala prima di inviarla.",
+  "compare": "Confronta i preventivi per il primo anno",
+  "help": "Chiedi informazioni sui costi",
+  "back": "Risorse per la gestione degli edifici"
+}
