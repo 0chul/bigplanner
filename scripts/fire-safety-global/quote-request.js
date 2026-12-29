@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyLanguages, facilitiesEmail, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml as esc } from './sharing.js';
-import { readLocalizedProduct } from './video.js';
+const priceFirst = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyPriceFirst.json', import.meta.url), 'utf8'));
 
 const contactLabels = Object.assign({}, ...['fireSafetyInquiry', 'fireSafetyInquiryEurope'].map(file =>
   JSON.parse(readFileSync(new URL('../../src/data/' + file + '.json', import.meta.url), 'utf8'))));
@@ -32,9 +32,10 @@ function render(language) {
     utm_campaign:code==='ko'?'fire_safety_launch':'fire_safety_global',utm_content:code.toLowerCase()});
   const product = esc(path + '?' + campaign);
   const {copy, copied} = contactLabels[code];
-  const next = code === 'ko'
-    ? `<a href="${product}#callback-request" id="q-call">전화로 비용 상담 신청</a>`
-    : `<a href="${esc(language.requestPath + '?' + campaign + '&topic=cost')}" id="q-demo">${esc(readLocalizedProduct(code).request)}</a>`;
+  const demoUrl = code === 'ko' ? path + '?' + campaign + '&topic=cost#demo-request'
+    : language.requestPath + '?' + campaign + '&topic=cost';
+  const next = `<a href="${esc(demoUrl)}" id="q-demo">${esc(priceFirst[code].action)}</a>` +
+    (code === 'ko' ? `<a href="${product}#callback-request" id="q-call">전화로 비용 상담 신청</a>` : '');
   return `<!doctype html>
 <html lang="${code}" dir="${direction}">
 <head>
@@ -52,7 +53,7 @@ function render(language) {
   <meta property="og:image" content="${siteOrigin}/fire-safety-ai/previews/product-${code.toLowerCase()}.jpg">
   <link rel="stylesheet" href="/fire-safety-ai/quote-request.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/quote-request.js"></script>
+  <script defer src="/fire-safety-ai/quote-request.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap bar">

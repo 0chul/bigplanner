@@ -171,6 +171,18 @@ html:has(.fa-demo-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
 .fa-form-consent { margin: 4px 0 22px; }
 .fa-form-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 15px; }
 .fa-form-check input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--fa-accent); }
+.fa-price-preference {
+  padding: 12px 14px;
+  margin-block: -8px 16px;
+  border: 1px solid var(--fa-line);
+  border-radius: 10px;
+  background: var(--fa-surface);
+}
+.fa-form-review + .fa-price-preference { margin-block: 14px 6px; }
+.fa-price-preference:has(:checked) { border-color: var(--fa-signal); background: var(--fa-signal-light); }
+.fa-price-preference small { display: block; margin-inline-start: 30px; color: var(--fa-muted); }
+.fa-price-preference:has(:disabled) small { color: #ad2929; }
+.fa-price-preference input { accent-color: var(--fa-signal); }
 .fa-form-submit-error { padding: 14px; background: #fff5f5; color: #a22828; font-size: 15px; border-radius: 8px; margin-bottom: 18px; }
 .fire-ai .fa-form-submit-error p { margin-bottom: 8px; }
 .fa-form-success { text-align: center; }

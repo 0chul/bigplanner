@@ -10,6 +10,7 @@ import FireSafetyDemo from './FireSafetyDemo';
 import FireSafetyHeader from '../components/FireSafetyHeader';
 import DirectoryLanguageLinks from '../components/DirectoryLanguageLinks';
 import FireSafetyInquiry from '../components/FireSafetyInquiry';
+import priceFirstCopy from '../data/fireSafetyPriceFirst.json';
 import FacilitiesCallback from '../components/FacilitiesCallback';
 import FireSafetyProductDemo from '../components/FireSafetyProductDemo';
 import FireSafetyHero from '../components/FireSafetyHero';
@@ -236,9 +237,16 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
                   <BookOpen size={18} aria-hidden="true" />{labels.quote}
                 </a>
                 <FireSafetyInquiry locale={code} source="pricing" />
-                {copy && <a className="fa-text-link fa-price-demo" href={requestLink(language, search, false, 'cost')}>
-                  <CalendarDays size={18} aria-hidden="true" />{copy.formAction}
-                </a>}
+                {code === 'ko' ? (
+                  <DemoRequestButton className="fa-text-link fa-price-demo" source="pricing" topic="cost"
+                    onOpen={() => onDemoTopic('cost')}>
+                    <CalendarDays size={18} aria-hidden="true" />{priceFirstCopy.ko.action}
+                  </DemoRequestButton>
+                ) : (
+                  <a className="fa-text-link fa-price-demo" href={requestLink(language, search, false, 'cost')}>
+                    <CalendarDays size={18} aria-hidden="true" />{priceFirstCopy[code as keyof typeof priceFirstCopy].action}
+                  </a>
+                )}
                 {code === 'ko' && <FacilitiesCallback />}
               </div>
             </div>

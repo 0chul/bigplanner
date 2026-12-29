@@ -15,6 +15,7 @@ import {
 } from '../utils/fireSafetyDemo';
 import { demoRequestCopy, type DemoRequestFormTranslation } from './fireSafetyDemoRequestCopy';
 import { demoConversation } from './fireSafetyDemoConversation';
+import priceFirstCopy from '../data/fireSafetyPriceFirst.json';
 import { takeQuoteDraft } from '../utils/quoteDraft';
 import './fire-safety-demo-form.css';
 
@@ -56,7 +57,7 @@ export default function FireSafetyDemoRequestForm({
   const [errors, setErrors] = useState<DemoFormErrors>({});
   const [submitError, setSubmitError] = useState<'invalidRequest' | 'failedRequest' | ''>('');
   const [submitting, setSubmitting] = useState(false);
-  const [complete, setComplete] = useState(false);
+  const [complete, setComplete] = useState<false | 'demo' | 'price-first'>(false);
   const previousStep = useRef(step);
   const bodyRef = useRef<HTMLDivElement>(null);
   const extrasRef = useRef<HTMLDetailsElement>(null);
@@ -68,7 +69,8 @@ export default function FireSafetyDemoRequestForm({
   const controllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (locale === 'ko' || onClose) return;
+    // Korean quote links open the landing dialog. Other locales use their own request page.
+    if (locale === 'ko' ? !onClose : onClose) return;
     const draft = takeQuoteDraft(locale);
     if (draft) setValues(current => ({ ...current, ...draft }));
   }, [locale, onClose]);
@@ -150,10 +152,12 @@ export default function FireSafetyDemoRequestForm({
         error.message.includes('fire_safety_demo_requests_pkey');
       if (error && !alreadySaved) throw error;
 
-      setComplete(true);
+      setComplete(priceFirst ? 'price-first' : 'demo');
       setValues({ ...EMPTY_DEMO_FORM });
       attemptRef.current = null;
-      trackFireSafetyEvent('demo_request_success', { ...attribution, role: payload.role });
+      trackFireSafetyEvent('demo_request_success', { ...attribution, role: payload.role,
+        ...(priceFirst ? { scenario: 'price_first' } : {}),
+      });
       trackLeadConversion({
         leadType: 'fire_safety_demo',
         leadSource: locale === 'ko' ? 'fire_safety_landing' : 'fire_safety_international',
@@ -206,6 +210,23 @@ export default function FireSafetyDemoRequestForm({
     'aria-describedby': [hint, errors[key] && `fa-demo-${key}-error`].filter(Boolean).join(' ') || undefined,
   });
 
+  // Keep the preference in the editable request itself. Editing or removing that
+  // line must never re-add it at submission, and retrying must keep the same ID.
+  const pricing = priceFirstCopy[locale as keyof typeof priceFirstCopy];
+  const priceFirst = values.interests.split('\n', 1)[0] === pricing.preference;
+  const withPrice = pricing.preference + (values.interests ? '\n' + values.interests : '');
+  const noRoom = !priceFirst && withPrice.length > 1000;
+  const preference = (topic === 'cost' || priceFirst) && (
+    <div className="fa-price-preference">
+      <label className="fa-form-check" htmlFor="fa-price-first">
+        <input id="fa-price-first" type="checkbox" autoComplete="off" checked={priceFirst}
+          disabled={noRoom} aria-describedby="fa-price-first-note"
+          onChange={e => update('interests', e.target.checked ? withPrice : values.interests.split('\n').slice(1).join('\n'))} />
+        <span>{pricing.preference}</span>
+      </label>
+      <small id="fa-price-first-note">{copy.optional}{noRoom && <> · {copy.interests} <bdi>{values.interests.length} / {1000 - pricing.preference.length - 1}</bdi></>}</small>
+    </div>
+  );
   const role = copy.roles[values.role as DemoRole];
   const answers = [
     { key: 'role', step: 'role', label: copy.role, text: role },
@@ -236,7 +257,7 @@ export default function FireSafetyDemoRequestForm({
           <div className="fa-form-success" data-step-focus tabIndex={-1} role="status">
             <CheckCircle2 size={46} aria-hidden="true" />
             <h3>{copy.successTitle}</h3>
-            <p>{copy.successText}</p>
+            <p>{complete === 'price-first' ? pricing.receipt : copy.successText}</p>
             <a href="mailto:bigplanner0799@gmail.com"><Mail size={16} aria-hidden="true" /><span>{copy.emailLabel} <bdi>bigplanner0799@gmail.com</bdi></span></a>
             {onClose && <button className="fa-button" type="button" onClick={onClose}>{chat.close}</button>}
             <button className="fa-form-reset" type="button" onClick={() => {
@@ -259,6 +280,7 @@ export default function FireSafetyDemoRequestForm({
                   <bdi>{answers[index - 1].text}</bdi><Pencil size={14} aria-hidden="true" />
                 </button>
               )}
+              {step === 'role' && preference}
               <div className="fa-form-question">
                 <BotMessageSquare size={25} aria-hidden="true" />
                 <p id="fa-form-question" tabIndex={-1} data-step-focus={step === 'role' || step === 'review' || undefined}>
@@ -345,7 +367,8 @@ export default function FireSafetyDemoRequestForm({
                       </button>
                     ))}
                   </div>
-                  {topic && <div className="fa-topic-suggestion">{topicButton(topic, true)}</div>}
+                  {preference}
+                  {topic && !(priceFirst && topic === 'cost') && <div className="fa-topic-suggestion">{topicButton(topic, true)}</div>}
                   <details className="fa-form-extras fa-form-optional" ref={extrasRef}>
                     <summary><span>{chat.details} <small>({copy.optional})</small></span><ChevronDown size={18} aria-hidden="true" /></summary>
                     <div className="fa-form-field">

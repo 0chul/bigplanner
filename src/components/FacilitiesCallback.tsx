@@ -61,7 +61,7 @@ export default function FacilitiesCallback() {
   const source = useRef('pricing');
 
   useEffect(() => {
-    const draft = takeQuoteDraft('ko');
+    const draft = takeQuoteDraft('ko', 'callback');
     if (draft) setBrief(draft.interests);
     const campaign = referral(location.search, 'ko');
     const directory = campaign && ['opendirs', 'toolsbot-com', 'linkai', 'aifinder', 'aiso_tools',

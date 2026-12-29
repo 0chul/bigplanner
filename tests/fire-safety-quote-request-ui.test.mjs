@@ -82,7 +82,12 @@ try {
       assert.equal(doc.compare,base.origin + adoptionPath + '#compare-costs',id);
       assert.equal(doc.contact,facilitiesEmail,id);
       assert.equal(doc.email,copy.email,id);
-      const direct = await page.$eval('#q-demo, #q-call', el => el.href);
+      const direct = await page.$eval(code === 'ko' ? '#q-call' : '#q-demo', el => el.href);
+      const demo = new URL(await page.$eval('#q-demo', el => el.href));
+      assert.equal(demo.origin,base.origin,id);
+      assert.equal(demo.pathname,code === 'ko' ? path : language.requestPath,id);
+      assert.equal(demo.searchParams.get('topic'),'cost',id);
+      assert.equal(demo.hash,code === 'ko' ? '#demo-request' : '',id);
       const target = new URL(direct);
       assert.equal(target.origin,base.origin,id);
       assert.equal(target.pathname,code==='ko'?path:language.requestPath,id);
@@ -200,7 +205,9 @@ try {
     const entry = await page.$eval('.fa-quote-link', a=>a.href);
     assert.equal(entry,base.origin+route+'?'+params,code+' pricing link');
     await page.goto(entry+'&amount=DiscardQA',{waitUntil:'load'});
-    const next = new URL(await page.$eval('#q-demo, #q-call', a=>a.href));
+    const next = new URL(await page.$eval(code === 'ko' ? '#q-call' : '#q-demo', a=>a.href));
+    const demo = new URL(await page.$eval('#q-demo', a=>a.href));
+    assert.equal(demo.searchParams.toString(),params.toString()+'&topic=cost',code+' demo source');
     if (code!=='ko') params.set('topic','cost');
     assert.equal(next.searchParams.toString(),params.toString(),code+' published source');
     await page.goto(next.href,{waitUntil:'load'});

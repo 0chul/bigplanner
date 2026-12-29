@@ -3,14 +3,18 @@ import { fireSafetyLanguages } from './fireSafetyLocales.js';
 
 // One opted-in, same-tab trip from the local worksheet to its own review form.
 // No URL parameters or free text are used to populate the request.
-export function takeQuoteDraft(locale: string) {
+export function takeQuoteDraft(locale: string, destination: 'demo' | 'callback' = 'demo') {
   const lang = fireSafetyLanguages.find(item => item.code === locale);
   if (!lang) return;
-  const domestic = locale === 'ko';
-  if (domestic ? location.pathname !== lang.path || location.hash !== '#callback-request'
-    : location.pathname !== lang.requestPath || new URLSearchParams(location.search).get('topic') !== 'cost') return;
+  const callback = destination === 'callback';
+  if (callback && locale !== 'ko') return;
+  if (locale === 'ko') {
+    if (location.pathname !== lang.path || location.hash !== (callback ? '#callback-request' : '#demo-request')) return;
+  } else if (location.pathname !== lang.requestPath) return;
+  if (!callback && new URLSearchParams(location.search).get('topic') !== 'cost') return;
   try {
-    const key = 'bp:facility-quote:v1';
+    // A phone request must never consume a draft meant for a demo, or vice versa.
+    const key = locale === 'ko' && !callback ? 'bp:facility-quote:ko-demo:v1' : 'bp:facility-quote:v1';
     const raw = sessionStorage.getItem(key);
     if (!raw) return;
     sessionStorage.removeItem(key);
@@ -42,8 +46,8 @@ export function takeQuoteDraft(locale: string) {
     ];
     return {
       buildingCount: sites === null ? '' : String(sites),
-      // International forms already have a separate field for the building count.
-      interests: rows.slice(domestic ? 0 : 1).map(([name, value]) => name + ' — ' + value).join('\n'),
+      // The demo form has its own building count field.
+      interests: rows.slice(callback ? 0 : 1).map(([name, value]) => name + ' — ' + value).join('\n'),
     };
   } catch {
     // Storage restrictions and invalid drafts must not prevent an ordinary request.

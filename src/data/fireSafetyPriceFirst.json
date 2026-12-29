@@ -1,0 +1,87 @@
+{
+  "ko": {
+    "action": "시연 신청과 비용 상담",
+    "preference": "시연 일정을 잡기 전에 도입 비용과 연동 범위를 이메일로 먼저 안내해 주세요.",
+    "receipt": "시연 신청서에 이메일로 비용 상담을 먼저 받고 싶다는 요청을 담았습니다."
+  },
+  "en": {
+    "action": "Request a demo and discuss pricing",
+    "preference": "Please email me about setup costs and available integrations before we schedule a demo.",
+    "receipt": "Your demo request includes your preference to discuss costs by email first."
+  },
+  "de": {
+    "action": "Demo und Preisauskunft anfragen",
+    "preference": "Bitte informieren Sie mich vor der Terminvereinbarung per E-Mail über die Einführungskosten und mögliche Schnittstellen.",
+    "receipt": "Ihre Demoanfrage enthält den Wunsch, vorab eine Preisauskunft per E-Mail zu erhalten."
+  },
+  "fr": {
+    "action": "Demander une démo et les tarifs",
+    "preference": "Avant de fixer la date de la démo, merci de m’indiquer par e-mail les frais de mise en place et les intégrations possibles.",
+    "receipt": "Votre demande de démo précise que vous souhaitez d’abord recevoir les tarifs par e-mail."
+  },
+  "ja": {
+    "action": "デモの申し込みと費用の相談",
+    "preference": "デモの日程を決める前に、導入費用とシステム連携の範囲をメールで教えてください。",
+    "receipt": "デモのお申し込みに、先にメールで費用を確認したい旨を記載しました。"
+  },
+  "zh-Hant": {
+    "action": "預約示範及查詢費用",
+    "preference": "請在安排示範時間前，先以電郵告知我導入費用及可連接哪些系統。",
+    "receipt": "示範申請已註明您希望先以電郵了解費用。"
+  },
+  "ar": {
+    "action": "طلب عرض توضيحي والاستفسار عن الأسعار",
+    "preference": "يرجى إبلاغي عبر البريد الإلكتروني بتكاليف الإعداد والأنظمة التي يمكن ربطها قبل تحديد موعد العرض التوضيحي.",
+    "receipt": "أضفنا إلى طلب العرض التوضيحي رغبتك في معرفة التكاليف أولًا عبر البريد الإلكتروني."
+  },
+  "nb": {
+    "action": "Be om demo og priser",
+    "preference": "Send meg informasjon om oppstartskostnader og mulige integrasjoner på e-post før vi avtaler en demo.",
+    "receipt": "Vi har tatt med i demoforespørselen at du først ønsker prisinformasjon på e-post."
+  },
+  "da": {
+    "action": "Bed om en demo og priser",
+    "preference": "Send mig en mail om opstartsomkostninger og mulige integrationer, før vi aftaler en demo.",
+    "receipt": "Din demoforespørgsel angiver, at du gerne vil have priserne på mail først."
+  },
+  "nl": {
+    "action": "Demo en prijsinformatie aanvragen",
+    "preference": "Stuur me een e-mail over de opstartkosten en mogelijke koppelingen voordat we een demo plannen.",
+    "receipt": "In uw demoaanvraag staat dat u eerst prijsinformatie per e-mail wilt ontvangen."
+  },
+  "sv": {
+    "action": "Be om en demo och prisuppgifter",
+    "preference": "Mejla mig om startkostnader och möjliga integrationer innan vi bokar en demo.",
+    "receipt": "I din demoförfrågan har vi angett att du vill få prisuppgifter via mejl först."
+  },
+  "fi": {
+    "action": "Pyydä esittely ja hintatiedot",
+    "preference": "Haluan tiedot käyttöönottokuluista ja mahdollisista integraatioista sähköpostitse ennen esittelyajan sopimista.",
+    "receipt": "Esittelypyyntöösi on kirjattu, että haluat ensin hintatiedot sähköpostitse."
+  },
+  "it": {
+    "action": "Richiedi una demo e informazioni sui costi",
+    "preference": "Prima di fissare la demo, vorrei ricevere via e-mail informazioni sui costi di avvio e sulle integrazioni possibili.",
+    "receipt": "Nella richiesta di demo abbiamo indicato che desideri prima ricevere i costi via e-mail."
+  },
+  "he": {
+    "action": "בקשת הדגמה ובירור מחירים",
+    "preference": "לפני שנתאם הדגמה, אשמח לקבל בדוא״ל מידע על עלויות ההקמה ועל המערכות שאפשר לחבר.",
+    "receipt": "לבקשת ההדגמה הוספנו את ההעדפה שלך לקבל קודם מידע על העלויות בדוא״ל."
+  },
+  "es": {
+    "action": "Solicitar una demostración y consultar precios",
+    "preference": "Antes de acordar la demostración, quisiera recibir por correo electrónico los costes de implantación y las opciones de integración.",
+    "receipt": "Tu solicitud de demostración indica que prefieres recibir primero los precios por correo electrónico."
+  },
+  "is": {
+    "action": "Óska eftir kynningu og verðupplýsingum",
+    "preference": "Ég vil fá upplýsingar um uppsetningarkostnað og mögulegar kerfistengingar í tölvupósti áður en við bókum kynningu.",
+    "receipt": "Í beiðninni um kynningu kemur fram að þú viljir fyrst fá verðupplýsingar í tölvupósti."
+  },
+  "pt": {
+    "action": "Pedir uma demonstração e consultar preços",
+    "preference": "Antes de marcar a demonstração, gostaria de receber por e-mail os custos de implementação e as opções de integração.",
+    "receipt": "O seu pedido de demonstração indica que prefere receber primeiro os preços por e-mail."
+  }
+}
