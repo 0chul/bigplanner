@@ -45,7 +45,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['after_hours_hvac_guide', domestic ? ['ko'] : ['en']],
       ['maintenance_plan', domestic ? [] : ['da', 'sv']],
       ['handover_template', domestic ? [] : codes],
-      ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
+      ['adoption_guide', [...codes, ...codes.map(code => 'pilot_results_' + code), ...(domestic ? [] : ['zh-Hant'])]],
       // Directory links use the destination campaign. The two Nordic plan
       // examples have their own source for the main request link.
       ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en',
@@ -57,7 +57,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
     const local = new Map([
       ['newsmeter', ['workload_ko']],
       ['naver_blog', ['quote_mobile', 'weekend_work']], ['facility_community', ['handover_template']],
-      ['handoff_share', ['checklist_share']], ['venturesquare', ['editorial_pitch']],
+      ['handoff_checklist', ['ko']], ['handoff_share', ['checklist_share']], ['venturesquare', ['editorial_pitch']],
       ['proptech_forum', ['newsletter_pitch']], ['jarang', ['startup_times']],
       ['facilities_kit', ['kr_ko_video', 'kr_ko_demo']],
     ]);

@@ -3,7 +3,7 @@ import { facilitiesEmail, fireSafetyLanguages, siteOrigin } from '../../src/util
 import { escapeHtml as esc } from './sharing.js';
 
 const proposal = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
-const inquiry = {
+export const inquiry = {
   ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiry.json', import.meta.url), 'utf8')),
   ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiryEurope.json', import.meta.url), 'utf8')),
 };
@@ -59,25 +59,7 @@ export const integrationCopy = {
   },
 };
 
-const actions = {
-  ko: ['시연 문의 예시', '문의 예시 복사', '복사했습니다'],
-  en: ['Sample demo request', 'Copy request', 'Copied'],
-  ja: ['デモ依頼文の例', '依頼文をコピー', 'コピーしました'],
-  'zh-Hant': ['預約示範的查詢範例', '複製查詢內容', '已複製'],
-  ar: ['نموذج لطلب عرض توضيحي', 'نسخ الطلب', 'تم النسخ'],
-  he: ['דוגמה לבקשת הדגמה', 'העתקת הבקשה', 'הבקשה הועתקה'],
-  de: ['Beispiel für eine Demoanfrage', 'Anfrage kopieren', 'Kopiert'],
-  fr: ['Exemple de demande de démonstration', 'Copier la demande', 'Demande copiée'],
-  it: ['Esempio di richiesta di demo', 'Copia la richiesta', 'Richiesta copiata'],
-  es: ['Ejemplo de solicitud de demostración', 'Copiar solicitud', 'Solicitud copiada'],
-  pt: ['Exemplo de pedido de demonstração', 'Copiar pedido', 'Pedido copiado'],
-  nl: ['Voorbeeld van een demoaanvraag', 'Aanvraag kopiëren', 'Gekopieerd'],
-  sv: ['Exempel på demoförfrågan', 'Kopiera förfrågan', 'Kopierad'],
-  da: ['Eksempel på en demoforespørgsel', 'Kopiér forespørgsel', 'Kopieret'],
-  nb: ['Eksempel på forespørsel om demo', 'Kopier forespørsel', 'Kopiert'],
-  fi: ['Esimerkki esittelypyynnöstä', 'Kopioi pyyntö', 'Kopioitu'],
-  is: ['Dæmi um beiðni um kynningu', 'Afrita beiðni', 'Afritað'],
-};
+export const actions = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyRequestCopy.json', import.meta.url), 'utf8'));
 
 export function integrationReview(code, demoLabel, rss = false) {
   const { path, direction = 'ltr' } = fireSafetyLanguages.find(lang => lang.code === code);

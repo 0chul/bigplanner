@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Mail, Phone, PhoneIncoming } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { guideLink } from '../utils/fireSafetyNavigation';
 import { facilitiesEmail as address, fireSafetyPath } from '../utils/fireSafetyLocales.js';
 import primary from '../data/fireSafetyInquiry.json';
 import european from '../data/fireSafetyInquiryEurope.json';
+import requestCopy from '../data/fireSafetyRequestCopy.json';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import './fire-safety-inquiry.css';
 
@@ -33,20 +34,35 @@ export function CallbackLink({ source }: { source: Exclude<Placement, 'pricing'>
 
 export default function FireSafetyInquiry({ locale, source }: { locale: string; source: Placement }) {
   const addressRef = useRef<HTMLElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'address' | 'request' | null>(null);
+  const [manual, setManual] = useState(false);
+  const fallback = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (manual) {
+      fallback.current?.focus();
+      fallback.current?.select();
+    }
+  }, [manual]);
   const text = messages[locale];
   if (!text) return null;
+  const [, copyDraft, draftCopied] = requestCopy[locale as keyof typeof requestCopy];
   // Only prefill the public template. Form answers and URL parameters stay out of email.
   const href = `mailto:${address}?subject=${encodeURIComponent(text.subject)}&body=${encodeURIComponent(text.body)}`;
 
-  async function copyAddress() {
+  async function copy(part: 'address' | 'request') {
+    setCopied(null);
     try {
-      await navigator.clipboard.writeText(address);
-      setCopied(true);
-      trackFireSafetyEvent('contact_email_copy', { source });
+      await navigator.clipboard.writeText(part === 'address' ? address : text.body);
+      setManual(false);
+      setCopied(part);
+      trackFireSafetyEvent(part === 'address' ? 'contact_email_copy' : 'contact_draft_copy', { source });
     } catch {
-      setCopied(false);
-      if (addressRef.current) window.getSelection()?.selectAllChildren(addressRef.current);
+      if (part === 'address') {
+        if (addressRef.current) window.getSelection()?.selectAllChildren(addressRef.current);
+      } else if (manual) {
+        fallback.current?.focus();
+        fallback.current?.select();
+      } else setManual(true);
     }
   }
 
@@ -64,11 +80,16 @@ export default function FireSafetyInquiry({ locale, source }: { locale: string; 
       </div>
       <div className="fa-inquiry-address">
         <bdi dir="ltr" ref={addressRef}>{address}</bdi>
-        <button type="button" title={text.copy} aria-label={text.copy} onClick={copyAddress} onBlur={() => setCopied(false)}>
-          {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+        <button type="button" title={text.copy} aria-label={text.copy} onClick={() => copy('address')} onBlur={() => setCopied(null)}>
+          {copied === 'address' ? <Check size={17} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
         </button>
-        <span role="status" className="sr-only">{copied ? text.copied : ''}</span>
+        <button type="button" className="fa-copy-draft" onClick={() => copy('request')} onBlur={() => setCopied(null)}>
+          {copied === 'request' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+          {copied === 'request' ? draftCopied : copyDraft}
+        </button>
+        <span role="status" className="sr-only">{copied === 'address' ? text.copied : copied ? draftCopied : ''}</span>
       </div>
+      {manual && <textarea ref={fallback} aria-label={copyDraft} rows={5} readOnly value={text.body} />}
     </div>
   );
 }

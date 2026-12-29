@@ -54,6 +54,31 @@ try {
     assert.equal(result.callback, code === 'ko', code);
     assert.ok(result.overflow <= 1, code + ' clipped CTA');
   }
+  const handoff = origin + '/fire-safety-ai/handoff-checklist/';
+  const naver = '?utm_source=naver_blog&utm_medium=organic_social&utm_campaign=fire_safety_launch&utm_content=handover_checklist';
+  const general = '교대 시 미처리 민원 인계';
+  const cost = '초기 구축비와 월 운영비';
+  const expectSuggestion = expected => page.waitForFunction(value =>
+    document.querySelector('#callback-request[open] #fa-call-topic')?.value === value, {}, expected);
+  for (const [entry, expectedSource] of [[handoff, 'handoff_checklist'], [handoff + naver, 'naver_blog']]) {
+    await page.goto(entry + (entry === handoff ? '?' : '&') + 'comment=PrivateQA', {waitUntil:'load'});
+    const callback = new URL(await page.$eval('a[href$="#callback-request"]', a => a.href));
+    assert.equal(callback.searchParams.get('utm_source'), expectedSource);
+    assert.equal(callback.searchParams.has('comment'), false);
+    assert.equal(callback.origin, origin);
+    await page.goto(callback.href, {waitUntil:'load'});
+    await expectSuggestion(general);
+    assert.ok(await page.$eval('#callback-request', el => el.scrollWidth <= el.clientWidth + 1));
+  }
+  for (const [query, expected] of [
+    [naver + '&topic=cost', cost],
+    [naver + '&topic=cleaning', '미화 후 설비 점검과 교대 인계'],
+    [naver + '&utm_content=PrivateQA', cost],
+    ['?utm_source=handover_time&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko', '미화 후 설비 점검과 교대 인계'],
+  ]) {
+    await page.goto(origin + '/fire-safety-ai/' + query + '#callback-request', {waitUntil:'load'});
+    await expectSuggestion(expected);
+  }
   assert.equal(posts.length, 0);
   for (const width of [320,1280]) {
     const prior = posts.length;

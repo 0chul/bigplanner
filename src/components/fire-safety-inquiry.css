@@ -23,7 +23,7 @@
 }
 .fa-inquiry svg { flex: none; }
 .fire-ai .fa-inquiry a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.fa-inquiry-address { font-size: 14px; gap: 3px; }
+.fa-inquiry-address { font-size: 14px; gap: 0 3px; flex-wrap: wrap; }
 .fa-inquiry-address bdi { user-select: all; }
 .fa-inquiry button {
   background: none;
@@ -35,6 +35,8 @@
   flex: none;
 }
 .fa-inquiry button:hover { background: #7e90af24; }
+.fa-inquiry .fa-copy-draft { border-radius: 6px; width: auto; max-width: 100%; padding: 4px; font: inherit; font-weight: 600; }
+.fa-inquiry textarea[readonly] { box-sizing: border-box; width: 100%; padding: 10px; color: #16243b; background: white; font-size: 16px; line-height: 1.45; border: 1px solid #61748e; border-radius: 6px; }
 .fa-request-form .fa-inquiry {
   font-size: 14px;
   padding-top: 12px;

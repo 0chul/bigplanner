@@ -3,6 +3,7 @@ import { ChevronDown, PhoneIncoming } from 'lucide-react';
 import { supabase } from '../supabase';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { createRequestId } from '../utils/fireSafetyDemo';
+import { directTopic, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { referral } from '../utils/fireSafetyNavigation';
 import { takeQuoteDraft } from '../utils/quoteDraft';
 
@@ -10,8 +11,18 @@ const demoTopic = '현장 맞춤 시연 일정과 준비 사항';
 const generalTopics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법', demoTopic];
 
 // Show one relevant choice alongside the general questions. Never use raw URL text in an inquiry.
-function topicFor(source: string) {
+function topicFor(source: string, topic?: DemoTopic) {
+  // A guide can retain an earlier referral even when the visitor chose a specific question.
+  if (topic === 'cost') return generalTopics[0];
+  if (topic === 'cleaning' || source === 'handover_time' || source === 'handover_drill') {
+    return '미화 후 설비 점검과 교대 인계';
+  }
   switch (source) {
+    case 'handoff_checklist':
+    case 'handoff_share':
+    case 'facility_community':
+    case 'naver_handover':
+    case 'handover_template': return '교대 시 미처리 민원 인계';
     case 'resource_library':
     case 'naver_demo': return demoTopic;
     case 'hotel_desk': return '호텔 객실 점검 인계';
@@ -64,6 +75,11 @@ export default function FacilitiesCallback() {
           source.current = 'naver_quote';
         } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'blog_header_request') {
           source.current = 'naver_demo';
+        } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'handover_checklist') {
+          source.current = 'naver_handover';
+        } else if (campaign && ['handoff_checklist', 'handoff_share', 'facility_community',
+          'handover_template', 'handover_time', 'handover_drill', 'adoption_guide'].includes(campaign.utm_source)) {
+          source.current = campaign.utm_source;
         } else if (campaign?.utm_source === 'resource_library' &&
           ['ko', 'ko_list_ko', 'en_list_ko'].includes(campaign.utm_content)) {
           source.current = 'resource_library';
@@ -88,7 +104,7 @@ export default function FacilitiesCallback() {
         } else {
           source.current = 'callback_link';
         }
-        if (!started.current && !draft) setSuggestion(topicFor(source.current));
+        if (!started.current && !draft) setSuggestion(topicFor(source.current, directTopic(location.search)));
         node.open = true;
         node.querySelector('summary')?.focus({preventScroll: true});
         node.scrollIntoView({block: 'start'});

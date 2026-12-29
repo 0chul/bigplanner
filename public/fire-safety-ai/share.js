@@ -57,18 +57,23 @@ import { publishedCampaign } from './campaign.js';
     }
   }
 
-  for (const button of document.querySelectorAll('#integration-review [data-copy-request], #integration-review [data-copy-address]')) {
-    if (typeof navigator.clipboard?.writeText !== 'function') break;
+  for (const button of document.querySelectorAll(':is(.integration-sample, .intake-contact) :is([data-copy-request], [data-copy-address])')) {
+    const intake = button.closest('#intake-cost');
+    if (!intake && typeof navigator.clipboard?.writeText !== 'function') continue;
+    const panel = intake || button.closest('.integration-sample');
+    const sample = panel.querySelector(button.hasAttribute('data-copy-address')
+      ? '.integration-address bdi, .intake-contact bdi' : 'blockquote, [data-intake-draft]');
+    const status = panel.querySelector('[role="status"]');
+    if (!sample || !status) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
-      const panel = button.closest('.integration-sample');
-      const sample = panel.querySelector(button.hasAttribute('data-copy-address') ? '.integration-address bdi' : 'blockquote');
-      const status = panel.querySelector('[role="status"]');
       status.textContent = '';
       try {
         await navigator.clipboard.writeText(sample.textContent);
         status.textContent = button.dataset.done;
       } catch {
+        // Include the published example URL when the draft must be copied by hand.
+        sample.querySelector('span[hidden]')?.removeAttribute('hidden');
         const range = document.createRange();
         range.selectNodeContents(sample);
         window.getSelection()?.removeAllRanges();

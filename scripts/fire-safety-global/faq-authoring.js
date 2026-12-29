@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fireSafetyEnglishFaqPath, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { integrationCopy } from './integration.js';
-import { guideActions, guideActionStyles } from './guide-actions.js';
+import { guideActions, guideActionStyles, guideLinks } from './guide-actions.js';
 
 export const faqWorksheetName = 'building-faq-worksheet.xlsx';
 export const faqBundlePath = '/fire-safety-ai/facilities-faq-17-languages.zip';
@@ -28,9 +28,8 @@ export function renderFaqManualPages(styles) {
     const { library } = JSON.parse(readFileSync(new URL(`./maintenance-intake/${code.toLowerCase()}.json`, import.meta.url), 'utf8'));
     const { open: calculator } = JSON.parse(readFileSync(new URL(`./workload-calculator/${code}.json`, import.meta.url), 'utf8'));
     const { rssLabel, privacy, exampleLabels } = copy;
-    const request = code === 'ko' ? product : `${product}request/`;
-    const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
-    const fragment = code === 'ko' ? '#demo-request' : '';
+    const source = 'faq_manual_guide';
+    const { demo, topic } = guideLinks(page, source);
     const languages = faqManuals.map(({ code: other, label, faqPath }) =>
       `<a href="${faqPath}" lang="${other}" hreflang="${other}" dir="auto"${other === code ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('\n        ');
     const canonical = siteOrigin + path;
@@ -42,7 +41,6 @@ export function renderFaqManualPages(styles) {
         { '@type': 'ListItem', position: 2, name: copy.materialLabel, item: canonical },
       ],
     }).replaceAll('<', '\\u003c');
-    const requestUrl = `${request}?utm_source=faq_manual_guide&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code}${fragment}`;
     const exampleValues = [copy.example.question, copy.example.answer, copy.example.rule, copy.example.handoff];
     return [`${path}index.html`, `<!doctype html>
 <html lang="${code}" dir="${direction}">
@@ -128,7 +126,7 @@ ${alternates}
         <div class="links">
           <a class="button" href="${faqWorksheetName}" download>${escapeHtml(copy.download)}</a>
         </div>
-        ${guideActions(page, 'faq_manual_guide', copy.request)}
+        ${guideActions(page, source, copy.request)}
         ${renderPageShare(code, copy.title, canonical, copy.share.email, copy.share)}
       </div>
     </section>
@@ -155,7 +153,7 @@ ${alternates}
           ${copy.resources.map(({ label, url }) => `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join('\n          ')}
         </ul>
         <div class="links">
-          <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
+          <a class="button" data-guide-demo="${topic}" href="${escapeHtml(demo)}">${escapeHtml(copy.request)}</a>
           <a href="${video}">${escapeHtml(copy.watch)}</a>
           <a href="${handover}">${escapeHtml(copy.handover)}</a>
           <a href="${workloadPath}">${escapeHtml(calculator)}</a>

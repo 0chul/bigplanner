@@ -4,7 +4,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough } from './walkthrough.js';
 import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
-import { integrationCopy } from './integration.js';
+import { actions, inquiry, integrationCopy } from './integration.js';
 import { guideActions, guideActionStyles } from './guide-actions.js';
 import { readBrief } from './quote-request.js';
 import { intakeCosts } from './maintenance-cost.js';
@@ -33,6 +33,11 @@ const styles = `
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -127,6 +132,8 @@ function renderPage(language, copy, baseStyles) {
   const canonical = siteOrigin + maintenancePath;
   const brief = readBrief(code);
   const [costTitle, costQuestion] = intakeCosts[code];
+  const [, copyDraft, draftCopied] = actions[code];
+  const {copy: copyAddress, copied: addressCopied} = inquiry[code];
   const draft = costQuestion + '\n\n' + canonical + '#example-title';
   const mailto = 'mailto:' + facilitiesEmail + '?subject=' + encodeURIComponent(brief.subject) + '&body=' + encodeURIComponent(draft);
   const pair = renderIntakeOptions(code, canonical, maintenanceRequestLanguages, readCopy);
@@ -170,7 +177,7 @@ ${linkTags}
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${breadcrumbs}</script>
-  ${shareAssets}
+  ${shareAssets.replace('share.js"', 'share.js?v=intake-contact"')}
   <style>${baseStyles}${styles}${guideActionStyles}${exercise ? lightCheckStyles : ''}</style>
 </head>
 <body>
@@ -242,11 +249,17 @@ ${linkTags}
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">${escapeHtml(costTitle)}</h3>
-        <p>${escapeHtml(costQuestion)}</p>
+        <p data-intake-draft>${escapeHtml(costQuestion)}<span hidden>\n\n<bdi data-draft-url dir="ltr">${escapeHtml(canonical)}#example-title</bdi></span></p>
         <div class="links">
           <a href="${language.quotePath}">${escapeHtml(brief.open)}</a>
           <a href="${escapeHtml(mailto)}">${escapeHtml(brief.email)}</a>
           ${code === 'ko' ? '<a href="/fire-safety-ai/#callback-request">전화로 비용 상담 신청</a>' : ''}
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">${escapeHtml(facilitiesEmail)}</bdi>
+          <button type="button" data-copy-address data-done="${escapeHtml(addressCopied)}" hidden>${escapeHtml(copyAddress)}</button>
+          <button type="button" data-copy-request data-done="${escapeHtml(draftCopied)}" hidden>${escapeHtml(copyDraft)}</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

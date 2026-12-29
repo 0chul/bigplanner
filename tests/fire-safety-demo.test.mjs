@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   createDemoRequestPayload, createRequestId, DEMO_CONSENT_VERSION, EMPTY_DEMO_FORM,
   prepareDemoRequest, validateDemoForm,
@@ -186,6 +187,41 @@ test('the printed cleaning drill accepts the two published referral links only',
     assert.equal(publishedCampaign(input), undefined);
     input.set('utm_content', lang === 'en' ? 'ko' : 'en');
     assert.equal(publishedCampaign(input), undefined);
+  }
+});
+
+test('Korean handoff and adoption links carry approved attribution on direct visits', () => {
+  for (const [directory, source, hashes] of [
+    ['handoff-checklist', 'handoff_checklist', ['#demo-request', '#product-demo', '#callback-request']],
+    ['adoption-guide', 'adoption_guide', ['#demo-request', '#callback-request', '#cost-inquiry', '#demo-request']],
+  ]) {
+    const html = readFileSync(new URL('../public/fire-safety-ai/' + directory + '/index.html', import.meta.url), 'utf8');
+    const links = [...html.matchAll(/href="(\/fire-safety-ai\/\?[^"]+)"/g)]
+      .map(match => new URL(match[1].replaceAll('&amp;', '&'), siteOrigin))
+      .filter(link => link.searchParams.get('utm_source') === source);
+    assert.deepEqual(links.map(link => link.hash).sort(), hashes.sort());
+    const tags = {utm_source:source, utm_medium:'referral', utm_campaign:'fire_safety_launch', utm_content:'ko'};
+    for (const {searchParams} of links) {
+      searchParams.append('note', 'private');
+      assert.deepEqual(publishedCampaign(searchParams), tags);
+      searchParams.append('utm_content', 'ko');
+      assert.equal(publishedCampaign(searchParams), undefined);
+    }
+  }
+  const invalid = new URLSearchParams({utm_source:'handoff_checklist', utm_medium:'referral',
+    utm_campaign:'fire_safety_global', utm_content:'en'});
+  assert.equal(publishedCampaign(invalid), undefined);
+});
+
+test('pilot worksheet demo preserves its cooling topic and only the published worksheet code', () => {
+  for (const code of ['ko', ...fireSafetyTranslations.map(item => item.code)]) {
+    const tags = {utm_source:'adoption_guide', utm_medium:'referral',
+      utm_campaign:code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content:'pilot_results_' + code.toLowerCase()};
+    const query = new URLSearchParams({ ...tags, topic:'cooling', cases:'123' });
+    assert.deepEqual(publishedCampaign(query), tags);
+    assert.equal(suggestedTopic('?' + query), 'cooling');
+    query.set('utm_content', code === 'ko' ? 'pilot_results_en' : 'pilot_results_ko');
+    assert.equal(publishedCampaign(query), undefined);
   }
 });
 

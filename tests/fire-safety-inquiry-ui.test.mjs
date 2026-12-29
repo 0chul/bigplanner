@@ -73,6 +73,8 @@ async function check({ code, path, adoptionPath }, width) {
     if (['ko', 'ar'].includes(code)) await page.screenshot({ path: 'coverage/inquiry-' + code + width + '.png' });
     await page.click(pricing + ' button');
     await page.waitForFunction(value => document.querySelector('#cost-inquiry [role=status]').textContent === value, {}, text.copied);
+    await page.click(pricing + ' .fa-copy-draft');
+    assert.deepEqual(await page.evaluate(() => window.writes), [email, text.body]);
     await page.click(pricing + ' a');
     if (code === 'ko') await page.click(pricing + ' a[href^="tel:"]');
     await page.evaluate(() => document.querySelector('.fa-intro-actions [aria-controls="fa-demo-dialog"]').click());
@@ -85,14 +87,36 @@ async function check({ code, path, adoptionPath }, width) {
     const btn = '[data-source=demo_company] button';
     await page.click(btn);
     assert.equal(await page.$eval('#fa-demo-company', el => el.value), 'ConfidentialQA');
-    assert.deepEqual(await page.evaluate(() => window.writes), [email, email]);
+    assert.deepEqual(await page.evaluate(() => window.writes), [email, text.body, email]);
     await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
+    await page.click('[data-source=demo_company] .fa-copy-draft');
+    await page.waitForFunction(value => {
+      const el = document.activeElement;
+      return el.tagName === 'TEXTAREA' && el.readOnly && el.value === value &&
+        el.selectionStart === 0 && el.selectionEnd === value.length;
+    }, {}, text.body);
+    assert.equal(await page.$eval('#fa-demo-company', el => el.value), 'ConfidentialQA');
     await page.click(btn);
     await page.waitForFunction(value => getSelection().toString() === value, {}, email);
     const events = await page.evaluate(() => window.testEvents);
     assert.ok(events.some(([, name, args]) => name === 'fire_safety_contact_email_click' && args.source === 'pricing'));
     assert.ok(events.some(([, name, args]) => name === 'fire_safety_contact_email_copy' && args.source === 'demo_company'));
+    assert.ok(events.some(([, name, args]) => name === 'fire_safety_contact_draft_copy' && args.source === 'pricing'));
     assert.doesNotMatch(JSON.stringify(events), /ConfidentialQA|private_test_marker|request_success|@/);
+    await page.goto(new URL(path + 'maintenance-request-form/?utm_term=private_test_marker#intake-cost', base), {waitUntil:'load'});
+    const panel = '#intake-cost ';
+    await page.waitForSelector(panel + '[data-copy-request]', { visible: true });
+    const draft = await page.$eval(panel + 'a[href^="mailto:"]', a => new URL(a.href).searchParams.get('body'));
+    await page.click(panel + '[data-copy-address]');
+    await page.click(panel + '[data-copy-request]');
+    assert.deepEqual(await page.evaluate(() => window.writes), [email, draft]);
+    assert.doesNotMatch(draft, /private_test_marker|ConfidentialQA/);
+    assert.equal(await page.$eval(panel + '.intake-contact', el => el.scrollWidth <= el.clientWidth + 1), true);
+    await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw Error('denied'); }; });
+    await page.click(panel + '[data-copy-request]');
+    await page.waitForFunction(expected => getSelection().toString().replace(/\s+/g, ' ').trim() === expected.replace(/\s+/g, ' ').trim(), {}, draft);
+    await page.click(panel + '[data-copy-address]');
+    assert.equal(await page.evaluate(() => getSelection().toString()), email);
     assert.deepEqual(posts, []);
     console.log(code, width, 'OK');
   } catch (err) {
