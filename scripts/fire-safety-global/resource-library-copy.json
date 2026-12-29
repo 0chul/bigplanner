@@ -43,10 +43,21 @@
   },
   "da": {
     "title": "Drifts- og vedligeholdelsesplan i Excel",
-    "intro": "Hent en gratis skabelon til erhvervsejendomme. Hold styr på opgaver, ansvar, frister og omkostninger i DKK, og giv åbne sager videre til næste vagt.",
+    "intro": "Sammenlign to opgaver i en vedligeholdelsesplan for en erhvervsejendom. Hent den gratis Excel-skabelon med 32 tomme rækker til opgaver, frister og udgifter i DKK.",
     "plan": {
       "file": "drifts-og-vedligeholdelsesplan.xlsx",
-      "jump": "Sådan bruger du planen",
+      "jump": "Se de to eksempler",
+      "caption": "Eksempel på en vedligeholdelsesplan",
+      "period": "Eksempelhuset · maj 2027",
+      "fields": ["Sted og opgave", "Ansvarlig rolle", "Måldato", "Opfølgning", "Anslået", "Faktisk"],
+      "rows": [
+        ["EX-017", "Udført", "Indgang A", "Udskift navneskiltet", "Ejendomsfunktionær", "11-05-2027", "12-05-2027", "410 DKK", "385 DKK"],
+        ["EX-018", "I gang", "Lokale 5", "Tjek solafskærmningen", "Driftstekniker", "18-05-2027", "20-05-2027", "825 DKK", "Ikke oplyst"]
+      ],
+      "note": "Fiktive sager. Beløbene er eksempler.",
+      "question": "Hvad skal den næste vagt vide om lokale 5?",
+      "answer": "Spørg lejeren i lokale 5, om solafskærmningen virker. Notér svaret i sag EX-018.",
+      "request": "Bed om en demo af vagtskiftet",
       "heading": "Fra lejerhenvendelse til planlagt opgave",
       "download": "Hent Excel-skabelonen",
       "intro": "Start med det tomme ark Plan. De to fiktive eksempler på arket Eksempler indgår ikke i totalerne.",
@@ -71,10 +82,21 @@
   },
   "sv": {
     "title": "Underhållsplan för fastigheter i Excel",
-    "intro": "Ladda ner en gratis mall för fastighetsdrift. Planera åtgärder och följ upp ansvar, datum och kostnader i kronor från felanmälan till skiftöverlämning.",
+    "intro": "Se ett exempel på en underhållsplan i Excel med två åtgärder. Ladda ner en gratis mall med 32 tomma rader för ansvar, datum och kostnader i kronor.",
     "plan": {
       "file": "underhallsplan-fastighet.xlsx",
-      "jump": "Så använder du planen",
+      "jump": "Se båda exemplen",
+      "caption": "Exempel på en underhållsplan",
+      "period": "Exempelhuset · maj 2027",
+      "fields": ["Plats och åtgärd", "Ansvarig roll", "Måldatum", "Uppföljning", "Beräknat", "Utfall"],
+      "rows": [
+        ["EX-017", "Utförd", "Entré A", "Byt ut namnskylten", "Fastighetsskötare", "2027-05-11", "2027-05-12", "620 SEK", "585 SEK"],
+        ["EX-018", "Pågår", "Rum 5", "Kontrollera solskyddet", "Drifttekniker", "2027-05-18", "2027-05-20", "1 250 SEK", "Ej angivet"]
+      ],
+      "note": "Fiktiva ärenden. Beloppen är exempel.",
+      "question": "Vad behöver nästa skift veta om rum 5?",
+      "answer": "Fråga hyresgästen i rum 5 om solskyddet fungerar. Anteckna svaret i ärende EX-018.",
+      "request": "Be om en demo av skiftöverlämningen",
       "heading": "Från felanmälan till planerad åtgärd",
       "download": "Ladda ner Excel-mallen",
       "intro": "Börja på det tomma bladet Plan. De två fiktiva exemplen på bladet Exempel räknas inte in i summorna.",

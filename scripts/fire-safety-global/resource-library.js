@@ -213,13 +213,57 @@ function renderLanguage(language, labels, requests, sourceCode) {
         </li>`;
 }
 
-function renderMaintenancePlan(plan, product, download) {
+const planStyles = `
+.plan-preview { container-type: inline-size; margin: 0; min-width: 0; background: #fff; border: 1px solid var(--rule); border-radius: .65rem; scroll-margin-block-start: 1rem; }
+.plan-preview figcaption { padding: 1rem 1.2rem; background: var(--ink); color: white; border-radius: .6rem .6rem 0 0; }
+.plan-preview figcaption strong { display: block; font-size: 1.1rem; }
+.plan-preview figcaption span { font-size: .9rem; color: #cce6dc; }
+.plan-preview table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; line-height: 1.4; font-size: .9rem; }
+.plan-preview th, .plan-preview td { text-align: left; border-bottom: 1px solid var(--rule); padding: .57rem .52rem; vertical-align: top; }
+.plan-preview th { color: var(--muted); font-weight: 550; }
+.plan-preview thead th { background: var(--paper); color: var(--green); }
+.plan-preview th span, .plan-preview td strong { display: block; }
+.plan-preview tbody td { width: 36%; }
+.plan-preview p { padding: .75rem 1rem; color: var(--muted); font-size: .87rem; }
+.plan-preview a { display: inline-block; padding-top: .35rem; font-weight: 650; }
+.plan-shift { padding: 1rem 1.25rem; border-inline-start: 3px solid var(--green); background: var(--paper); margin-top: 1.2rem; }
+.plan-shift h3 { font-size: 1.08rem; }
+.plan-shift a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+@container (max-width: 28rem) {
+  .plan-preview table, .plan-preview tbody, .plan-preview thead { display: block; }
+  .plan-preview tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-preview tbody th { grid-column: 1/-1; padding-bottom: 0; border: 0; font-size: .8rem; }
+  .plan-preview tbody td { width: auto; padding-top: .22rem; }
+  .plan-preview td, .plan-preview thead th { font-size: clamp(.78rem, 4.35cqi, .9rem); }
+  .plan-preview thead td { display: none; }
+}
+`;
+
+function renderPlanExample(plan) {
+  const cells = plan.rows.map(row => row.map(escapeHtml));
+  return `<figure class="plan-preview" id="plan-example" aria-labelledby="plan-caption">
+    <figcaption id="plan-caption"><strong>${escapeHtml(plan.caption)}</strong><span>${escapeHtml(plan.period)}</span></figcaption>
+    <table aria-labelledby="plan-caption">
+      <thead><tr><td></td>${cells.map(([id, status]) => `<th scope="col">${id}<span>${status}</span></th>`).join('')}</tr></thead>
+      <tbody>${plan.fields.map((field, i) => `<tr><th scope="row">${escapeHtml(field)}</th>${cells.map(row =>
+        `<td>${i === 0 ? `<strong>${row[2]}</strong>${row[3]}` : row[i + 3]}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p>${escapeHtml(plan.note)}<br><a href="#maintenance-plan">${escapeHtml(plan.question)}</a></p>
+  </figure>`;
+}
+
+function renderMaintenancePlan(plan, product, download, request) {
   if (!plan) return '';
   return `<section class="wrap library-section library-plan" id="maintenance-plan" aria-labelledby="plan-title">
       <div>
         <h2 id="plan-title">${escapeHtml(plan.heading)}</h2>
         <p>${escapeHtml(plan.intro)}</p>
         <div class="links">${download}</div>
+        <div class="plan-shift">
+          <h3>${escapeHtml(plan.question)}</h3>
+          <p>${escapeHtml(plan.answer)}</p>
+          <a href="${escapeHtml(request)}" data-guide-demo="cooling">${escapeHtml(plan.request)}</a>
+        </div>
       </div>
       <div>
         <ol>${plan.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
@@ -229,6 +273,24 @@ function renderMaintenancePlan(plan, product, download) {
         </div>
       </div>
     </section>`;
+}
+
+function planDemoUrl(path, code) {
+  return `${path}?utm_source=maintenance_plan&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}&topic=cooling`;
+}
+
+export function maintenancePlanArticle(code, product) {
+  const plan = localizedCopy[code]?.plan;
+  if (!plan) return;
+  const library = siteOrigin + product + 'resources/';
+  return {
+    url: library + '#plan-example',
+    title: plan.caption + ' · Excel',
+    body: `<div lang="${code}"><p>${escapeHtml(plan.period)}. ${escapeHtml(plan.note)}</p>
+      <p>${escapeHtml(plan.question)} ${escapeHtml(plan.answer)}</p>
+      <p><a href="${library}#plan-example">${escapeHtml(plan.jump)}</a> · <a href="${library}${plan.file}">${escapeHtml(plan.download)} (XLSX)</a></p>
+      <p><a href="${escapeHtml(planDemoUrl(siteOrigin + product + 'request/', code))}">${escapeHtml(plan.request)}</a></p></div>`,
+  };
 }
 
 function renderLibrary(copy, styles, requests) {
@@ -243,6 +305,7 @@ function renderLibrary(copy, styles, requests) {
   const requestPath = ko ? copy.product : requests.get(copy.code);
   const campaign = ko ? 'fire_safety_launch' : 'fire_safety_global';
   const requestUrl = `${requestPath}?utm_source=resource_library&utm_medium=referral&utm_campaign=${campaign}&utm_content=${copy.code.toLowerCase()}${ko ? '#demo-request' : ''}`;
+  const planRequest = plan && planDemoUrl(requestPath, copy.code);
   const title = escapeHtml(copy.title);
   const description = escapeHtml(copy.intro);
   const brand = escapeHtml(copy.brand);
@@ -279,7 +342,7 @@ ${alternates}
   <meta property="og:url" content="${canonical}">
   ${previewTags('library', copy.code, copy.title)}
   ${shareAssets}
-  <style>${styles}${libraryStyles}</style>
+  <style>${styles}${libraryStyles}${plan ? planStyles : ''}</style>
 </head>
 <body>
   <header class="site-header">
@@ -298,21 +361,21 @@ ${alternates}
           <p class="intro">${description}</p>
           <p class="audience">${escapeHtml(tour.intro)}</p>
           <div class="links">
-            ${plan ? `${download}<a href="#maintenance-plan">${escapeHtml(plan.jump)}</a>` : ''}
+            ${plan ? `${download}<a href="#plan-example">${escapeHtml(plan.jump)}</a>` : ''}
             <a${plan ? '' : ' class="button"'} href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
             ${scorecardText[copy.code] ? `<a href="#demo-scorecard">${escapeHtml(scorecardText[copy.code].title)}</a>` : ''}
             <a href="${video.url}">${escapeHtml(video.title)}</a>
-            <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
+            <a href="${escapeHtml(planRequest || requestUrl)}"${plan ? ' data-guide-demo="cooling"' : ''}>${escapeHtml(plan?.request ?? copy.requestLabel ?? copy.languageLinks[4])}</a>
             ${copy.code === 'ko' ? '<a href="#field-notes">상황별 작성 예시</a>' : ''}
           </div>
           <p><a class="resource-link" href="#integration-review">${escapeHtml(integrationCopy[copy.code].title)}</a></p>
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}
         </div>
-        <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">
+        ${plan ? renderPlanExample(plan) : `<img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">`}
       </div>
     </section>
     ${renderScorecard(copy.code)}
-    ${renderMaintenancePlan(plan, copy.product, download)}
+    ${renderMaintenancePlan(plan, copy.product, download, planRequest)}
     ${kit ? `<section id="pilot-kit" class="wrap library-section" aria-labelledby="pilot-kit-title">
       <div class="library-pilot">
         <div>

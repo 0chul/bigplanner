@@ -51,7 +51,15 @@ try {
     assert.equal(scorecard.length, scorecardText[code] ? 1 : 0);
     const hotel = hotelDesks.find(item => item.code === code);
     const parking = parkingLanguages.find(item => item.code === code);
-    const latest = [hotel.hotelPath, parking?.parkingPath].filter(Boolean)
+    const hasPlan = ['sv','da'].includes(code);
+    const planPath = resourcesPath + '#plan-example';
+    const planEntries = entries.filter(item => item.includes('<link>' + siteOrigin + planPath + '</link>'));
+    assert.equal(planEntries.length, hasPlan ? 1 : 0);
+    if (hasPlan) {
+      assert.ok(planEntries[0].includes('EX-018'));
+      assert.ok(planEntries[0].includes(siteOrigin + path + 'request/?utm_source=maintenance_plan'));
+    }
+    const latest = [hotel.hotelPath, parking?.parkingPath, hasPlan && planPath].filter(Boolean)
       .sort((a,b) => publicationDate(siteOrigin + b) - publicationDate(siteOrigin + a));
     latest.forEach((route,i) => assert.ok(entries[i].includes('<link>' + siteOrigin + route + '</link>')));
     const quoteIndex = latest.length;
@@ -130,6 +138,46 @@ try {
       if (process.env.CAPTURE_INTEGRATION && ['ko','ar','zh-Hant','en'].includes(code)) {
         await (await page.$('.integration-sample')).screenshot({path:'coverage/directmail-' + code + '-' + width + '.png'});
       }
+    }
+    if (hasPlan) {
+      for (const width of [320,390,768,1280]) {
+        await page.setViewport({width,height:844});
+        await page.goto(base.origin + resourcesPath + '?note=PrivateData#plan-example');
+        const preview = await page.$eval('#plan-example', el => ({
+          cases:[...el.querySelectorAll('thead th')].map(n => n.firstChild.textContent),
+          costs:[...el.querySelectorAll('tbody tr:last-child td')].map(n => n.textContent),
+          width:document.documentElement.scrollWidth,
+          jump:el.querySelector('a').hash
+        }));
+        assert.deepEqual(preview.cases,['EX-017','EX-018']);
+        assert.deepEqual(preview.costs,code === 'sv' ? ['585 SEK','Ej angivet'] : ['385 DKK','Ikke oplyst']);
+        assert.ok(preview.width <= width + 1);
+        assert.equal(preview.jump,'#maintenance-plan');
+        const file = await page.$eval('#maintenance-plan a[download]',a => a.pathname);
+        assert.ok(load(file).startsWith('PK') && planEntries[0].includes(siteOrigin + file));
+        const links = await page.$$eval('a[data-guide-demo=cooling]', list => list.map(a=>a.href));
+        assert.equal(links.length,2);
+        assert.equal(links[0],links[1]);
+        const url = new URL(links[0]);
+        assert.equal(url.pathname,path+'request/');
+        assert.equal(publishedCampaign(url.searchParams)?.utm_content, code);
+        assert.equal(url.searchParams.get('topic'),'cooling');
+        assert.ok(!links[0].includes('PrivateData'));
+        if (process.env.CAPTURE_PLAN) await (await page.$('.library-lead')).screenshot({path:'coverage/plan-'+code+width+'.png'});
+      }
+      await page.click('.plan-shift a');
+      await page.locator('button[name=role][value=site]').click();
+      await page.locator('#fa-demo-company').fill('Example');
+      await page.locator('.fa-form-next').click();
+      await page.locator('#fa-demo-name').fill('Test');
+      await page.locator('#fa-demo-email').fill('example@example.invalid');
+      await page.locator('.fa-form-next').click();
+      const choice = '.fa-topic-suggestion [data-topic=cooling]';
+      await page.waitForSelector(choice,{visible:true});
+      assert.equal(await page.$eval('#fa-demo-interests',el=>el.value),'');
+      await page.click(choice);
+      assert.match(await page.$eval('#fa-demo-interests',el=>el.value),code === 'sv' ? /rum 5/ : /lokale 5/);
+      assert.equal(await page.$eval('#fa-demo-consent',el=>el.checked),false);
     }
     console.log('PASS',code, 'guides, feed, request links, clipboard and mobile layout');
     if (scorecard.length) {

@@ -54,6 +54,20 @@ test('HVAC worksheet tags accept only the two public language pairs and fixed lo
   }
 });
 
+test('Maintenance plan referrals can suggest the room 5 case only for the two published libraries', () => {
+  for (const {code} of [{code:'ko'}, ...fireSafetyTranslations]) {
+    const params = new URLSearchParams({utm_source:'maintenance_plan', utm_medium:'referral',
+      utm_campaign:'fire_safety_global', utm_content:code.toLowerCase(), topic:'cooling'});
+    const source = publishedCampaign(params)?.utm_source;
+    const expected = ['da','sv'].includes(code);
+    assert.equal(source, expected ? 'maintenance_plan' : undefined);
+    assert.equal(/rum 5|lokale 5/.test(topicCopy(code, source).cooling),expected);
+    assert.equal(topicCopy(code, source).cost,topicCopy(code).cost);
+    params.append('utm_content','sv');
+    assert.equal(publishedCampaign(params),undefined);
+  }
+});
+
 test('ToolsBot single source stays attached to its Japanese listing across languages', () => {
   const source = 'utm_source=toolsbot-com';
   const expected = {

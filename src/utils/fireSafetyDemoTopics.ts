@@ -115,6 +115,10 @@ const hotelCooling: Record<string, string> = {
 export function topicCopy(locale: string, source?: string) {
   const copy = labels[locale] ?? labels.ko;
   if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
+  if (source === 'maintenance_plan') {
+    if (locale === 'sv') return { ...copy, cooling: 'Följa upp en felanmälan om rum 5 vid skiftbyte' };
+    if (locale === 'da') return { ...copy, cooling: 'Opfølgning på en fejlmelding om lokale 5 ved vagtskifte' };
+  }
   if (source === 'after_hours_hvac_guide') {
     if (locale === 'ko') return { ...copy, cooling: '냉난방 연장 신청과 고장 접수를 구분하는 방법' };
     if (locale === 'en') return { ...copy, cooling: 'Distinguishing after-hours HVAC requests from equipment faults' };

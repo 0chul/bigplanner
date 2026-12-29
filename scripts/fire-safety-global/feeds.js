@@ -21,6 +21,7 @@ import {
 import { maintenanceRequestResource } from './maintenance-intake.js';
 import { hotelDesks } from './hotel-desk.js';
 import { parkingLanguages } from './visitor-parking.js';
+import { maintenancePlanArticle } from './resource-library.js';
 import { faqManualFor } from './faq-authoring.js';
 import { escapeHtml } from './sharing.js';
 import { pilotKits } from './pilot-kits.js';
@@ -328,6 +329,8 @@ export async function writeResourceFeeds(browser, distPath) {
         body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(brief.intro)}</p><ol>${brief.items.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}</ol><p><a href="${briefUrl}">${escapeHtml(brief.open)}</a></p></div>`,
       };
       const items = [rfq, review, clip, practiceArticle(feed, direction), calculator, ...articles];
+      const plan = maintenancePlanArticle(feed.language, feed.home);
+      if (plan) items.push(plan);
       const parking = parkingLanguages.find(page => page.code === feed.language);
       if (parking) {
         const { copy: c, parkingPath } = parking;
