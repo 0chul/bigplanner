@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Verkfæri og sniðmát fyrir fasteignarekstur","item":"https://bigplanner.co.kr/fire-safety-ai/is/resources/"},{"@type":"ListItem","position":2,"name":"Beiðni leigutaka um viðhald í atvinnuhúsnæði","item":"https://bigplanner.co.kr/fire-safety-ai/is/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -464,11 +469,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">Hvað kostar að taka við bilanatilkynningum með spjallmenni?</h3>
-        <p>Hvaða upplýsingar í reitunum átta á þessu eyðublaði mun spjallmennið biðja leigjendur um og hvað skráir starfsfólk fasteignaumsjónar? Vinsamlegast tilgreinið kostnað við uppsetningu og tengingu við núverandi bilanaskrá hvorn í sínu lagi.</p>
+        <p data-intake-draft>Hvaða upplýsingar í reitunum átta á þessu eyðublaði mun spjallmennið biðja leigjendur um og hvað skráir starfsfólk fasteignaumsjónar? Vinsamlegast tilgreinið kostnað við uppsetningu og tengingu við núverandi bilanaskrá hvorn í sínu lagi.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/is/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/is/quote-request/">Útbúa tilboðsbeiðni</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=Tilbo%C3%B0sbei%C3%B0ni%20vegna%20gervigreindara%C3%B0sto%C3%B0ar%20%C3%AD%20fasteignarekstri&amp;body=Hva%C3%B0a%20uppl%C3%BDsingar%20%C3%AD%20reitunum%20%C3%A1tta%20%C3%A1%20%C3%BEessu%20ey%C3%B0ubla%C3%B0i%20mun%20spjallmenni%C3%B0%20bi%C3%B0ja%20leigjendur%20um%20og%20hva%C3%B0%20skr%C3%A1ir%20starfsf%C3%B3lk%20fasteignaumsj%C3%B3nar%3F%20Vinsamlegast%20tilgreini%C3%B0%20kostna%C3%B0%20vi%C3%B0%20uppsetningu%20og%20tengingu%20vi%C3%B0%20n%C3%BAverandi%20bilanaskr%C3%A1%20hvorn%20%C3%AD%20s%C3%ADnu%20lagi.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fis%2Fmaintenance-request-form%2F%23example-title">Opna drög að tölvupósti til BigPlanner</a>
           
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Netfang afritað" hidden>Afrita netfang</button>
+          <button type="button" data-copy-request data-done="Afritað" hidden>Afrita beiðni</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

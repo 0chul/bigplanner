@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ressources pour l’exploitation des bâtiments","item":"https://bigplanner.co.kr/fire-safety-ai/fr/resources/"},{"@type":"ListItem","position":2,"name":"Modèle gratuit de demande d’intervention pour les occupants","item":"https://bigplanner.co.kr/fire-safety-ai/fr/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -464,11 +469,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">Combien coûte la mise en place d’un chatbot pour les demandes d’intervention ?</h3>
-        <p>Parmi les huit rubriques de ce formulaire, quelles informations le chatbot demandera-t-il aux locataires et lesquelles notre équipe technique devra-t-elle compléter ? Merci de chiffrer séparément la mise en service et l’intégration à notre registre de demandes.</p>
+        <p data-intake-draft>Parmi les huit rubriques de ce formulaire, quelles informations le chatbot demandera-t-il aux locataires et lesquelles notre équipe technique devra-t-elle compléter ? Merci de chiffrer séparément la mise en service et l’intégration à notre registre de demandes.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/fr/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/fr/quote-request/">Préparer une demande de devis</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=Demande%20de%20devis%20pour%20un%20assistant%20IA%20de%20gestion%20d%E2%80%99immeubles&amp;body=Parmi%20les%20huit%20rubriques%20de%20ce%20formulaire%2C%20quelles%20informations%20le%20chatbot%20demandera-t-il%20aux%20locataires%20et%20lesquelles%20notre%20%C3%A9quipe%20technique%20devra-t-elle%20compl%C3%A9ter%20%3F%20Merci%20de%20chiffrer%20s%C3%A9par%C3%A9ment%20la%20mise%20en%20service%20et%20l%E2%80%99int%C3%A9gration%20%C3%A0%20notre%20registre%20de%20demandes.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Ffr%2Fmaintenance-request-form%2F%23example-title">Préparer un e-mail à BigPlanner</a>
           
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Adresse copiée" hidden>Copier l’adresse e-mail</button>
+          <button type="button" data-copy-request data-done="Demande copiée" hidden>Copier la demande</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

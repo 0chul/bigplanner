@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"시설관리 자료실","item":"https://bigplanner.co.kr/fire-safety-ai/resources/"},{"@type":"ListItem","position":2,"name":"입주사 시설보수 요청서 양식","item":"https://bigplanner.co.kr/fire-safety-ai/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -475,11 +480,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">AI로 시설 민원을 접수하면 비용이 얼마나 들까요?</h3>
-        <p>이 양식의 여덟 항목 중 챗봇이 입주사에 물어볼 내용과 시설팀이 기록할 내용을 구분해 주세요. 초기 구축비와 기존 민원 대장 연동비를 각각 알고 싶습니다.</p>
+        <p data-intake-draft>이 양식의 여덟 항목 중 챗봇이 입주사에 물어볼 내용과 시설팀이 기록할 내용을 구분해 주세요. 초기 구축비와 기존 민원 대장 연동비를 각각 알고 싶습니다.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/quote-request/">무료 견적 요청서 작성하기</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=%EC%8B%9C%EC%84%A4%EA%B4%80%EB%A6%AC%20AI%20%EB%AF%BC%EC%9B%90%20%EB%8F%84%EC%9A%B0%EB%AF%B8%20%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9D%B4%20%EC%96%91%EC%8B%9D%EC%9D%98%20%EC%97%AC%EB%8D%9F%20%ED%95%AD%EB%AA%A9%20%EC%A4%91%20%EC%B1%97%EB%B4%87%EC%9D%B4%20%EC%9E%85%EC%A3%BC%EC%82%AC%EC%97%90%20%EB%AC%BC%EC%96%B4%EB%B3%BC%20%EB%82%B4%EC%9A%A9%EA%B3%BC%20%EC%8B%9C%EC%84%A4%ED%8C%80%EC%9D%B4%20%EA%B8%B0%EB%A1%9D%ED%95%A0%20%EB%82%B4%EC%9A%A9%EC%9D%84%20%EA%B5%AC%EB%B6%84%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%20%EC%B4%88%EA%B8%B0%20%EA%B5%AC%EC%B6%95%EB%B9%84%EC%99%80%20%EA%B8%B0%EC%A1%B4%20%EB%AF%BC%EC%9B%90%20%EB%8C%80%EC%9E%A5%20%EC%97%B0%EB%8F%99%EB%B9%84%EB%A5%BC%20%EA%B0%81%EA%B0%81%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fmaintenance-request-form%2F%23example-title">빅플래너에 견적 메일 쓰기</a>
           <a href="/fire-safety-ai/#callback-request">전화로 비용 상담 신청</a>
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="주소를 복사했습니다" hidden>이메일 주소 복사</button>
+          <button type="button" data-copy-request data-done="복사했습니다" hidden>문의 예시 복사</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

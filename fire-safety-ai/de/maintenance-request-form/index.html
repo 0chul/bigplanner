@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Weitere Ressourcen für den Gebäudebetrieb","item":"https://bigplanner.co.kr/fire-safety-ai/de/resources/"},{"@type":"ListItem","position":2,"name":"Kostenlose Vorlage für Störungsmeldungen im Gebäudebetrieb","item":"https://bigplanner.co.kr/fire-safety-ai/de/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -475,11 +480,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">Was kostet die Erfassung von Störungsmeldungen per KI-Chatbot?</h3>
-        <p>Welche der acht Angaben in diesem Formular erfragt der Chatbot bei den Mietern und welche ergänzt unsere Haustechnik? Bitte weisen Sie die Kosten für die Einrichtung und die Anbindung an unser bestehendes Melderegister getrennt aus.</p>
+        <p data-intake-draft>Welche der acht Angaben in diesem Formular erfragt der Chatbot bei den Mietern und welche ergänzt unsere Haustechnik? Bitte weisen Sie die Kosten für die Einrichtung und die Anbindung an unser bestehendes Melderegister getrennt aus.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/de/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/de/quote-request/">Angebotsanfrage erstellen</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=Angebotsanfrage%20f%C3%BCr%20einen%20KI-Chatbot%20im%20Geb%C3%A4udemanagement&amp;body=Welche%20der%20acht%20Angaben%20in%20diesem%20Formular%20erfragt%20der%20Chatbot%20bei%20den%20Mietern%20und%20welche%20erg%C3%A4nzt%20unsere%20Haustechnik%3F%20Bitte%20weisen%20Sie%20die%20Kosten%20f%C3%BCr%20die%20Einrichtung%20und%20die%20Anbindung%20an%20unser%20bestehendes%20Melderegister%20getrennt%20aus.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fde%2Fmaintenance-request-form%2F%23example-title">E-Mail an BigPlanner entwerfen</a>
           
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Adresse kopiert" hidden>E-Mail-Adresse kopieren</button>
+          <button type="button" data-copy-request data-done="Kopiert" hidden>Anfrage kopieren</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

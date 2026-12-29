@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Resurser för fastighetsdrift","item":"https://bigplanner.co.kr/fire-safety-ai/sv/resources/"},{"@type":"ListItem","position":2,"name":"Blankett för hyresgästers felanmälan i kommersiella fastigheter","item":"https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -464,11 +469,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">Vad kostar det att ta emot felanmälningar via en AI-chattbot?</h3>
-        <p>Vilka uppgifter i formulärets åtta fält frågar chattboten hyresgästerna om och vilka fyller driftpersonalen i? Ange separata priser för uppstart och integration med vårt befintliga felanmälningssystem.</p>
+        <p data-intake-draft>Vilka uppgifter i formulärets åtta fält frågar chattboten hyresgästerna om och vilka fyller driftpersonalen i? Ange separata priser för uppstart och integration med vårt befintliga felanmälningssystem.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/sv/quote-request/">Skapa en offertförfrågan</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=Offertf%C3%B6rfr%C3%A5gan%20om%20en%20AI-assistent%20f%C3%B6r%20fastighetsdrift&amp;body=Vilka%20uppgifter%20i%20formul%C3%A4rets%20%C3%A5tta%20f%C3%A4lt%20fr%C3%A5gar%20chattboten%20hyresg%C3%A4sterna%20om%20och%20vilka%20fyller%20driftpersonalen%20i%3F%20Ange%20separata%20priser%20f%C3%B6r%20uppstart%20och%20integration%20med%20v%C3%A5rt%20befintliga%20felanm%C3%A4lningssystem.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fsv%2Fmaintenance-request-form%2F%23example-title">Öppna mejlutkast till BigPlanner</a>
           
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Adressen har kopierats" hidden>Kopiera e-postadress</button>
+          <button type="button" data-copy-request data-done="Kopierad" hidden>Kopiera förfrågan</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>

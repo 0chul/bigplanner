@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praktische hulpmiddelen voor facilitair beheer","item":"https://bigplanner.co.kr/fire-safety-ai/nl/resources/"},{"@type":"ListItem","position":2,"name":"Formulier voor onderhoudsmeldingen van huurders in bedrijfsgebouwen","item":"https://bigplanner.co.kr/fire-safety-ai/nl/maintenance-request-form/"}]}</script>
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
-  <script type="module" src="/fire-safety-ai/share.js"></script>
+  <script type="module" src="/fire-safety-ai/share.js?v=intake-contact"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -128,6 +128,11 @@ footer { color: var(--muted); font-size: .9rem; }
 .intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
 .intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
+.intake-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-block-start: .65rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-contact bdi { font-size: .95rem; user-select: all; }
+.intake-contact button { font: inherit; font-size: .94rem; min-height: 44px; border: 0; padding: .5rem 0; background: none; color: var(--green); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.intake-contact [role=status] { font-size: .875rem; color: var(--green); }
+.intake-cost [data-draft-url] { display: block; font-size: .9rem; margin-block-start: .6rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -464,11 +469,19 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
         <h3 id="intake-cost-title">Wat kost het om onderhoudsmeldingen via een AI-chatbot te ontvangen?</h3>
-        <p>Welke gegevens voor de acht velden op dit formulier vraagt de chatbot aan huurders en welke vult onze technische dienst in? Graag ontvangen we aparte prijzen voor de inrichting en de koppeling met ons huidige meldingenregister.</p>
+        <p data-intake-draft>Welke gegevens voor de acht velden op dit formulier vraagt de chatbot aan huurders en welke vult onze technische dienst in? Graag ontvangen we aparte prijzen voor de inrichting en de koppeling met ons huidige meldingenregister.<span hidden>
+
+<bdi data-draft-url dir="ltr">https://bigplanner.co.kr/fire-safety-ai/nl/maintenance-request-form/#example-title</bdi></span></p>
         <div class="links">
           <a href="/fire-safety-ai/nl/quote-request/">Offerteaanvraag opstellen</a>
           <a href="mailto:bigplanner0799@gmail.com?subject=Offerteaanvraag%20voor%20een%20AI-servicedesk%20voor%20facilitair%20beheer&amp;body=Welke%20gegevens%20voor%20de%20acht%20velden%20op%20dit%20formulier%20vraagt%20de%20chatbot%20aan%20huurders%20en%20welke%20vult%20onze%20technische%20dienst%20in%3F%20Graag%20ontvangen%20we%20aparte%20prijzen%20voor%20de%20inrichting%20en%20de%20koppeling%20met%20ons%20huidige%20meldingenregister.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fnl%2Fmaintenance-request-form%2F%23example-title">E-mail aan BigPlanner opstellen</a>
           
+        </div>
+        <div class="intake-contact">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Adres gekopieerd" hidden>E-mailadres kopiëren</button>
+          <button type="button" data-copy-request data-done="Gekopieerd" hidden>Aanvraag kopiëren</button>
+          <span role="status"></span>
         </div>
       </aside>
     </section>
