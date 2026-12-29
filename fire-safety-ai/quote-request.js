@@ -11,7 +11,7 @@
   const status = get('q-status');
   const copy = get('q-copy');
   const carry = get('q-carry');
-  const next = get('q-call') || get('q-demo');
+  const destinations = document.querySelectorAll('#q-call, #q-demo');
   const addr = document.querySelector('.contact bdi').textContent;
   const addressButton = get('q-address');
   if (addressButton && typeof navigator.clipboard?.writeText === 'function') {
@@ -102,17 +102,19 @@
   // Transfer only normalized numbers and option indices, never text, URL parameters
   // or personal details. The receiving form checks the route and consumes it once.
   const key = 'bp:facility-quote:v1';
+  const koreanDemoKey = 'bp:facility-quote:ko-demo:v1';
   function clearTransfer() {
     if (!carry) return;
     carry.checked = false;
     try {
       sessionStorage.removeItem(key);
+      sessionStorage.removeItem(koreanDemoKey);
       carry.parentElement.hidden = false;
     } catch {
       carry.parentElement.hidden = true;
     }
   }
-  next?.addEventListener('click', event => {
+  for (const next of destinations) next.addEventListener('click', event => {
     if (!carry?.checked || event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || next.origin !== location.origin) return;
     if (!update()) {
@@ -122,7 +124,8 @@
     }
     const [sites, monthly] = fields.map(field => digits(field.value) === '' ? null : Number(digits(field.value)));
     try {
-      sessionStorage.setItem(key, JSON.stringify({
+      const targetKey = locale === 'ko' && next.id === 'q-demo' ? koreanDemoKey : key;
+      sessionStorage.setItem(targetKey, JSON.stringify({
         created: Date.now(), locale, sites, monthly, tasks: tasks.map(el => el.checked), log: log.selectedIndex,
       }));
     } catch {
