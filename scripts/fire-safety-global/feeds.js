@@ -26,6 +26,7 @@ import { publicationDate } from './publication-dates.js';
 import { captionedDownload, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough, worksheetFor } from './walkthrough.js';
+import { integrationCopy, integrationReview } from './integration.js';
 
 const practicePrompts = {
   ko: '교대 전에 한 줄로 남겨 보세요. 누가 몇 시에 회의실을 점검하나요?',
@@ -194,7 +195,7 @@ function extractArticle({ html, url, language, watchLabel }, origin) {
 
   const discard = 'script, style, template, noscript, iframe, object, embed, svg, math, audio, source, track, ' +
     'header, footer, nav.languages, .intake-trail, .manual-trail, [aria-labelledby="library-languages"], .library-lead-image, ' +
-    '.share, .calculator-embedding, form, button, input, select, textarea, [hidden], [aria-hidden="true"]';
+    '.share, #integration-review, .calculator-embedding, form, button, input, select, textarea, [hidden], [aria-hidden="true"]';
   for (const element of main.querySelectorAll(discard)) element.remove();
 
   function siteUrl(value) {
@@ -309,7 +310,12 @@ export async function writeResourceFeeds(browser, distPath) {
           body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(copy.description)}</p><p>${escapeHtml(copy.capacity.example)}</p><p><a href="${url}">${escapeHtml(copy.open)}</a></p></div>`,
       };
       const clip = await clipArticle(feed, direction, distPath);
-      const items = [clip, practiceArticle(feed, direction), calculator, ...articles];
+      const review = {
+        title: integrationCopy[feed.language].title,
+        url: siteOrigin + feed.home + 'resources/#integration-review',
+        body: integrationReview(feed.language, feed.language === 'ko' ? '온라인 시연 신청' : readLocalizedProduct(feed.language).formAction, true),
+      };
+      const items = [review, clip, practiceArticle(feed, direction), calculator, ...articles];
       const kit = pilotKits[feed.language];
       if (kit) {
         items.unshift({

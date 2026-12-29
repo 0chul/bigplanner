@@ -3,6 +3,7 @@ import { fireSafetyEnglishOverviewPdf, fireSafetyHandoverAlternates, fireSafetyL
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
+import { integrationCopy } from './integration.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
@@ -53,6 +54,8 @@ function renderHandover(language, content, formAction) {
       `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join('\n          '),
     shareAssets,
     pageShare: renderPageShare(code, content.h1, url, content.share),
+    resourcesPath: language.resourcesPath,
+    integrationTitle: escapeHtml(integrationCopy[code].title),
     demoUrl: escapeHtml(demoUrl),
     requestUrl: escapeHtml(requestUrl),
     formAction: escapeHtml(formAction),

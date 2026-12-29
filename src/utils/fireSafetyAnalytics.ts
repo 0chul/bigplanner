@@ -2,6 +2,10 @@ import { fireSafetyPath, fireSafetyRequestPages } from './fireSafetyLocales.js';
 
 type FireSafetyEvent =
   | 'landing_view'
+  | 'proposal_open'
+  | 'proposal_form_start'
+  | 'proposal_request_success'
+  | 'proposal_request_error'
   | 'demo_cta_click'
   | 'example_click'
   | 'demo_scenario_view'

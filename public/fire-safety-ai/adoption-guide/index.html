@@ -64,6 +64,8 @@
     .buttons { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: .5rem; margin-top: 1.2rem; }
     .button { display: inline-block; padding: .65rem 1rem; border-radius: .35rem; color: white; background: var(--accent); text-decoration: none; font-weight: 700; }
     .button:focus-visible { outline-color: var(--accent); }
+    .button.proposal-link { color: var(--accent); background: white; box-shadow: inset 0 0 0 1px var(--accent); }
+    .button.proposal-link:hover { background: var(--paper); }
     .jump { display: inline-block; padding-block: .55rem; font-weight: 700; }
     .guide { padding-block: 2.5rem 3.5rem; }
     .guide > section + section { border-top: 1px solid var(--line); margin-top: 2.3rem; padding-top: 2.1rem; }
@@ -245,6 +247,9 @@
         <p>반복 문의와 현장 확인 민원 유형을 하나씩 골라 시연에서 확인해 보세요. 첫 신청에는 매뉴얼이나 실제 민원 자료가 필요하지 않으며, 신청 후 이메일로 온라인 시연 일정을 조율합니다.</p>
         <div class="buttons">
           <a class="button" href="/fire-safety-ai/?utm_source=adoption_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch#demo-request">온라인 시연 신청</a>
+          <a class="button proposal-link" href="/fire-safety-ai/#proposal-request">제안서(PDF 7쪽) 이메일로 받기</a>
+        </div>
+        <div class="buttons">
           <a class="jump" href="/fire-safety-ai/handoff-checklist/">방재실 교대 인계 체크리스트 보기</a>
           <a class="jump" href="/fire-safety-ai/demo-video/">27초 냉방 민원 시연 보기</a>
           <a class="jump" href="/fire-safety-ai/after-hours-hvac-request/">야간·휴일 냉난방 연장 운전 신청서</a>

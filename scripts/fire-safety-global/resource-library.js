@@ -35,6 +35,7 @@ import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough, worksheetLink } from './walkthrough.js';
+import { integrationCopy, integrationReview } from './integration.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
 const faqBundleLabels = {
@@ -153,6 +154,16 @@ const libraryStyles = `
 .library-plan li { padding-inline-start: .4rem; }
 .library-plan li::marker { color: var(--green); font-weight: 750; }
 .library-plan li + li { padding-block-start: .75rem; border-block-start: 1px solid var(--rule); margin-block-start: .75rem; }
+#integration-review { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: start; }
+#integration-review ol { margin-block-start: 1.2rem; }
+.integration-sample { padding: clamp(1.1rem, 2.7vw, 2rem); background: var(--paper); border-radius: .6rem; }
+.integration-sample blockquote { margin: .8rem 0 .4rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--green); user-select: all; }
+.integration-sample button { background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .94rem; color: var(--green); padding: .6rem 0; min-height: 44px; cursor: pointer; }
+.integration-sample [role="status"] { margin-inline-start: .5rem; font-size: .875rem; }
+.integration-sample .links { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; margin-block-start: .6rem; }
+.integration-sample .links a { max-width: 100%; }
+@media (max-width: 48rem) { #integration-review { grid-template-columns: minmax(0, 1fr); } }
+@media print { .integration-sample button, .integration-sample .links { display: none; } }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -281,6 +292,7 @@ ${alternates}
             <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
             ${copy.code === 'ko' ? '<a href="#field-notes">상황별 작성 예시</a>' : ''}
           </div>
+          <p><a class="resource-link" href="#integration-review">${escapeHtml(integrationCopy[copy.code].title)}</a></p>
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}
         </div>
         <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">
@@ -308,6 +320,7 @@ ${alternates}
         ${cards}
       </ul>
     </section>
+    ${integrationReview(copy.code, copy.requestLabel ?? copy.languageLinks[4])}
     ${copy.code === 'ko' ? `<section id="field-notes" class="wrap library-section library-plan" aria-labelledby="notes-title">
       <div>
         <h2 id="notes-title">시설관리 상황별 작성 예시</h2>

@@ -27,6 +27,8 @@ h3 { font-size: 1.11rem; }
 .button, .print { min-height: 2.75rem; border: 1px solid var(--green); border-radius: .4rem; display: inline-flex; align-items: center; padding: .55rem .9rem; font: inherit; font-weight: 650; }
 .button { color: #fff; background: var(--green); text-decoration: none; }
 .button:hover { background: var(--ink); }
+.button.proposal-link { background: white; color: var(--green); text-wrap: balance; }
+.button.proposal-link:hover { background: var(--paper); }
 .print { color: var(--green); background: #fff; cursor: pointer; }
 .print[hidden] { display: none; }
 .section { padding-block: clamp(1.65rem, 4vw, 3.2rem); }

@@ -4,6 +4,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough } from './walkthrough.js';
 import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
+import { integrationCopy } from './integration.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -196,6 +197,7 @@ ${linkTags}
       <div class="links">
         <a href="${handoverPath}">${escapeHtml(copy.handover)}</a>
         <a href="${adoptionPath}">${escapeHtml(copy.pilot)}</a>
+        <a href="${resourcesPath}#integration-review">${escapeHtml(integrationCopy[code].title)}</a>
         <a href="${videoPath}">${escapeHtml(copy.demo)}</a>
         <a href="${escapeHtml(demoRequestUrl)}">${escapeHtml(request)}</a>
       </div>

@@ -93,6 +93,16 @@ html:has(.fa-proposal[open][data-gutter]) { scrollbar-gutter: stable; }
 .fa-proposal-receipt svg { margin: 24px auto 12px; color: #2056c7; }
 .fa-proposal-receipt h3 { font-size: 19px; font-weight: 700; }
 .fa-proposal-receipt p { margin: 8px 0 24px; }
+.fa-proposal-receipt .fa-proposal-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: #174eae;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
 
 @media (max-width: 510px) {
   #services-overview .fa-proposal-open { width: 100%; }

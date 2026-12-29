@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyEnglishFaqPath, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
+import { integrationCopy } from './integration.js';
 
 export const faqWorksheetName = 'building-faq-worksheet.xlsx';
 export const faqBundlePath = '/fire-safety-ai/facilities-faq-17-languages.zip';
@@ -156,6 +157,7 @@ ${alternates}
           <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${video}">${escapeHtml(copy.watch)}</a>
           <a href="${workloadPath}">${escapeHtml(calculator)}</a>
+          <a href="${resourcesPath}#integration-review">${escapeHtml(integrationCopy[code].title)}</a>
         </div>
       </section>
     </div>

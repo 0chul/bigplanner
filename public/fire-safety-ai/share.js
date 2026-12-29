@@ -26,7 +26,7 @@ import { publishedCampaign } from './campaign.js';
         link.dataset.campaignTopic = '';
         const selected = document.querySelector('#product-demo [role="tab"][aria-selected="true"]')?.dataset.example;
         if (['cooling', 'parking', 'schedule'].includes(selected)) next.set('topic', selected);
-      } else if (previous === 'adoption_guide') next.set('topic', 'cost');
+      } else if (previous === 'adoption_guide' || link.closest('#integration-review')) next.set('topic', 'cost');
       else if (previous === 'demo_video') next.set('topic', 'cooling');
       url.search = next;
       link.href = url.href;
@@ -38,6 +38,26 @@ import { publishedCampaign } from './campaign.js';
       document.querySelector('#second-language')?.addEventListener('change', () => carry(second));
       window.addEventListener('hashchange', () => carry(second));
     }
+  }
+
+  const copyRequest = document.querySelector('#integration-review [data-copy-request]');
+  if (copyRequest && typeof navigator.clipboard?.writeText === 'function') {
+    copyRequest.hidden = false;
+    copyRequest.addEventListener('click', async () => {
+      const panel = copyRequest.closest('.integration-sample');
+      const sample = panel.querySelector('blockquote');
+      const status = panel.querySelector('[role="status"]');
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(sample.textContent);
+        status.textContent = copyRequest.dataset.done;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sample);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+      }
+    });
   }
 
   function showSupportedActions(panel) {

@@ -65,9 +65,18 @@ async function check({ code, path, direction = 'ltr' }) {
     return info.text;
   };
 
-  await page.goto(base.origin + path, { waitUntil: 'domcontentloaded' });
+  const query = '?utm_source=naver_blog&utm_medium=organic_social&utm_campaign=fire_safety_launch&utm_content=blog_integration_pdf&topic=cost';
+  const landing = base.origin + path + query;
+  await page.goto(landing + '#proposal-request', { waitUntil: 'domcontentloaded' });
   // The prerendered landing HTML is visible before React attaches its handlers.
   await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
+  await page.waitForSelector(modal);
+  assert.equal(posts.length, 0);
+  assert.equal(await page.$$('dialog[open]').then(items => items.length), 1);
+  await inspect(modal);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !location.hash && !document.querySelector('dialog[open]'));
+  assert.equal(page.url(), landing);
   await page.waitForSelector(trigger, { visible: true });
   assert.equal(await page.$$eval(trigger, nodes => nodes.length), 1, path);
   assert.equal(await inspect(trigger), expected.cta, path);
@@ -102,7 +111,17 @@ async function check({ code, path, direction = 'ltr' }) {
     assert.equal(payload.consent_granted, true, path);
     assert.equal(payload.email, 'qa@example.invalid', path);
   }
-  assert.equal(page.url(), base.origin + path);
+  assert.equal(page.url(), landing);
+  await page.locator(modal + ' .fa-proposal-demo').click();
+  await page.waitForSelector('#fa-demo-dialog[open]:modal');
+  assert.equal(await page.$(modal), null);
+  assert.equal(page.url(), landing + '#demo-request');
+  assert.equal(await page.$$eval('#fa-demo-dialog input', fields => fields.some(field =>
+    field.checked || /QA Building|qa@example/i.test(field.value))), false);
+  assert.equal(posts.length, replies.length);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !location.hash && !document.querySelector('dialog[open]'));
+  assert.equal(page.url(), landing);
   await page.close();
   console.log('PASS', code, direction, path);
 }

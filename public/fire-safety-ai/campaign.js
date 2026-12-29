@@ -17,7 +17,8 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ? ['handover_checklist', 'pilot_checklist', 'blog_home_widget', 'blog_start', 'faq_manual',
         'faq_worksheet_ko', 'faq_article_parking', 'quote_checklist', 'bilingual_form', 'bilingual_handoff',
         'maintenance_request_form', 'maintenance_request_video', 'workload_example', 'workload_video',
-        'blog_header_service', 'blog_header_video', 'blog_header_resources', 'blog_header_guide', 'blog_header_request']
+        'blog_header_service', 'blog_header_video', 'blog_header_resources', 'blog_header_guide', 'blog_header_request',
+        'blog_integration_pdf', 'blog_integration_demo', 'blog_header_pdf', 'blog_quote_pdf']
       : ['blog_language_library', 'blog_pt_library', 'faq_library', 'blog_home_widget', 'blog_start', 'video_watch'];
   } else if (medium === 'referral') {
     const shared = new Map([
@@ -49,7 +50,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
     ]);
     allowed = shared.get(source) || (domestic ? local : global).get(source) || [];
   } else if (medium === 'rss' && source === 'facilities_feed') {
-    allowed = codes.map(code => 'mp4_' + code);
+    allowed = codes.flatMap(code => ['mp4_' + code, 'integration_' + code]);
   }
   if (allowed.includes(content)) return { utm_source: source, utm_medium: medium, utm_campaign: campaign, utm_content: content };
 }

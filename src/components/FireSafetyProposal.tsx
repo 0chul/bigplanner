@@ -1,25 +1,52 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { FileDown, Mail, MailCheck, X } from 'lucide-react';
 import { proposalDeliveryDelayed, requestProposal } from '../lib/fireSafetyProposal';
+import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import proposalCopy from '../data/fireSafetyProposal.json';
 import './FireSafetyProposal.css';
 
 type Result = Awaited<ReturnType<typeof requestProposal>>;
-export default function FireSafetyProposal({ source, locale }: { source: '/' | '/fire-safety-ai'; locale: string }) {
+export default function FireSafetyProposal({ source, locale, demoLabel, demoHref = '#demo-request' }: {
+  source: '/' | '/fire-safety-ai'; locale: string; demoLabel: string; demoHref?: string;
+}) {
   const copy = proposalCopy[locale as keyof typeof proposalCopy];
   const dir = locale === 'ar' || locale === 'he' ? 'rtl' : 'ltr';
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<'link' | 'button' | null>(null);
+  const started = useRef(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const entry = source === '/' ? 'home' : open === 'link' ? 'direct' : 'hero';
   const [delayed, setDelayed] = useState(false);
   const [status, setStatus] = useState<Result | 'idle' | 'sending'>('idle');
   const busy = status === 'sending';
   const complete = status === 'sent' || status === 'pending';
 
+  // Only an explicit request on a product URL may open this form. Never submit on navigation.
+  useEffect(() => {
+    if (source !== '/fire-safety-ai') return;
+    function syncHash() {
+      if (window.location.hash === '#proposal-request') {
+        if (dialogRef.current?.open) return;
+        triggerRef.current?.focus({ preventScroll: true });
+        setOpen('link');
+      } else {
+        dialogRef.current?.close();
+      }
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [source]);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
     dialog.toggleAttribute('data-gutter', window.innerWidth > document.documentElement.clientWidth);
-    dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      started.current = false;
+      trackFireSafetyEvent('proposal_open', { source: entry });
+    }
     const controller = new AbortController();
     proposalDeliveryDelayed(controller.signal).then(value => {
       if (!controller.signal.aborted) setDelayed(value);
@@ -38,7 +65,7 @@ export default function FireSafetyProposal({ source, locale }: { source: '/' | '
       controller.abort();
       viewport?.removeEventListener('resize', fit);
     };
-  }, [open, locale]);
+  }, [open, locale, entry]);
 
   // Never present the wrong language when a new site locale lacks a proposal.
   if (!copy) return null;
@@ -64,7 +91,7 @@ export default function FireSafetyProposal({ source, locale }: { source: '/' | '
     }
     setStatus('sending');
     try {
-      setStatus(await requestProposal({
+      const result = await requestProposal({
         company_name: value('company_name'),
         contact_name: value('contact_name'),
         email: value('email').toLowerCase(),
@@ -72,26 +99,33 @@ export default function FireSafetyProposal({ source, locale }: { source: '/' | '
         source_path: source,
         locale,
         website: value('website'),
-      }));
+      });
+      setStatus(result);
+      trackFireSafetyEvent(result === 'sent' || result === 'pending'
+        ? 'proposal_request_success' : 'proposal_request_error', { source: entry });
     } catch {
       setStatus('failed');
+      trackFireSafetyEvent('proposal_request_error', { source: entry });
     }
   }
 
   return (
     <>
-      <button lang={locale} dir={dir} type="button" className="fa-proposal-open" aria-haspopup="dialog" aria-controls="fa-proposal"
+      <button ref={triggerRef} lang={locale} dir={dir} type="button" className="fa-proposal-open" aria-haspopup="dialog" aria-controls="fa-proposal"
         onClick={event => {
           event.currentTarget.focus({ preventScroll: true });
           if (!busy) setStatus('idle');
-          setOpen(true);
+          setOpen('button');
         }}>
         <FileDown size={18} aria-hidden="true" />{copy.cta}
       </button>
       <dialog key={locale} lang={locale} dir={dir} ref={dialogRef} id="fa-proposal" className="fa-proposal" aria-labelledby="fa-proposal-title"
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
         onClose={() => {
-          setOpen(false);
+          if (source === '/fire-safety-ai' && window.location.hash === '#proposal-request') {
+            history.replaceState(history.state, '', location.pathname + location.search);
+          }
+          setOpen(null);
           if (!busy) setStatus('idle');
         }}>
         {(open || busy) && (
@@ -110,9 +144,16 @@ export default function FireSafetyProposal({ source, locale }: { source: '/' | '
                   <p>{status === 'sent' ? sentNotice : delayed ? delayedNotice : copy.pending}</p>
                 </div>
                 <button autoFocus type="button" className="fa-proposal-confirm" onClick={() => dialogRef.current?.close()}>{copy.close}</button>
+                <a className="fa-proposal-demo" href={demoHref} onClick={() => {
+                  trackFireSafetyEvent('demo_cta_click', { source: 'proposal_receipt' });
+                }}>{demoLabel}</a>
               </div>
             ) : (
-              <form method="dialog" onSubmit={submit} aria-busy={busy}>
+              <form method="dialog" onSubmit={submit} aria-busy={busy} onInput={() => {
+                if (started.current) return;
+                started.current = true;
+                trackFireSafetyEvent('proposal_form_start', { source: entry });
+              }}>
                 <p aria-live="polite">{delayed ? copy.delayed : copy.intro}</p>
                 <fieldset disabled={busy}>
                   <div className="fa-proposal-fields">

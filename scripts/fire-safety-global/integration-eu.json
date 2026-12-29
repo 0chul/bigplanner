@@ -1,0 +1,112 @@
+{
+  "de": {
+    "title": "Passt ein KI-Helpdesk zu unserem Wartungsprotokoll?",
+    "example": "Ein Mieter meldet, dass es im Besprechungsraum zu warm ist. Der Empfang trägt die Meldung in eine Tabelle ein und leitet sie an die Haustechnik weiter. Verfolgen Sie vor der Anbindung der Systeme, wie diese Meldung an die nächste Schicht übergeben wird.",
+    "questions": [
+      "Welche Angaben müsste das Team weiterhin doppelt erfassen?",
+      "Wo findet die nächste Schicht die zuständige Person und den aktuellen Bearbeitungsstand?",
+      "Welche Schnittstellen müssen eigens entwickelt werden und welche einmaligen und laufenden Kosten entstehen?"
+    ],
+    "request": "Wir möchten unsere Tabelle weiterverwenden. Bitte zeigen Sie uns, wie eine Meldung zur Kühlung an die nächste Schicht gelangt, welche Schritte manuell bleiben und was die Anbindung kosten würde."
+  },
+  "fr": {
+    "title": "Peut-on relier un assistant IA à notre registre de maintenance ?",
+    "example": "Un locataire signale qu’il fait trop chaud dans une salle de réunion. L’accueil consigne le problème dans un tableur et le transmet à un technicien. Avant de relier les systèmes, suivez ce signalement jusqu’à la relève.",
+    "questions": [
+      "Quelles informations l’équipe devrait-elle encore saisir deux fois ?",
+      "Où l’équipe de relève pourra-t-elle voir qui est chargé du dossier et où en est l’intervention ?",
+      "Quelles connexions exigent un développement sur mesure ? Quels sont les frais initiaux et les coûts récurrents ?"
+    ],
+    "request": "Nous souhaitons conserver notre tableur. Pouvez-vous nous montrer comment un signalement lié à la climatisation est transmis à l’équipe suivante, quelles étapes restent manuelles et combien coûterait l’intégration ?"
+  },
+  "it": {
+    "title": "Possiamo collegare l’assistente IA al nostro registro di manutenzione?",
+    "example": "Un locatario segnala che in sala riunioni fa troppo caldo. La reception registra la segnalazione in un foglio di calcolo e la inoltra a un tecnico. Prima di collegare i sistemi, segui il percorso della segnalazione fino al passaggio di consegne.",
+    "questions": [
+      "Quali dati dovrebbe ancora inserire due volte il personale?",
+      "Dove può controllare il turno successivo chi ha in carico l’intervento e a che punto è?",
+      "Quali collegamenti richiedono uno sviluppo su misura? Quali sono i costi iniziali e quelli ricorrenti?"
+    ],
+    "request": "Vorremmo continuare a usare il nostro foglio di calcolo. Potete mostrarci come una segnalazione sul raffrescamento passa al turno successivo, quali operazioni restano manuali e quanto costerebbe l’integrazione?"
+  },
+  "es": {
+    "title": "¿Podemos conectar un asistente de IA a nuestro registro de mantenimiento?",
+    "example": "Un inquilino avisa de que hace demasiado calor en una sala de reuniones. El personal de recepción anota la incidencia en una hoja de cálculo y se la pasa a un técnico. Antes de conectar los sistemas, sigue el recorrido de ese aviso hasta el cambio de turno.",
+    "questions": [
+      "¿Qué datos tendría que seguir introduciendo el personal por duplicado?",
+      "¿Dónde podrá ver el siguiente turno quién se encarga de la incidencia y cuál es su estado actual?",
+      "¿Qué conexiones requieren un desarrollo a medida? ¿Qué costes iniciales y periódicos habría?"
+    ],
+    "request": "Queremos conservar nuestra hoja de cálculo. ¿Podéis mostrarnos cómo se transmite un aviso de climatización al siguiente turno, qué pasos siguen siendo manuales y cuánto costaría la integración?"
+  },
+  "pt": {
+    "title": "Podemos ligar um assistente de IA ao nosso registo de manutenção?",
+    "example": "Um arrendatário comunica que está demasiado calor numa sala de reuniões. A receção regista a ocorrência numa folha de cálculo e encaminha-a para um técnico. Antes de ligar os sistemas, acompanhe o percurso dessa ocorrência até à passagem de turno.",
+    "questions": [
+      "Que dados teria a equipa de continuar a introduzir em duplicado?",
+      "Onde poderá a equipa do turno seguinte consultar o nome do responsável e a última atualização?",
+      "Que ligações exigem desenvolvimento à medida? Quais são os custos iniciais e recorrentes?"
+    ],
+    "request": "Queremos continuar a usar a nossa folha de cálculo. Podem mostrar-nos como uma ocorrência de climatização passa para o turno seguinte, que tarefas continuam a ser manuais e quanto custaria a integração?"
+  },
+  "nl": {
+    "title": "Kunnen we een AI-helpdesk koppelen aan ons onderhoudslogboek?",
+    "example": "Een huurder meldt dat het te warm is in een vergaderruimte. De receptie noteert de melding in een spreadsheet en stuurt die door naar een technicus. Volg deze melding tot en met de dienstoverdracht voordat u de systemen koppelt.",
+    "questions": [
+      "Welke gegevens moeten medewerkers nog steeds dubbel invoeren?",
+      "Waar ziet de volgende ploeg wie de melding behandelt en wat de laatste stand van zaken is?",
+      "Voor welke koppelingen is maatwerk nodig en wat zijn de eenmalige en terugkerende kosten?"
+    ],
+    "request": "We willen onze spreadsheet blijven gebruiken. Kunt u laten zien hoe een melding over de koeling bij de volgende ploeg terechtkomt, welke stappen handmatig blijven en wat de koppeling zou kosten?"
+  },
+  "sv": {
+    "title": "Kan vi koppla en AI-assistent till vår driftjournal?",
+    "example": "En hyresgäst anmäler att det är för varmt i ett mötesrum. Receptionen skriver in ärendet i ett kalkylblad och skickar det vidare till en tekniker. Följ ärendet genom ett skiftbyte innan ni kopplar ihop systemen.",
+    "questions": [
+      "Vilka uppgifter skulle personalen fortfarande behöva registrera två gånger?",
+      "Var ser nästa skift vem som ansvarar för ärendet och vad som senast har hänt?",
+      "Vilka kopplingar kräver specialanpassning och vilka engångskostnader och löpande kostnader tillkommer?"
+    ],
+    "request": "Vi vill fortsätta använda vårt kalkylblad. Kan ni visa hur en felanmälan om kylningen lämnas över till nästa skift, vilka moment som fortfarande görs manuellt och vad integrationen skulle kosta?"
+  },
+  "da": {
+    "title": "Kan vi koble en AI-assistent til vores driftslog?",
+    "example": "En lejer melder, at der er for varmt i et mødelokale. Receptionen registrerer sagen i et regneark og sender den videre til en tekniker. Følg sagen gennem et vagtskifte, før I kobler systemerne sammen.",
+    "questions": [
+      "Hvilke oplysninger skal medarbejderne stadig indtaste to gange?",
+      "Hvor kan næste vagt se, hvem der har ansvaret for sagen, og hvad den seneste status er?",
+      "Hvilke integrationer kræver specialudvikling, og hvad er engangsudgifterne og de løbende omkostninger?"
+    ],
+    "request": "Vi vil gerne beholde vores regneark. Kan I vise os, hvordan en melding om utilstrækkelig køling overdrages til næste vagt, hvilke trin der fortsat er manuelle, og hvad integrationen vil koste?"
+  },
+  "nb": {
+    "title": "Kan vi koble en KI-assistent til driftsloggen vår?",
+    "example": "En leietaker melder at det er for varmt i et møterom. Resepsjonen registrerer saken i et regneark og sender den videre til en tekniker. Følg saken gjennom et vaktskifte før dere kobler sammen systemene.",
+    "questions": [
+      "Hvilke opplysninger må de ansatte fortsatt registrere to ganger?",
+      "Hvor kan neste vakt se hvem som har ansvaret for saken, og lese den siste oppdateringen?",
+      "Hvilke koblinger krever spesialtilpasning, og hva blir engangskostnadene og de løpende utgiftene?"
+    ],
+    "request": "Vi vil gjerne fortsette å bruke regnearket vårt. Kan dere vise oss hvordan en melding om dårlig kjøling overføres til neste vakt, hvilke oppgaver som fortsatt må gjøres manuelt, og hva integrasjonen vil koste?"
+  },
+  "fi": {
+    "title": "Voiko tekoälyavustajan yhdistää nykyiseen huoltokirjaamme?",
+    "example": "Vuokralainen ilmoittaa, että neuvotteluhuoneessa on liian kuuma. Vastaanotto kirjaa ilmoituksen laskentataulukkoon ja välittää sen huoltoteknikolle. Ennen kuin yhdistätte järjestelmät, seuratkaa, miten tieto tästä ilmoituksesta siirtyy seuraavalle vuorolle.",
+    "questions": [
+      "Mitkä tiedot henkilöstön pitäisi edelleen kirjata kahteen kertaan?",
+      "Mistä seuraava vuoro näkee, kuka hoitaa asiaa ja mikä on viimeisin tilanne?",
+      "Mitkä liitännät vaativat räätälöintiä ja mitä kertaluonteisia ja jatkuvia kustannuksia niistä syntyy?"
+    ],
+    "request": "Haluamme jatkaa nykyisen laskentataulukkomme käyttöä. Voitteko näyttää, miten jäähdytystä koskeva ilmoitus siirtyy seuraavalle vuorolle, mitkä työvaiheet jäävät käsin tehtäviksi ja mitä järjestelmien yhdistäminen maksaisi?"
+  },
+  "is": {
+    "title": "Getum við tengt gervigreindaraðstoð við viðhaldsskrána okkar?",
+    "example": "Leigjandi tilkynnir að of heitt sé í fundarherbergi. Starfsfólk í móttöku skráir erindið í töflureikni og sendir það áfram til tæknimanns. Áður en þið tengið kerfin saman er gott að fylgja þessu erindi eftir við vaktaskipti.",
+    "questions": [
+      "Hvaða upplýsingar þyrfti starfsfólkið enn að skrá tvisvar?",
+      "Hvar sér næsta vakt hver ber ábyrgð á erindinu og hver staðan er?",
+      "Hvaða tengingar krefjast sérsmíði og hvað þarf að greiða í upphafi og í áframhaldandi rekstri?"
+    ],
+    "request": "Við viljum halda áfram að nota töflureikninn okkar. Getið þið sýnt okkur hvernig tilkynning um ófullnægjandi kælingu berst til næstu vaktar, hvaða skref þarf enn að vinna handvirkt og hvað það myndi kosta að tengja kerfin saman?"
+  }
+}

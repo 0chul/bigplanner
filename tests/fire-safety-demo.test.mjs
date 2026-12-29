@@ -14,6 +14,7 @@ import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } f
 
 test('only published Naver routes pass four campaign fields to local guides', () => {
   for (const [name, medium, contents] of [
+    ['launch', 'organic_social', ['blog_integration_pdf', 'blog_integration_demo', 'blog_header_pdf', 'blog_quote_pdf']],
     ['launch', 'organic_social', ['blog_header_service', 'blog_header_video', 'blog_header_guide', 'blog_header_resources', 'blog_header_request', 'blog_home_widget', 'blog_start']],
     ['global', 'organic_social', ['blog_home_widget', 'blog_start', 'video_watch', 'blog_language_library']],
     ['launch', 'referral', ['weekend_work', 'quote_mobile']],

@@ -10,6 +10,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { faqManualFor } from './faq-authoring.js';
 
 const styles = readFileSync(new URL('./adoption-guide/pilot.css', import.meta.url), 'utf8');
+const proposalCopy = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
 const policyReference = 'https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services';
 const hongKongPolicyReference = 'https://www.pmsa.org.hk/tc/licensing-regime/property-management-services';
 const pilotSheetLinks = {
@@ -54,6 +55,7 @@ function renderAdoptionGuide(language, copy) {
   const localReference = code === 'zh-Hant';
   const { title: compareTitle, lead, calc, link, ...labels } = readQuoteCopy(code);
   if (!pilotSheetLinks[code]) throw new Error(`Missing pilot sheet link for ${code}`);
+  if (!proposalCopy[code]?.submit?.trim()) throw new Error(`Missing proposal action for ${code}`);
   const inputCopy = Object.entries(labels).map(([key, value]) =>
     `data-${key === 'oneTime' ? 'one-time' : key}="${escapeHtml(value)}"`).join(' ');
   const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
@@ -156,6 +158,7 @@ ${alternates}
         <p>${escapeHtml(copy.pricing)}</p>
         <div class="actions">
           <a class="button" href="${request}">${escapeHtml(copy.demoLabel)}</a>
+          <a class="button proposal-link" href="${path}#proposal-request"><span>${escapeHtml(proposalCopy[code].submit)} <bdi dir="ltr">(PDF)</bdi></span></a>
         </div>
       </section>
       <section class="section" aria-labelledby="materials-heading">
