@@ -5,6 +5,7 @@ import { readBrief, renderQuoteRequests } from './quote-request.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { integrationCopy } from './integration.js';
+import { guideActions, guideActionStyles } from './guide-actions.js';
 import { hotelDesks, renderHotelDesks } from './hotel-desk.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
@@ -48,7 +49,8 @@ function renderHandover(language, content, formAction) {
     ...Object.fromEntries(Object.entries(content)
       .filter(([, value]) => typeof value === 'string')
       .map(([key, value]) => [key, escapeHtml(value)])),
-    code, direction, locale, url, productPath: path, styles, ...resourceFeedTags(language, content.h1),
+    code, direction, locale, url, productPath: path, styles: styles + guideActionStyles, ...resourceFeedTags(language, content.h1),
+    guideActions: guideActions(language, 'handover_template', formAction),
     alternates: fireSafetyHandoverAlternates.map(({ code, path }) =>
       `  <link rel="alternate" hreflang="${code}" href="${siteOrigin}${path}">`).join('\n'),
     navigation: fireSafetyLanguages.map(({ code: itemCode, label, handoverPath }) =>

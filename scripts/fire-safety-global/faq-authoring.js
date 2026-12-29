@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fireSafetyEnglishFaqPath, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { integrationCopy } from './integration.js';
+import { guideActions, guideActionStyles } from './guide-actions.js';
 
 export const faqWorksheetName = 'building-faq-worksheet.xlsx';
 export const faqBundlePath = '/fire-safety-ai/facilities-faq-17-languages.zip';
@@ -64,7 +65,7 @@ ${alternates}
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${breadcrumbs}</script>
   ${shareAssets}
-  <style>${styles}
+  <style>${styles}${guideActionStyles}
     .manual { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
     .manual-picker summary { cursor: pointer; font-weight: 600; color: var(--green); padding-block: .5rem; }
     .manual-picker[open] { flex-basis: 100%; }
@@ -126,8 +127,8 @@ ${alternates}
         <p class="intro">${escapeHtml(copy.intro)}</p>
         <div class="links">
           <a class="button" href="${faqWorksheetName}" download>${escapeHtml(copy.download)}</a>
-          <a href="${handover}">${escapeHtml(copy.handover)}</a>
         </div>
+        ${guideActions(page, 'faq_manual_guide', copy.request)}
         ${renderPageShare(code, copy.title, canonical, copy.share.email, copy.share)}
       </div>
     </section>
@@ -156,6 +157,7 @@ ${alternates}
         <div class="links">
           <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${video}">${escapeHtml(copy.watch)}</a>
+          <a href="${handover}">${escapeHtml(copy.handover)}</a>
           <a href="${workloadPath}">${escapeHtml(calculator)}</a>
           <a href="${resourcesPath}#integration-review">${escapeHtml(integrationCopy[code].title)}</a>
         </div>

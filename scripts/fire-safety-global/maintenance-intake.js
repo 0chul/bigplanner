@@ -5,6 +5,7 @@ import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough } from './walkthrough.js';
 import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
 import { integrationCopy } from './integration.js';
+import { guideActions, guideActionStyles } from './guide-actions.js';
 import { readBrief } from './quote-request.js';
 import { intakeCosts } from './maintenance-cost.js';
 import { intakeDemoUrl, renderCommonArea } from './common-area.js';
@@ -166,7 +167,7 @@ ${linkTags}
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${breadcrumbs}</script>
   ${shareAssets}
-  <style>${baseStyles}${styles}</style>
+  <style>${baseStyles}${styles}${guideActionStyles}</style>
 </head>
 <body>
   <header class="site-header">
@@ -187,6 +188,7 @@ ${linkTags}
       </nav>
       <h1 id="page-title">${title}</h1>
       <p>${description}</p>
+      ${guideActions(language, 'maintenance_request_form', request)}
     </section>
     <section class="intake-form" id="blank-form" aria-labelledby="fields-title">
       <h2 id="fields-title">${escapeHtml(copy.fieldsTitle)}</h2>

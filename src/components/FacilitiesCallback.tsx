@@ -44,6 +44,12 @@ export default function FacilitiesCallback() {
           source.current = 'newsmeter_workload';
         } else if (campaign?.utm_source === 'workload_calculator') {
           source.current = 'workload_calculator';
+        } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'faq_manual') {
+          source.current = 'naver_faq';
+        } else if (campaign?.utm_source === 'faq_manual_guide') {
+          source.current = 'faq_manual_guide';
+        } else if (campaign?.utm_source === 'maintenance_request_form') {
+          source.current = 'maintenance_request_form';
         } else {
           source.current = 'callback_link';
         }
