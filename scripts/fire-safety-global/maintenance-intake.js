@@ -269,7 +269,7 @@ ${linkTags}
   </div></footer>
   ${pair.data}
   <script src="/fire-safety-ai/maintenance-languages.js?v=2"></script>
-  <script src="/fire-safety-ai/repeat-check.js?v=2"></script>
+  <script src="/fire-safety-ai/repeat-check.js?v=3"></script>
 </body>
 </html>
 `;

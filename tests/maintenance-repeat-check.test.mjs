@@ -34,13 +34,15 @@ test('all exercises match their feeds, use clean share links and a distinct, val
     const entries = read(feedPath).split('<item>').slice(1);
     assert.ok(html.includes('id="repeat-check"'));
     assert.ok(html.includes('/fire-safety-ai/repeat-check.js'));
-    assert.equal(entries.filter(item => item.includes('#repeat-check')).length, 1);
+    const exerciseItems = entries.filter(item => item.includes('#repeat-check'));
+    assert.equal(exerciseItems.length, 1, code);
     const copy = repeatExerciseCopy[code];
     assert.equal(new Set(copy.zones).size, 4);
     for (const str of [copy.place, copy.report])
       assert.deepEqual(str.match(/{[bfz]}/g).sort(), ['{b}','{f}','{z}']);
-    assert.ok(entries[0].includes('<link>' + siteOrigin + form + '#repeat-check</link>'));
-    assert.ok(entries[0].includes(escapeHtml(copy.title)));
+    // Newer resources can precede the exercise in a date-sorted feed.
+    assert.ok(exerciseItems[0].includes('<link>' + siteOrigin + form + '#repeat-check</link>'), code);
+    assert.ok(exerciseItems[0].includes('<title>' + escapeHtml(copy.title).replaceAll("'", '&apos;') + '</title>'), code);
     assert.ok(html.includes(exercise));
     for (const flag of [true, false])
       assert.equal(exercise.split('<template data-match="' + flag + '">').length - 1, 6);

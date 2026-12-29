@@ -16,6 +16,7 @@ import {
 import { demoRequestCopy, type DemoRequestFormTranslation } from './fireSafetyDemoRequestCopy';
 import { demoConversation } from './fireSafetyDemoConversation';
 import priceFirstCopy from '../data/fireSafetyPriceFirst.json';
+import clarificationCopy from '../data/fireSafetyClarify.json';
 import { takeQuoteDraft } from '../utils/quoteDraft';
 import './fire-safety-demo-form.css';
 
@@ -44,10 +45,13 @@ export default function FireSafetyDemoRequestForm({
 }: { locale?: string; translation?: DemoRequestFormTranslation; topic?: DemoTopic; onClose?: () => void } = {}) {
   const copy = translation?.form ?? demoRequestCopy.ko;
   const chat = demoConversation[locale];
-  const source = typeof window !== 'undefined'
-    ? referral(window.location.search, locale)?.utm_source : undefined;
-  const guideCase = isGuideCase(locale, topic, source);
+  const tags = typeof window !== 'undefined' ? referral(window.location.search, locale) : undefined;
+  const source = tags?.utm_source;
+  const lightingCase = topic === 'repeat' && source === 'maintenance_request_form'
+    && tags?.utm_content === locale.toLowerCase() + '_repeat_check';
+  const guideCase = lightingCase || isGuideCase(locale, topic, source);
   const topics = topicCopy(locale, guideCase || topic === 'cooling' || topic === 'repeat' ? source : undefined);
+  if (lightingCase) topics.repeat = clarificationCopy[locale as keyof typeof clarificationCopy].topic;
   // referral() validates the published campaign. Only its fixed source label
   // belongs in event properties, never the query or a visitor's answers.
   const attribution: Record<string, string> = source ? { source } : {};

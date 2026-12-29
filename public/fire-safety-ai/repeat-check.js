@@ -6,6 +6,7 @@
   const reports = [...check.querySelectorAll('template[data-match]')];
   const log = find('dl');
   const choices = find('.light-choices');
+  const clarify = find('[data-clarify]');
   const result = find('[data-result]');
   const total = find('[data-total]');
   const step = find('[data-step]');
@@ -20,8 +21,24 @@
     find('[data-number]').textContent = (index + 1) + ' / ' + reports.length;
     progress.value = index + 1;
     result.hidden = total.hidden = true;
-    round.hidden = choices.hidden = false;
+    round.hidden = false;
+    const missing = log.querySelector('[data-missing]');
+    choices.hidden = !!(missing && clarify);
+    if (clarify) {
+      clarify.hidden = !missing;
+      if (missing) missing.textContent = clarify.dataset.vague;
+    }
   }
+
+  // A vague report is not enough to judge a repeat. Reveal only the fictional
+  // caller's reply before asking for a decision. The question is never scored.
+  clarify?.addEventListener('click', () => {
+    if (round.hidden || clarify.hidden) return;
+    log.replaceChildren(reports[index].content.cloneNode(true));
+    clarify.hidden = true;
+    choices.hidden = false;
+    log.focus();
+  });
 
   for (const button of check.querySelectorAll('[data-choice]')) {
     button.addEventListener('click', () => {

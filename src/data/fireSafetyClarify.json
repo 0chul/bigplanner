@@ -1,0 +1,87 @@
+{
+  "ko": {
+    "vague": "조명이 또 꺼졌어요.",
+    "ask": "몇 동 몇 층인가요? 조명 옆에 뭐가 있나요?",
+    "topic": "조명 위치를 다시 묻고 이전 신고와 대조하는 과정"
+  },
+  "en": {
+    "vague": "The light is out again.",
+    "ask": "Which block and floor? What’s next to the light?",
+    "topic": "Asking where the light is and checking the location against a previous report"
+  },
+  "de": {
+    "vague": "Das Licht geht schon wieder nicht.",
+    "ask": "In welchem Gebäude und in welchem Stock? Was ist direkt neben der Leuchte?",
+    "topic": "Den Standort der Leuchte erfragen und mit der letzten Meldung abgleichen"
+  },
+  "fr": {
+    "vague": "La lampe est encore en panne.",
+    "ask": "Dans quel bloc et à quel étage ? Qu’y a-t-il à côté de la lampe ?",
+    "topic": "Demander où se trouve la lampe et comparer avec le signalement précédent"
+  },
+  "ja": {
+    "vague": "また照明がつかなくなりました。",
+    "ask": "何棟の何階ですか？照明のそばに何か目印はありますか？",
+    "topic": "照明の場所を聞き取り、前回の連絡内容と照合する手順"
+  },
+  "zh-Hant": {
+    "vague": "燈又不亮了。",
+    "ask": "請問是哪一棟、幾樓？那盞燈旁邊有什麼？",
+    "topic": "詢問燈具的確切位置，並與上次的報修紀錄比對"
+  },
+  "ar": {
+    "vague": "تعطّل المصباح مرة أخرى.",
+    "ask": "في أي مبنى وفي أي طابق؟ ما الذي يوجد بجوار المصباح؟",
+    "topic": "السؤال عن موقع المصباح ومقارنته بما ورد في البلاغ السابق"
+  },
+  "nb": {
+    "vague": "Lyset har gått igjen.",
+    "ask": "Hvilken blokk og hvilken etasje? Hva er rett ved siden av lampen?",
+    "topic": "Spørre hvor lampen er og sammenligne med forrige feilmelding"
+  },
+  "da": {
+    "vague": "Lyset er gået igen.",
+    "ask": "Hvilken blok og hvilken etage? Hvad er der lige ved siden af lampen?",
+    "topic": "Spørge, hvor lampen er, og sammenligne med den sidste fejlmelding"
+  },
+  "nl": {
+    "vague": "De lamp doet het weer niet.",
+    "ask": "In welk gebouw en op welke verdieping? Wat is er naast de lamp?",
+    "topic": "Navragen waar de lamp is en de plek vergelijken met de vorige melding"
+  },
+  "sv": {
+    "vague": "Lampan har slocknat igen.",
+    "ask": "Vilket hus och vilken våning? Vad finns bredvid lampan?",
+    "topic": "Fråga var lampan sitter och jämföra med den förra felanmälan"
+  },
+  "fi": {
+    "vague": "Valo sammui taas.",
+    "ask": "Missä talossa ja missä kerroksessa? Mitä valaisimen vieressä on?",
+    "topic": "Valaisimen sijainnin selvittäminen ja vertailu aiempaan vikailmoitukseen"
+  },
+  "it": {
+    "vague": "La luce si è spenta di nuovo.",
+    "ask": "In quale blocco e a che piano? Cosa c’è accanto alla lampada?",
+    "topic": "Chiedere dove si trova la lampada e confrontare la posizione con la segnalazione precedente"
+  },
+  "he": {
+    "vague": "האור שוב לא עובד.",
+    "ask": "באיזה בניין ובאיזו קומה? מה נמצא ליד גוף התאורה?",
+    "topic": "בירור המיקום של גוף התאורה והשוואה לקריאה הקודמת"
+  },
+  "es": {
+    "vague": "La luz ha vuelto a fallar.",
+    "ask": "¿En qué bloque y en qué planta? ¿Qué hay al lado de la lámpara?",
+    "topic": "Preguntar dónde está la lámpara y comparar la ubicación con la del aviso anterior"
+  },
+  "is": {
+    "vague": "Ljósið er aftur bilað.",
+    "ask": "Í hvaða blokk og á hvaða hæð? Hvað er við hliðina á ljósinu?",
+    "topic": "Spyrja hvar ljósið er og bera staðsetninguna saman við fyrri tilkynningu"
+  },
+  "pt": {
+    "vague": "A luz voltou a falhar.",
+    "ask": "Em que bloco e em que andar? O que há ao lado da lâmpada?",
+    "topic": "Perguntar onde fica a lâmpada e comparar a localização com a do pedido anterior"
+  }
+}

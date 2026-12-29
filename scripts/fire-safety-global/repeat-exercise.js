@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { repeatExerciseCopy } from './repeat-exercise-copy.js';
 import { escapeHtml as esc } from './sharing.js';
 import { intakeDemoUrl } from './common-area.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { siteOrigin } from '../../src/utils/fireSafetyLocales.js';
+
+const followUp = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyClarify.json', import.meta.url), 'utf8'));
 
 // Each location is unique within the fictional building, floor and landmark.
 // The six near matches change only one detail so the handover can name it.
@@ -15,6 +18,7 @@ export const lightReports = [
 export function renderRepeatCheck(language) {
   const t = repeatExerciseCopy[language.code];
   if (!t) throw new Error('Missing lighting exercise for ' + language.code);
+  const { vague, ask } = followUp[language.code];
   const { request, share } = readWorkloadCopy(language.code);
   const permalink = siteOrigin + language.path + 'maintenance-request-form/#repeat-check';
   const demo = new URL(intakeDemoUrl(language, true), siteOrigin);
@@ -27,10 +31,10 @@ export function renderRepeatCheck(language) {
     const word = language.direction === 'rtl' && i !== 2 ? '<bdi dir="ltr">' + esc(label) + '</bdi>' : esc(label);
     return value[i] === compare[i] ? word : '<span data-change>' + word + '</span>';
   }).join('');
-  const reports = lightReports.map(([a, b]) => `
+  const reports = lightReports.map(([a, b], i) => `
       <template data-match="${a === b}">
         <div><dt>${esc(t.prior)}</dt><dd>${parts(t.place, a, b)}</dd></div>
-        <div><dt>${esc(t.now)}</dt><dd>${parts(t.report, b, a)}</dd></div>
+        <div><dt>${esc(t.now)}</dt><dd${[0, 5, 9].includes(i) ? ' data-missing' : ''}>${parts(t.report, b, a)}</dd></div>
       </template>`).join('');
   return `<details id="repeat-check" class="light-check">
     <summary>${esc(t.title)}</summary>
@@ -42,6 +46,7 @@ export function renderRepeatCheck(language) {
         <div data-round>
           <div class="light-meter"><strong data-number dir="ltr"></strong><progress max="${lightReports.length}" value="0" aria-label="${esc(t.title)}"></progress></div>
           <dl tabindex="-1"></dl>
+          <button type="button" data-clarify data-vague="${esc(vague)}" hidden>${esc(ask)}</button>
           <div class="light-choices">
             <button type="button" data-choice="true">${esc(t.same)}</button>
             <button type="button" data-choice="false">${esc(t.other)}</button>
@@ -86,6 +91,8 @@ export const lightCheckStyles = `
 .light-choices:not([hidden]) { display:flex; flex-wrap:wrap; gap:.6rem; }
 .light-check button { font:inherit; color:var(--green); font-weight:650; cursor:pointer; background:white; padding:.55rem .95rem; border:1px solid var(--green); border-radius:.35rem; min-height:2.85rem; }
 .light-check button:hover { color:white; background:var(--green); }
+.light-check [data-clarify] { text-align:start; max-width:100%; overflow-wrap:anywhere; background:var(--green); color:white; }
+.light-check [data-clarify]:hover { text-decoration:underline; text-underline-offset:.2em; }
 .light-check [data-points] { font-size:1.45rem; white-space:nowrap; color:var(--green); }
 .light-check :focus-visible { outline:3px solid #367e71; outline-offset:3px; }
 .light-check .links { border-block-start:1px solid var(--rule); padding-block-start:1rem; margin-block-start:1rem; }
