@@ -6,6 +6,12 @@ export function publishedCampaign(query, openDirsLanguage = '') {
     return { utm_source: 'opendirs', utm_medium: 'referral', utm_campaign: 'fire_safety_global', utm_content: language };
   }
   const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  // ToolsBot sends readers of every translation to one Japanese listing URL.
+  // Keep the listing locale fixed, never attach the browser's language list.
+  if (query.getAll('utm_source').length === 1 && query.get('utm_source') === 'toolsbot-com' &&
+      keys.slice(1).every(key => !query.has(key))) {
+    return { utm_source: 'toolsbot-com', utm_medium: 'referral', utm_campaign: 'fire_safety_global', utm_content: 'ja' };
+  }
   if (!keys.every(key => query.getAll(key).length === 1)) return;
   const [source, medium, campaign, content] = keys.map(key => query.get(key));
   const domestic = campaign === 'fire_safety_launch';
@@ -38,7 +44,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['facilities_kit', ['kr_ko_video', 'kr_ko_demo']],
     ]);
     const global = new Map([
-      ['opendirs', languages], ['offline_kit', languages.map(code => 'paired_' + code)],
+      ['opendirs', languages], ['toolsbot-com', ['ja']], ['offline_kit', languages.map(code => 'paired_' + code)],
       ['the_tool_directory', ['en']], ['techtools_launchpad', ['en', 'workload_calculator_en']],
       ['ai_tool_picked', ['fr']], ['chuzoly', ['ja']], ['business_tool_vault', ['chatbot']],
       ['outils_immo', ['fr']], ['omr_reviews', ['de']], ['itreview', ['ja']],

@@ -8,6 +8,7 @@ import { getLandingCopy, type Language, type PageKind } from '../data/fireSafety
 import { internationalDemoRequestCopy } from './fireSafetyInternationalRequestCopy';
 import FireSafetyDemo from './FireSafetyDemo';
 import FireSafetyHeader from '../components/FireSafetyHeader';
+import DirectoryLanguageLinks from '../components/DirectoryLanguageLinks';
 import FireSafetyInquiry from '../components/FireSafetyInquiry';
 import FacilitiesCallback from '../components/FacilitiesCallback';
 import FireSafetyProductDemo from '../components/FireSafetyProductDemo';
@@ -138,6 +139,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
         title={copy?.title ?? '방재실 AI 민원 도우미 | 건물 민원 접수·안내 챗봇'}
         description={copy?.description ?? '방재실 AI 챗봇이 방문 주차 문의에 답하고 냉난방 민원을 접수합니다. 방재실에서 시설팀에 점검을 요청하고 다음 근무자에게 미처리 건을 인계하는 과정을 확인해 보세요.'} />
       <main id="fa-main" tabIndex={-1}>
+        {code === 'ja' && <DirectoryLanguageLinks search={search} />}
         <FireSafetyHero locale={code} copy={copy} />
         <FireSafetyScrollStory locale={code} copy={copy} />
 

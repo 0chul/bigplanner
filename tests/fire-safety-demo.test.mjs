@@ -13,6 +13,22 @@ import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
+test('ToolsBot single source stays attached to its Japanese listing across languages', () => {
+  const source = 'utm_source=toolsbot-com';
+  const expected = {
+    utm_source: 'toolsbot-com', utm_medium: 'referral', utm_campaign: 'fire_safety_global', utm_content: 'ja',
+  };
+  for (const search of [source, source + '&email=discard&lang=discard', new URLSearchParams(expected)]) {
+    assert.deepEqual(publishedCampaign(new URLSearchParams(search)), expected);
+  }
+  for (const extra of [source, 'utm_medium=referral', 'utm_campaign=unknown', 'utm_content=en']) {
+    assert.equal(publishedCampaign(new URLSearchParams(source + '&' + extra)), undefined);
+  }
+  for (const change of [{utm_source: 'toolsbot'}, {utm_medium: 'email'}, {utm_campaign:'fire_safety_launch'}, {utm_content:'ko'}]) {
+    assert.equal(publishedCampaign(new URLSearchParams({...expected, ...change})), undefined);
+  }
+});
+
 test('calculator links accept their published language and campaign only', () => {
   for (const code of ['ko', ...fireSafetyTranslations.map(({ code }) => code.toLowerCase())]) {
     const valid = { utm_source: 'workload_calculator', utm_medium: 'referral',

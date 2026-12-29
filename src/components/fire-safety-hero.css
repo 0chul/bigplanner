@@ -2,6 +2,34 @@
   background: #fff;
   overflow: hidden;
 }
+.fa-directory-language {
+  background: var(--fa-signal-light);
+  padding: 3px 0;
+}
+.fa-directory-language .fa-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 24px;
+}
+.fa-directory-language a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 2px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fa-signal);
+}
+.fa-directory-language a:hover { text-decoration: underline; }
+.fa-directory-language a:focus-visible { outline-offset: -2px; }
+.fa-directory-language svg { flex-shrink: 0; }
+.fa-directory-language[dir="rtl"] a:last-child svg { transform: scaleX(-1); }
 .fa-intro-inner {
   display: grid;
   grid-template-columns: 51% 49%;
