@@ -91,6 +91,27 @@ try {
     await page.goBack();
     await page.waitForSelector(form + ' #fa-demo-company',{visible:true});
     assert.equal(await page.$eval('#fa-demo-company',el => el.value),'SampleQA');
+    await page.locator(form + ' .fa-form-next').click();
+    await page.waitForSelector('#fa-demo-email', { visible: true });
+    await page.type('#fa-demo-name', 'SampleQA');
+    await page.type('#fa-demo-email', 'SampleQA@example.org');
+    const contact = form + ' [data-source=demo_contact] ' + link;
+    assert.equal(await page.$eval(contact, a => a.getAttribute('href')), callback);
+    assert.ok(await page.$eval(contact, a => a.scrollWidth <= a.clientWidth + 1));
+    await page.locator(contact).click();
+    await clear();
+    assert.equal(await page.$eval('#fa-call-topic', el => el.value), '현장 맞춤 시연 일정과 준비 사항');
+    await page.select('#fa-call-topic', '기존 관리대장 연동 범위와 비용');
+    await page.goBack();
+    await page.waitForSelector(form + ' #fa-demo-email', {visible:true});
+    assert.equal(await page.$eval('#fa-demo-email', el => el.value), 'SampleQA@example.org');
+    await page.locator(contact).click();
+    await clear();
+    assert.equal(await page.$eval('#fa-call-topic', el => el.value), '기존 관리대장 연동 범위와 비용');
+    const actions = await page.evaluate(() => window.events);
+    assert.ok(actions.some(([,key,v]) => key === 'fire_safety_callback_link' && v.source === 'demo_contact'));
+    assert.ok(actions.some(([,key,v]) => key === 'fire_safety_callback_start' && v.source === 'naver_demo'));
+    assert.doesNotMatch(JSON.stringify(actions), /SampleQA|example.org|기존 관리대장/);
     console.log('Checking Naver video',width);
     await page.goto(base + 'demo-video/' + tags('blog_header_video') + '&extra=SampleQA');
     await page.waitForSelector('.fa-reference-links ' + link);
@@ -99,6 +120,26 @@ try {
     await page.waitForSelector(site, {visible:true});
     assert.deepEqual(await page.$eval(form + ' ' + link,a => [a.href,a.target,a.rel]),
       [base + tags('blog_header_video') + callback,'_blank','noopener']);
+  }
+  await page.setViewport({width:320, height:760});
+  const campaign = source => '?utm_source=' + source + '&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko';
+  for (const [search, topic] of [
+    [campaign('visitor_parking'), '방문차량 등록과 장애 접수'],
+    [campaign('hotel_desk'), '호텔 객실 점검 인계'],
+    [campaign('maintenance_request_form'), '시설보수 접수와 재점검 인계'],
+    [campaign('workload_calculator'), '반복 문의 업무량 검토'],
+    [tags('faq_manual'), '건물 안내 자료로 챗봇 만들기'],
+    [tags('quote_mobile','referral'), '초기 구축비와 월 운영비'],
+    [campaign('visitor_parking') + '&utm_source=hotel_desk', '초기 구축비와 월 운영비'],
+    ['?utm_source=hotel_desk&question=untrusted', '초기 구축비와 월 운영비'],
+  ]) {
+    await page.goto(base + search + callback);
+    await clear();
+    const values = await page.$eval('#fa-call-topic', el => [el.value, ...Array.from(el.options, item => item.text)]);
+    assert.equal(values[0],topic,search);
+    assert.equal(values[1],topic,search);
+    assert.equal(new Set(values.slice(1)).size,values.length-1);
+    assert.ok(!values.join(' ').includes('untrusted'));
   }
   assert.deepEqual(posts,[]);
   console.log('PASS: callback routes, consent, return to demo, no form submissions.');

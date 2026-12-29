@@ -6,7 +6,23 @@ import { createRequestId } from '../utils/fireSafetyDemo';
 import { referral } from '../utils/fireSafetyNavigation';
 import { takeQuoteDraft } from '../utils/quoteDraft';
 
-const topics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법'];
+const demoTopic = '현장 맞춤 시연 일정과 준비 사항';
+const generalTopics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법', demoTopic];
+
+// Show one relevant choice alongside the general questions. Never use raw URL text in an inquiry.
+function topicFor(source: string) {
+  switch (source) {
+    case 'naver_demo': return demoTopic;
+    case 'hotel_desk': return '호텔 객실 점검 인계';
+    case 'visitor_parking': return '방문차량 등록과 장애 접수';
+    case 'maintenance_request_form': return '시설보수 접수와 재점검 인계';
+    case 'naver_faq':
+    case 'faq_manual_guide': return '건물 안내 자료로 챗봇 만들기';
+    case 'workload_calculator':
+    case 'newsmeter_workload': return '반복 문의 업무량 검토';
+    default: return generalTopics[0];
+  }
+}
 
 // Use the same domestic telephone format as the general contact desk.
 function callbackNumber(input: string) {
@@ -20,6 +36,8 @@ export default function FacilitiesCallback() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [validation, setValidation] = useState('');
   const [brief, setBrief] = useState('');
+  const [suggestion, setSuggestion] = useState(generalTopics[0]);
+  const topics = [suggestion, ...generalTopics.filter(topic => topic !== suggestion)];
   const busy = useRef(false);
   const started = useRef(false);
   const attempt = useRef<{id: string; key: string} | null>(null);
@@ -40,6 +58,8 @@ export default function FacilitiesCallback() {
         const campaign = referral(location.search, 'ko');
         if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile') {
           source.current = 'naver_quote';
+        } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'blog_header_request') {
+          source.current = 'naver_demo';
         } else if (campaign?.utm_source === 'newsmeter') {
           source.current = 'newsmeter_workload';
         } else if (campaign?.utm_source === 'workload_calculator') {
@@ -57,6 +77,7 @@ export default function FacilitiesCallback() {
         } else {
           source.current = 'callback_link';
         }
+        if (!started.current && !draft) setSuggestion(topicFor(source.current));
         node.open = true;
         node.querySelector('summary')?.focus({preventScroll: true});
         node.scrollIntoView({block: 'start'});
@@ -144,7 +165,9 @@ export default function FacilitiesCallback() {
           }}>
           <fieldset disabled={status === 'sending'}>
             <label htmlFor="fa-call-topic">궁금한 내용</label>
-            <select id="fa-call-topic" name="question">{topics.map(t => <option key={t}>{t}</option>)}</select>
+            <select key={suggestion} id="fa-call-topic" name="question" defaultValue={suggestion}>
+              {topics.map(t => <option key={t}>{t}</option>)}
+            </select>
             {brief && <div className="fa-call-brief">
               <label className="fa-call-permission">
                 <input id="fa-call-brief" name="includeBrief" type="checkbox" defaultChecked aria-describedby="fa-call-scope" />

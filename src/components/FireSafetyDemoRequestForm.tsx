@@ -6,7 +6,7 @@ import {
 import { appendDemoTopic, demoTopics, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { referral } from '../utils/fireSafetyNavigation';
 import { supabase } from '../supabase';
-import FireSafetyInquiry from './FireSafetyInquiry';
+import FireSafetyInquiry, { CallbackLink } from './FireSafetyInquiry';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { trackLeadConversion } from '../utils/leadAnalytics';
 import {
@@ -328,6 +328,11 @@ export default function FireSafetyDemoRequestForm({
                 <button className="fa-button fa-form-next" type="submit">{chat.next}<ArrowRight size={19} aria-hidden="true" /></button>
               )}
               {step === 'company' && <FireSafetyInquiry locale={locale} source="demo_company" />}
+              {step === 'contact' && locale === 'ko' && (
+                <div className="fa-inquiry" data-source="demo_contact">
+                  <div className="fa-inquiry-actions"><CallbackLink source="demo_contact" /></div>
+                </div>
+              )}
 
               {step === 'review' && (
                 <>
