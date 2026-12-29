@@ -255,8 +255,8 @@ ${linkTags}
     <span lang="en" dir="ltr">BigPlanner Partners</span><a href="${resourcesPath}">${library}</a>
   </div></footer>
   ${pair.data}
-  <script src="/fire-safety-ai/maintenance-languages.js"></script>
-  ${exercise ? '<script src="/fire-safety-ai/repeat-check.js"></script>' : ''}
+  <script src="/fire-safety-ai/maintenance-languages.js?v=2"></script>
+  <script src="/fire-safety-ai/repeat-check.js?v=2"></script>
 </body>
 </html>
 `;

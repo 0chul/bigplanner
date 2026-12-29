@@ -6,6 +6,7 @@ import { repeatExerciseCopy } from '../scripts/fire-safety-global/repeat-exercis
 import { fireSafetyLanguages, siteOrigin } from '../src/utils/fireSafetyLocales.js';
 import { intakeDemoUrl } from '../scripts/fire-safety-global/common-area.js';
 import { escapeHtml } from '../scripts/fire-safety-global/sharing.js';
+import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 
 test('six repeats and six near matches. Changed floor, block and landmark are each tested twice', () => {
   assert.equal(lightReports.length, 12);
@@ -20,8 +21,9 @@ test('six repeats and six near matches. Changed floor, block and landmark are ea
   assert.deepEqual(diffs, [2, 2, 2]);
 });
 
-test('the five exercises match their feeds, identify practice answers locally and use the repeat demo route', () => {
-  const languages = ['en','fi','ko','nl','sv'];
+test('all exercises match their feeds, use clean share links and a distinct, validated demo route', () => {
+  const languages = fireSafetyLanguages.map(l => l.code).sort();
+  assert.equal(languages.length, 17);
   assert.deepEqual(Object.keys(repeatExerciseCopy).sort(), languages);
   const read = file => readFileSync(new URL('../dist' + file, import.meta.url), 'utf8');
   for (const lang of fireSafetyLanguages) {
@@ -30,11 +32,9 @@ test('the five exercises match their feeds, identify practice answers locally an
     const form = path + 'maintenance-request-form/';
     const html = read(form + 'index.html');
     const entries = read(feedPath).split('<item>').slice(1);
-    const published = languages.includes(code);
-    assert.equal(html.includes('id="repeat-check"'), published);
-    assert.equal(html.includes('/fire-safety-ai/repeat-check.js'), published);
-    assert.equal(entries.some(item => item.includes('#repeat-check')), published);
-    if (!published) continue;
+    assert.ok(html.includes('id="repeat-check"'));
+    assert.ok(html.includes('/fire-safety-ai/repeat-check.js'));
+    assert.equal(entries.filter(item => item.includes('#repeat-check')).length, 1);
     const copy = repeatExerciseCopy[code];
     assert.equal(new Set(copy.zones).size, 4);
     for (const str of [copy.place, copy.report])
@@ -45,7 +45,16 @@ test('the five exercises match their feeds, identify practice answers locally an
     for (const flag of [true, false])
       assert.equal(exercise.split('<template data-match="' + flag + '">').length - 1, 6);
     assert.equal(exercise.split('data-change>').length - 1, 12);
-    assert.ok(exercise.includes('href="' + escapeHtml(intakeDemoUrl(lang,true)) + '"'));
+    const target = new URL(intakeDemoUrl(lang, true), siteOrigin);
+    const content = code.toLowerCase() + '_repeat_check';
+    target.searchParams.set('utm_content', content);
+    assert.ok(exercise.includes('href="' + escapeHtml(target.pathname + target.search + target.hash) + '" data-guide-demo="repeat"'));
+    assert.equal(publishedCampaign(target.searchParams)?.utm_content, content);
+    target.searchParams.append('utm_content', 'extra');
+    assert.equal(publishedCampaign(target.searchParams), undefined);
+    const share = siteOrigin + form + '#repeat-check';
+    assert.ok(exercise.includes('href="' + share + '">' + share + '</a>'));
+    assert.equal(exercise.includes('<bdi dir="ltr">'), lang.direction === 'rtl');
     assert.doesNotMatch(exercise, /{[bfz]}|undefined|<input|<form|<textarea/);
   }
   const script = read('/fire-safety-ai/repeat-check.js');

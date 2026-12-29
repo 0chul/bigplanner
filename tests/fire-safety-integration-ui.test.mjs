@@ -68,17 +68,14 @@ try {
       assert.ok(planEntries[0].includes(siteOrigin + path + 'request/?utm_source=maintenance_plan'));
     }
     const exercisePath = path + 'maintenance-request-form/#repeat-check';
-    const hasExercise = ['ko','en','sv','fi','nl'].includes(code);
     const exerciseEntries = entries.filter(item => item.includes('<link>' + siteOrigin + exercisePath + '</link>'));
-    assert.equal(exerciseEntries.length, hasExercise ? 1 : 0, code);
-    if (hasExercise) {
-      assert.ok(exerciseEntries[0].includes('href="' + siteOrigin + exercisePath + '"'));
-      assert.ok(exerciseEntries[0].includes('<div lang="' + code + '"'));
-      assert.match(exerciseEntries[0], /<title>[^<]*12[^<]*<\/title>/);
-      assert.ok(load(path + 'maintenance-request-form/index.html').includes('id="repeat-check"'));
-    }
+    assert.equal(exerciseEntries.length, 1, code);
+    assert.ok(exerciseEntries[0].includes('href="' + siteOrigin + exercisePath + '"'));
+    assert.ok(exerciseEntries[0].includes('<div lang="' + code + '"'));
+    assert.match(exerciseEntries[0], /<title>[^<]*12[^<]*<\/title>/);
+    assert.ok(load(path + 'maintenance-request-form/index.html').includes('id="repeat-check"'));
     const staffing = ['ko','en'].includes(code) && lang.workloadPath + '#maintenance-staffing';
-    const latest = [hotel.hotelPath, parking?.parkingPath, hasPlan && planPath, staffing, hasExercise && exercisePath].filter(Boolean)
+    const latest = [hotel.hotelPath, parking?.parkingPath, hasPlan && planPath, staffing, exercisePath].filter(Boolean)
       .sort((a,b) => publicationDate(siteOrigin + b) - publicationDate(siteOrigin + a));
     latest.forEach((route,i) => assert.ok(entries[i].includes('<link>' + siteOrigin + route + '</link>')));
     const quoteIndex = latest.length;

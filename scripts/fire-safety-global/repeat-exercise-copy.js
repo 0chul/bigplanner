@@ -1,4 +1,11 @@
+import { repeatExerciseAsia } from './repeat-exercise-asia.js';
+import { repeatExerciseNordic } from './repeat-exercise-nordic.js';
+import { repeatExerciseWest } from './repeat-exercise-west.js';
+
 export const repeatExerciseCopy = {
+  ...repeatExerciseAsia,
+  ...repeatExerciseNordic,
+  ...repeatExerciseWest,
   ko: {
     title: '같은 조명이 다시 꺼졌을까요? 가상 신고 12건',
     help: '이전 점검 기록과 새 신고에 적힌 조명 위치를 비교하세요. 연습용 답변은 전송되지 않습니다.',
