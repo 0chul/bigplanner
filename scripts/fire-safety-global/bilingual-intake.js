@@ -1,6 +1,7 @@
 import qrcode from 'qrcode-generator';
 import { escapeHtml as esc } from './sharing.js';
 import { readWalkthrough } from './walkthrough.js';
+import { commonAreaCopy } from './common-area.js';
 
 // The second language describes the same eight fields. Only one set of boxes
 // is filled in, so both teams can use the same copy at shift handover.
@@ -62,6 +63,7 @@ export function renderIntakeOptions(code, canonical, languages, readCopy) {
       lang: item.code, dir: item.direction ?? 'ltr', title: copy.title, heading: copy.fieldsTitle,
       example: readWalkthrough(item.code).title, examplePath: item.path + '#product-demo', swap: showFirst[item.code],
       intro: copy.intro, notice: copy.emergency, fields: copy.fields.map(([field]) => field),
+      repeat: commonAreaCopy(item),
       url, image: sourceQr(url),
     };
   }

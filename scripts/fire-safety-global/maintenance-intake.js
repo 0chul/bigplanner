@@ -7,6 +7,7 @@ import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
 import { integrationCopy } from './integration.js';
 import { readBrief } from './quote-request.js';
 import { intakeCosts } from './maintenance-cost.js';
+import { intakeDemoUrl, renderCommonArea } from './common-area.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -36,6 +37,18 @@ const styles = `
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
+.intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
+.intake-repeat summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
+.intake-repeat summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.intake-repeat[open] summary { background: var(--paper); }
+.repeat-body { padding: 1rem; }
+.repeat-report { font-weight: 650; font-size: 1.16rem; }
+.repeat-body ol { margin: 1rem 0; padding-inline-start: 1.45rem; }
+.repeat-body li + li { margin-block-start: .7rem; }
+.repeat-body li::marker { color: var(--green); font-weight: 700; }
+.repeat-body .links { margin-block-start: .8rem; }
+.repeat-body .links a { white-space: normal; max-width: 100%; }
+.repeat-body .intake-translation { margin-block-start: .45rem; }
 .intake-tour { margin-block-start: 1.25rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rule); color: var(--muted); }
 .intake-tour .links { margin-block-start: .4rem; }
 .intake-pair:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin-block-start: 1.2rem; }
@@ -105,10 +118,7 @@ function renderPage(language, copy, baseStyles) {
   const pair = renderIntakeOptions(code, canonical, maintenanceRequestLanguages, readCopy);
   const { share, request } = readWorkloadCopy(code);
   const tour = readWalkthrough(code);
-  const requestPath = code === 'ko' ? path : `${path}request/`;
-  const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
-  const fragment = code === 'ko' ? '#demo-request' : '';
-  const demoRequestUrl = `${requestPath}?utm_source=maintenance_request_form&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code.toLowerCase()}${fragment}`;
+  const demoRequestUrl = intakeDemoUrl(language);
   const english = maintenanceRequestLanguages.find(item => item.code === 'en').maintenancePath;
   const linkTags = [...maintenanceRequestLanguages, { code: 'x-default', maintenancePath: english }]
     .map(item => `  <link rel="alternate" hreflang="${item.code}" href="${siteOrigin + item.maintenancePath}">`).join('\n');
@@ -178,6 +188,7 @@ ${linkTags}
           <a class="button" href="${maintenancePath + downloadName}" download>${escapeHtml(copy.download)}</a>
           <button type="button" class="intake-print" hidden>${escapeHtml(copy.print)}</button>
         </div>
+        ${renderCommonArea(language)}
         <div class="intake-tour">
           <p>${escapeHtml(tour.intro)}</p>
           <div class="links">

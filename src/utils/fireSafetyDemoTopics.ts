@@ -1,75 +1,92 @@
 import { fireSafetyLanguages } from './fireSafetyLocales.js';
 
-export const demoTopics = ['parking', 'cooling', 'schedule', 'cost'] as const;
+export const demoTopics = ['parking', 'cooling', 'schedule', 'cost', 'repeat'] as const;
 export type DemoTopic = typeof demoTopics[number];
 type TopicCopy = Record<DemoTopic | 'add', string>;
 
 const labels: Record<string, TopicCopy> = {
   'ko': {
+    repeat: '공용부 고장 재접수와 후속 확인',
     parking: '방문객 주차 안내', cooling: '냉방 민원 접수와 교대 인계', schedule: '주말 작업 승인 절차',
     cost: '도입 비용과 연동 범위', add: '시연 주제 추가',
   },
   'en': {
+    repeat: 'Recurring faults in shared areas and follow-up',
     parking: 'Visitor parking guidance', cooling: 'Cooling requests and shift handover', schedule: 'Weekend work approvals',
     cost: 'Setup costs and integrations', add: 'Add a demo topic',
   },
   'de': {
+    repeat: 'Wiederholte Störungen in Gemeinschaftsbereichen nachverfolgen',
     parking: 'Besucherparken', cooling: 'Kühlungsstörungen und Schichtübergabe', schedule: 'Freigabe von Wochenendarbeiten',
     cost: 'Einrichtungskosten und Schnittstellen', add: 'Thema für die Demo hinzufügen',
   },
   'fr': {
+    repeat: 'Suivi des pannes récurrentes dans les parties communes',
     parking: 'Stationnement des visiteurs', cooling: 'Climatisation et relève des équipes', schedule: 'Autorisation de travaux le week-end',
     cost: 'Coût de mise en place et intégrations', add: 'Ajouter un sujet pour la démo',
   },
   'ja': {
+    repeat: '共用部の不具合の再受付と対応確認',
     parking: '来訪者の駐車案内', cooling: '冷房不調の受付と引き継ぎ', schedule: '週末作業の承認手順',
     cost: '導入費用とシステム連携', add: 'デモで確認したい項目を追加',
   },
   'zh-Hant': {
+    repeat: '公用地方重複報修與跟進',
     parking: '訪客泊車指引', cooling: '冷氣不足個案的接報與交更', schedule: '週末工程審批流程',
     cost: '導入費用及系統對接', add: '加入示範主題',
   },
   'ar': {
+    repeat: 'متابعة الأعطال المتكررة في المرافق المشتركة',
     parking: 'إرشادات مواقف الزوار', cooling: 'بلاغات التبريد والتسليم بين المناوبات', schedule: 'اعتماد أعمال نهاية الأسبوع',
     cost: 'تكلفة الإعداد وربط الأنظمة', add: 'إضافة موضوع للعرض التوضيحي',
   },
   'nb': {
+    repeat: 'Oppfølging av gjentatte feil i fellesarealer',
     parking: 'Besøksparkering', cooling: 'Kjøleproblemer og vaktskifte', schedule: 'Godkjenning av helgearbeid',
     cost: 'Oppstartskostnader og integrasjoner', add: 'Legg til et tema for demoen',
   },
   'da': {
+    repeat: 'Opfølgning på gentagne fejl i fællesarealer',
     parking: 'Gæsteparkering', cooling: 'Køleproblemer og vagtskifte', schedule: 'Godkendelse af weekendarbejde',
     cost: 'Opstartsomkostninger og integrationer', add: 'Tilføj et emne til demoen',
   },
   'nl': {
+    repeat: 'Terugkerende defecten in gemeenschappelijke delen opvolgen',
     parking: 'Bezoekersparkeren', cooling: 'Koelproblemen en overdracht bij ploegwissel', schedule: 'Goedkeuring van weekendwerk',
     cost: 'Inrichtingskosten en koppelingen', add: 'Onderwerp toevoegen aan de demo',
   },
   'sv': {
+    repeat: 'Uppföljning av återkommande fel i gemensamma utrymmen',
     parking: 'Besöksparkering', cooling: 'Kylproblem och skiftöverlämning', schedule: 'Godkännande av helgarbete',
     cost: 'Startkostnader och integrationer', add: 'Lägg till ett ämne för demonstrationen',
   },
   'fi': {
+    repeat: 'Yhteisten tilojen toistuvien vikojen seuranta',
     parking: 'Vieraspysäköinti', cooling: 'Jäähdytysongelmat ja vuoronvaihto', schedule: 'Viikonlopputöiden hyväksyntä',
     cost: 'Käyttöönottokustannukset ja integraatiot', add: 'Lisää aihe esittelyyn',
   },
   'it': {
+    repeat: 'Gestione dei guasti ricorrenti nelle parti comuni',
     parking: 'Parcheggio visitatori', cooling: 'Problemi di climatizzazione e cambio turno', schedule: 'Autorizzazione dei lavori nel fine settimana',
     cost: 'Costi di avvio e integrazioni', add: 'Aggiungi un argomento per la demo',
   },
   'he': {
+    repeat: 'מעקב אחר תקלות חוזרות בשטחים משותפים',
     parking: 'הנחיות לחניית מבקרים', cooling: 'תקלות מיזוג והעברה בין משמרות', schedule: 'אישור עבודות בסוף השבוע',
     cost: 'עלויות הקמה וחיבור למערכות', add: 'הוספת נושא להדגמה',
   },
   'es': {
+    repeat: 'Seguimiento de averías recurrentes en zonas comunes',
     parking: 'Aparcamiento de visitantes', cooling: 'Incidencias de climatización y relevo de turno', schedule: 'Autorización de trabajos en fin de semana',
     cost: 'Costes de implantación e integraciones', add: 'Añadir un tema a la demostración',
   },
   'is': {
+    repeat: 'Eftirfylgni með endurteknum bilunum í sameign',
     parking: 'Gestabílastæði', cooling: 'Kælivandamál og vaktaskipti', schedule: 'Samþykki fyrir helgarvinnu',
     cost: 'Stofnkostnaður og kerfistengingar', add: 'Bæta við efni fyrir kynninguna',
   },
   'pt': {
+    repeat: 'Acompanhamento de avarias recorrentes nas partes comuns',
     parking: 'Estacionamento de visitantes', cooling: 'Problemas de climatização e passagem de turno', schedule: 'Autorização de trabalhos ao fim de semana',
     cost: 'Custos de implementação e integrações', add: 'Adicionar um tema à demonstração',
   },

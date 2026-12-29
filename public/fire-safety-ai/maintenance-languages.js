@@ -12,6 +12,7 @@
   const languages = [...document.querySelectorAll('.site-header .languages a[hreflang]')];
   const swap = form.querySelector('.intake-swap');
   const examples = form.querySelector('.intake-examples');
+  const repeat = form.querySelector('.intake-repeat');
   let file;
 
   function addTranslation(element, text, language) {
@@ -70,11 +71,24 @@
     const current = other || primary;
     select.value = key;
     form.querySelectorAll('.intake-translation').forEach(node => node.remove());
+    repeat?.querySelector('[data-repeat-link]')?.remove();
     if (other) {
       addTranslation(form.querySelector('#fields-title'), other.heading, other);
       addTranslation(form.querySelector('.intake-info'), other.intro, other);
       addTranslation(form.querySelector('.intake-notice'), other.notice, other);
       labels.forEach((label, i) => addTranslation(label, other.fields[i], other));
+      if (repeat && other.repeat) {
+        repeat.querySelectorAll('[data-repeat]').forEach(node => {
+          addTranslation(node, other.repeat[node.dataset.repeat], other);
+        });
+        const link = document.createElement('a');
+        link.dataset.repeatLink = '';
+        link.href = other.repeat.url;
+        link.hreflang = link.lang = other.lang;
+        link.dir = other.dir;
+        link.textContent = other.repeat.button;
+        repeat.querySelector('.links').appendChild(link);
+      }
     }
     form.classList.toggle('is-paired', !!other);
     updateLanguageLinks(key, other);
