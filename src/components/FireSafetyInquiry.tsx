@@ -2,13 +2,12 @@ import { useRef, useState } from 'react';
 import { Check, Copy, Mail, Phone, PhoneIncoming } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { guideLink } from '../utils/fireSafetyNavigation';
-import { fireSafetyPath } from '../utils/fireSafetyLocales.js';
+import { facilitiesEmail as address, fireSafetyPath } from '../utils/fireSafetyLocales.js';
 import primary from '../data/fireSafetyInquiry.json';
 import european from '../data/fireSafetyInquiryEurope.json';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import './fire-safety-inquiry.css';
 
-const address = 'bigplanner0799@gmail.com';
 const messages: Record<string, typeof primary.ko> = { ...primary, ...european };
 type Placement = 'pricing' | 'demo_section' | 'demo_role' | 'demo_company';
 

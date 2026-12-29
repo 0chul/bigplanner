@@ -1,8 +1,24 @@
 import { readFileSync } from 'node:fs';
-import { fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
+import { facilitiesEmail, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml as esc } from './sharing.js';
 
 const proposal = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
+const inquiry = {
+  ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiry.json', import.meta.url), 'utf8')),
+  ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiryEurope.json', import.meta.url), 'utf8')),
+};
+
+const composeLabel = {
+  ko: '이 내용으로 메일 쓰기', en: 'Draft an email with this request',
+  'zh-Hant': '用這段文字撰寫電郵', ja: 'この内容でメールを作成',
+  ar: 'كتابة رسالة بريد بهذا الطلب', he: 'כתיבת מייל עם נוסח הבקשה',
+  fr: 'Préparer un e-mail avec ce texte', de: 'E-Mail mit diesem Text verfassen',
+  it: 'Scrivi un’email con questo testo', es: 'Redactar un correo con este texto',
+  pt: 'Escrever um e-mail com este texto', nl: 'Schrijf een e-mail met deze tekst',
+  nb: 'Skriv en e-post med denne teksten', da: 'Skriv en mail med denne tekst',
+  fi: 'Kirjoita viesti tällä tekstillä', sv: 'Skriv ett mejl med den här texten',
+  is: 'Skrifa tölvupóst með þessum texta',
+};
 export const integrationCopy = {
   ...JSON.parse(readFileSync(new URL('./integration-eu.json', import.meta.url), 'utf8')),
   ko: {
@@ -81,9 +97,13 @@ export function integrationReview(code, demoLabel, rss = false) {
   const pdf = esc(destination + '?' + query + '#proposal-request');
   const items = questions.map(question => '<li>' + esc(question) + '</li>').join('');
   const sample = `<strong>${esc(label)}</strong><blockquote>${esc(request)}</blockquote>`;
-  const links = `<a class="button" href="${demo}">${esc(demoLabel)}</a>
+  const links = `<a href="${demo}">${esc(demoLabel)}</a>
         <a href="${pdf}">${esc(proposal[code].submit)} <bdi dir="ltr">(PDF)</bdi></a>`;
   if (rss) return `<div lang="${code}" dir="${direction}"><p>${esc(example)}</p><ol>${items}</ol>${sample}<p>${links.replace('</a>', '</a> · ')}</p></div>`;
+  // Encode the published sample at build time. Neither form data nor query strings enter the email.
+  const { subject, copy: copyAddress, copied: addressCopied } = inquiry[code];
+  if (!composeLabel[code] || !subject || !copyAddress || !addressCopied) throw new Error('Missing contact labels: ' + code);
+  const mail = 'mailto:' + facilitiesEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(request);
   return `<section id="integration-review" class="wrap library-section library-plan" aria-labelledby="integration-title">
       <div>
         <h2 id="integration-title">${esc(title)}</h2>
@@ -92,9 +112,16 @@ export function integrationReview(code, demoLabel, rss = false) {
       </div>
       <div class="integration-sample">
         ${sample}
-        <button type="button" data-copy-request data-done="${esc(copied)}" hidden>${esc(copy)}</button>
-        <span role="status"></span>
-        <div class="links">${links}</div>
+        <div class="integration-contact">
+          <a class="button" href="${esc(mail)}">${esc(composeLabel[code])}</a>
+          <button type="button" data-copy-request data-done="${esc(copied)}" hidden>${esc(copy)}</button>
+        </div>
+        <div class="integration-address">
+          <bdi dir="ltr">${esc(facilitiesEmail)}</bdi>
+          <button type="button" data-copy-address data-done="${esc(addressCopied)}" hidden>${esc(copyAddress)}</button>
+        </div>
+        <div role="status"></div>
+        <div class="links">${code === 'ko' ? '<a href="/fire-safety-ai/#callback-request">전화 상담 요청</a>' : ''}${links}</div>
       </div>
     </section>`;
 }

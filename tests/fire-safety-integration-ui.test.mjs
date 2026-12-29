@@ -16,6 +16,8 @@ const browser = await puppeteer.launch({
 });
 const load = file => readFileSync(new URL('../dist' + file, import.meta.url), 'utf8');
 const errors = [];
+const inquiry = Object.assign({}, ...['fireSafetyInquiry', 'fireSafetyInquiryEurope'].map(name =>
+  JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url), 'utf8'))));
 try {
   const page = await browser.newPage();
   page.setDefaultTimeout(12000);
@@ -68,14 +70,39 @@ try {
       await page.waitForSelector('[data-copy-request]', {visible:true});
       const view = await page.evaluate(async () => {
         const section = document.getElementById('integration-review');
-        section.querySelector('button').click();
-        return {text:window.copiedText, questions:section.querySelectorAll('li').length,
+        section.querySelector('[data-copy-request]').click();
+        const text = window.copiedText;
+        section.querySelector('[data-copy-address]').click();
+        const contact = section.querySelector('a[href^="mailto:"]');
+        const callback = section.querySelector('a[href$="#callback-request"]');
+        const tapTargets = [...section.querySelectorAll('button,a')].every(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.height >= 43 && rect.left >= -1 && rect.right <= innerWidth + 1;
+        });
+        return {text, address:window.copiedText, mail:contact.href, label:contact.textContent, tapTargets,
+          callback:callback?.href, questions:section.querySelectorAll('li').length,
           overflow:document.documentElement.scrollWidth - innerWidth,
-          links:[...section.querySelectorAll('a')].map(a => a.href)};
+          links:[...section.querySelectorAll('a')].filter(a => a !== contact && a !== callback).map(a => a.href)};
       });
       assert.equal(view.text, copy.request, code);
+      assert.equal(view.address, 'bigplanner0799@gmail.com', code);
+      const email = new URL(view.mail);
+      assert.equal(email.protocol, 'mailto:');
+      assert.equal(email.pathname, view.address);
+      assert.ok(view.label.trim() && !view.label.includes('undefined'));
+      assert.deepEqual([...email.searchParams], [['subject',inquiry[code].subject],['body',copy.request]]);
+      assert.ok(view.tapTargets, code + ' tap targets ' + width);
+      if (code === 'ko') {
+        const phone = new URL(view.callback);
+        assert.equal(phone.origin + phone.pathname,base.origin + path);
+        assert.equal(phone.hash,'#callback-request');
+        assert.equal(phone.search,urls[0].search);
+      } else {
+        assert.equal(view.callback,undefined);
+      }
       assert.equal(view.questions, 3);
       assert.ok(view.overflow <= 1, code + ' overflow ' + view.overflow);
+      assert.ok(await page.$eval('#integration-review .links bdi', el => el.getClientRects().length === 1), code + ' PDF label split');
       assert.deepEqual(view.links, urls.map(u=>base.origin + u.pathname + u.search + u.hash));
       if (scorecard.length) {
         if (process.env.CAPTURE_CARD) await (await page.$('#demo-scorecard')).screenshot({path:'coverage/card-'+code+width+'.png'});
@@ -91,7 +118,7 @@ try {
         }
       }
       if (process.env.CAPTURE_INTEGRATION && ['ko','ar','zh-Hant','en'].includes(code)) {
-        await page.screenshot({path:'coverage/lead-' + code + '-' + width + '.png'});
+        await (await page.$('.integration-sample')).screenshot({path:'coverage/directmail-' + code + '-' + width + '.png'});
       }
     }
     console.log('PASS',code, 'guides, feed, request links, clipboard and mobile layout');
@@ -110,6 +137,25 @@ try {
       }
     }
   }
+  // Clipboard permissions can be denied in an embedded or restricted browser.
+  await page.goto(base.origin + '/fire-safety-ai/resources/#integration-review');
+  await page.waitForSelector('[data-copy-address]', {visible:true});
+  const denied = await page.evaluate(async () => {
+    navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+    const results = [];
+    for (const key of ['address','request']) {
+      document.querySelector('[data-copy-' + key + ']').click();
+      await Promise.resolve();
+      results.push(window.getSelection().toString());
+    }
+    return results;
+  });
+  assert.deepEqual(denied, ['bigplanner0799@gmail.com',integrationCopy.ko.request]);
+  await page.setJavaScriptEnabled(false);
+  await page.goto(base.origin + '/fire-safety-ai/ar/resources/#integration-review');
+  assert.ok(await page.$('#integration-review .integration-contact a[href^="mailto:bigplanner0799@gmail.com"]'));
+  assert.equal(await page.$eval('.integration-address bdi', el => el.textContent), 'bigplanner0799@gmail.com');
+  assert.equal(await page.$$eval('.integration-sample button:not([hidden])', buttons => buttons.length),0);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

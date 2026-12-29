@@ -23,6 +23,7 @@ export const fireSafetyEnglishResourcesPath = `${fireSafetyEnglishPath}resources
 export const fireSafetyKoreanWorkloadPath = `${fireSafetyPath}workload-calculator/`;
 export const fireSafetyEnglishWorkloadPath = `${fireSafetyEnglishPath}workload-calculator/`;
 export const siteOrigin = 'https://bigplanner.co.kr';
+export const facilitiesEmail = 'bigplanner0799@gmail.com';
 
 export const fireSafetyLanguages = [
   { code: 'ko', label: '한국어', path: fireSafetyPath, locale: 'ko_KR' },
