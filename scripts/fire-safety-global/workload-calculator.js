@@ -9,6 +9,7 @@ import {
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { faqManualFor } from './faq-authoring.js';
 import { comparisonPanel, comparisonStyles, comparisonCopy } from './workload-comparison.js';
+import { workloadActions } from './workload-actions.js';
 
 const faqPaths = { ko: fireSafetyKoreanFaqPath, en: fireSafetyEnglishFaqPath };
 const embedCopy = JSON.parse(readFileSync(new URL('./workload-calculator/embed-copy.json', import.meta.url), 'utf8'));
@@ -49,7 +50,8 @@ export function renderWorkloadCalculatorPages(styles) {
     const request = code === 'ko' ? product : `${product}request/`;
     const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
     const fragment = code === 'ko' ? '#demo-request' : '';
-    const requestUrl = `${request}?utm_source=workload_calculator&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code.toLowerCase()}${fragment}`;
+    const query = `utm_source=workload_calculator&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code.toLowerCase()}`;
+    const requestUrl = `${request}?${query}${fragment}`;
     const embeddedRequestUrl = requestUrl.replace('utm_source=workload_calculator', 'utm_source=workload_embed');
     const embeddedCalculatorUrl = `${canonical}?utm_source=workload_embed&utm_medium=referral&utm_campaign=${campaign}&utm_content=${code.toLowerCase()}`;
     const frameCode = `<iframe src="${siteOrigin + workloadEmbedPath}" title="${escapeHtml(copy.pageTitle)}" width="900" height="1060" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;"></iframe>\n<a href="${escapeHtml(embeddedCalculatorUrl)}">${escapeHtml(copy.open)} · BigPlanner Partners</a>`;
@@ -172,6 +174,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
       <div class="calculator-wrap calculator-head">
         <h1 id="calculator-title">${escapeHtml(embedded && code === 'en' ? copy.open : copy.heading)}</h1>
         <p class="intro">${escapeHtml(embedded && ['ko','en'].includes(code) ? copy.example : copy.intro)}</p>
+        ${embedded ? '' : workloadActions(language, requestUrl, query)}
       </div>
     </section>
     <div class="calculator-wrap calculator-body">

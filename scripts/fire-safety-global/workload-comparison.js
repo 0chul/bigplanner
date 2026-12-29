@@ -90,6 +90,18 @@ export function comparisonPanel({ code, copy, numberFormat, product, campaign })
 }
 
 export const comparisonStyles = `
+  .calculator-quick { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1.15rem; }
+  .calculator-quick a { min-height: 2.85rem; max-width: 100%; padding: .55rem .95rem; border-radius: .4rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-align: center; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; }
+  .calculator-quick a:not(.button) { color: var(--green); text-underline-offset: .22em; }
+  .calculator-quick a[data-quick="compare"] { padding-inline: 0; margin-inline-end: .2rem; }
+  .calculator-quick a[data-quick="contact"] { border: 1px solid var(--green); text-decoration: none; }
+  .calculator-quick a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .calculator-quick a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @media screen and (max-width: 38rem) {
+    .calculator-quick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; gap: .38rem .6rem; margin-block-start: .5rem; }
+    .calculator-quick a { padding-inline: .45rem; font-size: .94rem; }
+    .calculator-quick [data-quick="compare"] { grid-column: 1 / -1; justify-self: start; text-align: start; }
+  }
   .calculator-capacity { margin-block-start: 1.2rem; }
   .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
   .calculator-example summary { cursor: pointer; }
@@ -125,7 +137,7 @@ export const comparisonStyles = `
   }
   @media print {
     @page { margin: 14mm; }
-    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .calculator-quick, .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
     .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
     .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
     .calculator-grid { display: block; }

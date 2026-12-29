@@ -43,6 +43,48 @@ function checkLinks(links, language, source = 'workload_calculator') {
   }
 }
 
+async function checkQuickLinks(page, { code, path, quotePath }, label, referral) {
+  const links = await page.$$eval('.calculator-quick a', anchors => anchors.map(a => {
+    const rect = a.getBoundingClientRect();
+    return {
+      key: a.dataset.quick, text: a.innerText.trim(), href: a.getAttribute('href'), url: a.href,
+      visible: a.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+        getComputedStyle(a).pointerEvents !== 'none' && rect.width > 0 &&
+        rect.left >= -1 && rect.right <= innerWidth + 1 &&
+        rect.bottom <= document.querySelector('#busy-days').getBoundingClientRect().top,
+      height: rect.height,
+    };
+  }));
+  assert.deepEqual(links.map(link => link.key).sort(), ['compare', 'contact', 'demo'], label);
+  const ko = code === 'ko';
+  const expected = referral || {
+    utm_source: 'workload_calculator', utm_medium: 'referral',
+    utm_campaign: ko ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase(),
+  };
+  for (const link of links) {
+    const name = label + ' quick ' + link.key;
+    assert.ok(link.visible && link.text, name + ' must be visible and labelled');
+    assert.ok(link.height >= 44, name + ' height ' + link.height);
+    if (link.key === 'compare') {
+      assert.equal(link.href, '#busy-days', name);
+      continue;
+    }
+    const url = new URL(link.url);
+    const demo = link.key === 'demo';
+    assert.equal(url.origin + url.pathname, base.origin + (ko ? path : demo ? path + 'request/' : quotePath), name);
+    assert.equal(url.hash, ko ? (demo ? '#demo-request' : '#callback-request') : '', name);
+    assert.equal(url.searchParams.size, 4, name + ' unexpected or repeated parameters');
+    assert.deepEqual(Object.fromEntries(url.searchParams), expected, name);
+  }
+}
+
+async function checkQuickHidden(page, label) {
+  const visible = await page.$$eval('.calculator-quick, .calculator-quick a', nodes =>
+    nodes.some(node => node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+      node.getClientRects().length > 0));
+  assert.equal(visible, false, label + ' quick links must not be displayed');
+}
+
 function checkBalance(row, state, amount) {
   assert.equal(row.state, state, row.text);
   if (state === 'invalid') assert.equal(row.text, '—');
@@ -122,6 +164,7 @@ try {
       checkValues(current.values, defaults, label);
       checkDefaultTeam(current);
       checkLinks(current.links, lang);
+      await checkQuickLinks(page, lang, label);
       assert.deepEqual(current.copies, [], label);
       await page.click('#busy-days [data-meeting-copy]');
       await page.waitForFunction(() => window.copies.length > 0);
@@ -135,6 +178,7 @@ try {
       assert.ok(copies[0].includes('https://' + pricing), label + ' missing pricing URL');
       assert.doesNotMatch(copies[0], /utm_|busyDays=|busyCount=|teamHours=/);
       await page.emulateMediaType('print');
+      await checkQuickHidden(page, label + ' print');
       const printAddress = await page.$eval('#busy-days .scenario-print', node =>
         node.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '');
       assert.ok(printAddress.includes(pricing), label + ' missing printed pricing address');
@@ -143,6 +187,7 @@ try {
         await page.screenshot({path:'coverage/workload-' + code + '-' + width + '.png'});
       }
       await visit(workloadEmbedPath);
+      await checkQuickHidden(page, label + ' embed');
       assert.equal(await page.$('#busy-days'), null, label + ' embed must remain compact');
       assert.equal(await page.$('a[href$="#cost-inquiry"], [name="teamHours"], [data-balance]'), null, label + ' full page only');
       await edit('requests', 25);
@@ -154,8 +199,17 @@ try {
       assert.equal(embedded.editable, 4, label);
       assert.equal(Number(normalize(embedded.count)), 330, label);
       assert.ok(embedded.overflow <= 1, label + ' embed overflow ' + embedded.overflow);
+
+      const referral = {
+        utm_source: 'github_gist', utm_medium: 'referral',
+        utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global',
+        utm_content: 'widget_library_' + code.toLowerCase(),
+      };
+      await visit(workloadPath + '?' + new URLSearchParams(referral) + '&email=private&busyCount=777&teamHours=999');
+      await edit('requests', 37);
+      await checkQuickLinks(page, lang, label + ' GitHub Gist', referral);
     }
-    console.log('PASS', code, '320/1280, scenarios, team hours, copy, print, CTAs, compact embed');
+    console.log('PASS', code, '320/1280, scenarios, team hours, copy, print, quick links, referrals, CTAs, compact embed');
   }
 
   const en = fireSafetyLanguages.find(l => l.code === 'en');

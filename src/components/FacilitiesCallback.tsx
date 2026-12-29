@@ -38,8 +38,15 @@ export default function FacilitiesCallback() {
         const node = section.current;
         if (!node) return;
         const campaign = referral(location.search, 'ko');
-        source.current = campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile'
-          ? 'naver_quote' : 'callback_link';
+        if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile') {
+          source.current = 'naver_quote';
+        } else if (campaign?.utm_source === 'newsmeter') {
+          source.current = 'newsmeter_workload';
+        } else if (campaign?.utm_source === 'workload_calculator') {
+          source.current = 'workload_calculator';
+        } else {
+          source.current = 'callback_link';
+        }
         node.open = true;
         node.querySelector('summary')?.focus({preventScroll: true});
         node.scrollIntoView({block: 'start'});

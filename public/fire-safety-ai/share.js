@@ -9,7 +9,13 @@ import { publishedCampaign } from './campaign.js';
   // on local navigation, keeping the reusable share/print addresses clean.
   const query = new URLSearchParams(location.search);
   const openDirsEntry = query.get('ref') === 'opendirs' && document.querySelector('[data-product-languages]');
-  const campaign = publishedCampaign(query, openDirsEntry ? document.documentElement.lang : '');
+  // Published links to the Korean calculator may have no query string. Use
+  // fixed codes for the known outlet only. Never copy the referring URL.
+  const newsVisit = location.pathname === '/fire-safety-ai/workload-calculator/' &&
+    !location.search && document.referrer.startsWith('https://newsmeter.co.kr/');
+  const campaign = newsVisit
+    ? { utm_source: 'newsmeter', utm_medium: 'referral', utm_campaign: 'fire_safety_launch', utm_content: 'workload_ko' }
+    : publishedCampaign(query, openDirsEntry ? document.documentElement.lang : '');
   if (campaign) {
     const route = /^\/fire-safety-ai\/(?:(?:en|de|fr|ja|zh-hant|ar|nb|da|nl|sv|fi|it|he|es|is|pt)\/)?(?:(?:request|demo-video|resources|quote-request|maintenance-request-form|workload-calculator|adoption-guide|faq-manual|after-hours-hvac-request|shift-handover|handoff-checklist)\/)?$/;
     function carry(link) {
