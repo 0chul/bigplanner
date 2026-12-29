@@ -7,6 +7,13 @@
     <language>ja</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ja/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>マンション向け来客車両の登録案内テンプレート</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ja/visitor-parking/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/visitor-parking/</guid>
+      <pubDate>Tue, 29 Dec 2026 15:42:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ja"><p>マンションの管理事務所向けに、来客車両の登録案内を2言語で作成・印刷できます。事前登録の方法、登録の反映遅れ、ゲートの不具合に応じて、居住者への回答と引き継ぎメモを作成します。</p><p>登録履歴が表示されない場合は、来訪日と申込方法を確認のうえ、管理事務所に受付状況をお問い合わせください。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/visitor-parking/">来客車両の登録案内を作成</a></p></div>]]></description>
+    </item>
+    <item>
       <title>ホテルフロント向け客室設備の不具合引き継ぎシート</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/</guid>
@@ -359,6 +366,12 @@
           <p>商業ビルの空調・照明・給排水設備の不具合を報告するための無料テンプレートです。詳しい場所、気付いた症状、設備管理スタッフが現地を確認できる時間を記入します。</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/#with=en">2言語併記の依頼書を作成</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/maintenance-request-form.txt" download="">空欄の依頼書をダウンロード（TXT）</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/visitor-parking/">マンション向け来客車両の登録案内テンプレート</a></h3>
+          <p>マンションの管理事務所向けに、来客車両の登録案内を2言語で作成・印刷できます。事前登録の方法、登録の反映遅れ、ゲートの不具合に応じて、居住者への回答と引き継ぎメモを作成します。</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">ホテルフロント向け客室設備の不具合引き継ぎシート</a></h3>

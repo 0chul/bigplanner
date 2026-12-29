@@ -35,6 +35,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['github', codes], ['quote_request', codes], ['workload_embed', codes], ['workload_calculator', codes],
       ['maintenance_request_form', codes.flatMap(code => [code, code + '_repeat'])],
       ['faq_manual_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
+      ['visitor_parking', domestic ? ['ko'] : ['en', 'de', 'fr', 'ja', 'zh-hant']],
       ['handover_template', domestic ? [] : codes],
       ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
       ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en']],

@@ -192,6 +192,15 @@ The interactive examples cover visitor parking, weak cooling and weekend work. T
 - [Íslenska](https://bigplanner.co.kr/fire-safety-ai/is/maintenance-request-form/)
 - [Português](https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/)
 
+## Visitor parking notices and staff handovers
+
+- [아파트 방문차량 등록 안내문 양식](https://bigplanner.co.kr/fire-safety-ai/visitor-parking/)
+- [Visitor parking notice template for apartment buildings](https://bigplanner.co.kr/fire-safety-ai/en/visitor-parking/)
+- [Vorlage für Hinweise zum Besucherparken in Wohnanlagen](https://bigplanner.co.kr/fire-safety-ai/de/visitor-parking/)
+- [Modèle de consignes pour le stationnement des visiteurs en copropriété](https://bigplanner.co.kr/fire-safety-ai/fr/visitor-parking/)
+- [マンション向け来客車両の登録案内テンプレート](https://bigplanner.co.kr/fire-safety-ai/ja/visitor-parking/)
+- [屋苑訪客車輛登記通告範本](https://bigplanner.co.kr/fire-safety-ai/zh-hant/visitor-parking/)
+
 ## Hotel front desk maintenance handover
 
 - [호텔 프런트용 객실 시설 민원 인계표](https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/)
