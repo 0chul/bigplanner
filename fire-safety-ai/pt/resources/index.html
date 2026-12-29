@@ -166,11 +166,16 @@ footer { color: var(--muted); font-size: .9rem; }
 .integration-sample { padding: clamp(1.1rem, 2.7vw, 2rem); background: var(--paper); border-radius: .6rem; }
 .integration-sample blockquote { margin: .8rem 0 .4rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--green); user-select: all; }
 .integration-sample button { background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .94rem; color: var(--green); padding: .6rem 0; min-height: 44px; cursor: pointer; }
-.integration-sample [role="status"] { margin-inline-start: .5rem; font-size: .875rem; }
+.integration-contact, .integration-address { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.integration-contact { padding-block: .55rem; }
+.integration-contact a { max-width: 100%; font-weight: 650; min-height: 44px; overflow-wrap: anywhere; }
+.integration-address bdi { user-select: all; font-size: .95rem; overflow-wrap: anywhere; }
+.integration-sample [role="status"] { font-size: .875rem; color: var(--green); }
 .integration-sample .links { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; margin-block-start: .6rem; }
-.integration-sample .links a { max-width: 100%; }
+.integration-sample .links a { min-height: 44px; max-width: 100%; padding-block: .55rem; line-height: 1.5; }
+.integration-sample .links bdi { white-space: nowrap; }
 @media (max-width: 48rem) { #integration-review { grid-template-columns: minmax(0, 1fr); } }
-@media print { .integration-sample button, .integration-sample .links { display: none; } }
+@media print { .integration-sample button, .integration-contact, .integration-sample .links, .integration-sample [role="status"] { display: none; } }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -277,9 +282,16 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <div class="integration-sample">
         <strong>Exemplo de pedido de demonstração</strong><blockquote>Queremos continuar a usar a nossa folha de cálculo. Podem mostrar-nos como uma ocorrência de climatização passa para o turno seguinte, que tarefas continuam a ser manuais e quanto custaria a integração?</blockquote>
-        <button type="button" data-copy-request data-done="Pedido copiado" hidden>Copiar pedido</button>
-        <span role="status"></span>
-        <div class="links"><a class="button" href="/fire-safety-ai/pt/?topic=cost#demo-request">Abrir o formulário de pedido</a>
+        <div class="integration-contact">
+          <a class="button" href="mailto:bigplanner0799@gmail.com?subject=Assistente%20de%20IA%20para%20pedidos%20de%20inquilinos%20%E2%80%93%20pre%C3%A7os%20e%20integra%C3%A7%C3%A3o&amp;body=Queremos%20continuar%20a%20usar%20a%20nossa%20folha%20de%20c%C3%A1lculo.%20Podem%20mostrar-nos%20como%20uma%20ocorr%C3%AAncia%20de%20climatiza%C3%A7%C3%A3o%20passa%20para%20o%20turno%20seguinte%2C%20que%20tarefas%20continuam%20a%20ser%20manuais%20e%20quanto%20custaria%20a%20integra%C3%A7%C3%A3o%3F">Escrever um e-mail com este texto</a>
+          <button type="button" data-copy-request data-done="Pedido copiado" hidden>Copiar pedido</button>
+        </div>
+        <div class="integration-address">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Endereço copiado" hidden>Copiar endereço de e-mail</button>
+        </div>
+        <div role="status"></div>
+        <div class="links"><a href="/fire-safety-ai/pt/?topic=cost#demo-request">Abrir o formulário de pedido</a>
         <a href="/fire-safety-ai/pt/?topic=cost#proposal-request">Receber a proposta por email <bdi dir="ltr">(PDF)</bdi></a></div>
       </div>
     </section>

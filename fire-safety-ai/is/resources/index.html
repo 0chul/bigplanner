@@ -166,11 +166,16 @@ footer { color: var(--muted); font-size: .9rem; }
 .integration-sample { padding: clamp(1.1rem, 2.7vw, 2rem); background: var(--paper); border-radius: .6rem; }
 .integration-sample blockquote { margin: .8rem 0 .4rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--green); user-select: all; }
 .integration-sample button { background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .94rem; color: var(--green); padding: .6rem 0; min-height: 44px; cursor: pointer; }
-.integration-sample [role="status"] { margin-inline-start: .5rem; font-size: .875rem; }
+.integration-contact, .integration-address { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.integration-contact { padding-block: .55rem; }
+.integration-contact a { max-width: 100%; font-weight: 650; min-height: 44px; overflow-wrap: anywhere; }
+.integration-address bdi { user-select: all; font-size: .95rem; overflow-wrap: anywhere; }
+.integration-sample [role="status"] { font-size: .875rem; color: var(--green); }
 .integration-sample .links { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; margin-block-start: .6rem; }
-.integration-sample .links a { max-width: 100%; }
+.integration-sample .links a { min-height: 44px; max-width: 100%; padding-block: .55rem; line-height: 1.5; }
+.integration-sample .links bdi { white-space: nowrap; }
 @media (max-width: 48rem) { #integration-review { grid-template-columns: minmax(0, 1fr); } }
-@media print { .integration-sample button, .integration-sample .links { display: none; } }
+@media print { .integration-sample button, .integration-contact, .integration-sample .links, .integration-sample [role="status"] { display: none; } }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -277,9 +282,16 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <div class="integration-sample">
         <strong>Dæmi um beiðni um kynningu</strong><blockquote>Við viljum halda áfram að nota töflureikninn okkar. Getið þið sýnt okkur hvernig tilkynning um ófullnægjandi kælingu berst til næstu vaktar, hvaða skref þarf enn að vinna handvirkt og hvað það myndi kosta að tengja kerfin saman?</blockquote>
-        <button type="button" data-copy-request data-done="Afritað" hidden>Afrita beiðni</button>
-        <span role="status"></span>
-        <div class="links"><a class="button" href="/fire-safety-ai/is/?topic=cost#demo-request">Fá kynningu á netinu</a>
+        <div class="integration-contact">
+          <a class="button" href="mailto:bigplanner0799@gmail.com?subject=Gervigreind%20fyrir%20erindi%20leigjenda%20%E2%80%93%20ver%C3%B0%20og%20tengingar&amp;body=Vi%C3%B0%20viljum%20halda%20%C3%A1fram%20a%C3%B0%20nota%20t%C3%B6flureikninn%20okkar.%20Geti%C3%B0%20%C3%BEi%C3%B0%20s%C3%BDnt%20okkur%20hvernig%20tilkynning%20um%20%C3%B3fulln%C3%A6gjandi%20k%C3%A6lingu%20berst%20til%20n%C3%A6stu%20vaktar%2C%20hva%C3%B0a%20skref%20%C3%BEarf%20enn%20a%C3%B0%20vinna%20handvirkt%20og%20hva%C3%B0%20%C3%BEa%C3%B0%20myndi%20kosta%20a%C3%B0%20tengja%20kerfin%20saman%3F">Skrifa tölvupóst með þessum texta</a>
+          <button type="button" data-copy-request data-done="Afritað" hidden>Afrita beiðni</button>
+        </div>
+        <div class="integration-address">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="Netfang afritað" hidden>Afrita netfang</button>
+        </div>
+        <div role="status"></div>
+        <div class="links"><a href="/fire-safety-ai/is/?topic=cost#demo-request">Fá kynningu á netinu</a>
         <a href="/fire-safety-ai/is/?topic=cost#proposal-request">Senda tillöguna á netfangið mitt <bdi dir="ltr">(PDF)</bdi></a></div>
       </div>
     </section>

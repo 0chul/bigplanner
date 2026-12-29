@@ -166,11 +166,16 @@ footer { color: var(--muted); font-size: .9rem; }
 .integration-sample { padding: clamp(1.1rem, 2.7vw, 2rem); background: var(--paper); border-radius: .6rem; }
 .integration-sample blockquote { margin: .8rem 0 .4rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--green); user-select: all; }
 .integration-sample button { background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .94rem; color: var(--green); padding: .6rem 0; min-height: 44px; cursor: pointer; }
-.integration-sample [role="status"] { margin-inline-start: .5rem; font-size: .875rem; }
+.integration-contact, .integration-address { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.integration-contact { padding-block: .55rem; }
+.integration-contact a { max-width: 100%; font-weight: 650; min-height: 44px; overflow-wrap: anywhere; }
+.integration-address bdi { user-select: all; font-size: .95rem; overflow-wrap: anywhere; }
+.integration-sample [role="status"] { font-size: .875rem; color: var(--green); }
 .integration-sample .links { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; margin-block-start: .6rem; }
-.integration-sample .links a { max-width: 100%; }
+.integration-sample .links a { min-height: 44px; max-width: 100%; padding-block: .55rem; line-height: 1.5; }
+.integration-sample .links bdi { white-space: nowrap; }
 @media (max-width: 48rem) { #integration-review { grid-template-columns: minmax(0, 1fr); } }
-@media print { .integration-sample button, .integration-sample .links { display: none; } }
+@media print { .integration-sample button, .integration-contact, .integration-sample .links, .integration-sample [role="status"] { display: none; } }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -277,9 +282,16 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <div class="integration-sample">
         <strong>預約示範的查詢範例</strong><blockquote>我們想沿用現有的 Excel 紀錄表。請示範冷氣報修從接報到交更的過程，並說明哪些步驟仍需人手處理，以及系統整合的費用。</blockquote>
-        <button type="button" data-copy-request data-done="已複製" hidden>複製查詢內容</button>
-        <span role="status"></span>
-        <div class="links"><a class="button" href="/fire-safety-ai/zh-hant/?topic=cost#demo-request">填表預約網上示範</a>
+        <div class="integration-contact">
+          <a class="button" href="mailto:bigplanner0799@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E7%89%A9%E6%A5%AD%E7%AE%A1%E7%90%86%20AI%20%E5%AE%A2%E6%9C%8D%E7%9A%84%E8%B2%BB%E7%94%A8%E5%8F%8A%E7%B3%BB%E7%B5%B1%E6%95%B4%E5%90%88%E6%96%B9%E6%A1%88&amp;body=%E6%88%91%E5%80%91%E6%83%B3%E6%B2%BF%E7%94%A8%E7%8F%BE%E6%9C%89%E7%9A%84%20Excel%20%E7%B4%80%E9%8C%84%E8%A1%A8%E3%80%82%E8%AB%8B%E7%A4%BA%E7%AF%84%E5%86%B7%E6%B0%A3%E5%A0%B1%E4%BF%AE%E5%BE%9E%E6%8E%A5%E5%A0%B1%E5%88%B0%E4%BA%A4%E6%9B%B4%E7%9A%84%E9%81%8E%E7%A8%8B%EF%BC%8C%E4%B8%A6%E8%AA%AA%E6%98%8E%E5%93%AA%E4%BA%9B%E6%AD%A5%E9%A9%9F%E4%BB%8D%E9%9C%80%E4%BA%BA%E6%89%8B%E8%99%95%E7%90%86%EF%BC%8C%E4%BB%A5%E5%8F%8A%E7%B3%BB%E7%B5%B1%E6%95%B4%E5%90%88%E7%9A%84%E8%B2%BB%E7%94%A8%E3%80%82">用這段文字撰寫電郵</a>
+          <button type="button" data-copy-request data-done="已複製" hidden>複製查詢內容</button>
+        </div>
+        <div class="integration-address">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="已複製電郵地址" hidden>複製電郵地址</button>
+        </div>
+        <div role="status"></div>
+        <div class="links"><a href="/fire-safety-ai/zh-hant/?topic=cost#demo-request">填表預約網上示範</a>
         <a href="/fire-safety-ai/zh-hant/?topic=cost#proposal-request">以電郵接收建議書 <bdi dir="ltr">(PDF)</bdi></a></div>
       </div>
     </section>

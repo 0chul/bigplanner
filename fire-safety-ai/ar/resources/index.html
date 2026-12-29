@@ -166,11 +166,16 @@ footer { color: var(--muted); font-size: .9rem; }
 .integration-sample { padding: clamp(1.1rem, 2.7vw, 2rem); background: var(--paper); border-radius: .6rem; }
 .integration-sample blockquote { margin: .8rem 0 .4rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--green); user-select: all; }
 .integration-sample button { background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .94rem; color: var(--green); padding: .6rem 0; min-height: 44px; cursor: pointer; }
-.integration-sample [role="status"] { margin-inline-start: .5rem; font-size: .875rem; }
+.integration-contact, .integration-address { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.integration-contact { padding-block: .55rem; }
+.integration-contact a { max-width: 100%; font-weight: 650; min-height: 44px; overflow-wrap: anywhere; }
+.integration-address bdi { user-select: all; font-size: .95rem; overflow-wrap: anywhere; }
+.integration-sample [role="status"] { font-size: .875rem; color: var(--green); }
 .integration-sample .links { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; margin-block-start: .6rem; }
-.integration-sample .links a { max-width: 100%; }
+.integration-sample .links a { min-height: 44px; max-width: 100%; padding-block: .55rem; line-height: 1.5; }
+.integration-sample .links bdi { white-space: nowrap; }
 @media (max-width: 48rem) { #integration-review { grid-template-columns: minmax(0, 1fr); } }
-@media print { .integration-sample button, .integration-sample .links { display: none; } }
+@media print { .integration-sample button, .integration-contact, .integration-sample .links, .integration-sample [role="status"] { display: none; } }
 @media (max-width: 57rem) {
   .library-grid, .library-languages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -277,9 +282,16 @@ footer { color: var(--muted); font-size: .9rem; }
       </div>
       <div class="integration-sample">
         <strong>نموذج لطلب عرض توضيحي</strong><blockquote>نرغب في الاستمرار باستخدام جدول إكسل الحالي. نود مشاهدة عرض يوضح انتقال بلاغ عن ضعف التبريد إلى المناوبة التالية، والخطوات التي ستبقى يدوية، وتكلفة الربط.</blockquote>
-        <button type="button" data-copy-request data-done="تم النسخ" hidden>نسخ الطلب</button>
-        <span role="status"></span>
-        <div class="links"><a class="button" href="/fire-safety-ai/ar/?topic=cost#demo-request">تعبئة نموذج طلب العرض</a>
+        <div class="integration-contact">
+          <a class="button" href="mailto:bigplanner0799@gmail.com?subject=%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%A3%D8%AC%D8%B1%D9%8A%D9%86%20%D9%88%D8%B1%D8%A8%D8%B7%D9%87%20%D8%A8%D8%B3%D8%AC%D9%84%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9&amp;body=%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%20%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%AC%D8%AF%D9%88%D9%84%20%D8%A5%D9%83%D8%B3%D9%84%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A.%20%D9%86%D9%88%D8%AF%20%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A9%20%D8%B9%D8%B1%D8%B6%20%D9%8A%D9%88%D8%B6%D8%AD%20%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%20%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%B6%D8%B9%D9%81%20%D8%A7%D9%84%D8%AA%D8%A8%D8%B1%D9%8A%D8%AF%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%88%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%B3%D8%AA%D8%A8%D9%82%D9%89%20%D9%8A%D8%AF%D9%88%D9%8A%D8%A9%D8%8C%20%D9%88%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A8%D8%B7.">كتابة رسالة بريد بهذا الطلب</a>
+          <button type="button" data-copy-request data-done="تم النسخ" hidden>نسخ الطلب</button>
+        </div>
+        <div class="integration-address">
+          <bdi dir="ltr">bigplanner0799@gmail.com</bdi>
+          <button type="button" data-copy-address data-done="تم نسخ العنوان" hidden>نسخ عنوان البريد الإلكتروني</button>
+        </div>
+        <div role="status"></div>
+        <div class="links"><a href="/fire-safety-ai/ar/?topic=cost#demo-request">تعبئة نموذج طلب العرض</a>
         <a href="/fire-safety-ai/ar/?topic=cost#proposal-request">إرسال المقترح إلى بريدي الإلكتروني <bdi dir="ltr">(PDF)</bdi></a></div>
       </div>
     </section>

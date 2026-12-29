@@ -40,17 +40,17 @@ import { publishedCampaign } from './campaign.js';
     }
   }
 
-  const copyRequest = document.querySelector('#integration-review [data-copy-request]');
-  if (copyRequest && typeof navigator.clipboard?.writeText === 'function') {
-    copyRequest.hidden = false;
-    copyRequest.addEventListener('click', async () => {
-      const panel = copyRequest.closest('.integration-sample');
-      const sample = panel.querySelector('blockquote');
+  for (const button of document.querySelectorAll('#integration-review [data-copy-request], #integration-review [data-copy-address]')) {
+    if (typeof navigator.clipboard?.writeText !== 'function') break;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const panel = button.closest('.integration-sample');
+      const sample = panel.querySelector(button.hasAttribute('data-copy-address') ? '.integration-address bdi' : 'blockquote');
       const status = panel.querySelector('[role="status"]');
       status.textContent = '';
       try {
         await navigator.clipboard.writeText(sample.textContent);
-        status.textContent = copyRequest.dataset.done;
+        status.textContent = button.dataset.done;
       } catch {
         const range = document.createRange();
         range.selectNodeContents(sample);
