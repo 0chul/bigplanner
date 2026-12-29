@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners</title>
-  <meta name="description" content="방재실과 관리사무소에서 입주사 문의에 쓰는 월간 응대 시간과 전일제 환산 인원(FTE)을 계산합니다. 평소와 민원이 몰리는 달을 비교하고 회의용 요약을 복사하세요.">
+  <title>시설관리 업무량 계산기와 인력 산정 엑셀 | BigPlanner Partners</title>
+  <meta name="description" content="방재실과 관리사무소의 월간 문의 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 무료 엑셀에서는 현장 점검과 수리까지 더해 평소와 바쁜 달의 여유 시간 또는 부족한 시간을 비교할 수 있습니다.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
@@ -28,8 +28,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners">
-  <meta property="og:description" content="방재실과 관리사무소에서 입주사 문의에 쓰는 월간 응대 시간과 전일제 환산 인원(FTE)을 계산합니다. 평소와 민원이 몰리는 달을 비교하고 회의용 요약을 복사하세요.">
+  <meta property="og:title" content="시설관리 업무량 계산기와 인력 산정 엑셀 | BigPlanner Partners">
+  <meta property="og:description" content="방재실과 관리사무소의 월간 문의 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 무료 엑셀에서는 현장 점검과 수리까지 더해 평소와 바쁜 달의 여유 시간 또는 부족한 시간을 비교할 수 있습니다.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -242,6 +242,24 @@ footer { color: var(--muted); font-size: .9rem; }
     #busy-days .scenario-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #busy-days .scenario-inputs label:last-child { grid-column: auto; }
   }
+    
+  .staffing-jump { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--green); font-weight: 600; gap: .35rem; }
+  #maintenance-staffing { margin-block: 1.5rem 2rem; scroll-margin-top: 1rem; }
+  #maintenance-staffing p { max-width: 75ch; margin-block: .65rem; }
+  #maintenance-staffing table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  #maintenance-staffing th, #maintenance-staffing td { padding: .65rem .5rem; border-block-end: 1px solid var(--rule); text-align: end; }
+  #maintenance-staffing th:first-child { text-align: start; width: 38%; }
+  #maintenance-staffing tbody th { font-weight: 500; }
+  #maintenance-staffing thead, #maintenance-staffing tr:last-child td { background: var(--paper); color: var(--green); font-weight: 700; }
+  #maintenance-staffing .button { white-space: normal; overflow-wrap: anywhere; }
+  #maintenance-staffing .staffing-note { color: var(--muted); font-size: .92rem; }
+  #maintenance-staffing .staffing-demo { display: inline-block; padding-block: .45rem; }
+  @media (max-width: 32rem) {
+    #maintenance-staffing table { font-size: .9rem; table-layout: fixed; }
+    #maintenance-staffing th, #maintenance-staffing td { padding: .55rem .2rem; overflow-wrap: anywhere; }
+  }
+  @media print { #maintenance-staffing, .staffing-jump { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -282,6 +300,7 @@ footer { color: var(--muted); font-size: .9rem; }
           <a data-quick="demo" class="button" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">AI 시연 신청</a>
           <a data-quick="contact" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화 상담 신청</a>
         </div>
+        <a class="staffing-jump" href="#maintenance-staffing">점검·수리까지 포함한 엑셀 계산표 보기 <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -423,6 +442,18 @@ footer { color: var(--muted); font-size: .9rem; }
       <small class="scenario-print">시연 신청 없이 비용을 문의하세요 · <bdi dir="ltr">bigplanner.co.kr/fire-safety-ai/#cost-inquiry</bdi></small>
     </div>
   </section>
+      <section class="calculator-panel" id="maintenance-staffing" aria-labelledby="staffing-title">
+    <h2 id="staffing-title">시설관리 인력 계산표로 점검·수리 시간까지 비교하기</h2>
+    <p>한 달에 점검 40건과 수리 32건을 처리하고, 한 건에 한 사람이 2시간씩 일하면 현장에만 144시간이 듭니다. 월 160시간을 쓸 수 있다면 문의 응대에 16시간이 남습니다.</p>
+    <p id="staffing-example">월 22일, 건당 2분을 가정한 예시입니다. 점검과 수리 시간은 두 달 모두 같습니다.</p>
+    <table aria-labelledby="staffing-title" aria-describedby="staffing-example">
+      <thead><tr><th scope="col">월간 업무량</th><th scope="col">평소</th><th scope="col">문의 집중</th></tr></thead>
+      <tbody><tr><th scope="row">문의 건수</th><td>440건</td><td>540건</td></tr><tr><th scope="row">문의 응대</th><td>14시간 40분</td><td>18시간</td></tr><tr><th scope="row">현장 업무 포함</th><td>158시간 40분</td><td>162시간</td></tr><tr><th scope="row">160시간 기준</th><td>1시간 20분 여유</td><td>2시간 부족</td></tr></tbody>
+    </table>
+    <p class="staffing-note">엑셀은 위의 가상 수치로 시작합니다. 웹 입력값은 옮겨지지 않습니다. 근무조 편성과 비상 대응 인력은 별도로 검토하세요.</p>
+    <a class="button" download href="/fire-safety-ai/facility-maintenance-staffing.xlsx">엑셀 무료 다운로드 <bdi dir="ltr">(XLSX · English / 한국어)</bdi></a>
+    <p>AI가 접수할 내용과 직원이 확인할 내용을 시연으로 비교하려면 온라인 시연을 신청하세요. <a class="staffing-demo" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">민원 접수 시연 신청</a></p>
+  </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">현장에서 입력값을 정하는 방법</h2>
         <ol>
@@ -444,7 +475,7 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="fs-share-actions">
         <button data-fs-share-native type="button" hidden>앱으로 공유</button>
         <button data-fs-share-copy type="button" hidden>링크 복사</button>
-        <a href="mailto:?subject=%EC%8B%9C%EC%84%A4%EA%B4%80%EB%A6%AC%20%EB%B0%98%EB%B3%B5%20%EB%AC%B8%EC%9D%98%20%EC%9D%91%EB%8C%80%20%EC%97%85%EB%AC%B4%EB%9F%89%20%EA%B3%84%EC%82%B0%EA%B8%B0&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fworkload-calculator%2F">이메일로 공유</a>
+        <a href="mailto:?subject=%EC%8B%9C%EC%84%A4%EA%B4%80%EB%A6%AC%20%EC%97%85%EB%AC%B4%EB%9F%89%20%EA%B3%84%EC%82%B0%EA%B8%B0%EC%99%80%20%EC%9D%B8%EB%A0%A5%20%EC%82%B0%EC%A0%95%20%EC%97%91%EC%85%80&amp;body=https%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fworkload-calculator%2F">이메일로 공유</a>
       </div>
       <p class="fs-share-status" data-fs-share-status role="status" data-copied="링크를 복사했습니다." data-manual="위 주소를 선택해 복사해 주세요."></p>
     </div>
@@ -452,7 +483,7 @@ footer { color: var(--muted); font-size: .9rem; }
         <details class="calculator-embedding" id="embed-calculator">
           <summary>이 계산기 삽입하기</summary>
           <label>iframe 삽입을 지원하는 페이지에 이 HTML 코드를 붙여넣으세요.
-            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/workload-calculator/embed/&quot; title=&quot;시설관리 반복 문의 응대 업무량 계산기&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
+            <textarea dir="ltr" rows="6" spellcheck="false" readonly>&lt;iframe src=&quot;https://bigplanner.co.kr/fire-safety-ai/workload-calculator/embed/&quot; title=&quot;시설관리 업무량 계산기와 인력 산정 엑셀&quot; width=&quot;900&quot; height=&quot;1060&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; sandbox=&quot;allow-scripts allow-popups allow-popups-to-escape-sandbox&quot; style=&quot;display:block;box-sizing:border-box;width:100%;max-width:900px;height:clamp(760px,calc(1920px - 100vw),1500px);border:1px solid #cdd9d2;border-radius:12px;&quot;&gt;&lt;/iframe&gt;
 &lt;a href=&quot;https://bigplanner.co.kr/fire-safety-ai/workload-calculator/?utm_source=workload_embed&amp;amp;utm_medium=referral&amp;amp;utm_campaign=fire_safety_launch&amp;amp;utm_content=ko&quot;&gt;반복 문의 응대 업무량 계산기 · BigPlanner Partners&lt;/a&gt;</textarea>
           </label>
         </details>

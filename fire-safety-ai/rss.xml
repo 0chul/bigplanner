@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>시설관리 인력 계산표로 점검·수리 시간까지 비교하기</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/workload-calculator/#maintenance-staffing</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/workload-calculator/#maintenance-staffing</guid>
+      <pubDate>Tue, 29 Dec 2026 18:32:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ko"><p>한 달에 점검 40건과 수리 32건을 처리하고, 한 건에 한 사람이 2시간씩 일하면 현장에만 144시간이 듭니다. 월 160시간을 쓸 수 있다면 문의 응대에 16시간이 남습니다.</p><p>월 22일, 건당 2분을 가정한 예시입니다. 점검과 수리 시간은 두 달 모두 같습니다. 평소 하루 20건이던 문의가 닷새 동안 하루 40건으로 늘면 응대에 18시간이 들어 2시간이 부족합니다.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/#maintenance-staffing">점검·수리까지 포함한 엑셀 계산표 보기</a> · <a href="https://bigplanner.co.kr/fire-safety-ai/facility-maintenance-staffing.xlsx">Excel (English / 한국어)</a></p></div>]]></description>
+    </item>
+    <item>
       <title>아파트 방문차량 등록 안내문 양식</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/visitor-parking/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/visitor-parking/</guid>
@@ -191,11 +198,11 @@
       <description><![CDATA[<p>시작 안내, 교대 인계대장, FAQ 작성표, 냉난방 연장 운전 신청서, 한 장 소개서를 한 파일로 받으세요.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/facilities-pilot-kit-ko.zip">한국어 자료 받기 (ZIP)</a></p>]]></description>
     </item>
     <item>
-      <title>시설관리 반복 문의 응대 업무량 계산기</title>
+      <title>시설관리 업무량 계산기와 인력 산정 엑셀</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/workload-calculator/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/workload-calculator/</guid>
       <pubDate>Fri, 27 Nov 2026 07:53:42 GMT</pubDate>
-      <description><![CDATA[<div lang="ko" dir="ltr"><p>방재실과 관리사무소에서 입주사 문의에 쓰는 월간 응대 시간과 전일제 환산 인원(FTE)을 계산합니다. 평소와 민원이 몰리는 달을 비교하고 회의용 요약을 복사하세요.</p><p>예를 들어 한 달에 160시간을 근무하고 약 14.7시간을 반복 문의에 쓴다면 근무시간의 약 9.2%를 응대에 쓰는 셈입니다.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">반복 문의 응대 업무량 계산기</a></p></div>]]></description>
+      <description><![CDATA[<div lang="ko" dir="ltr"><p>방재실과 관리사무소의 월간 문의 응대 시간과 전일제 환산 인원(FTE)을 계산하세요. 무료 엑셀에서는 현장 점검과 수리까지 더해 평소와 바쁜 달의 여유 시간 또는 부족한 시간을 비교할 수 있습니다.</p><p>예를 들어 한 달에 160시간을 근무하고 약 14.7시간을 반복 문의에 쓴다면 근무시간의 약 9.2%를 응대에 쓰는 셈입니다.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">반복 문의 응대 업무량 계산기</a></p></div>]]></description>
     </item>
     <item>
       <title>시설관리 FAQ 매뉴얼 작성 양식과 무료 엑셀</title>
