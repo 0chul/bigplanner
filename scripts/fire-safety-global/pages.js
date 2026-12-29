@@ -32,8 +32,11 @@ const handoverTemplate = readFileSync(new URL('./shift-handover.html', import.me
 const cueTimes = ['00:00:00.000', '00:00:04.400', '00:00:09.800', '00:00:15.300', '00:00:21.400', '00:00:27.000'];
 const englishOverviewDownload = `<a href="${fireSafetyEnglishOverviewPdf}" download="bigplanner-facilities-ai-en.pdf">Download the facilities AI overview (PDF)</a>`;
 const handoverTime = JSON.parse(readFileSync(new URL('./handover-time.json', import.meta.url), 'utf8'));
-const cleaningDownloads = `<a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
-          <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>`;
+const cleaningDownloads = {
+  en: `<a href="/fire-safety-ai/cleaning-repair-handover.pdf#page=2">Open the English handover exercise (PDF, page 2)</a>
+          <a href="/fire-safety-ai/cleaning-repair-kit.zip" download>Get the exercise and four Excel workbooks (ZIP, English and Korean)</a>`,
+  'zh-Hant': '<a href="/fire-safety-ai/venue-handover-zh-hant.pdf" download>下載會議中心場務交接單（繁體中文 PDF，A4 一頁）</a>',
+};
 
 function resourceFeedTags({ code, feedPath }, guideTitle) {
   const title = code === 'en' ? 'Facilities operations resources RSS' : escapeHtml(`${guideTitle} RSS`);
@@ -83,7 +86,7 @@ function renderHandover(language, content, formAction) {
   };
   const template = handoverTemplate
     .replace('{{overviewDownload}}', code === 'en' ? englishOverviewDownload : '')
-    .replace('{{cleaningDownloads}}', code === 'en' ? cleaningDownloads : '');
+    .replace('{{cleaningDownloads}}', cleaningDownloads[code] ?? '');
   return template.replace(/{{(\w+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key) || !values[key]) throw new Error(`Missing handover ${code} value for ${key}`);
     return values[key];

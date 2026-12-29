@@ -239,6 +239,23 @@ test('handover calculator only suggests localized copy and carries no timings in
   }
 });
 
+test('printed workshop links keep only published language and campaign pairs, without venue details', () => {
+  for (const campaign of ['launch', 'global']) {
+    for (const lang of ['ko', 'en', 'zh-hant', 'zh-Hant', 'ja']) {
+      const tags = { utm_source:'workshop_pdf', utm_medium:'referral',
+        utm_campaign:'fire_safety_' + campaign, utm_content:lang };
+      const published = campaign === 'launch' ? lang === 'ko' : ['en','zh-hant'].includes(lang);
+      for (const topic of lang === 'zh-hant' ? ['cost','cleaning'] : ['cooling']) {
+        const query = new URLSearchParams({ ...tags, topic, venue: 'PrivateQA' });
+        assert.deepEqual(referral('?' + query, lang), published ? tags : undefined);
+        assert.equal(suggestedTopic('?' + query), topic);
+        query.append('utm_content', lang);
+        assert.equal(publishedCampaign(query), undefined);
+      }
+    }
+  }
+});
+
 test('the printed cleaning drill accepts the two published referral links only', () => {
   for (const [campaign,lang] of [['launch','ko'], ['global','en']]) {
     const tags = { utm_source:'handover_drill', utm_medium:'referral',
