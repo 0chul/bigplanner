@@ -11,7 +11,31 @@
 }
 .fa-proposal-open:hover { text-decoration: underline; text-underline-offset: 5px; }
 .fa-proposal-open:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.fa-intro-copy .fa-proposal-open { margin-block: -8px; }
+.fa-intro-enquiries {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0 22px;
+  margin-block: -8px;
+}
+.fa-intro-enquiries .fa-intro-pricing {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--fa-signal);
+  overflow-wrap: anywhere;
+}
+.fa-intro-pricing svg { flex: none; }
+.fa-intro-pricing:hover { text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 780px) {
+  .fa-intro-enquiries { justify-content: center; }
+  .fa-intro-enquiries :is(.fa-proposal-open, .fa-intro-pricing) { font-size: 14px; text-align: center; }
+}
 #services-overview .fa-proposal-open { font-size: 14px; }
 #services-overview .fa-proposal-open svg { color: #93c5fd; }
 

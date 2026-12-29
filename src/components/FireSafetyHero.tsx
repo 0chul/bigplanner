@@ -1,10 +1,11 @@
-import { BotMessageSquare, CalendarDays, MessagesSquare, Snowflake } from 'lucide-react';
+import { BotMessageSquare, CalendarDays, MessageCircleQuestion, MessagesSquare, Snowflake } from 'lucide-react';
 import { FIRE_SAFETY_INCIDENT as incident } from '../data/fireSafetyStory';
 import type { LandingCopy } from '../data/fireSafetyLanding';
 import { getProductCopy } from '../data/fireSafetyProduct';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { DemoRequestButton } from './FireSafetyDemoDialog';
 import FireSafetyProposal from './FireSafetyProposal';
+import { directoryLabels } from './DirectoryLanguageLinks';
 import { demoRequestCopy } from './fireSafetyDemoRequestCopy';
 import './fire-safety-hero.css';
 
@@ -31,7 +32,13 @@ export default function FireSafetyHero({ locale, copy }: { locale: string; copy?
               <MessagesSquare size={20} aria-hidden="true" />{copy?.chat ?? '챗봇 대화 보기'}
             </a>
           </div>
-          <FireSafetyProposal locale={locale} source="/fire-safety-ai" demoLabel={copy?.request ?? demoRequestCopy.ko.heading} />
+          <div className="fa-intro-enquiries">
+            <a className="fa-intro-pricing" href="#cost-inquiry"
+              onClick={() => trackFireSafetyEvent('hero_cost_click', {source: 'hero'})}>
+              <MessageCircleQuestion size={18} aria-hidden="true" />{directoryLabels[locale][1]}
+            </a>
+            <FireSafetyProposal locale={locale} source="/fire-safety-ai" demoLabel={copy?.request ?? demoRequestCopy.ko.heading} />
+          </div>
         </div>
 
         <figure className="fa-intro-incident" aria-label={copy ? product.caption : '가상 민원 접수 예시'}>

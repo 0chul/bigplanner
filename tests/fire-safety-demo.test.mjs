@@ -12,6 +12,7 @@ import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-int
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
 import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
+import { directoryEntry, productDirectory, referral, guideLink } from '../src/utils/fireSafetyNavigation.ts';
 import { compareHandover } from '../public/fire-safety-ai/handover-time.js';
 import { staffingArticle, staffingDownload, staffingFile, staffingJump, staffingSection } from '../scripts/fire-safety-global/maintenance-staffing.js';
 import { publicationDate } from '../scripts/fire-safety-global/publication-dates.js';
@@ -87,6 +88,43 @@ test('Maintenance plan referrals can suggest the room 5 case only for the two pu
     params.append('utm_content','sv');
     assert.equal(publishedCampaign(params),undefined);
   }
+});
+
+test('product links without tags recognise only the published directory origins and destinations', () => {
+  for (const [host, code, source] of [['linkai.kr','ko','linkai'],['www.linkai.kr','ko','linkai'],
+    ['aifinder.im','ko','aifinder'],['aisotools.com','en','aiso_tools']]) {
+    const path = fireSafetyPath + (code === 'ko' ? '' : 'en/');
+    const tags = productDirectory('https://' + host + '/private?email=discard', path);
+    assert.deepEqual(tags, {utm_source: source, utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code});
+    assert.deepEqual(publishedCampaign(new URLSearchParams(tags)),tags);
+    assert.equal(productDirectory('https://' + host, path + 'request/'), undefined);
+    assert.equal(productDirectory('https://' + host + '.invalid', path), undefined);
+    assert.equal(productDirectory('https://' + host + '@example.org', path), undefined);
+    assert.equal(productDirectory('http://' + host, path), undefined);
+  }
+  assert.equal(productDirectory('', fireSafetyPath), undefined);
+  assert.equal(productDirectory('bad url', fireSafetyPath), undefined);
+  assert.equal(productDirectory('https://linkai.kr', fireSafetyPath + 'en/'), undefined);
+});
+
+test('OpenDirs language labels follow the explicit destination and ambiguous entries stay untagged', () => {
+  const entry = '?ref=opendirs';
+  assert.equal(directoryEntry(entry + '&note=discard'), 'opendirs');
+  for (const code of ['ko', ...fireSafetyTranslations.map(t => t.code)]) {
+    const tags = referral(entry + '&name=discard',code);
+    assert.deepEqual(tags,{utm_source:'opendirs',utm_medium:'referral',utm_campaign:'fire_safety_global',utm_content:code.toLowerCase()});
+    const manual = '?' + new URLSearchParams(tags);
+    assert.equal(directoryEntry(manual),undefined);
+    assert.equal(referral(manual, 'fr').utm_content, 'fr');
+    assert.doesNotMatch(guideLink(fireSafetyPath, entry + '&name=discard', code), /name|discard/);
+  }
+  for (const ext of ['ref=x','ref=opendirs','utm_source=toolsbot-com','utm_medium=referral','utm_campaign=x','utm_content=ja']) {
+    assert.equal(directoryEntry(entry + '&' + ext),undefined);
+    assert.equal(referral(entry + '&' + ext,'en'),undefined);
+  }
+  assert.equal(referral('?utm_source=opendirs&utm_content=ignore','ar').utm_content, 'ar');
+  assert.equal(referral('?utm_source=opendirs&utm_source=private','en'),undefined);
 });
 
 test('ToolsBot single source stays attached to its Japanese listing across languages', () => {

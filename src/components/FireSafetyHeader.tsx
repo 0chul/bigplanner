@@ -60,8 +60,8 @@ export default function FireSafetyHeader({ language, page, copy, title, descript
   }, [schema]);
 
   const languagePath = (item: Language) => {
-    if (page !== 'request') return guideLink(pagePath(item, page), search, code);
-    return (item.code === 'ko' ? item.path : item.requestPath) + campaignQuery(search) + (item.code === 'ko' ? '#demo-request' : '');
+    if (page !== 'request') return guideLink(pagePath(item, page), search, item.code);
+    return (item.code === 'ko' ? item.path : item.requestPath) + campaignQuery(search, item.code) + (item.code === 'ko' ? '#demo-request' : '');
   };
   const nav = copy?.nav ?? koreanNav;
   const request = copy?.request ?? demoRequestCopy.ko.heading;

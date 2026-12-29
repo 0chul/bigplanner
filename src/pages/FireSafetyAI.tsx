@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { suggestedTopic, type DemoTopic } from '../utils/fireSafetyDemoTopics';
-import { guideLink, requestLink } from '../utils/fireSafetyNavigation';
+import { guideLink, referral, requestLink } from '../utils/fireSafetyNavigation';
 import resources from 'virtual:fire-safety-resources';
 import { ArrowUpRight, Building2, CalendarDays, Check, ChevronDown, BookOpen, Headphones, Mail, CirclePlay, MessagesSquare, Phone, UserRoundCheck } from 'lucide-react';
 import { getLandingCopy, type Language, type PageKind } from '../data/fireSafetyLanding';
@@ -107,7 +107,8 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
 
   useEffect(() => {
     if (!viewTracked.current) {
-      trackFireSafetyEvent('landing_view');
+      const source = referral(search, code)?.utm_source;
+      trackFireSafetyEvent('landing_view', source ? {source} : {});
       viewTracked.current = true;
     }
   }, []);

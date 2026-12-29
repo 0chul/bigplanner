@@ -63,6 +63,10 @@ export default function FacilitiesCallback() {
   useEffect(() => {
     const draft = takeQuoteDraft('ko');
     if (draft) setBrief(draft.interests);
+    const campaign = referral(location.search, 'ko');
+    const directory = campaign && ['opendirs', 'toolsbot-com', 'linkai', 'aifinder', 'aiso_tools',
+      'the_tool_directory', 'techtools_launchpad'].includes(campaign.utm_source) ? campaign.utm_source : undefined;
+    if (directory) source.current = directory;
     let frame = 0;
     function showCallback() {
       cancelAnimationFrame(frame);
@@ -70,8 +74,9 @@ export default function FacilitiesCallback() {
       frame = requestAnimationFrame(() => {
         const node = section.current;
         if (!node) return;
-        const campaign = referral(location.search, 'ko');
-        if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile') {
+        if (directory) {
+          source.current = directory;
+        } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile') {
           source.current = 'naver_quote';
         } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'blog_header_request') {
           source.current = 'naver_demo';

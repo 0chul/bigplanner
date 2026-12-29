@@ -43,7 +43,18 @@ async function check({ code, path, adoptionPath }, width) {
     assert.equal(url.pathname, path);
     assert.equal(url.hash, '#cost-inquiry');
     url.searchParams.set('utm_term', 'private_test_marker');
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const start = new URL(url);
+    start.hash = '';
+    await page.goto(start, { waitUntil: 'load' });
+    const jump = '.fa-intro-enquiries .fa-intro-pricing';
+    await page.waitForSelector(jump, {visible:true});
+    assert.ok(await page.$eval(jump, el => {
+      const a=el.getBoundingClientRect(), b=document.querySelector('.fa-proposal-open').getBoundingClientRect();
+      return el.textContent.trim() && a.left >= -1 && a.right <= innerWidth+1 && a.height >= 43 &&
+        (a.bottom <= b.top+1 || a.right <= b.left+1 || a.left >= b.right-1);
+    }), code);
+    await page.click(jump);
+    assert.equal(page.url(),url.toString());
     await page.waitForFunction(() => {
       const top = document.querySelector('#cost-inquiry')?.getBoundingClientRect().top;
       return top >= -2 && top < 210;

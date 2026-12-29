@@ -1,9 +1,10 @@
 import { ArrowRight, Globe2 } from 'lucide-react';
 import { fireSafetyLanguages } from '../utils/fireSafetyLocales.js';
-import { referral } from '../utils/fireSafetyNavigation';
+import { directoryEntry, guideLink } from '../utils/fireSafetyNavigation';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 
-const labels: Record<string, [string, string]> = {
+export const directoryLabels: Record<string, [string, string]> = {
+  ja: ['日本語で見る', '導入費用を問い合わせる'],
   ko: ['한국어로 보기', '도입 비용 문의'],
   en: ['View in English', 'Ask about pricing'],
   de: ['Auf Deutsch ansehen', 'Preise anfragen'],
@@ -22,27 +23,25 @@ const labels: Record<string, [string, string]> = {
   pt: ['Ver em português', 'Pedir orçamento'],
 };
 
-// Only the unmodified directory entry has a single source tag. A manual switch
-// back to Japanese carries the complete campaign and must respect that choice.
 export default function DirectoryLanguageLinks({ search }: { search: string }) {
-  const campaign = referral(search, 'ja');
-  if (campaign?.utm_source !== 'toolsbot-com' || new URLSearchParams(search).has('utm_medium')) return null;
+  const source = directoryEntry(search);
+  if (!source) return null;
   const primary = navigator.language.toLowerCase().split('-')[0];
   if (primary === 'ja') return null;
   const locale = primary === 'zh' ? 'zh-Hant' : primary === 'no' ? 'nb' : primary;
   const selected = fireSafetyLanguages.find(item => item.code === locale)
     ?? fireSafetyLanguages.find(item => item.code === 'en')!;
-  const [intro, pricing] = labels[selected.code];
-  const url = selected.path + '?' + new URLSearchParams(campaign);
+  const [intro, pricing] = directoryLabels[selected.code];
+  const url = guideLink(selected.path, search, selected.code);
   return (
-    <div className="fa-directory-language" lang={selected.code} dir={selected.direction ?? 'ltr'}>
+    <div className="fa-directory-language" lang={selected.code} dir={selected.direction ?? 'ltr'} translate="no">
       <div className="fa-container">
         <a href={url} hrefLang={selected.code}
-          onClick={() => trackFireSafetyEvent('directory_language_click', {source: 'toolsbot_product'})}>
+          onClick={() => trackFireSafetyEvent('directory_language_click', {source: source + '_product'})}>
           <Globe2 size={17} aria-hidden="true" />{intro}
         </a>
         <a href={url + '#cost-inquiry'} hrefLang={selected.code}
-          onClick={() => trackFireSafetyEvent('directory_language_click', {source: 'toolsbot_pricing'})}>
+          onClick={() => trackFireSafetyEvent('directory_language_click', {source: source + '_pricing'})}>
           {pricing}<ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>

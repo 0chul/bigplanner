@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Check, ChevronDown, Languages } from 'lucide-react';
 import { fireSafetyLanguages, fireSafetyTranslations } from '../utils/fireSafetyLocales.js';
 import { directTopic, type DemoTopic } from '../utils/fireSafetyDemoTopics';
+import { referral } from '../utils/fireSafetyNavigation';
 import './fire-safety-request-languages.css';
 
 const labels: Record<string, string> = {
@@ -17,10 +18,13 @@ const requestLanguages = fireSafetyLanguages.map(({ code, label, path }) => ({
   code, label, requestPath: fireSafetyTranslations.find(item => item.code === code)?.requestPath ?? path,
 }));
 
-export function campaignQuery(search: string, topic = directTopic(search)) {
+export function campaignQuery(search: string, target: string, topic = directTopic(search)) {
   const source = new URLSearchParams(search);
-  const campaign = new URLSearchParams();
-  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+  const tags = referral(search, target);
+  const campaign = new URLSearchParams(tags);
+  const directory = source.getAll('ref').includes('opendirs') ||
+    source.getAll('utm_source').some(value => ['opendirs', 'toolsbot-com'].includes(value));
+  if (!tags && !directory) for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
     const value = source.get(key);
     if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) campaign.set(key, value);
   }
@@ -30,7 +34,6 @@ export function campaignQuery(search: string, topic = directTopic(search)) {
 
 export default function FireSafetyRequestLanguages({ locale, topic }: { locale: string; topic?: DemoTopic }) {
   const { search } = useLocation();
-  const query = campaignQuery(search, topic);
   const summary = useRef<HTMLElement>(null);
   const current = requestLanguages.find(({ code }) => code === locale);
   return (
@@ -55,7 +58,7 @@ export default function FireSafetyRequestLanguages({ locale, topic }: { locale: 
         {requestLanguages.map(({ code, label, requestPath }) => code === locale
           ? <span key={code} lang={code} dir="auto" aria-current="page">{label}<Check size={15} aria-hidden="true" /></span>
           : <a key={code} lang={code} dir="auto" hrefLang={code}
-              href={requestPath + query + (code === 'ko' ? '#demo-request' : '')}>{label}</a>
+              href={requestPath + campaignQuery(search, code, topic) + (code === 'ko' ? '#demo-request' : '')}>{label}</a>
         )}
       </nav>
     </details>
