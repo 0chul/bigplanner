@@ -7,6 +7,13 @@
     <language>it</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/it/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Scheda di manutenzione per il cambio turno alla reception dell’hotel</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="it" dir="ltr"><p>Prepara una scheda di manutenzione da stampare. Distingui la disponibilità dell’ospite, il permesso di entrare in camera e l’orario confermato dai tecnici.</p><p>«Il climatizzatore raffredda ancora poco. Sarò in camera dopo le 18:00». La manutenzione ha proposto la fascia 16:00–18:00. Verifica cosa deve fare il turno successivo.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/">Cambio turno in hotel</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Richiesta di preventivo per un chatbot IA per la gestione degli edifici</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/it/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/it/quote-request/</guid>
@@ -352,6 +359,12 @@
           <p>Un modello gratuito per segnalare problemi ordinari di climatizzazione, illuminazione o impianti idraulici in un immobile commerciale. Indica il punto esatto, che cosa hai notato e quando il personale può effettuare una verifica.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/it/maintenance-request-form/#with=en">Crea un modulo bilingue</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/it/maintenance-request-form/maintenance-request-form.txt" download="">Scarica il modulo da compilare (TXT)</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/">Scheda di manutenzione per il cambio turno alla reception dell’hotel</a></h3>
+          <p>Prepara una scheda di manutenzione da stampare. Distingui la disponibilità dell’ospite, il permesso di entrare in camera e l’orario confermato dai tecnici.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/it/shift-handover/">Checklist per il passaggio di consegne nella gestione degli immobili</a></h3>

@@ -7,6 +7,13 @@
     <language>nb</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/nb/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Vaktskifte i hotellresepsjonen – skjema for tekniske feil</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="nb" dir="ltr"><p>Lag et notat om feil på hotellrommet og skriv det ut. Skill mellom når det passer for gjesten, tillatelse til å gå inn og tidspunktet teknisk avdeling har bekreftet.</p><p>«Klimaanlegget kjøler fortsatt dårlig. Jeg er på rommet etter 18:00.» Teknisk avdeling har foreslått 16:00–18:00. Hva bør neste vakt gjøre?</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/">Tekniske feil ved vaktskifte</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Tilbudsforespørsel for en KI-chatbot til eiendomsdrift</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/</guid>
@@ -352,6 +359,12 @@
           <p>Bruk malen til å registrere feilmeldinger fra leietakere med nøyaktig sted, hva som er observert og når driftsteamet kan få tilgang.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/nb/maintenance-request-form/#with=en">Lag et tospråklig skjema</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/nb/maintenance-request-form/maintenance-request-form.txt" download="">Last ned gratis mal</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/">Vaktskifte i hotellresepsjonen – skjema for tekniske feil</a></h3>
+          <p>Lag et notat om feil på hotellrommet og skriv det ut. Skill mellom når det passer for gjesten, tillatelse til å gå inn og tidspunktet teknisk avdeling har bekreftet.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/nb/shift-handover/">Sjekkliste for vaktskifte i eiendomsdrift</a></h3>

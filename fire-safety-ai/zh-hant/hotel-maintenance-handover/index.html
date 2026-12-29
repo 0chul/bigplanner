@@ -8,8 +8,21 @@
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
   <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
   <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="de" href="https://bigplanner.co.kr/fire-safety-ai/de/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="fr" href="https://bigplanner.co.kr/fire-safety-ai/fr/hotel-maintenance-handover/">
   <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
   <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ar" href="https://bigplanner.co.kr/fire-safety-ai/ar/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="nb" href="https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="da" href="https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="nl" href="https://bigplanner.co.kr/fire-safety-ai/nl/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="sv" href="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="fi" href="https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="it" href="https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="he" href="https://bigplanner.co.kr/fire-safety-ai/he/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="es" href="https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/">
   <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_HK">
@@ -47,10 +60,17 @@ a { color: var(--teal); text-underline-offset: .25em; }
 .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
 header { border-bottom: 1px solid var(--line); }
 .bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
-.bar { justify-content: space-between; padding: .95rem 0; }
+.bar { justify-content: space-between; padding: .6rem 0; position: relative; }
 .brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
 .brand span { font-weight: 400; }
-nav a { font-size: .91rem; padding: .45rem 0; text-decoration: none; }
+details { margin-inline-start: auto; }
+summary { font-weight: 650; color: var(--teal); cursor: pointer; padding: .6rem 0; }
+nav { display: grid; position: absolute; inset-inline-end: 0; top: 100%; z-index: 2;
+  grid-template-columns: repeat(2, minmax(0,1fr)); gap: .1rem; width: min(100%, 21rem);
+  background: white; border: 1px solid var(--line); box-shadow: 0 .75rem 1.8rem #132f361f;
+  max-height: 65vh; overflow: auto; padding: .5rem; }
+nav a { font-size: .96rem; padding: .65rem .5rem; text-decoration: none; }
+nav a[aria-current], nav a:focus, nav a:hover { background: var(--sea); }
 nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
 .lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
 .lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
@@ -83,7 +103,7 @@ dt { color: var(--quiet); font-size: .93rem; }
 dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 .follow { padding: 1.3rem 0 .2rem; }
 .follow h3 { color: var(--rust); }
-ul { padding-left: 1.2rem; }
+ul { padding-inline-start: 1.2rem; }
 li { margin-top: .4rem; }
 .actions { padding-top: 1.1rem; }
 .paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
@@ -96,8 +116,7 @@ li { margin-top: .4rem; }
 @media (max-width: 49rem) {
   .desk { grid-template-columns: 100%; }
   .docket { margin-inline: -1.2rem; }
-  .bar { flex-direction: column; align-items: start; }
-  nav { gap: .4rem .85rem; }
+  .brand { font-size: 1rem; }
 }
 @media (max-width: 25rem) {
   dl > div { grid-template-columns: 1fr; gap: .12rem; }
@@ -123,8 +142,11 @@ li { margin-top: .4rem; }
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="/fire-safety-ai/zh-hant/" lang="en">BigPlanner <span>Partners</span></a>
-      <nav aria-label="語言"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" hreflang="ko">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" hreflang="en">English</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" hreflang="ja">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></nav>
+      <a class="brand" href="/fire-safety-ai/zh-hant/" lang="en" dir="ltr">BigPlanner <span>Partners</span></a>
+      <details>
+        <summary aria-label="語言 · 繁體中文">繁體中文</summary>
+        <nav aria-label="語言"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" dir="ltr" hreflang="ko">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" dir="ltr" hreflang="en">English</a><a href="/fire-safety-ai/de/hotel-maintenance-handover/" lang="de" dir="ltr" hreflang="de">Deutsch</a><a href="/fire-safety-ai/fr/hotel-maintenance-handover/" lang="fr" dir="ltr" hreflang="fr">Français</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" dir="ltr" hreflang="ja">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" dir="ltr" hreflang="zh-Hant" aria-current="page">繁體中文</a><a href="/fire-safety-ai/ar/hotel-maintenance-handover/" lang="ar" dir="rtl" hreflang="ar">العربية</a><a href="/fire-safety-ai/nb/hotel-maintenance-handover/" lang="nb" dir="ltr" hreflang="nb">Norsk bokmål</a><a href="/fire-safety-ai/da/hotel-maintenance-handover/" lang="da" dir="ltr" hreflang="da">Dansk</a><a href="/fire-safety-ai/nl/hotel-maintenance-handover/" lang="nl" dir="ltr" hreflang="nl">Nederlands</a><a href="/fire-safety-ai/sv/hotel-maintenance-handover/" lang="sv" dir="ltr" hreflang="sv">Svenska</a><a href="/fire-safety-ai/fi/hotel-maintenance-handover/" lang="fi" dir="ltr" hreflang="fi">Suomi</a><a href="/fire-safety-ai/it/hotel-maintenance-handover/" lang="it" dir="ltr" hreflang="it">Italiano</a><a href="/fire-safety-ai/he/hotel-maintenance-handover/" lang="he" dir="rtl" hreflang="he">עברית</a><a href="/fire-safety-ai/es/hotel-maintenance-handover/" lang="es" dir="ltr" hreflang="es">Español</a><a href="/fire-safety-ai/is/hotel-maintenance-handover/" lang="is" dir="ltr" hreflang="is">Íslenska</a><a href="/fire-safety-ai/pt/hotel-maintenance-handover/" lang="pt" dir="ltr" hreflang="pt">Português</a></nav>
+      </details>
     </div>
   </header>
   <main class="wrap">
@@ -148,13 +170,13 @@ li { margin-top: .4rem; }
         <select id="desk-0"><option value="0">冷氣不夠冷</option><option value="1">熱水不夠熱</option><option value="2">浴室排水緩慢</option><option value="3">客房的燈打不開</option></select>
         <label class="repeat"><input type="checkbox" id="repeat">先前曾接獲相同問題的報修</label>
         <label for="desk-1">住客何時方便？</label>
-        <select id="desk-1"><option value="0">時間待確認</option><option value="1">現在</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18:00 之後</option></select>
+        <select id="desk-1"><option value="0">時間待確認</option><option value="1">現在</option><option value="2" dir="ltr">14:00–16:00</option><option value="3" dir="ltr">16:00–18:00</option><option value="4" dir="ltr">18:00 之後</option></select>
         
         <label for="desk-2">住客是否同意工程人員進房檢查？</label>
         <select id="desk-2"><option value="0">須先詢問住客</option><option value="1">須有住客在場才可進房</option><option value="2">住客已同意工程人員在有人陪同下進房</option></select>
         
         <label for="desk-3">工程部已確認到場時段嗎？</label>
-        <select id="desk-3"><option value="0">時段尚未確定</option><option value="1">現在</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18:00 之後</option></select>
+        <select id="desk-3"><option value="0">時段尚未確定</option><option value="1">現在</option><option value="2" dir="ltr">14:00–16:00</option><option value="3" dir="ltr">16:00–18:00</option><option value="4" dir="ltr">18:00 之後</option></select>
         
         <label for="desk-4">由誰跟進？</label>
         <select id="desk-4"><option value="0">前台</option><option value="1">工程部</option><option value="2">值班經理</option></select>

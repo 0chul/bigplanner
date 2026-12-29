@@ -7,6 +7,13 @@
     <language>pt</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/pt/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Ficha de manutenção para a passagem de turno na receção do hotel</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="pt" dir="ltr"><p>Prepare uma ficha de manutenção para imprimir. Separe a disponibilidade do hóspede, a autorização de entrada e o horário confirmado pela manutenção.</p><p>«O ar condicionado continua fraco. Vou estar no quarto após as 18:00.» A manutenção propôs o horário das 16:00–18:00. Veja o que o próximo turno deve fazer.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/">Passagem de turno no hotel</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Pedido de orçamento para um chatbot de IA para gestão de edifícios</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/pt/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/pt/quote-request/</guid>
@@ -359,6 +366,12 @@
           <p>Modelo gratuito para registar pedidos de assistência dos ocupantes, identificar o local da ocorrência e indicar quando a equipa de manutenção pode aceder.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/#with=en">Criar um formulário bilingue</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/pt/maintenance-request-form/maintenance-request-form.txt" download="">Descarregar o modelo gratuito</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/">Ficha de manutenção para a passagem de turno na receção do hotel</a></h3>
+          <p>Prepare uma ficha de manutenção para imprimir. Separe a disponibilidade do hóspede, a autorização de entrada e o horário confirmado pela manutenção.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/pt/shift-handover/">Lista de verificação para a passagem de turno em instalações</a></h3>

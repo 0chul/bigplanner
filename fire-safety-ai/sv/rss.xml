@@ -7,6 +7,13 @@
     <language>sv</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Skiftbyte i hotellreceptionen – mall för felanmälan</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="sv" dir="ltr"><p>Skapa en utskrivbar anteckning om ett fel på hotellrummet. Skilj på när gästen är tillgänglig, tillstånd att gå in och tiden som teknikern har bekräftat.</p><p>”Luftkonditioneringen kyler fortfarande dåligt. Jag är på rummet efter 18:00.” Teknikern har föreslagit 16:00–18:00. Vad behöver nästa pass göra?</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">Felanmälan vid skiftbyte</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Begär offert på en AI-chattbot för fastighetsdrift</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/</guid>
@@ -365,6 +372,12 @@
           <p>En gratis mall för att anmäla vanliga fel på värme, ventilation, kyla, belysning eller VVS i en kommersiell fastighet. Ange exakt plats, vad du har märkt och när driftpersonalen kan undersöka felet.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/#with=en">Skapa en tvåspråkig blankett</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/sv/maintenance-request-form/maintenance-request-form.txt" download="">Ladda ner den tomma blanketten (TXT)</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">Skiftbyte i hotellreceptionen – mall för felanmälan</a></h3>
+          <p>Skapa en utskrivbar anteckning om ett fel på hotellrummet. Skilj på när gästen är tillgänglig, tillstånd att gå in och tiden som teknikern har bekräftat.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/sv/shift-handover/">Checklista för skiftöverlämning i fastighetsdrift</a></h3>

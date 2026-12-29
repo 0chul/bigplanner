@@ -7,6 +7,13 @@
     <language>fi</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fi/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Hotellin vastaanoton vuoronvaihtolomake huoltoasioihin</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="fi" dir="ltr"><p>Tee tulostettava muistio hotellihuoneen viasta. Kirjaa erikseen asiakkaalle sopiva aika, lupa mennä huoneeseen ja huollon vahvistama käyntiaika.</p><p>”Ilmastointi viilentää edelleen heikosti. Olen huoneessa klo 18:00 jälkeen.” Huolto on ehdottanut aikaa 16:00–18:00. Mitä seuraavan vuoron pitää tehdä?</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/">Huoltoasiat vuoronvaihdossa</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Tarjouspyyntö kiinteistönhoidon tekoälychatbotista</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/</guid>
@@ -352,6 +359,12 @@
           <p>Maksuton lomake liikekiinteistön tavanomaisten LVI- tai valaistusvikojen ilmoittamiseen. Kirjaa tarkka sijainti, havaitsemasi ongelma ja aika, jolloin huolto pääsee tarkastamaan tilan.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/#with=en">Luo kaksikielinen lomake</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/fi/maintenance-request-form/maintenance-request-form.txt" download="">Lataa tyhjä lomake (TXT)</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/">Hotellin vastaanoton vuoronvaihtolomake huoltoasioihin</a></h3>
+          <p>Tee tulostettava muistio hotellihuoneen viasta. Kirjaa erikseen asiakkaalle sopiva aika, lupa mennä huoneeseen ja huollon vahvistama käyntiaika.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/fi/shift-handover/">Kiinteistön ylläpidon tarkistuslista vuoronvaihtoon</a></h3>

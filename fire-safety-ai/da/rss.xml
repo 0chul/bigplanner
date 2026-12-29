@@ -7,6 +7,13 @@
     <language>da</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/da/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Vagtskifte i hotelreceptionen – skema til fejlmeldinger</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="da" dir="ltr"><p>Lav et notat om en fejl på hotelværelset, og print det. Skeln mellem gæstens ønskede tidspunkt, tilladelse til at gå ind og teknisk afdelings bekræftede tid.</p><p>»Klimaanlægget køler stadig dårligt. Jeg er på værelset efter 18:00.« Teknisk afdeling har foreslået 16:00–18:00. Hvad skal næste vagt gøre?</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/">Fejlmeldinger ved vagtskifte</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Tilbudsforespørgsel på en AI-chatbot til ejendomsdrift</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/quote-request/</guid>
@@ -365,6 +372,12 @@
           <p>En gratis skabelon til at melde almindelige fejl på varme, ventilation, køling, belysning eller VVS i en erhvervsejendom. Notér det nøjagtige sted, hvad du har bemærket, og hvornår driftspersonalet kan se på det.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/#with=en">Lav en tosproget blanket</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/da/maintenance-request-form/maintenance-request-form.txt" download="">Download den tomme blanket (TXT)</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/">Vagtskifte i hotelreceptionen – skema til fejlmeldinger</a></h3>
+          <p>Lav et notat om en fejl på hotelværelset, og print det. Skeln mellem gæstens ønskede tidspunkt, tilladelse til at gå ind og teknisk afdelings bekræftede tid.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/da/shift-handover/">Tjekliste til vagtskifte i bygningsdriften</a></h3>

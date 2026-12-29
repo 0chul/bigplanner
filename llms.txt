@@ -205,8 +205,21 @@ The interactive examples cover visitor parking, weak cooling and weekend work. T
 
 - [호텔 프런트용 객실 시설 민원 인계표](https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/)
 - [Hotel maintenance handover sheet for front desk teams](https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/)
+- [Übergabeprotokoll für die Hotelrezeption bei Störungen im Zimmer](https://bigplanner.co.kr/fire-safety-ai/de/hotel-maintenance-handover/)
+- [Fiche de relève pour la maintenance des chambres d’hôtel](https://bigplanner.co.kr/fire-safety-ai/fr/hotel-maintenance-handover/)
 - [ホテルフロント向け客室設備の不具合引き継ぎシート](https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/)
 - [酒店前台客房維修交接表](https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/)
+- [نموذج تسليم بلاغات صيانة الغرف لموظفي استقبال الفندق](https://bigplanner.co.kr/fire-safety-ai/ar/hotel-maintenance-handover/)
+- [Vaktskifte i hotellresepsjonen – skjema for tekniske feil](https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/)
+- [Vagtskifte i hotelreceptionen – skema til fejlmeldinger](https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/)
+- [Overdrachtsformulier voor technische meldingen bij de hotelreceptie](https://bigplanner.co.kr/fire-safety-ai/nl/hotel-maintenance-handover/)
+- [Skiftbyte i hotellreceptionen – mall för felanmälan](https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/)
+- [Hotellin vastaanoton vuoronvaihtolomake huoltoasioihin](https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/)
+- [Scheda di manutenzione per il cambio turno alla reception dell’hotel](https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/)
+- [טופס להעברת קריאות תחזוקה בין משמרות בקבלה במלון](https://bigplanner.co.kr/fire-safety-ai/he/hotel-maintenance-handover/)
+- [Parte de mantenimiento para el cambio de turno en la recepción del hotel](https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/)
+- [Vaktaskipti í hótelmóttöku – eyðublað fyrir bilanir](https://bigplanner.co.kr/fire-safety-ai/is/hotel-maintenance-handover/)
+- [Ficha de manutenção para a passagem de turno na receção do hotel](https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/)
 
 ## Facilities templates and product briefs
 

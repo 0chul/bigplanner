@@ -7,6 +7,13 @@
     <language>es</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/es/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Parte de mantenimiento para el cambio de turno en la recepción del hotel</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 16:23:00 GMT</pubDate>
+      <description><![CDATA[<div lang="es" dir="ltr"><p>Prepara un parte de mantenimiento para imprimir. Distingue la disponibilidad del huésped, el permiso de entrada y el horario confirmado por mantenimiento.</p><p>«El aire acondicionado sigue enfriando poco. Estaré en la habitación después de las 18:00». Mantenimiento propone la franja de 16:00–18:00. Comprueba qué debe hacer el siguiente turno.</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/">Parte de mantenimiento del hotel</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Solicitud de presupuesto para un chatbot con IA para la gestión de instalaciones</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/quote-request/</guid>
@@ -352,6 +359,12 @@
           <p>Plantilla gratuita para comunicar incidencias habituales de climatización, iluminación o tuberías en un edificio comercial. Registra la ubicación exacta, lo que has observado y cuándo puede revisarlo el personal.</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/#with=en">Crear un formulario bilingüe</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/es/maintenance-request-form/maintenance-request-form.txt" download="">Descargar el formulario en blanco (TXT)</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/">Parte de mantenimiento para el cambio de turno en la recepción del hotel</a></h3>
+          <p>Prepara un parte de mantenimiento para imprimir. Distingue la disponibilidad del huésped, el permiso de entrada y el horario confirmado por mantenimiento.</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/es/shift-handover/">Lista de comprobación para el relevo en instalaciones</a></h3>

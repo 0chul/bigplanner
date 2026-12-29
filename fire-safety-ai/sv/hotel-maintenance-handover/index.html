@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skiftbyte i hotellreceptionen – mall för felanmälan | BigPlanner Partners</title>
+  <meta name="description" content="Skapa en utskrivbar anteckning om ett fel på hotellrummet. Skilj på när gästen är tillgänglig, tillstånd att gå in och tiden som teknikern har bekräftat.">
+  <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="de" href="https://bigplanner.co.kr/fire-safety-ai/de/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="fr" href="https://bigplanner.co.kr/fire-safety-ai/fr/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ar" href="https://bigplanner.co.kr/fire-safety-ai/ar/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="nb" href="https://bigplanner.co.kr/fire-safety-ai/nb/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="da" href="https://bigplanner.co.kr/fire-safety-ai/da/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="nl" href="https://bigplanner.co.kr/fire-safety-ai/nl/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="sv" href="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="fi" href="https://bigplanner.co.kr/fire-safety-ai/fi/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="it" href="https://bigplanner.co.kr/fire-safety-ai/it/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="he" href="https://bigplanner.co.kr/fire-safety-ai/he/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="es" href="https://bigplanner.co.kr/fire-safety-ai/es/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="is" href="https://bigplanner.co.kr/fire-safety-ai/is/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="pt" href="https://bigplanner.co.kr/fire-safety-ai/pt/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Skiftbyte i hotellreceptionen – mall för felanmälan">
+  <meta property="og:description" content="Skapa en utskrivbar anteckning om ett fel på hotellrummet. Skilj på när gästen är tillgänglig, tillstånd att gå in och tiden som teknikern har bekräftat.">
+  <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/sv/hotel-maintenance-handover/">
+  <style>
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.35rem; margin-block-start: .85rem; border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .guide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; font-size: .96rem; line-height: 1.45; font-weight: 650; color: var(--green); overflow-wrap: anywhere; }
+  .guide-actions a[data-guide-case] { font-weight: 500; }
+  @media (max-width: 33rem) {
+    .guide-actions:lang(ko) a[data-guide-case] { flex-basis: 100%; }
+  }
+  @media print { .guide-actions { display: none; } }
+
+:root {
+  --ink: #132f36;
+  --teal: #13594e;
+  --quiet: #45616a;
+  --line: #bed1d0;
+  --sea: #edf5f4;
+  --rust: #903715;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: white; font: 1rem/1.55 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+h1, h2, h3, p, fieldset, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.24; text-wrap: balance; letter-spacing: -.03em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: .65rem 0 .8rem; }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+h3 { font-size: 1.05rem; }
+a { color: var(--teal); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #226bb7; outline-offset: 3px; }
+.wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
+.bar { justify-content: space-between; padding: .6rem 0; position: relative; }
+.brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
+.brand span { font-weight: 400; }
+details { margin-inline-start: auto; }
+summary { font-weight: 650; color: var(--teal); cursor: pointer; padding: .6rem 0; }
+nav { display: grid; position: absolute; inset-inline-end: 0; top: 100%; z-index: 2;
+  grid-template-columns: repeat(2, minmax(0,1fr)); gap: .1rem; width: min(100%, 21rem);
+  background: white; border: 1px solid var(--line); box-shadow: 0 .75rem 1.8rem #132f361f;
+  max-height: 65vh; overflow: auto; padding: .5rem; }
+nav a { font-size: .96rem; padding: .65rem .5rem; text-decoration: none; }
+nav a[aria-current], nav a:focus, nav a:hover { background: var(--sea); }
+nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
+.lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
+.lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
+.lead p, .business p { max-width: 72ch; }
+.lead p { font-size: 1.09rem; }
+.lead .warning { font-size: .92rem; color: var(--rust); margin-top: .5rem; }
+.lead .guide-actions { --rule: var(--line); --green: var(--teal); }
+.desk { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.8rem, 6vw, 5rem); }
+.choices { padding-top: 1.3rem; border-top: 4px solid var(--teal); }
+.hint { margin-top: .6rem; }
+fieldset { border: 0; min-width: 0; padding: 0; }
+label { display: block; font-weight: 650; margin-top: 1.1rem; }
+select, button, .primary { font: inherit; color: inherit; padding: .63rem .82rem; border: 1px solid #8ba8a8; background: white; border-radius: .35rem; }
+select { display: block; width: 100%; min-height: 46px; margin-top: .28rem; text-overflow: ellipsis; }
+.repeat { display: flex; align-items: center; gap: .6rem; margin-top: .65rem; font-weight: 400; cursor: pointer; }
+input { accent-color: var(--teal); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; }
+button, .primary { font-weight: 650; cursor: pointer; text-decoration: none; min-height: 44px; }
+button:hover { background: var(--sea); }
+#copy, .primary { color: white; background: var(--teal); border-color: var(--teal); }
+#copy:hover, .primary:hover { background: var(--ink); }
+#reset { border-color: transparent; color: var(--quiet); }
+.example { padding: 1.1rem 0 0; margin-top: 1.3rem; border-top: 1px solid var(--line); }
+.example p { margin: .6rem 0 .8rem; }
+.docket { background: var(--sea); padding: clamp(.8rem, 2.3vw, 1.85rem); }
+.paper { background: white; padding: 0 clamp(1rem, 2.25vw, 1.75rem) 1.1rem; border-top: 4px solid var(--teal); }
+.ticket-title { border-bottom: 2px solid var(--ink); padding: 1.15rem 0; }
+.ticket-title svg { width: 2.9rem; color: var(--teal); }
+dl > div { display: grid; gap: .4rem .85rem; grid-template-columns: 39% 1fr; padding: .84rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { color: var(--quiet); font-size: .93rem; }
+dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.follow { padding: 1.3rem 0 .2rem; }
+.follow h3 { color: var(--rust); }
+ul { padding-inline-start: 1.2rem; }
+li { margin-top: .4rem; }
+.actions { padding-top: 1.1rem; }
+.paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
+.privacy, .notice:not(:empty) { margin-top: 1rem; }
+.notice { color: var(--teal); font-weight: 650; }
+.blanks { display: none; }
+.business { margin: 2.4rem 0; border-top: 1px solid var(--line); padding: 2rem 0; }
+.business p { margin: .8rem 0 .3rem; }
+.business .actions { gap: 1.2rem; }
+@media (max-width: 49rem) {
+  .desk { grid-template-columns: 100%; }
+  .docket { margin-inline: -1.2rem; }
+  .brand { font-size: 1rem; }
+}
+@media (max-width: 25rem) {
+  dl > div { grid-template-columns: 1fr; gap: .12rem; }
+  .ticket-title { gap: .6rem; }
+  .ticket-title svg { width: 2rem; }
+  select { font-size: 1rem; padding-inline: .4rem; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { font-size: 11pt; }
+  body, dt, .hint, .follow h3 { color: black; }
+  header, .lead, .choices, .business, .actions, .privacy, .notice { display: none; }
+  .wrap, .desk, .blanks { display: block; width: 100%; }
+  .docket, .paper { background: white; border: none; padding: 0; margin: 0; }
+  .blanks p { display: flex; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .blanks span { border-bottom: 1px solid; flex: 1; }
+  .ticket-title, dl > div { padding-block: .48rem; }
+  #note-title { outline: none; }
+}
+</style>
+  <script src="/fire-safety-ai/hotel-desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/fire-safety-ai/sv/" lang="en" dir="ltr">BigPlanner <span>Partners</span></a>
+      <details>
+        <summary aria-label="Språk · Svenska">Svenska</summary>
+        <nav aria-label="Språk"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" dir="ltr" hreflang="ko">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" dir="ltr" hreflang="en">English</a><a href="/fire-safety-ai/de/hotel-maintenance-handover/" lang="de" dir="ltr" hreflang="de">Deutsch</a><a href="/fire-safety-ai/fr/hotel-maintenance-handover/" lang="fr" dir="ltr" hreflang="fr">Français</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" dir="ltr" hreflang="ja">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" dir="ltr" hreflang="zh-Hant">繁體中文</a><a href="/fire-safety-ai/ar/hotel-maintenance-handover/" lang="ar" dir="rtl" hreflang="ar">العربية</a><a href="/fire-safety-ai/nb/hotel-maintenance-handover/" lang="nb" dir="ltr" hreflang="nb">Norsk bokmål</a><a href="/fire-safety-ai/da/hotel-maintenance-handover/" lang="da" dir="ltr" hreflang="da">Dansk</a><a href="/fire-safety-ai/nl/hotel-maintenance-handover/" lang="nl" dir="ltr" hreflang="nl">Nederlands</a><a href="/fire-safety-ai/sv/hotel-maintenance-handover/" lang="sv" dir="ltr" hreflang="sv" aria-current="page">Svenska</a><a href="/fire-safety-ai/fi/hotel-maintenance-handover/" lang="fi" dir="ltr" hreflang="fi">Suomi</a><a href="/fire-safety-ai/it/hotel-maintenance-handover/" lang="it" dir="ltr" hreflang="it">Italiano</a><a href="/fire-safety-ai/he/hotel-maintenance-handover/" lang="he" dir="rtl" hreflang="he">עברית</a><a href="/fire-safety-ai/es/hotel-maintenance-handover/" lang="es" dir="ltr" hreflang="es">Español</a><a href="/fire-safety-ai/is/hotel-maintenance-handover/" lang="is" dir="ltr" hreflang="is">Íslenska</a><a href="/fire-safety-ai/pt/hotel-maintenance-handover/" lang="pt" dir="ltr" hreflang="pt">Português</a></nav>
+      </details>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><a href="/fire-safety-ai/sv/resources/">Material</a> <span aria-hidden="true"> / </span> Hotelldrift</div>
+      <h1>Lämna över ett rumsärende till nästa pass</h1>
+      <p>Skapa en anteckning för ett rum. Välj vad gästen har anmält och vad teknikern har bekräftat. Anteckningen uppdateras direkt.</p>
+      <p class="warning">Följ genast hotellets nödrutiner i en nödsituation.</p>
+      <div class="guide-actions">
+          <a data-guide-case href="/fire-safety-ai/sv/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv#sample-cooling">Se hur AI registrerar ett kylproblem</a>
+          <a data-guide-demo="cooling" href="/fire-safety-ai/sv/request/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv&amp;topic=cooling">Be om en hotelldemo</a>
+          
+        </div>
+    </div>
+    <div class="desk">
+      <section class="choices" aria-labelledby="desk-title">
+        <h2 id="desk-title">Checklista för receptionen</h2>
+        <p class="hint">Alla tider anges i lokal tid för samma datum.</p>
+        <fieldset disabled>
+        <label for="desk-0">Vad har gästen anmält?</label>
+        <select id="desk-0"><option value="0">Svag kylning i rummet</option><option value="1">Varmvattnet är ljummet</option><option value="2">Trögt avlopp i badrummet</option><option value="3">Lampan i rummet tänds inte</option></select>
+        <label class="repeat"><input type="checkbox" id="repeat">Felet har anmälts tidigare</label>
+        <label for="desk-1">När passar det gästen?</label>
+        <select id="desk-1"><option value="0">Tiden är okänd</option><option value="1">Nu</option><option value="2" dir="ltr">14:00–16:00</option><option value="3" dir="ltr">16:00–18:00</option><option value="4">Efter 18:00</option></select>
+        
+        <label for="desk-2">Har gästen godkänt ett besök?</label>
+        <select id="desk-2"><option value="0">Fråga gästen först</option><option value="1">Bara när gästen är på plats</option><option value="2">Besök med följe avtalat</option></select>
+        
+        <label for="desk-3">Har teknikern bekräftat en tid?</label>
+        <select id="desk-3"><option value="0">Ingen bekräftad tid</option><option value="1">Nu</option><option value="2" dir="ltr">14:00–16:00</option><option value="3" dir="ltr">16:00–18:00</option><option value="4">Efter 18:00</option></select>
+        
+        <label for="desk-4">Vem följer upp?</label>
+        <select id="desk-4"><option value="0">Receptionen</option><option value="1">Fastighetsteknikern</option><option value="2">Jouransvarig</option></select>
+        </fieldset>
+        <div class="example"><h3>Prova ett skiftbyte</h3>
+          <p>”Luftkonditioneringen kyler fortfarande dåligt. Jag är på rummet efter 18:00.” Teknikern har föreslagit 16:00–18:00. Vad behöver nästa pass göra?</p>
+          <button id="sample" type="button" disabled>Visa exempel</button>
+        </div>
+      </section>
+      <section class="docket" aria-labelledby="note-title">
+        <div class="paper">
+          <div id="note">
+            <div class="ticket-title"><svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <path d="M5 40h62M10 33a26 26 0 0 1 52 0ZM36 7V3m-5 0h10M20 22q3-6 10-8"/><path d="M11 46h51" stroke-width="2"/>
+</svg><h2 id="note-title">Till nästa pass</h2></div>
+            <p id="sample-caption" class="hint" hidden>Prova ett skiftbyte</p>
+            <dl><div><dt>Fel</dt><dd>Svag kylning i rummet</dd></div><div><dt>När gästen kan</dt><dd>Tiden är okänd</dd></div><div><dt>Villkor för besöket</dt><dd>Fråga gästen först</dd></div><div><dt>Teknikerns tid</dt><dd>Ingen bekräftad tid</dd></div><div><dt>Följs upp av</dt><dd>Receptionen</dd></div></dl>
+            <div class="follow" aria-live="polite" aria-atomic="true">
+              <h3>Nästa steg</h3>
+              <ul><li>Fråga gästen om besöket innan du ordnar tillträde till rummet.</li><li>Kontrollera när det passar gästen.</li><li>Be teknikern föreslå en tid. Vänta med att bekräfta besöket.</li><li hidden>Tiderna stämmer inte överens. Kom överens om en ny tid innan du bekräftar besöket.</li><li hidden>Tiderna stämmer överens. Stäm av villkoren för besöket med båda parter igen.</li><li hidden>Leta upp den tidigare felanmälan och lägg till det senaste som gästen har rapporterat.</li></ul>
+            </div>
+            <p class="hint">Ange byggnad, rum, datum och tid för nästa kontroll i hotellets egen logg.</p>
+            <div class="blanks"><p>Byggnad / rum<span></span></p><p>Besöksdatum<span></span></p><p>Nästa kontroll<span></span></p></div>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy" disabled>Kopiera anteckning</button>
+            <button type="button" id="print" disabled>Skriv ut</button>
+            <button type="button" id="reset" disabled>Återställ</button>
+          </div>
+          <p class="notice" role="status" data-ok="Anteckningen har kopierats" data-fail="Markera anteckningen ovan och kopiera den manuellt."></p>
+        </div>
+        <p class="privacy">Valen stannar i den här fliken. Inga gästuppgifter behövs. Verktyget skickar inte ut personal, ger inte tillträde till rummet och bokar inga besök.</p>
+      </section>
+    </div>
+    <section class="business" aria-labelledby="vendor-title">
+      <h2 id="vendor-title">Hur skulle det fungera på era hotell?</h2>
+      <p>BigPlanners AI-chattbot besvarar vanliga frågor utifrån byggnadens handbok och registrerar fel som personalen kan följa upp. Under en demo på 20 minuter kan ni jämföra ett fiktivt fall med era rutiner i receptionen. Vi bedömer eventuell integration med ert hotellsystem separat.</p>
+      <div class="actions">
+        <a class="primary" href="/fire-safety-ai/sv/request/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=sv&amp;topic=cooling">Be om en hotelldemo</a>
+        <a href="/fire-safety-ai/sv/quote-request/">Skapa offertförfrågan</a>
+        <a href="mailto:bigplanner0799@gmail.com?subject=Demo%20av%20felanm%C3%A4lan%20p%C3%A5%20hotell&amp;body=Visa%20oss%20hur%20receptionen%20kan%20l%C3%A4mna%20%C3%B6ver%20en%20felanm%C3%A4lan%20fr%C3%A5n%20ett%20rum%20till%20fastighetsteknikern.%20Ange%20separata%20priser%20f%C3%B6r%20installation%20och%20eventuell%20koppling%20till%20v%C3%A5r%20befintliga%20underh%C3%A5llslogg.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fsv%2Fhotel-maintenance-handover%2F">Mejla driftteamet</a>
+        
+      </div>
+    </section>
+  </main>
+</body>
+</html>
