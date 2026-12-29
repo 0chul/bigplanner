@@ -35,6 +35,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['github', codes], ['quote_request', codes], ['workload_embed', codes], ['workload_calculator', codes],
       ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
       ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en']],
+      ['shift_samples', domestic ? ['ko'] : ['ja', 'en']],
       ['faq_bundle', domestic ? ['ko'] : [...codes, 'zh-Hant']],
     ]);
     const local = new Map([
