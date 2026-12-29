@@ -48,7 +48,7 @@ async function check(path, width, height, delivery) {
   const submit = '#fa-proposal button[type=submit]';
   await page.waitForSelector(trigger);
   if (path !== '/') await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
-  assert.equal(await page.$eval(trigger, node => node.innerText.trim()), 'PDF 제안서 다운로드');
+  assert.equal(await page.$eval(trigger, node => node.innerText.trim()), '이메일로 PDF 제안서 받기');
   assert.equal(await page.$('#fa-proposal form'), null);
   await page.locator(trigger).click();
   await page.waitForSelector(modal);

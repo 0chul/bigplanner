@@ -20,6 +20,6 @@ const descriptions = {
 };
 
 export function buildingAlt(code) {
-  if (!Object.hasOwn(descriptions, code)) throw new Error(`Missing building image description for ${code}`);
+  if (!Object.prototype.hasOwnProperty.call(descriptions, code)) throw new Error(`Missing building image description for ${code}`);
   return descriptions[code];
 }

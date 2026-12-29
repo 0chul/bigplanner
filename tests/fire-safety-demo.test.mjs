@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createDemoRequestPayload, DEMO_CONSENT_VERSION, EMPTY_DEMO_FORM, validateDemoForm,
+  createDemoRequestPayload, createRequestId, DEMO_CONSENT_VERSION, EMPTY_DEMO_FORM,
+  prepareDemoRequest, validateDemoForm,
 } from '../src/utils/fireSafetyDemo.ts';
 import { trackFireSafetyEvent } from '../src/utils/fireSafetyAnalytics.ts';
 import { fireSafetyKoreanVideoPath, fireSafetyPath, fireSafetyTranslations, siteOrigin } from '../src/utils/fireSafetyLocales.js';
@@ -147,6 +148,39 @@ const validApplication = {
   role: 'head-office',
   consent: true,
 };
+
+test('older browsers validate roles and retry unchanged requests with the same secure UUID', () => {
+  const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+  const originalHasOwn = Object.getOwnPropertyDescriptor(Object, 'hasOwn');
+  let draws = 0;
+  try {
+    Object.defineProperty(globalThis, 'crypto', { configurable: true, value: {
+      getRandomValues(bytes) {
+        assert.ok(bytes instanceof Uint8Array);
+        assert.equal(bytes.length, 16);
+        return bytes.fill(draws++ === 0 ? 0xff : 0);
+      },
+    } });
+    delete Object.hasOwn;
+    assert.ok(validateDemoForm({ ...validApplication, role: 'constructor' }).role);
+    const first = prepareDemoRequest(validApplication);
+    assert.equal(first.id, 'ffffffff-ffff-4fff-bfff-ffffffffffff');
+    const retry = prepareDemoRequest({ ...validApplication, email: 'demo@example.invalid' }, first);
+    assert.equal(retry.id, first.id);
+    assert.equal(draws, 1);
+    const edited = prepareDemoRequest({ ...validApplication, role: 'site' }, retry);
+    assert.equal(edited.id, '00000000-0000-4000-8000-000000000000');
+    assert.equal(draws, 2);
+    assert.throws(() => prepareDemoRequest(EMPTY_DEMO_FORM, edited), /Invalid demo application/);
+    globalThis.crypto.randomUUID = () => first.id;
+    assert.equal(createRequestId(), first.id);
+    assert.equal(draws, 2);
+  } finally {
+    if (originalHasOwn) Object.defineProperty(Object, 'hasOwn', originalHasOwn);
+    if (originalCrypto) Object.defineProperty(globalThis, 'crypto', originalCrypto);
+    else delete globalThis.crypto;
+  }
+});
 
 test('requires a real company, contact, email, role and explicit consent', () => {
   assert.deepEqual(Object.keys(validateDemoForm(EMPTY_DEMO_FORM)).sort(), ['company', 'consent', 'email', 'name', 'role']);

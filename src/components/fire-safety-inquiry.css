@@ -41,3 +41,48 @@
 }
 :is(.fa-request-form, .fa-demo-options) :is(.fa-inquiry-actions, .fa-inquiry-address) { justify-content: center; }
 .fa-demo-options .fa-inquiry { color: #d1d5db; --fa-signal: white; margin-top: 0; }
+.fa-callback {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  border: 1px solid var(--fa-control-line);
+  border-radius: 12px;
+  background: white;
+}
+.fa-callback summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 15px;
+  cursor: pointer;
+  color: var(--fa-signal);
+  font-weight: 650;
+  list-style: none;
+}
+.fa-callback summary::-webkit-details-marker { display: none; }
+.fa-callback summary svg:last-child { margin-left: auto; }
+.fa-callback[open] summary svg:last-child { transform: rotate(180deg); }
+.fa-callback fieldset, .fa-call-success {
+  padding: 0 15px 16px;
+  min-width: 0;
+}
+.fa-callback fieldset > label { display: block; font-weight: 600; margin: 10px 0 5px; }
+.fa-callback fieldset > label:first-child { margin-top: 2px; }
+.fa-callback fieldset > :where(select, input[type=text]:not([hidden]), input[type=tel], button) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--fa-control-line);
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 16px;
+  background: white;
+  min-height: 44px;
+}
+.fa-call-policy { font-size: 13px; color: var(--fa-muted); margin-top: 13px; }
+.fa-call-policy a { color: var(--fa-signal); text-decoration: underline; text-underline-offset: 2px; }
+.fa-callback fieldset .fa-call-permission { display: flex; gap: 8px; padding: 5px 0; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.fa-call-permission input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fa-signal); }
+.fa-callback [role=alert] { color: #a22d25; margin-bottom: 9px; }
+.fa-callback button[type=submit] { background: var(--fa-signal); color: #fff; border: 0; font-weight: 650; cursor: pointer; }
+.fa-callback button:disabled { cursor: wait; opacity: .72; }

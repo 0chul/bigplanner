@@ -9,6 +9,7 @@ import { internationalDemoRequestCopy } from './fireSafetyInternationalRequestCo
 import FireSafetyDemo from './FireSafetyDemo';
 import FireSafetyHeader from '../components/FireSafetyHeader';
 import FireSafetyInquiry from '../components/FireSafetyInquiry';
+import FacilitiesCallback from '../components/FacilitiesCallback';
 import FireSafetyProductDemo from '../components/FireSafetyProductDemo';
 import FireSafetyHero from '../components/FireSafetyHero';
 import FireSafetyScrollStory from '../components/FireSafetyScrollStory';
@@ -92,6 +93,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
   const process = copy?.process.map(([title, text]) => ({ title, text })) ?? koreanProcess;
   const faqs = copy?.faq.map(([q, a]) => ({ q, a })) ?? koreanFaqs;
   const [demoVisible, setDemoVisible] = useState(false);
+  const [callbackVisible, setCallbackVisible] = useState(false);
   const [heroVisible, setHeroVisible] = useState(true);
   const viewTracked = useRef(false);
 
@@ -115,15 +117,18 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
   useEffect(() => {
     const demo = document.getElementById('demo-request');
     const hero = document.querySelector('.fa-intro-actions');
+    const callback = document.querySelector('.fa-callback');
     if (!demo || !hero) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.target === demo) setDemoVisible(entry.isIntersecting);
         if (entry.target === hero) setHeroVisible(entry.isIntersecting);
+        if (entry.target === callback) setCallbackVisible(entry.isIntersecting);
       }
     });
     observer.observe(demo);
     observer.observe(hero);
+    if (callback) observer.observe(callback);
     return () => observer.disconnect();
   }, []);
 
@@ -211,6 +216,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
                 <strong>{copy?.quoteTitle ?? '구축비와 운영비'}</strong>
                 <p>{copy?.quoteText ?? '관리 건물 수, 매뉴얼 분량, 시스템 연동 여부와 운영 지원 범위에 따라 견적을 드립니다.'}</p>
                 <FireSafetyInquiry locale={code} source="pricing" />
+                {code === 'ko' && <FacilitiesCallback />}
               </div>
             </div>
             <ol className="fa-process-list">
@@ -324,7 +330,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
           </div>
         </div>
       </footer>
-      {!heroVisible && !demoVisible && <div className="fa-mobile-cta"><DemoRequestButton className="fa-button" source="mobile_sticky"><CalendarDays size={18} aria-hidden="true" />{request}</DemoRequestButton></div>}
+      {!heroVisible && !demoVisible && !callbackVisible && <div className="fa-mobile-cta"><DemoRequestButton className="fa-button" source="mobile_sticky"><CalendarDays size={18} aria-hidden="true" />{request}</DemoRequestButton></div>}
     </>
   );
 }

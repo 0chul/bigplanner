@@ -1,7 +1,7 @@
 {
   "ko": {
     "title": "방재실 AI 민원 도우미 제안서",
-    "cta": "PDF 제안서 다운로드",
+    "cta": "이메일로 PDF 제안서 받기",
     "intro": "입력하신 이메일로 기업용 제안서(PDF 7쪽)를 보내드립니다.",
     "company": "회사·건물명",
     "person": "담당자 이름",
@@ -21,7 +21,7 @@
   },
   "en": {
     "title": "AI assistant for facilities teams · Business proposal",
-    "cta": "Download PDF proposal",
+    "cta": "Get the PDF proposal by email",
     "intro": "We’ll email you the seven-page proposal as a PDF.",
     "company": "Company or building name",
     "person": "Contact name",
@@ -41,7 +41,7 @@
   },
   "de": {
     "title": "KI-Assistent für das Gebäudemanagement · Projektvorschlag",
-    "cta": "Projektvorschlag als PDF herunterladen",
+    "cta": "Projektvorschlag (PDF) per E-Mail",
     "intro": "Wir senden Ihnen den siebenseitigen Projektvorschlag als PDF per E-Mail.",
     "company": "Unternehmen oder Gebäude",
     "person": "Name der Kontaktperson",
@@ -61,7 +61,7 @@
   },
   "fr": {
     "title": "Assistant IA pour les services techniques · Proposition commerciale",
-    "cta": "Télécharger la proposition en PDF",
+    "cta": "Recevoir la proposition PDF par e-mail",
     "intro": "Nous vous enverrons le PDF de sept pages par e-mail.",
     "company": "Société ou immeuble",
     "person": "Nom du contact",
@@ -81,7 +81,7 @@
   },
   "ja": {
     "title": "施設管理AIアシスタント · 法人向け導入提案書",
-    "cta": "提案書をダウンロード（PDF）",
+    "cta": "提案書（PDF）をメールで受け取る",
     "intro": "全7ページの提案書（PDF）をメールでお送りします。",
     "company": "会社名または建物名",
     "person": "ご担当者名",
@@ -101,7 +101,7 @@
   },
   "zh-Hant": {
     "title": "設施管理 AI 助手 · 企業應用建議書",
-    "cta": "下載 PDF 建議書",
+    "cta": "以電郵接收 PDF 建議書",
     "intro": "我們會以電郵向您發送共 7 頁的 PDF 建議書。",
     "company": "公司或大廈名稱",
     "person": "聯絡人姓名",
@@ -121,7 +121,7 @@
   },
   "ar": {
     "title": "مساعد إدارة المرافق بالذكاء الاصطناعي · مقترح للشركات",
-    "cta": "تنزيل المقترح بصيغة PDF",
+    "cta": "استلام المقترح بالبريد الإلكتروني (PDF)",
     "intro": "سنرسل المقترح المكوّن من سبع صفحات بصيغة PDF إلى بريدكم الإلكتروني.",
     "company": "اسم الشركة أو المبنى",
     "person": "اسم مسؤول التواصل",
@@ -141,7 +141,7 @@
   },
   "nb": {
     "title": "KI-assistent for byggdrift · Løsningsforslag",
-    "cta": "Last ned forslaget som PDF",
+    "cta": "Få forslaget som PDF på e-post",
     "intro": "Vi sender PDF-en på sju sider til e-postadressen din.",
     "company": "Bedrift eller bygg",
     "person": "Navn på kontaktperson",
@@ -161,7 +161,7 @@
   },
   "da": {
     "title": "AI-assistent til ejendomsdrift · Løsningsforslag",
-    "cta": "Hent forslaget som PDF",
+    "cta": "Få forslaget som PDF på mail",
     "intro": "Vi sender PDF-filen på syv sider til din e-mailadresse.",
     "company": "Virksomhed eller ejendom",
     "person": "Kontaktpersonens navn",
@@ -181,7 +181,7 @@
   },
   "nl": {
     "title": "AI-assistent voor de facilitaire dienst · Zakelijk voorstel",
-    "cta": "Voorstel als pdf downloaden",
+    "cta": "Voorstel per e-mail (pdf)",
     "intro": "U ontvangt het voorstel van zeven pagina’s als pdf per e-mail.",
     "company": "Bedrijf of gebouw",
     "person": "Naam van de contactpersoon",
@@ -201,7 +201,7 @@
   },
   "sv": {
     "title": "AI-assistent för fastighetsdrift · Lösningsförslag",
-    "cta": "Hämta förslaget som PDF",
+    "cta": "Få förslaget som PDF via mejl",
     "intro": "Vi skickar PDF-filen på sju sidor till din e-postadress.",
     "company": "Företag eller fastighet",
     "person": "Kontaktpersonens namn",
@@ -221,7 +221,7 @@
   },
   "fi": {
     "title": "Kiinteistönhuollon tekoälyavustaja · Ratkaisuehdotus",
-    "cta": "Lataa ehdotus PDF-muodossa",
+    "cta": "Ehdotus sähköpostiin (PDF)",
     "intro": "Lähetämme seitsemänsivuisen PDF-tiedoston sähköpostiisi.",
     "company": "Yritys tai kiinteistö",
     "person": "Yhteyshenkilön nimi",
@@ -241,7 +241,7 @@
   },
   "it": {
     "title": "Assistente IA per i servizi tecnici · Proposta commerciale",
-    "cta": "Scarica la proposta in PDF",
+    "cta": "Ricevi la proposta PDF via e-mail",
     "intro": "Invieremo il PDF di sette pagine al suo indirizzo e-mail.",
     "company": "Azienda o edificio",
     "person": "Nome del referente",
@@ -261,7 +261,7 @@
   },
   "he": {
     "title": "עוזר חכם לפניות תחזוקה · הצעה עסקית",
-    "cta": "הורדת ההצעה בקובץ PDF",
+    "cta": "קבלת ההצעה בדוא״ל (PDF)",
     "intro": "נשלח אליכם בדוא״ל את ההצעה בקובץ PDF בן שבעה עמודים.",
     "company": "שם החברה או הבניין",
     "person": "שם איש הקשר",
@@ -281,7 +281,7 @@
   },
   "es": {
     "title": "Asistente de IA para servicios técnicos · Propuesta comercial",
-    "cta": "Descargar propuesta en PDF",
+    "cta": "Recibir la propuesta PDF por email",
     "intro": "Le enviaremos el PDF de siete páginas por correo electrónico.",
     "company": "Empresa o edificio",
     "person": "Persona de contacto",
@@ -301,7 +301,7 @@
   },
   "is": {
     "title": "Gervigreind í fasteignarekstri · Tillaga að lausn",
-    "cta": "Sækja tillöguna sem PDF",
+    "cta": "Fá tillöguna í tölvupósti (PDF)",
     "intro": "Við sendum sjö síðna PDF-skjal á netfangið þitt.",
     "company": "Fyrirtæki eða bygging",
     "person": "Nafn tengiliðar",
@@ -321,7 +321,7 @@
   },
   "pt": {
     "title": "Assistente de IA para serviços técnicos · Proposta comercial",
-    "cta": "Descarregar proposta em PDF",
+    "cta": "Receber a proposta em PDF por email",
     "intro": "Enviaremos o PDF de sete páginas para o seu email.",
     "company": "Empresa ou edifício",
     "person": "Nome do contacto",

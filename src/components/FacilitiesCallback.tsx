@@ -1,0 +1,117 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { ChevronDown, PhoneIncoming } from 'lucide-react';
+import { supabase } from '../supabase';
+import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import { createRequestId } from '../utils/fireSafetyDemo';
+
+const topics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법'];
+
+// Use the same domestic telephone format as the general contact desk.
+function callbackNumber(input: string) {
+  const digits = input.replace(/[\s().-]/g, '').replace(/^\+820?/, '0');
+  const parts = /^(02|0[3-6]\d|070|050\d|010)(\d{3,4})(\d{4})$/.exec(digits);
+  if (!parts || (parts[1] === '010' && parts[2].length !== 4)) return '';
+  return parts.slice(1).join('-');
+}
+
+export default function FacilitiesCallback() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [validation, setValidation] = useState('');
+  const busy = useRef(false);
+  const started = useRef(false);
+  const attempt = useRef<{id: string; key: string} | null>(null);
+  const receipt = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === 'sent' && receipt.current?.closest('details[open]')) {
+      receipt.current.focus({preventScroll: true});
+      receipt.current.scrollIntoView({block: 'center'});
+    }
+  }, [status]);
+
+  async function requestCall(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current || status === 'sent') return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get('contact') ?? '').trim();
+    const phone = callbackNumber(String(data.get('callback') ?? ''));
+    const topic = String(data.get('question') ?? '');
+    if (data.get('website') || !data.has('permission') || !topics.includes(topic)) return;
+    if (!name || !phone) {
+      setValidation(!name ? '이름을 입력해 주세요.' : '회신받을 국내 전화번호를 확인해 주세요.');
+      form.querySelector<HTMLInputElement>(!name ? '#fa-call-name' : '#fa-call-phone')?.focus();
+      return;
+    }
+    setValidation('');
+    busy.current = true;
+    setStatus('sending');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
+    try {
+      // This is a voluntary general enquiry, separate from a demo or proposal.
+      const inquiry = {name, phone, message: '[방재실 AI 전화 상담] ' + topic + '에 대해 전화로 안내해 주세요.'};
+      const key = JSON.stringify(inquiry);
+      if (attempt.current?.key !== key) attempt.current = {key, id: createRequestId()};
+      const {error} = await supabase.from('inquiries')
+        .insert({...inquiry, id: attempt.current.id}).abortSignal(controller.signal);
+      if (error && !(error.code === '23505' && error.message.includes('inquiries_pkey'))) throw error;
+      attempt.current = null;
+      setStatus('sent');
+      trackFireSafetyEvent('callback_success', {source: 'pricing'});
+    } catch {
+      setStatus('error');
+      trackFireSafetyEvent('callback_error', {source: 'pricing'});
+    } finally {
+      busy.current = false;
+      window.clearTimeout(timer);
+    }
+  }
+
+  return (
+    <details className="fa-callback" onToggle={e => {
+      if (e.currentTarget.open) trackFireSafetyEvent('callback_open', {source: 'pricing'});
+    }}>
+      <summary>
+        <PhoneIncoming size={17} aria-hidden="true" />
+        {status === 'sent' ? '전화 상담 접수 완료' : '전화로 답변받기'}
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      {status === 'sent' ? (
+        <div role="status" ref={receipt} tabIndex={-1} className="fa-call-success">접수했습니다. 남겨 주신 번호로 빅플래너파트너스에서 연락드립니다.</div>
+      ) : (
+        <form method="post" onSubmit={requestCall} aria-label="방재실 AI 전화 상담" aria-busy={status === 'sending'}
+          onChange={() => {
+            setValidation('');
+            if (status === 'error') setStatus('idle');
+            if (!started.current) {
+              started.current = true;
+              trackFireSafetyEvent('callback_start', {source: 'pricing'});
+            }
+          }}>
+          <fieldset disabled={status === 'sending'}>
+            <label htmlFor="fa-call-topic">궁금한 내용</label>
+            <select id="fa-call-topic" name="question">{topics.map(t => <option key={t}>{t}</option>)}</select>
+            <label htmlFor="fa-call-name">이름</label>
+            <input id="fa-call-name" name="contact" type="text" autoComplete="name" maxLength={80} required />
+            <label htmlFor="fa-call-phone">회신받을 국내 전화번호</label>
+            <input id="fa-call-phone" name="callback" type="tel" autoComplete="tel" maxLength={24} required />
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
+            <div className="fa-call-policy">
+              빅플래너파트너스가 문의에 답하기 위해 이름, 전화번호, 선택한 문의 주제를 접수일부터 최대 1년간 보관합니다.
+              동의하지 않으면 전화 회신을 요청할 수 없습니다.{' '}
+              <a href="/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+            </div>
+            <label className="fa-call-permission">
+              <input name="permission" type="checkbox" required />
+              개인정보 수집·이용에 동의합니다 (필수)
+            </label>
+            {(validation || status === 'error') && <div role="alert">{validation ||
+              '접수 여부를 확인하지 못했습니다. 다시 시도하거나 02-790-0799로 전화해 주세요.'}</div>}
+            <button type="submit">{status === 'sending' ? '접수 중…' : '전화 상담 요청하기'}</button>
+          </fieldset>
+        </form>
+      )}
+    </details>
+  );
+}

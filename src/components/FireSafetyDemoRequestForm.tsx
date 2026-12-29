@@ -9,7 +9,7 @@ import FireSafetyInquiry from './FireSafetyInquiry';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { trackLeadConversion } from '../utils/leadAnalytics';
 import {
-  createDemoRequestPayload, EMPTY_DEMO_FORM, validateDemoForm,
+  prepareDemoRequest, EMPTY_DEMO_FORM, validateDemoForm,
   type DemoFormErrors, type DemoFormValues, type DemoRole,
 } from '../utils/fireSafetyDemo';
 import { demoRequestCopy, type DemoRequestFormTranslation } from './fireSafetyDemoRequestCopy';
@@ -57,7 +57,7 @@ export default function FireSafetyDemoRequestForm({
   const validationTrackedRef = useRef(false);
   const busyRef = useRef(false);
   const honeypotRef = useRef<HTMLInputElement>(null);
-  const attemptRef = useRef<{ fingerprint: string; id: string } | null>(null);
+  const attemptRef = useRef<ReturnType<typeof prepareDemoRequest> | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => controllerRef.current?.abort(), []);
@@ -125,13 +125,8 @@ export default function FireSafetyDemoRequestForm({
     controllerRef.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 25000);
     try {
-      // Retrying an unchanged application reuses its ID, including a lost response.
-      const normalized = createDemoRequestPayload(values, '');
-      const fingerprint = JSON.stringify(normalized);
-      if (attemptRef.current?.fingerprint !== fingerprint) {
-        attemptRef.current = { fingerprint, id: crypto.randomUUID() };
-      }
-      const payload = { ...normalized, id: attemptRef.current.id };
+      const payload = prepareDemoRequest(values, attemptRef.current);
+      attemptRef.current = payload;
       const { error } = await supabase
         .from('fire_safety_demo_requests')
         .insert(payload)
