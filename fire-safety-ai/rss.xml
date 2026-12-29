@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>방재실 AI와 기존 관리대장, 어디까지 연동할까요?</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review</guid>
+      <pubDate>Tue, 29 Dec 2026 08:47:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ko" dir="ltr"><p>입주사가 “5층 회의실이 더워요”라고 전화합니다. 방재실은 엑셀에 적고 시설팀에 다시 전달합니다. 이 한 건을 다음 근무자가 인계받는 과정까지 따라가 보세요.</p><ol><li>챗봇이 위치와 증상을 접수한 뒤 방재실에서 다시 입력할 항목은 무엇인가요?</li><li>다음 근무자는 담당자와 마지막 조치 내용을 어디서 확인하나요?</li><li>기존 시스템과 연결하려면 어떤 추가 개발이 필요하며 초기 비용과 월 운영비는 각각 얼마인가요?</li></ol><strong>시연 문의 예시</strong><blockquote>오피스 한 곳에서 엑셀 관리대장을 계속 쓰려고 합니다. 냉방 민원 한 건을 다음 근무자에게 넘길 때까지 시연해 주세요. 수기로 남는 작업과 연동 비용도 궁금합니다.</blockquote><p><a class="button" href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_launch&amp;utm_content=integration_ko&amp;topic=cost#demo-request">온라인 시연 신청</a> · 
+        <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=facilities_feed&amp;utm_medium=rss&amp;utm_campaign=fire_safety_launch&amp;utm_content=integration_ko&amp;topic=cost#proposal-request">이메일로 제안서 받기 <bdi dir="ltr">(PDF)</bdi></a></p></div>]]></description>
+    </item>
+    <item>
       <title>냉방 민원 교대 인계 27초 영상 실습 · MP4</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/demo-video/#captioned-video</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/demo-video/#captioned-video</guid>
@@ -100,6 +108,7 @@
       <div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/">교대 인계표와 엑셀</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/adoption-guide/">시설관리 AI 도입 체크리스트</a>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review">방재실 AI와 기존 관리대장, 어디까지 연동할까요?</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 냉방 민원 시연 보기</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=maintenance_request_form&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">온라인 시연 신청</a>
       </div>
@@ -172,6 +181,7 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=faq_manual_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">온라인 시연 신청</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 시연 영상 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">반복 문의 응대 업무량 계산기</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review">방재실 AI와 기존 관리대장, 어디까지 연동할까요?</a>
         </div>
       </section>
     </div>]]></description>
@@ -365,6 +375,9 @@
         <p>반복 문의와 현장 확인 민원 유형을 하나씩 골라 시연에서 확인해 보세요. 첫 신청에는 매뉴얼이나 실제 민원 자료가 필요하지 않으며, 신청 후 이메일로 온라인 시연 일정을 조율합니다.</p>
         <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=adoption_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch#demo-request">온라인 시연 신청</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/#proposal-request">제안서(PDF 7쪽) 이메일로 받기</a>
+        </div>
+        <div>
           <a href="https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/">방재실 교대 인계 체크리스트 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 냉방 민원 시연 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/after-hours-hvac-request/">야간·휴일 냉난방 연장 운전 신청서</a>
@@ -438,6 +451,7 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=handoff_checklist&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch#product-demo">민원 처리 데모 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 데모 영상 자세히 보기</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/adoption-guide/">시설관리 민원 접수 시스템 도입 체크리스트</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/resources/#integration-review">방재실 AI와 기존 관리대장, 어디까지 연동할까요?</a>
         </div>
       </div>
       
