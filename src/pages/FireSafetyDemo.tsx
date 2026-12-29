@@ -83,6 +83,7 @@ export default function FireSafetyDemo({ language, page, copy }: {
                 <CalendarDays size={18} aria-hidden="true" />{copy?.request ?? demoRequestCopy.ko.heading}
               </DemoRequestButton>
               <div className="fa-reference-links">
+                {code === 'ko' && <a href={link(path) + '#callback-request'}>도입 비용을 전화로 문의하기</a>}
                 <a className="fa-request-link" href={requestLink(language, search, true)}>{copy?.formAction ?? '시연 신청 페이지로 이동'}</a>
                 <a id="captioned-video" href={labels.download.url} type="video/mp4" download>{labels.download.label}</a>
                 <a href={link(language.handoverPath)}>{labels.handover}</a>

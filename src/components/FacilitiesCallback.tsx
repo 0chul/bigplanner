@@ -3,6 +3,7 @@ import { ChevronDown, PhoneIncoming } from 'lucide-react';
 import { supabase } from '../supabase';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { createRequestId } from '../utils/fireSafetyDemo';
+import { referral } from '../utils/fireSafetyNavigation';
 
 const topics = ['초기 구축비와 월 운영비', '기존 관리대장 연동 범위와 비용', '한 건물에서 먼저 시범 운영하는 방법'];
 
@@ -21,6 +22,32 @@ export default function FacilitiesCallback() {
   const started = useRef(false);
   const attempt = useRef<{id: string; key: string} | null>(null);
   const receipt = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLDetailsElement>(null);
+  const source = useRef('pricing');
+
+  useEffect(() => {
+    let frame = 0;
+    function showCallback() {
+      cancelAnimationFrame(frame);
+      if (location.hash !== '#callback-request') return;
+      frame = requestAnimationFrame(() => {
+        const node = section.current;
+        if (!node) return;
+        const campaign = referral(location.search, 'ko');
+        source.current = campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'quote_mobile'
+          ? 'naver_quote' : 'callback_link';
+        node.open = true;
+        node.querySelector('summary')?.focus({preventScroll: true});
+        node.scrollIntoView({block: 'start'});
+      });
+    }
+    showCallback();
+    window.addEventListener('hashchange', showCallback);
+    return () => {
+      window.removeEventListener('hashchange', showCallback);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (status === 'sent' && receipt.current?.closest('details[open]')) {
@@ -58,10 +85,10 @@ export default function FacilitiesCallback() {
       if (error && !(error.code === '23505' && error.message.includes('inquiries_pkey'))) throw error;
       attempt.current = null;
       setStatus('sent');
-      trackFireSafetyEvent('callback_success', {source: 'pricing'});
+      trackFireSafetyEvent('callback_success', {source: source.current});
     } catch {
       setStatus('error');
-      trackFireSafetyEvent('callback_error', {source: 'pricing'});
+      trackFireSafetyEvent('callback_error', {source: source.current});
     } finally {
       busy.current = false;
       window.clearTimeout(timer);
@@ -69,8 +96,11 @@ export default function FacilitiesCallback() {
   }
 
   return (
-    <details className="fa-callback" onToggle={e => {
-      if (e.currentTarget.open) trackFireSafetyEvent('callback_open', {source: 'pricing'});
+    <details className="fa-callback" id="callback-request" ref={section} onToggle={e => {
+      if (e.currentTarget.open) trackFireSafetyEvent('callback_open', {source: source.current});
+      else if (location.hash === '#callback-request') {
+        history.replaceState(history.state, '', location.pathname + location.search + '#cost-inquiry');
+      }
     }}>
       <summary>
         <PhoneIncoming size={17} aria-hidden="true" />
@@ -86,7 +116,7 @@ export default function FacilitiesCallback() {
             if (status === 'error') setStatus('idle');
             if (!started.current) {
               started.current = true;
-              trackFireSafetyEvent('callback_start', {source: 'pricing'});
+              trackFireSafetyEvent('callback_start', {source: source.current});
             }
           }}>
           <fieldset disabled={status === 'sending'}>

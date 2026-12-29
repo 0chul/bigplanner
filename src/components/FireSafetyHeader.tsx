@@ -24,7 +24,7 @@ type HeaderProps = {
 };
 
 const sections = ['workflow', 'product-demo', 'benefits', 'case-study', 'process'];
-const koreanNav = ['민원 처리 과정', '챗봇 대화', '도입 효과', '구축 사례', '도입 절차'];
+const koreanNav = ['민원 처리 과정', '챗봇 대화', '도입 효과', '구축 사례', '비용·절차'];
 
 export default function FireSafetyHeader({ language, page, copy, title, description, faqs, process }: HeaderProps) {
   const [open, setOpen] = useState<'languages' | 'menu' | null>(null);
@@ -162,6 +162,7 @@ export default function FireSafetyHeader({ language, page, copy, title, descript
         </div>
         {open === 'menu' && <nav id="fa-mobile-menu" className="fa-mobile-menu" aria-label={copy?.service ?? '모바일 서비스 메뉴'}>
           {sectionLinks(true)}
+          {code === 'ko' && <a href="#callback-request" onClick={() => setOpen(null)}>전화 상담 요청<ArrowUpRight size={15} aria-hidden="true" /></a>}
           <a href={guideLink(language.resourcesPath, search, code)}>{resources.links[code].library}</a>
           <DemoRequestButton source="mobile_menu" onOpen={() => {
             menuButton.current?.focus({ preventScroll: true });

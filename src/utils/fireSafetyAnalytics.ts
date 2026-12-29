@@ -6,6 +6,7 @@ type FireSafetyEvent =
   | 'contact_phone_click'
   | 'contact_email_copy'
   | 'callback_open'
+  | 'callback_link'
   | 'callback_start'
   | 'callback_success'
   | 'callback_error'

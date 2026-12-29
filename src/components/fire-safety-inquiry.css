@@ -42,6 +42,7 @@
 :is(.fa-request-form, .fa-demo-options) :is(.fa-inquiry-actions, .fa-inquiry-address) { justify-content: center; }
 .fa-demo-options .fa-inquiry { color: #d1d5db; --fa-signal: white; margin-top: 0; }
 .fa-callback {
+  scroll-margin-top: 24px;
   margin-top: 12px;
   font-size: 15px;
   line-height: 1.55;
@@ -60,6 +61,7 @@
   list-style: none;
 }
 .fa-callback summary::-webkit-details-marker { display: none; }
+.fire-ai .fa-callback summary:focus-visible { outline-offset: -4px; border-radius: 10px; }
 .fa-callback summary svg:last-child { margin-left: auto; }
 .fa-callback[open] summary svg:last-child { transform: rotate(180deg); }
 .fa-callback fieldset, .fa-call-success {
