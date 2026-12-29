@@ -148,6 +148,60 @@ try {
         .map(node => [node.dataset.scenario, node.textContent])),
     };
   });
+  async function checkSiteWork(label) {
+    const expectPeak = async (total, state, fte) => {
+      const peak = await page.$eval('#maintenance-staffing', panel => ({
+        total: panel.querySelector('[data-site="peak-total"]').textContent.trim(),
+        fte: panel.querySelector('[data-site="peak-fte"]').textContent.trim(),
+        state: panel.querySelector('[data-site="peak-balance"]').dataset.state,
+        overflow: panel.scrollWidth - panel.clientWidth,
+      }));
+      assert.ok(peak.overflow <= 1, label + ' site workload overflow');
+      assert.equal(peak.state, state, label);
+      if (state === 'invalid') assert.equal(peak.total, '—', label);
+      else checkValues(peak, fte === undefined ? { total } : { total, fte }, label);
+    };
+    await expectPeak(162, 'short', 1.013);
+    const insight = () => page.$eval('.staffing-insight', node => ({
+      text: node.innerText, hidden: node.hidden, exceeds: node.dataset.exceeds, covered: node.dataset.covered,
+    }));
+    assert.match((await insight()).text, /22\.2/);
+    await edit('eligible', 0);
+    assert.equal((await insight()).text, (await insight()).exceeds);
+    await edit('eligible', 60);
+    const target = new URL(await page.$eval('.staffing-demo', link => link.href));
+    assert.equal(target.searchParams.get('utm_content'), label.split(' ')[0] + '_site');
+    assert.equal(target.searchParams.size, 4);
+    await page.click('[data-site-copy]');
+    const summary = (await read()).copies.at(-1);
+    assert.match(summary, /22\.2/);
+    assert.match(summary, /#maintenance-staffing/);
+    assert.doesNotMatch(summary, /utm_|siteCapacity=|undefined/);
+    await edit('repairJobs', 31);
+    await expectPeak(160, 'even', 1);
+    assert.equal((await insight()).text, (await insight()).covered);
+    await edit('siteCapacity', 159.9);
+    await expectPeak(160, 'short');
+    await edit('inspectionJobs', 30.5);
+    await expectPeak(null, 'invalid');
+    await edit('inspectionJobs', 30);
+    await edit('inspectionHours', 2.5);
+    await expectPeak(155, 'remaining');
+    await edit('repairHours', -1);
+    await expectPeak(null, 'invalid');
+    assert.equal((await insight()).hidden, true);
+    assert.equal(await page.$eval('[data-site-copy]', button => button.disabled), true);
+    await page.click('[data-workload-reset]');
+    await expectPeak(162, 'short', 1.013);
+    await edit('requests', 30);
+    await expectPeak(171, 'short');
+    await edit('minutes', 1);
+    await expectPeak(157.5, 'remaining');
+    await edit('requests', '');
+    await expectPeak(null, 'invalid');
+    await page.click('[data-workload-reset]');
+    await expectPeak(162, 'short', 1.013);
+  }
   assert.equal(fireSafetyLanguages.length, 17);
   for (const lang of fireSafetyLanguages) {
     const { code, workloadPath, workloadEmbedPath } = lang;
@@ -186,8 +240,11 @@ try {
       if (process.env.CAPTURE_WORKLOAD && ['ko', 'ar', 'en'].includes(code)) {
         await page.screenshot({path:'coverage/workload-' + code + '-' + width + '.png'});
       }
+      if (['ko', 'en'].includes(code)) await checkSiteWork(label);
+      else assert.equal(await page.$('#maintenance-staffing'), null, label);
       await visit(workloadEmbedPath);
       await checkQuickHidden(page, label + ' embed');
+      assert.equal(await page.$('#maintenance-staffing'), null, label + ' embed');
       assert.equal(await page.$('#busy-days'), null, label + ' embed must remain compact');
       assert.equal(await page.$('a[href$="#cost-inquiry"], [name="teamHours"], [data-balance]'), null, label + ' full page only');
       await edit('requests', 25);

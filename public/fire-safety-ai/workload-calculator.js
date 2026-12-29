@@ -30,6 +30,10 @@
   const fullTime = new Intl.NumberFormat(numberLocales, { maximumFractionDigits: 3 });
   const smallNumber = new Intl.NumberFormat(numberLocales, { maximumSignificantDigits: 2 });
   const inputNumber = new Intl.NumberFormat(numberLocales, { useGrouping: false });
+  const site = document.querySelector('[data-site-live]');
+  const siteInputs = site ? [...site.querySelectorAll('input')] : [];
+  const siteCopy = site?.querySelector('[data-site-copy]');
+  const siteHours = new Intl.NumberFormat(numberLocales, { maximumFractionDigits: 2 });
   const manual = new Set();
   let revision = 0;
 
@@ -46,8 +50,11 @@
     }
     if (!balanceLabels) return;
     // Compare integer tenths of a minute so an exact match cannot look like a shortfall.
-    const difference = Math.round(available * 10) * 60 - tenthsOfMinutes;
     const cell = comparison.querySelector('[data-balance="' + prefix + '"]');
+    showBalance(cell, Math.round(available * 10) * 60 - tenthsOfMinutes, formatter);
+  }
+
+  function showBalance(cell, difference, format) {
     if (!Number.isFinite(difference)) {
       cell.dataset.state = 'invalid';
       cell.textContent = '—';
@@ -57,7 +64,7 @@
     } else {
       const size = Math.abs(difference) / 600;
       const number = document.createElement('bdi');
-      number.textContent = (size < 0.1 ? smallNumber : formatter).format(size);
+      number.textContent = (size < 0.1 ? smallNumber : format).format(size);
       cell.dataset.state = difference > 0 ? 'remaining' : 'short';
       const suffix = balanceLabels[cell.dataset.state];
       const unit = document.documentElement.lang === 'en' && number.textContent === '1'
@@ -66,12 +73,55 @@
     }
   }
 
+  function renderSite(usual, peak, minutes, eligible, staffHours) {
+    const [inspections, perInspection, repairs, perRepair, budget] = siteInputs.map(readInput);
+    // All sums and comparisons use integer tenths of a minute. The allowance in
+    // the enquiry-only comparison is independent and is never added to this budget.
+    const jobs = (inspections * Math.round(perInspection * 10) + repairs * Math.round(perRepair * 10)) * 60;
+    const capacity = Math.round(budget * 10) * 60;
+    const perEnquiry = Math.round(minutes * 10);
+    const cell = key => site.querySelector('[data-site="' + key + '"]');
+    const valid = [usual, peak, jobs, capacity, perEnquiry, staffHours].every(Number.isFinite);
+    site.querySelector('#site-invalid').hidden = valid;
+    siteCopy.disabled = !valid;
+    for (const [prefix, count] of [['typical', usual], ['peak', peak]]) {
+      const enquiry = count * perEnquiry;
+      const total = jobs + enquiry;
+      const values = { enquiry: enquiry / 600, jobs: jobs / 600, total: total / 600,
+        fte: total / (Math.round(staffHours * 10) * 60) };
+      for (const [key, n] of Object.entries(values)) {
+        const format = n > 0 && n < 0.01 ? smallNumber : key === 'fte' ? fullTime : siteHours;
+        cell(prefix + '-' + key).textContent = valid ? format.format(n) : '—';
+      }
+      showBalance(cell(prefix + '-balance'), valid ? capacity - total : NaN, siteHours);
+    }
+    const insight = site.querySelector('[data-gap]');
+    insight.hidden = !valid;
+    if (!valid) {
+      insight.textContent = '';
+      return;
+    }
+    const gap = jobs + peak * perEnquiry - capacity;
+    const reviewCount100 = peak * eligible;
+    if (gap <= 0) insight.textContent = insight.dataset.covered;
+    else if (gap * 100 > reviewCount100 * perEnquiry) insight.textContent = insight.dataset.exceeds;
+    else {
+      // A threshold for a pilot, never a claim of actual savings.
+      const seconds = gap * 600 / reviewCount100;
+      const value = (seconds < 0.1 ? smallNumber : formatter).format(seconds);
+      const message = insight.dataset.gap.replace('{seconds}', value);
+      insight.textContent = value === '1' ? message.replace('1 seconds', '1 second') : message;
+    }
+  }
+
   function renderComparison([requests, minutes, days, eligible], staffHours, valid) {
     revision++;
-    comparison.querySelector('.scenario-copy [role="status"]').textContent = '';
-    const backup = comparison.querySelector('textarea');
-    backup.hidden = true;
-    backup.value = '';
+    for (const button of [meeting, siteCopy].filter(Boolean)) {
+      button.parentElement.querySelector('[role="status"]').textContent = '';
+      const backup = button.parentElement.querySelector('textarea');
+      backup.hidden = true;
+      backup.value = '';
+    }
     // Keep initial examples usable for small sites. Never overwrite a manually edited assumption.
     if (Number.isFinite(days)) {
       busyDays.dataset.workloadMax = String(days);
@@ -96,19 +146,28 @@
     const peak = usual + (onBusyDay - requests) * peakDays;
     showScenario('typical', usual, minutes, eligible, staffHours, available);
     showScenario('peak', peak, minutes, eligible, staffHours, available);
+    if (site) renderSite(usual, peak, minutes, eligible, staffHours);
     meeting.disabled = !valid || !peakValid || !teamValid || !Number.isFinite(staffHours);
   }
 
-  function meetingSummary() {
+  function meetingSummary(panel) {
     const title = document.querySelector('#calculator-title').textContent;
-    const assumptions = [...inputs, hours, busyDays, busyCount, teamHours].filter(Boolean).map(input =>
+    const includeSite = panel === site;
+    const budgetFields = includeSite ? siteInputs : [teamHours];
+    const assumptions = [...inputs, hours, busyDays, busyCount, ...budgetFields].filter(Boolean).map(input =>
       input.labels[0].querySelector('span').textContent + ' · ' + input.value.trim());
-    const columns = Array.from(comparison.querySelectorAll('thead th'), (head, i) => {
-      const entries = Array.from(comparison.querySelectorAll('tbody tr'), row =>
+    const columns = Array.from(panel.querySelectorAll('thead tr > :not(:first-child)'), (head, i) => {
+      const entries = Array.from(panel.querySelectorAll('tbody tr'), row =>
         row.cells[0].textContent + ' · ' + row.cells[i + 1].textContent);
       return [head.textContent, ...entries].join('\n');
     });
     const canonical = document.querySelector('link[rel="canonical"]').href;
+    if (includeSite) {
+      const demo = document.querySelector('.staffing-demo');
+      return [title, assumptions.join('\n'), ...columns, site.querySelector('[data-gap]').textContent,
+        document.querySelector('.staffing-note').textContent, 'BigPlanner Partners · ' + canonical + '#maintenance-staffing',
+        demo.textContent + ' · ' + new URL(demo.pathname + demo.hash, canonical).href].join('\n\n');
+    }
     const contacts = Array.from(comparison.querySelectorAll('a[href$="#proposal-request"], a[href$="#cost-inquiry"]'),
       link => link.textContent + ' · ' + new URL(link.pathname + link.hash, canonical).href);
     const notes = Array.from(comparison.querySelectorAll('.scenario-note'), el => el.textContent);
@@ -175,13 +234,17 @@
         render();
       });
     }
-    meeting.hidden = false;
-    meeting.addEventListener('click', async () => {
-      if (meeting.disabled) return;
-      const text = meetingSummary();
+    bindCopy(meeting, comparison);
+    if (site) bindCopy(siteCopy, site);
+  }
+  function bindCopy(button, panel) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      const text = meetingSummary(panel);
       const version = revision;
-      const backup = comparison.querySelector('textarea');
-      const status = comparison.querySelector('.scenario-copy [role="status"]');
+      const backup = button.parentElement.querySelector('textarea');
+      const status = button.parentElement.querySelector('[role="status"]');
       try {
         await navigator.clipboard.writeText(text);
         if (version === revision) {
@@ -205,4 +268,9 @@
   });
   fields.disabled = false;
   render();
+  if (site) {
+    for (const input of siteInputs) input.addEventListener('input', render);
+    document.querySelector('[data-site-static]').hidden = true;
+    site.hidden = false;
+  }
 })();

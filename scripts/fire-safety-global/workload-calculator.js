@@ -91,7 +91,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   ${embedded ? '' : shareAssets}
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261230a"></script>
   <style>${styles}
     .calculator-wrap { width: min(64rem, 100% - 2rem); margin-inline: auto; }
     html[lang="ko"] .calculator-wrap { word-break: keep-all; }
@@ -222,7 +222,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <p>${escapeHtml(capacity.note)}</p>
       </section>
       ${comparisonPanel({ code, copy, numberFormat, product, campaign })}
-      ${staffingSection(code, requestUrl)}`}
+      ${staffingSection(code, requestUrl.replace(`utm_content=${code.toLowerCase()}`, `utm_content=${code.toLowerCase()}_site`))}`}
       ${embedded ? `<div class="links">
         <a class="button" href="${escapeHtml(embeddedRequestUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.request)}</a>
         <a href="${escapeHtml(embeddedCalculatorUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.open)} · <span lang="en">BigPlanner Partners</span></a>

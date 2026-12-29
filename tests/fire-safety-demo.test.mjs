@@ -131,7 +131,10 @@ test('staffing planner downloads disclose tab languages and only those tabs can 
     assert.equal(Boolean(staffingJump(code)), localized);
     assert.equal(Boolean(section), localized);
     assert.equal(Boolean(article), localized);
+    const siteTags = { ...tags, utm_source: 'workload_calculator', utm_content: code.toLowerCase() + '_site' };
+    assert.deepEqual(publishedCampaign(new URLSearchParams({ ...siteTags, siteCapacity: '160' })), localized ? siteTags : undefined);
     if (!localized) continue;
+    assert.ok(article.body.includes('22.2'));
     assert.equal(article.url, url + '#maintenance-staffing');
     assert.ok(publicationDate(article.url) > publicationDate(url));
     assert.ok(article.body.includes(siteOrigin + staffingFile));
