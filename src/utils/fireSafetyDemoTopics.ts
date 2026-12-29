@@ -93,6 +93,15 @@ const labels: Record<string, TopicCopy> = {
   },
 };
 
+const parkingHandover: Record<string, string> = {
+  ko: '방문 차량 등록 안내와 차단기가 열리지 않을 때의 현장 인계',
+  en: 'Visitor registration and staff follow-up when the parking barrier won’t open',
+  de: 'Besucherfahrzeuge anmelden und melden, wenn sich die Schranke nicht öffnet',
+  fr: 'Enregistrer un véhicule visiteur et signaler une barrière bloquée au personnel',
+  ja: '来訪車両の登録案内と駐車場のゲートが開かない場合の担当者への引き継ぎ',
+  'zh-Hant': '訪客車輛登記指引及車閘未能開啟時的職員跟進安排',
+};
+
 const hotelCooling: Record<string, string> = {
   ko: '호텔 객실 냉방 불편 접수와 프런트·시설팀 인계',
   en: 'Handing a hotel room cooling issue from the front desk to engineering',
@@ -141,8 +150,15 @@ const cleaningTopics: Record<string, string> = {
   pt: 'Limpeza feita, vistoria pendente. Comparar tempos de passagem de turno com ligações de retorno.',
 };
 
+// Only a matching guide and example should offer pricing alongside that case.
+export function isGuideCase(locale: string, topic?: DemoTopic, source?: string) {
+  return (source === 'hotel_desk' && topic === 'cooling' && !!hotelCooling[locale])
+    || (source === 'visitor_parking' && topic === 'parking' && !!parkingHandover[locale]);
+}
+
 export function topicCopy(locale: string, source?: string) {
   const copy = { ...(labels[locale] ?? labels.ko), cleaning: cleaningTopics[locale] ?? cleaningTopics.ko };
+  if (source === 'visitor_parking' && parkingHandover[locale]) return { ...copy, parking: parkingHandover[locale] };
   if (source === 'site_handover' && handoverTopics[locale]) return { ...copy, repeat: handoverTopics[locale] };
   if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
   if (source === 'maintenance_plan') {

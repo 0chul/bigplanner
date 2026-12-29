@@ -3,7 +3,7 @@ import {
   ArrowLeft, ArrowRight, BotMessageSquare, Building2, CalendarDays, Check, CheckCircle2,
   ChevronDown, ChevronRight, Ellipsis, Headphones, LoaderCircle, Mail, Pencil, Plus, X,
 } from 'lucide-react';
-import { appendDemoTopic, demoTopics, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
+import { appendDemoTopic, demoTopics, isGuideCase, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { referral } from '../utils/fireSafetyNavigation';
 import { supabase } from '../supabase';
 import FireSafetyInquiry, { CallbackLink } from './FireSafetyInquiry';
@@ -46,7 +46,8 @@ export default function FireSafetyDemoRequestForm({
   const chat = demoConversation[locale];
   const source = typeof window !== 'undefined'
     ? referral(window.location.search, locale)?.utm_source : undefined;
-  const topics = topicCopy(locale, topic === 'cooling' || topic === 'repeat' ? source : undefined);
+  const guideCase = isGuideCase(locale, topic, source);
+  const topics = topicCopy(locale, guideCase || topic === 'cooling' || topic === 'repeat' ? source : undefined);
   // referral() validates the published campaign. Only its fixed source label
   // belongs in event properties, never the query or a visitor's answers.
   const attribution: Record<string, string> = source ? { source } : {};
@@ -216,7 +217,7 @@ export default function FireSafetyDemoRequestForm({
   const priceFirst = values.interests.split('\n', 1)[0] === pricing.preference;
   const withPrice = pricing.preference + (values.interests ? '\n' + values.interests : '');
   const noRoom = !priceFirst && withPrice.length > 1000;
-  const preference = (topic === 'cost' || priceFirst) && (
+  const preference = (topic === 'cost' || guideCase || priceFirst) && (
     <div className="fa-price-preference">
       <label className="fa-form-check" htmlFor="fa-price-first">
         <input id="fa-price-first" type="checkbox" autoComplete="off" checked={priceFirst}
@@ -380,7 +381,7 @@ export default function FireSafetyDemoRequestForm({
                     <div className="fa-form-field">
                       <label htmlFor="fa-demo-interests">{copy.interests}</label>
                       <div className="fa-topic-choices" role="group" aria-label={topics.add}>
-                        {demoTopics.filter(id => id !== topic).map(id => topicButton(id))}
+                        {demoTopics.filter(id => id !== topic && !(priceFirst && id === 'cost')).map(id => topicButton(id))}
                       </div>
                       <textarea {...fieldAttributes('interests', 'fa-demo-interests-hint')} name="interests" rows={3} maxLength={1000}
                         placeholder={copy.interestsPlaceholder} value={values.interests} onChange={e => update('interests', e.target.value)} />

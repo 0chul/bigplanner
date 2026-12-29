@@ -19,6 +19,8 @@ page.on('request', r => {
   return r.url().startsWith(origin + '/') && r.method() === 'GET' ? r.continue() : r.abort();
 });
 const mobile = { width: 390, height: 844 };
+const prices = JSON.parse(readFileSync(new URL('../src/data/fireSafetyPriceFirst.json',import.meta.url),'utf8'));
+const price = '#fa-price-first';
 const hotelWords = { ko: /호텔|객실/, en: /hotel|guest room/i, ja: /客室/, 'zh-Hant': /客房/,
   de: /Hotelzimmer/i, fr: /chambre/, it: /camera/, es: /habitación/, pt: /quarto/, nl: /hotelkamer/,
   he: /חדר המלון/, ar: /الغرفة/, nb: /hotellrom/i, da: /hotelværel/i, sv: /hotellrum/i,
@@ -105,6 +107,8 @@ for (const {code,path,feedPath,direction='ltr'} of langs){
  await page.waitForSelector('#fa-scenario-1[aria-current="step"]', { visible: true });
  assert.equal(new URL(page.url()).hash, '#sample-cooling');
  await openLocal(demo);
+ await page.waitForSelector(price, { visible: true });
+ assert.equal(await page.$eval(price, el => el.checked), false);
  await page.locator('button[name="role"][value="site"]').click();
  await page.waitForFunction(() => window.dataLayer?.some(e =>
    e[1] === 'fire_safety_demo_form_start' && e[2]?.source === 'hotel_desk'));
@@ -115,12 +119,19 @@ for (const {code,path,feedPath,direction='ltr'} of langs){
  await page.locator('.fa-form-next').click();
  const suggestion = '.fa-topic-suggestion [data-topic="cooling"]';
  await page.waitForSelector(suggestion, { visible: true });
+ assert.equal(await page.$eval(price, el => el.checked), false);
+ assert.equal(await page.$eval('#fa-demo-consent', el => el.checked), false);
  assert.match(await page.$eval(suggestion, el => el.textContent), hotelWords[code]);
  assert.equal(await page.$eval('#fa-demo-interests', el => el.value), '');
  await page.click(suggestion);
  const chosen = await page.$eval('#fa-demo-interests', el => el.value);
  assert.match(chosen, hotelWords[code]);
  assert.equal(chosen, await page.$eval(suggestion, el => el.getAttribute('aria-label')));
+ await page.locator(price).click();
+ assert.equal(await page.$eval('#fa-demo-interests', el => el.value), prices[code].preference + '\n' + chosen);
+ assert.equal(await page.$eval('#fa-demo-consent', el => el.checked), false);
+ await page.locator(price).click();
+ assert.equal(await page.$eval('#fa-demo-interests', el => el.value), chosen);
  assert.equal(await page.$eval('#fa-demo-consent', el => el.checked), false);
  if (code === 'ko') {
    await openLocal(callbacks[0]);

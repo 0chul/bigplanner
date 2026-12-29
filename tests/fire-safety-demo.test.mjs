@@ -16,7 +16,7 @@ import { directoryEntry, productDirectory, referral, guideLink } from '../src/ut
 import { compareHandover } from '../public/fire-safety-ai/handover-time.js';
 import { staffingArticle, staffingDownload, staffingFile, staffingJump, staffingSection } from '../scripts/fire-safety-global/maintenance-staffing.js';
 import { publicationDate } from '../scripts/fire-safety-global/publication-dates.js';
-import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
+import { appendDemoTopic, demoTopics, directTopic, isGuideCase, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
 test('Library tags reject unknown labels, duplicates and cross-campaign destinations', () => {
   for (const [campaign, content] of [
@@ -53,6 +53,30 @@ test('Only published hotel locales suggest the room handover example and preserv
     tags.append('utm_source', 'private');
     assert.equal(publishedCampaign(tags), undefined);
     assert.deepEqual(topicCopy(code, 'other'), normal);
+  }
+});
+
+test('Only the matching visitor parking and hotel cases can combine the guide topic and a price request', () => {
+  const parking = new Set(['ko', 'en', 'ja', 'zh-Hant', 'de', 'fr']);
+  for (const code of ['ko', ...fireSafetyTranslations.map(lang => lang.code)]) {
+    const tags = new URLSearchParams({utm_source: 'visitor_parking', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global',
+      utm_content: code.toLowerCase(), topic: 'parking', issue: 'PrivateQA'});
+    const source = referral('?' + tags, code)?.utm_source;
+    const normal = topicCopy(code);
+    const copy = topicCopy(code, source);
+    assert.equal(isGuideCase(code, 'parking', source), parking.has(code));
+    assert.equal(copy.parking !== normal.parking, parking.has(code));
+    assert.deepEqual({ ...copy, parking: normal.parking }, normal);
+    assert.doesNotMatch(copy.parking, /PrivateQA/);
+    assert.equal(isGuideCase(code, 'cooling', 'hotel_desk'), true);
+    for (const other of ['hotel_desk', 'faq_manual_guide', 'product_demo', undefined]) {
+      assert.equal(isGuideCase(code, 'parking', other), false);
+    }
+    assert.equal(isGuideCase(code, 'cooling', 'visitor_parking'), false);
+    assert.equal(isGuideCase(code, 'repeat', 'hotel_desk'), false);
+    tags.append('utm_source', 'visitor_parking');
+    assert.equal(isGuideCase(code, 'parking', referral('?' + tags, code)?.utm_source), false);
   }
 });
 

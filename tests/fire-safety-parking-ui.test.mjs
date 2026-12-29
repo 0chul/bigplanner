@@ -10,6 +10,9 @@ assert.ok(['127.0.0.1', 'localhost'].includes(hostname));
 const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || (existsSync(chrome) ? chrome : undefined), args:['--disable-background-networking'] });
 const dist = file => readFileSync(new URL('../dist'+file, import.meta.url), 'utf8');
+const prices = JSON.parse(readFileSync(new URL('../src/data/fireSafetyPriceFirst.json',import.meta.url),'utf8'));
+const price = '#fa-price-first';
+const barriers = {ko:/차단기/, en:/barrier/i, fr:/barrière/i, de:/Schranke/i, ja:/ゲート/, 'zh-Hant':/閘/};
 const errors = [];
 try {
   const p = await browser.newPage();
@@ -87,6 +90,8 @@ try {
     await open(sample);
     await p.waitForSelector('#fa-scenario-0[aria-current="step"]');
     await open(demo);
+    await p.waitForSelector(price,{visible:true});
+    assert.equal(await p.$eval(price,e=>e.checked),false);
     await p.locator('button[name="role"][value="site"]').click();
     await p.waitForFunction(()=>window.dataLayer?.some(e=>e[1]==='fire_safety_demo_form_start' && e[2]?.source==='visitor_parking'));
     await p.locator('#fa-demo-company').fill('QA');
@@ -94,7 +99,20 @@ try {
     await p.locator('#fa-demo-name').fill('QA');
     await p.locator('#fa-demo-email').fill('qa@example.invalid');
     await p.locator('.fa-form-next').click();
-    await p.waitForSelector('.fa-topic-suggestion [data-topic="parking"]',{visible:true});
+    const suggestion = '.fa-topic-suggestion [data-topic="parking"]';
+    await p.waitForSelector(suggestion,{visible:true});
+    assert.equal(await p.$eval(price,e=>e.checked),false);
+    assert.equal(await p.$eval('#fa-demo-consent',e=>e.checked),false);
+    assert.equal(await p.$eval('#fa-demo-interests',e=>e.value),'');
+    await p.locator(suggestion).click();
+    const chosen = await p.$eval('#fa-demo-interests',e=>e.value);
+    assert.match(chosen,barriers[code]);
+    assert.equal(chosen,await p.$eval(suggestion,e=>e.getAttribute('aria-label')));
+    await p.locator(price).click();
+    assert.equal(await p.$eval('#fa-demo-interests',e=>e.value),prices[code].preference+'\n'+chosen);
+    assert.equal(await p.$eval('#fa-demo-consent',e=>e.checked),false);
+    await p.locator(price).click();
+    assert.equal(await p.$eval('#fa-demo-interests',e=>e.value),chosen);
     assert.equal(await p.$eval('#fa-demo-consent',e=>e.checked),false);
     if (code==='ko') {
       await open(callback);
