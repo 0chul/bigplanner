@@ -1,4 +1,6 @@
 #cost-inquiry { scroll-margin-top: 112px; }
+.fa-price-note .fa-quote-link { color: var(--fa-signal); margin-top: 4px; overflow-wrap: anywhere; }
+.fa-price-note .fa-quote-link + .fa-inquiry { margin-top: 6px; }
 .fa-process-grid .fa-section-heading { min-width: 0; }
 .fa-inquiry {
   margin-top: 18px;

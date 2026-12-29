@@ -23,9 +23,16 @@ try {
   await page.setRequestInterception(true);
   page.on('pageerror', e => violations.push(e.message));
   page.on('request', req => {
-    if (req.method() === 'GET' && new URL(req.url()).origin === base.origin) {
-      if (/87321|6254319|８７３２１|٦٢٥٤٣١٩/.test(decodeURI(req.url()))) violations.push('Scope left the page');
-      return req.continue();
+    if (req.method() === 'GET') {
+      if (/87321|6254319|８７３２１|٦٢٥٤٣١٩|qa@example\.invalid/i.test(decodeURIComponent(req.url()))) violations.push('Scope left the page');
+      const origin = new URL(req.url()).origin;
+      if (origin === base.origin) return req.continue();
+      // The existing product and demo pages also load fonts, analytics, public
+      // images and site settings. Block those reads without relaxing the RFQ.
+      if (!req.frame()?.url().includes('/quote-request/') && [
+        'https://cdn.jsdelivr.net','https://injrbniytgtubemniaps.supabase.co',
+        'https://www.googletagmanager.com','https://images.unsplash.com',
+      ].includes(origin)) return req.abort();
     }
     violations.push(req.method() + ' ' + new URL(req.url()).origin);
     return req.abort();
@@ -75,6 +82,18 @@ try {
       assert.equal(doc.compare,base.origin + adoptionPath + '#compare-costs',id);
       assert.equal(doc.contact,facilitiesEmail,id);
       assert.equal(doc.email,copy.email,id);
+      const direct = await page.$eval('#q-demo, #q-call', el => el.href);
+      const target = new URL(direct);
+      assert.equal(target.origin,base.origin,id);
+      assert.equal(target.pathname,code==='ko'?path:language.requestPath,id);
+      assert.equal(target.searchParams.get('utm_source'),'quote_request',id);
+      assert.equal(target.searchParams.get('utm_content'),code.toLowerCase(),id);
+      assert.ok(!direct.includes('PrivateQA') && !direct.includes('DiscardQA'),id);
+      if (code==='ko') assert.equal(target.hash,'#callback-request',id);
+      else assert.equal(target.searchParams.get('topic'),'cost',id);
+      await page.click('#q-address');
+      assert.equal(await page.evaluate(()=>window.rfqCopied),facilitiesEmail,id+' address copy');
+      assert.ok(await page.$eval('#q-address-status',el=>el.textContent.length>0),id);
       assert.ok(doc.overflow <= 1, id + ' initial overflow ' + doc.overflow);
       await page.click('header summary');
       assert.ok(await page.$eval('header nav', el => {
@@ -173,7 +192,38 @@ try {
         await page.screenshot({path:'coverage/rfq-'+code+'-'+width+'.png',fullPage:true});
       }
     }
-    console.log('PASS',code,'320, 1280, validation, selection, copy, local export, print and reset');
+    // Exercise the published links from the pricing panel and the Gist.
+    const params = new URLSearchParams({utm_source:'github_gist',utm_medium:'referral',
+      utm_campaign:code==='ko'?'fire_safety_launch':'fire_safety_global',utm_content:'rfq_'+code.toLowerCase()});
+    await page.goto(base.origin+path+'?'+params+'&email=PrivateQA#cost-inquiry',{waitUntil:'load'});
+    await page.waitForFunction(() => document.querySelector('#cost-inquiry .fa-quote-link')?.href.includes('rfq_'));
+    const entry = await page.$eval('.fa-quote-link', a=>a.href);
+    assert.equal(entry,base.origin+route+'?'+params,code+' pricing link');
+    await page.goto(entry+'&amount=DiscardQA',{waitUntil:'load'});
+    const next = new URL(await page.$eval('#q-demo, #q-call', a=>a.href));
+    if (code!=='ko') params.set('topic','cost');
+    assert.equal(next.searchParams.toString(),params.toString(),code+' published source');
+    await page.goto(next.href,{waitUntil:'load'});
+    if (code === 'ko') {
+      await page.waitForSelector('#callback-request[open] #fa-call-phone',{visible:true});
+      assert.equal(await page.$eval('#fa-call-phone',e=>e.value),'');
+    } else {
+      await page.waitForSelector('button[name="role"][value="site"]',{visible:true});
+      await page.click('button[name="role"][value="site"]');
+      await page.waitForSelector('#fa-demo-company',{visible:true});
+      await page.type('#fa-demo-company','QA');
+      await page.click('.fa-form-next');
+      await page.waitForSelector('#fa-demo-email',{visible:true});
+      await page.type('#fa-demo-name','QA');
+      await page.type('#fa-demo-email','qa@example.invalid');
+      await page.click('.fa-form-next');
+      await page.waitForSelector('.fa-topic-suggestion [data-topic="cost"]',{visible:true});
+      assert.equal(await page.$eval('#fa-demo-consent',e=>e.checked),false);
+      assert.equal(await page.$eval('#fa-demo-interests',e=>e.value),'');
+      assert.equal(await page.$eval('#fa-demo-buildingCount',e=>e.value),'');
+    }
+    assert.ok(!page.url().includes('DiscardQA')&&!page.url().includes('PrivateQA'));
+    console.log('PASS',code,'320, 1280, editor, copy, export, print, reset, direct quote links and campaign handoff');
   }
   assert.deepEqual(violations,[]);
 } finally {

@@ -11,6 +11,20 @@
   const status = get('q-status');
   const copy = get('q-copy');
   const addr = document.querySelector('.contact bdi').textContent;
+  const addressButton = get('q-address');
+  if (addressButton && typeof navigator.clipboard?.writeText === 'function') {
+    addressButton.hidden = false;
+    addressButton.addEventListener('click', async () => {
+      const result = get('q-address-status');
+      result.textContent = '';
+      try {
+        await navigator.clipboard.writeText(addr);
+        result.textContent = addressButton.dataset.done;
+      } catch {
+        window.getSelection()?.selectAllChildren(document.querySelector('.contact bdi'));
+      }
+    });
+  }
   const controls = [copy,get('q-save'),get('q-print'),get('q-email')];
   const languages = document.querySelector('header details');
   document.addEventListener('click', event => {

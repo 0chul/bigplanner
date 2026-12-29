@@ -217,6 +217,9 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
               <div className="fa-price-note" id="cost-inquiry">
                 <strong>{copy?.quoteTitle ?? '구축비와 운영비'}</strong>
                 <p>{copy?.quoteText ?? '관리 건물 수, 매뉴얼 분량, 시스템 연동 여부와 운영 지원 범위에 따라 견적을 드립니다.'}</p>
+                <a className="fa-text-link fa-quote-link" href={link(language.quotePath)}>
+                  <BookOpen size={18} aria-hidden="true" />{labels.quote}
+                </a>
                 <FireSafetyInquiry locale={code} source="pricing" />
                 {code === 'ko' && <FacilitiesCallback />}
               </div>

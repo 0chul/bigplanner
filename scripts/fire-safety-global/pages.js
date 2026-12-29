@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyEnglishOverviewPdf, fireSafetyHandoverAlternates, fireSafetyLanguages, fireSafetyTranslations, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { readAdoptionCopy, renderAdoptionPages } from './adoption-guide.js';
-import { renderQuoteRequests } from './quote-request.js';
+import { readBrief, renderQuoteRequests } from './quote-request.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { integrationCopy } from './integration.js';
@@ -103,6 +103,7 @@ export function fireSafetyGlobalPages() {
       handover: handover?.landingLink ?? '민원 접수·인수인계 체크리스트',
       faq: faqManualFor(code).copy.materialLabel,
       workload: readWorkloadCopy(code).open,
+      quote: readBrief(code).open,
       adoption: code === 'ko' ? '도입 체크리스트' : readAdoptionCopy(code).title,
       worksheet: worksheetFor(code),
       download: captionedDownload(code),

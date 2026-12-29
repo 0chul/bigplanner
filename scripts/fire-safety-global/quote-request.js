@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { fireSafetyLanguages, facilitiesEmail, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml as esc } from './sharing.js';
+import { readLocalizedProduct } from './video.js';
+
+const contactLabels = Object.assign({}, ...['fireSafetyInquiry', 'fireSafetyInquiryEurope'].map(file =>
+  JSON.parse(readFileSync(new URL('../../src/data/' + file + '.json', import.meta.url), 'utf8'))));
 
 export function readBrief(code) {
   return JSON.parse(readFileSync(new URL('./quote-request/' + code.toLowerCase() + '.json', import.meta.url), 'utf8'));
@@ -27,6 +31,10 @@ function render(language) {
   const campaign = new URLSearchParams({utm_source:'quote_request',utm_medium:'referral',
     utm_campaign:code==='ko'?'fire_safety_launch':'fire_safety_global',utm_content:code.toLowerCase()});
   const product = esc(path + '?' + campaign);
+  const {copy, copied} = contactLabels[code];
+  const next = code === 'ko'
+    ? `<a href="${product}#callback-request" id="q-call">전화로 비용 상담 신청</a>`
+    : `<a href="${esc(language.requestPath + '?' + campaign + '&topic=cost')}" id="q-demo">${esc(readLocalizedProduct(code).request)}</a>`;
   return `<!doctype html>
 <html lang="${code}" dir="${direction}">
 <head>
@@ -88,7 +96,12 @@ function render(language) {
       </article>
       <div class="contact">
         <button type="button" id="q-email" class="mail" hidden>${esc(c.email)}</button>
-        <bdi dir="ltr">${facilitiesEmail}</bdi>
+        ${next}
+        <div class="contact-address">
+          <bdi dir="ltr">${facilitiesEmail}</bdi>
+          <button type="button" id="q-address" hidden data-done="${esc(copied)}">${esc(copy)}</button>
+          <span role="status" id="q-address-status"></span>
+        </div>
       </div>
     </section>
   </div>
