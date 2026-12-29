@@ -26,7 +26,8 @@ import { publishedCampaign } from './campaign.js';
         link.dataset.campaignTopic = '';
         const selected = document.querySelector('#product-demo [role="tab"][aria-selected="true"]')?.dataset.example;
         if (['cooling', 'parking', 'schedule'].includes(selected)) next.set('topic', selected);
-      } else if (previous === 'adoption_guide' || link.closest('#integration-review, #busy-days')) next.set('topic', 'cost');
+      } else if (previous === 'adoption_guide' || link.closest('#integration-review, #busy-days') ||
+        (previous === 'quote_request' && link.id === 'q-demo')) next.set('topic', 'cost');
       else if (previous === 'demo_video') next.set('topic', 'cooling');
       url.search = next;
       link.href = url.href;
