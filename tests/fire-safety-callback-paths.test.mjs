@@ -142,6 +142,8 @@ try {
     await page.goto(root + 'after-hours-hvac-request/?private=PrivateQA');
     await page.click('a[href="#compare-hvac"]');
     await page.waitForSelector('#compare-hvac:target');
+    assert.equal(await page.$eval('#compare-hvac a[href*="facilities-handover-workshop.pdf"]', a => a.href),
+      base + 'facilities-handover-workshop.pdf' + (lang === 'en' ? '#page=3' : ''));
     const cases = await page.$$('.hvac-cases details');
     assert.equal(cases.length, 2);
     for (const item of cases) {
