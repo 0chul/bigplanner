@@ -157,14 +157,19 @@ test('handover time counts follow-up work, including increases, ties and bad ent
 });
 
 test('handover calculator only suggests localized copy and carries no timings into attribution', () => {
+  assert.equal(directTopic('?utm_source=handover_time&topic=repeat'), 'cleaning');
+  assert.equal(directTopic('?utm_source=maintenance_request_form&topic=repeat'), 'repeat');
   for (const code of ['ko', ...fireSafetyTranslations.map(item => item.code)]) {
     const tags = {utm_source: 'handover_time', utm_medium: 'referral',
       utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase()};
-    const query = new URLSearchParams({ ...tags, topic: 'repeat', cases: '324', seconds: '80' });
+    const query = new URLSearchParams({ ...tags, topic: 'cleaning', cases: '324', seconds: '80' });
     assert.deepEqual(publishedCampaign(query), tags);
-    assert.equal(suggestedTopic('?' + query), 'repeat');
-    const topic = topicCopy(code, tags.utm_source).repeat;
+    assert.equal(suggestedTopic('?' + query), 'cleaning');
+    const topic = topicCopy(code, tags.utm_source).cleaning;
     assert.ok(topic && topic !== topicCopy(code).repeat);
+    if (code !== 'ko') assert.notEqual(topic, topicCopy('ko').cleaning);
+    assert.equal(topicCopy(code, 'naver_blog').cleaning, topic);
+    assert.equal(suggestedTopic('?utm_source=naver_blog&topic=cleaning'), 'cleaning');
     assert.equal(appendDemoTopic('existing', topic).next, 'existing\n' + topic);
     query.set('utm_content', code === 'ko' ? 'en' : 'ko');
     assert.equal(publishedCampaign(query), undefined);

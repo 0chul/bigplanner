@@ -51,7 +51,7 @@ function renderHandover(language, content, formAction) {
   const { title, note, ...labels } = handoverTime[code];
   const drillTags = new URLSearchParams({
     utm_source: 'handover_time', utm_medium: 'referral', utm_campaign: 'fire_safety_global',
-    utm_content: code.toLowerCase(), topic: 'repeat',
+    utm_content: code.toLowerCase(), topic: 'cleaning',
   });
   const demoUrl = `${videoPath}?${tracking}&utm_content=${code.toLowerCase()}`;
   const requestUrl = `${requestPath}?${tracking}&utm_content=${code.toLowerCase()}`;

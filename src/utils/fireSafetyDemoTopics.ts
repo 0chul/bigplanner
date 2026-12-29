@@ -1,8 +1,9 @@
 import { fireSafetyLanguages } from './fireSafetyLocales.js';
 
 export const demoTopics = ['parking', 'cooling', 'schedule', 'cost', 'repeat'] as const;
-export type DemoTopic = typeof demoTopics[number];
-type TopicCopy = Record<DemoTopic | 'add', string>;
+// The cleaning drill is suggested by its own checklist, outside the generic topic menu.
+export type DemoTopic = typeof demoTopics[number] | 'cleaning';
+type TopicCopy = Record<typeof demoTopics[number] | 'add', string>;
 
 const labels: Record<string, TopicCopy> = {
   'ko': {
@@ -141,8 +142,7 @@ const cleaningTopics: Record<string, string> = {
 };
 
 export function topicCopy(locale: string, source?: string) {
-  const copy = labels[locale] ?? labels.ko;
-  if (source === 'handover_time' && cleaningTopics[locale]) return { ...copy, repeat: cleaningTopics[locale] };
+  const copy = { ...(labels[locale] ?? labels.ko), cleaning: cleaningTopics[locale] ?? cleaningTopics.ko };
   if (source === 'site_handover' && handoverTopics[locale]) return { ...copy, repeat: handoverTopics[locale] };
   if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
   if (source === 'maintenance_plan') {
@@ -158,7 +158,10 @@ export function topicCopy(locale: string, source?: string) {
 
 export function directTopic(search: string): DemoTopic | undefined {
   const params = new URLSearchParams(search);
-  return demoTopics.find(id => params.get('topic') === id);
+  const topic = params.get('topic');
+  // Keep the first published handover links useful while copies remain cached.
+  if (topic === 'cleaning' || (topic === 'repeat' && params.get('utm_source') === 'handover_time')) return 'cleaning';
+  return demoTopics.find(id => topic === id);
 }
 
 // Suggested text is always local copy, never content taken from the address bar.
