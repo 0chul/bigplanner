@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Facility maintenance staffing calculator for tenant enquiries | BigPlanner Partners</title>
-  <meta name="description" content="Estimate monthly helpdesk hours from enquiry volume and handling time. Compare that workload with one person’s monthly hours and scope an AI pilot.">
+  <meta name="description" content="Compare monthly helpdesk hours and full-time equivalents (FTE) on typical and busy days. Copy a staffing summary for your team. Free, no sign-up.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta name="robots" content="noindex, follow">
   <link rel="alternate" type="application/rss+xml" title="Facilities resources RSS" href="https://bigplanner.co.kr/fire-safety-ai/en/rss.xml">
@@ -12,12 +12,12 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Facility maintenance staffing calculator for tenant enquiries | BigPlanner Partners">
-  <meta property="og:description" content="Estimate monthly helpdesk hours from enquiry volume and handling time. Compare that workload with one person’s monthly hours and scope an AI pilot.">
+  <meta property="og:description" content="Compare monthly helpdesk hours and full-time equivalents (FTE) on typical and busy days. Copy a staffing summary for your team. Free, no sign-up.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/en/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -159,6 +159,7 @@ footer { color: var(--muted); font-size: .9rem; }
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    
   </style>
 </head>
 <body class="calculator-embed">
@@ -167,7 +168,7 @@ footer { color: var(--muted); font-size: .9rem; }
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
         <h1 id="calculator-title">How many staff hours do tenant enquiries take?</h1>
-        <p class="intro">Enter your team’s daily enquiry count and average handling time. This calculator covers routine tenant questions. Plan site visits and shift coverage separately. Your inputs stay in this browser.</p>
+        <p class="intro">Estimate monthly hours and full-time equivalents (FTE) for routine tenant enquiries. Compare a typical month with one that includes busy days. Your inputs stay in this browser.</p>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -222,6 +223,7 @@ footer { color: var(--muted); font-size: .9rem; }
           </div>
           <span class="calculator-share-label" id="review-share">Share of routine enquiries under review</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          
         </section>
       </div>
       

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners</title>
-  <meta name="description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
+  <meta name="description" content="방재실과 관리사무소에서 입주사 문의에 쓰는 월간 응대 시간과 전일제 환산 인원(FTE)을 계산합니다. 평소와 민원이 몰리는 달을 비교하고 회의용 요약을 복사하세요.">
   <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta name="robots" content="noindex, follow">
   <link rel="alternate" type="application/rss+xml" title="시설관리 자료 RSS" href="https://bigplanner.co.kr/fire-safety-ai/rss.xml">
@@ -12,12 +12,12 @@
   <meta property="og:site_name" content="BigPlanner Partners">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="시설관리 반복 문의 응대 업무량 계산기 | BigPlanner Partners">
-  <meta property="og:description" content="일평균 문의 건수와 건당 응대 시간으로 한 달 응대 시간과 직원 한 명의 근무시간에서 차지하는 비율을 계산합니다. FAQ로 안내할 수 있는 문의도 따로 살펴보세요.">
+  <meta property="og:description" content="방재실과 관리사무소에서 입주사 문의에 쓰는 월간 응대 시간과 전일제 환산 인원(FTE)을 계산합니다. 평소와 민원이 몰리는 달을 비교하고 회의용 요약을 복사하세요.">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/workload-calculator/">
   <meta property="og:image" content="https://bigplanner.co.kr/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -159,6 +159,7 @@ footer { color: var(--muted); font-size: .9rem; }
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    
   </style>
 </head>
 <body class="calculator-embed">
@@ -167,7 +168,7 @@ footer { color: var(--muted); font-size: .9rem; }
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
         <h1 id="calculator-title">시설관리 반복 문의 응대 업무량 계산기</h1>
-        <p class="intro">반복 문의에 한 달 동안 쓰는 응대 시간과 그중 매뉴얼 답변 적용을 검토할 범위를 계산합니다. 입력값은 이 브라우저에서만 계산에 사용합니다.</p>
+        <p class="intro">평소와 문의가 몰리는 달의 응대 시간과 전일제 환산 인원(FTE)을 비교합니다. 입력한 숫자는 이 브라우저에서만 계산에 사용합니다.</p>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -222,6 +223,7 @@ footer { color: var(--muted); font-size: .9rem; }
           </div>
           <span class="calculator-share-label" id="review-share">반복 문의 중 적용 검토 대상 비율</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          
         </section>
       </div>
       

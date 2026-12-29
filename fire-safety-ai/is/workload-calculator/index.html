@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -177,6 +177,49 @@ footer { color: var(--muted); font-size: .9rem; }
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    
+  .calculator-capacity { margin-block-start: 1.2rem; }
+  .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
+  .calculator-example summary { cursor: pointer; }
+  .scenario-edit { font-size: .93rem; color: var(--green); text-decoration: underline; }
+  .scenario-print { display: none; }
+  #busy-days { margin-block: 1.1rem 1.8rem; overflow-wrap: anywhere; }
+  #busy-days p { margin: .6rem 0 0; max-width: 82ch; }
+  #busy-days table { width: 100%; table-layout: fixed; text-align: end; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  #busy-days td, #busy-days th { padding: .72rem .85rem; border-block-end: 1px solid var(--rule); }
+  #busy-days th { font-size: .96rem; line-height: 1.35; font-weight: 600; text-align: inherit; }
+  #busy-days thead th { vertical-align: bottom; }
+  #busy-days tbody th { text-align: start; }
+  #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
+  #busy-days tbody td { font-size: 1.15rem; }
+  #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  .scenario-copy { margin-block: .8rem; }
+  .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
+  .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
+  .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .scenario-next .links { margin-block-start: .85rem; }
+  @media (max-width: 38rem) {
+    #busy-days td, #busy-days th { padding: .6rem .32rem; }
+    #busy-days th { font-size: .86rem; }
+    #busy-days tbody td { font-size: 1rem; }
+  }
+  @media print {
+    @page { margin: 14mm; }
+    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
+    .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
+    .calculator-grid { display: block; }
+    .calculator-wrap { width: 100%; }
+    .calculator-head, .calculator-body, #busy-days, .calculator-capacity, .calculator-panel { padding: .5rem 0; margin: 0; border: none; }
+    .calculator-head h1 { font-size: 1.35rem; max-width: none; }
+    .calculator-panel h2, .calculator-panel legend { font-size: 1rem; }
+    .calculator-panel .calculator-fields { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: .3rem 0; gap: .2rem .7rem; }
+    .calculator-fields input { padding: 0; min-height: 0; border: none; }
+    .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
+    #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
+    .scenario-print { display: block; margin-top: .25rem; }
+    .scenario-edit { display: none; }
+  }
   </style>
 </head>
 <body>
@@ -266,9 +309,10 @@ footer { color: var(--muted); font-size: .9rem; }
           </div>
           <span class="calculator-share-label" id="review-share">Hlutfall algengra fyrirspurna til skoðunar</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          <a class="scenario-jump" href="#busy-days">Hvernig hafa álagsdagar áhrif á vinnuálagið? <span aria-hidden="true">↓</span></a>
         </section>
       </div>
-      <p class="calculator-example">Miðað við 20 algengar fyrirspurnir á rekstrardag, 2 mínútur á hverja fyrirspurn og 22 rekstrardaga er vinnuálagið um 14,7 klst. á mánuði. Ef 60% fyrirspurna eru teknar til skoðunar eru það 264 fyrirspurnir og um 8,8 klst. af núverandi vinnuálagi.</p>
+      
       <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
         <h2 id="capacity-title">Hve stór hluti af vinnutíma eins starfsmanns á mánuði fer í algengar fyrirspurnir?</h2>
         <div class="calculator-fields">
@@ -285,8 +329,58 @@ footer { color: var(--muted); font-size: .9rem; }
         </div>
         <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Sláðu inn tölu innan uppgefins bils fyrir hvern reit.</p>
         <p>Deildu heildartímanum sem fer í algengar fyrirspurnir á mánuði með fjölda vinnustunda sem þú skráðir. Sé niðurstaðan yfir 100% þarf fleiri vinnustundir en þú skráðir. Skipuleggðu mönnun vakta og tíma fyrir brýn verkefni sérstaklega.</p>
-        <p class="calculator-example">Ef 14,7 klst. fara í að svara fyrirspurnum jafngildir það um 9,2% af vinnutíma starfsmanns sem vinnur 160 klst. á mánuði.</p>
       </section>
+      <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Hvernig hafa álagsdagar áhrif á vinnuálagið?</h2>
+    <p>Skiptu út nokkrum venjulegum dögum fyrir álagsdaga. Tíminn sem fer í hverja fyrirspurn og hlutfall fyrirspurna til skoðunar haldast óbreytt. <a class="scenario-edit" href="#workload">Tölur um mánaðarlegt vinnuálag <span aria-hidden="true">↑</span></a></p>
+    <div class="calculator-fields"><label>
+      <span>Álagsdagar í þessum mánuði</span>
+      <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
+        autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
+      <small id="busyDays-range"><bdi>0–22</bdi></small>
+    </label><label>
+      <span>Fyrirspurnir á hverjum álagsdegi</span>
+      <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
+        autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
+      <small id="busyCount-range"><bdi>20–100.000</bdi></small>
+    </label></div>
+    <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>Sláðu inn tölu innan uppgefins bils fyrir hvern reit.</p>
+    <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
+      <colgroup><col style="width:42%"><col><col></colgroup>
+      <thead><tr><td></td><th scope="col">Venjulegur mánuður</th><th scope="col">Mánuður með álagsdögum</th></tr></thead>
+      <tbody><tr>
+      <th scope="row">Fyrirspurnir alls</th>
+      <td><bdi data-scenario="typical-total">440</bdi></td>
+      <td><bdi data-scenario="peak-total">540</bdi></td>
+    </tr><tr>
+      <th scope="row">Vinnustundir vegna fyrirspurna</th>
+      <td><bdi data-scenario="typical-hours">14,7</bdi></td>
+      <td><bdi data-scenario="peak-hours">18</bdi></td>
+    </tr><tr>
+      <th scope="row">Fyrirspurnir til skoðunar</th>
+      <td><bdi data-scenario="typical-review">264</bdi></td>
+      <td><bdi data-scenario="peak-review">324</bdi></td>
+    </tr><tr>
+      <th scope="row">Stöðugildi (FTE)</th>
+      <td><bdi data-scenario="typical-fte">0,092</bdi></td>
+      <td><bdi data-scenario="peak-fte">0,113</bdi></td>
+    </tr></tbody>
+    </table>
+    <p class="scenario-note">Fjöldi stöðugilda fæst með því að deila tímunum sem fara í fyrirspurnir með fjölda vinnustunda í fullu starfi á mánuði. Vettvangsheimsóknir og mönnun vakta eru ekki taldar með. Fjöldi fyrirspurna til skoðunar segir ekki til um mögulegan sparnað.</p>
+    <div class="scenario-copy">
+      <button type="button" class="calculator-reset" data-meeting-copy data-done="Afritað" hidden>Afrita samantekt fyrir fundinn</button>
+      <span role="status"></span>
+      <textarea readonly hidden rows="8" aria-label="Afrita samantekt fyrir fundinn"></textarea>
+    </div>
+    <div class="scenario-next">
+      <p>Kannaðu á kynningunni hvaða fyrirspurnum gervigreind gæti svarað, hvaða fyrirspurnir starfsfólk þyrfti áfram að sinna og hvað það myndi kosta að tengja kerfin saman.</p>
+      <div class="links">
+        <a class="button" href="/fire-safety-ai/is/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=is&amp;topic=cost#demo-request">Óska eftir kynningu á netinu</a>
+        <a href="/fire-safety-ai/is/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=is&amp;topic=cost#proposal-request">Senda tillöguna á netfangið mitt <bdi dir="ltr">(PDF)</bdi></a>
+      </div>
+      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/is/</small>
+    </div>
+  </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Veldu tölur fyrir tilraunaverkefni</h2>
         <ol>
@@ -294,9 +388,9 @@ footer { color: var(--muted); font-size: .9rem; }
           <li>Haltu algengum fyrirspurnum aðskildum frá óvenjulegum beiðnum, brýnum atvikum og málum sem þarf að samþykkja. Notaðu viðeigandi samskiptaleiðir hússins fyrir þau mál.</li>
           <li>Taktu með í áætlun tilraunaverkefnis tíma starfsfólks til að yfirfara svör, uppfæra samþykktar leiðbeiningar og veita áframhaldandi stuðning.</li>
         </ol>
+        <details class="calculator-example"><summary>Algengar fyrirspurnir á rekstrardag · <bdi>20</bdi></summary><p>Miðað við 20 algengar fyrirspurnir á rekstrardag, 2 mínútur á hverja fyrirspurn og 22 rekstrardaga er vinnuálagið um 14,7 klst. á mánuði. Ef 60% fyrirspurna eru teknar til skoðunar eru það 264 fyrirspurnir og um 8,8 klst. af núverandi vinnuálagi.</p><p>Ef 14,7 klst. fara í að svara fyrirspurnum jafngildir það um 9,2% af vinnutíma starfsmanns sem vinnur 160 klst. á mánuði.</p></details>
         
         <div class="links">
-          <a class="button" href="/fire-safety-ai/is/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=is">Óska eftir kynningu á netinu</a>
           <a href="/fire-safety-ai/is/shift-handover/">Sjá gátlista fyrir vaktaskipti</a>
           <a href="/fire-safety-ai/is/faq-manual/">Excel-sniðmát fyrir algengar spurningar leigutaka</a>
           <a href="/fire-safety-ai/is/demo-video/">Horfa á 27 sekúndna kynningarmyndband</a>

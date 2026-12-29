@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -177,6 +177,49 @@ footer { color: var(--muted); font-size: .9rem; }
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    
+  .calculator-capacity { margin-block-start: 1.2rem; }
+  .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
+  .calculator-example summary { cursor: pointer; }
+  .scenario-edit { font-size: .93rem; color: var(--green); text-decoration: underline; }
+  .scenario-print { display: none; }
+  #busy-days { margin-block: 1.1rem 1.8rem; overflow-wrap: anywhere; }
+  #busy-days p { margin: .6rem 0 0; max-width: 82ch; }
+  #busy-days table { width: 100%; table-layout: fixed; text-align: end; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  #busy-days td, #busy-days th { padding: .72rem .85rem; border-block-end: 1px solid var(--rule); }
+  #busy-days th { font-size: .96rem; line-height: 1.35; font-weight: 600; text-align: inherit; }
+  #busy-days thead th { vertical-align: bottom; }
+  #busy-days tbody th { text-align: start; }
+  #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
+  #busy-days tbody td { font-size: 1.15rem; }
+  #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  .scenario-copy { margin-block: .8rem; }
+  .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
+  .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
+  .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .scenario-next .links { margin-block-start: .85rem; }
+  @media (max-width: 38rem) {
+    #busy-days td, #busy-days th { padding: .6rem .32rem; }
+    #busy-days th { font-size: .86rem; }
+    #busy-days tbody td { font-size: 1rem; }
+  }
+  @media print {
+    @page { margin: 14mm; }
+    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
+    .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
+    .calculator-grid { display: block; }
+    .calculator-wrap { width: 100%; }
+    .calculator-head, .calculator-body, #busy-days, .calculator-capacity, .calculator-panel { padding: .5rem 0; margin: 0; border: none; }
+    .calculator-head h1 { font-size: 1.35rem; max-width: none; }
+    .calculator-panel h2, .calculator-panel legend { font-size: 1rem; }
+    .calculator-panel .calculator-fields { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: .3rem 0; gap: .2rem .7rem; }
+    .calculator-fields input { padding: 0; min-height: 0; border: none; }
+    .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
+    #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
+    .scenario-print { display: block; margin-top: .25rem; }
+    .scenario-edit { display: none; }
+  }
   </style>
 </head>
 <body>
@@ -266,9 +309,10 @@ footer { color: var(--muted); font-size: .9rem; }
           </div>
           <span class="calculator-share-label" id="review-share">Tarkasteltavien toistuvien kysymysten osuus</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          <a class="scenario-jump" href="#busy-days">Miten kiireiset päivät vaikuttavat työmäärään? <span aria-hidden="true">↓</span></a>
         </section>
       </div>
-      <p class="calculator-example">Kun toimintapäivänä tulee 20 toistuvaa kysymystä, käsittelyyn kuluu 2 minuuttia kysymystä kohden ja kuukaudessa on 22 toimintapäivää, työmäärä on nykyisin noin 14,7 tuntia kuukaudessa. Kun tarkasteluun valitaan 60 %, tarkasteltavia kysymyksiä on 264. Niiden käsittelyyn kuluu nykyisin noin 8,8 tuntia.</p>
+      
       <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
         <h2 id="capacity-title">Kuinka suuri osa yhden työntekijän kuukausittaisesta työajasta kuluu toistuviin kysymyksiin?</h2>
         <div class="calculator-fields">
@@ -285,8 +329,58 @@ footer { color: var(--muted); font-size: .9rem; }
         </div>
         <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Syötä kuhunkin kenttään ilmoitetun vaihteluvälin mukainen luku.</p>
         <p>Jaa toistuviin kysymyksiin kuukaudessa kuluva kokonaisaika syöttämälläsi työtuntien määrällä. Jos tulos ylittää 100 %, työ vaatii enemmän tunteja kuin olet ilmoittanut. Suunnittele työvuorojen henkilöstötarve ja kiireellisiin tehtäviin tarvittava aika erikseen.</p>
-        <p class="calculator-example">Jos työntekijän työaika on 160 tuntia kuukaudessa ja kysymyksiin kuluu 14,7 tuntia, osuus on noin 9,2 % työajasta.</p>
       </section>
+      <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Miten kiireiset päivät vaikuttavat työmäärään?</h2>
+    <p>Vaihda osa tavallisista päivistä kiireisiksi. Yhden kysymyksen käsittelyaika ja tarkasteltavien kysymysten osuus pysyvät samoina. <a class="scenario-edit" href="#workload">Kuukausittaisen työmäärän lähtötiedot <span aria-hidden="true">↑</span></a></p>
+    <div class="calculator-fields"><label>
+      <span>Kiireisiä päiviä tässä kuussa</span>
+      <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
+        autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
+      <small id="busyDays-range"><bdi>0–22</bdi></small>
+    </label><label>
+      <span>Kysymyksiä kiireisenä päivänä</span>
+      <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
+        autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
+      <small id="busyCount-range"><bdi>20–100 000</bdi></small>
+    </label></div>
+    <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>Syötä kuhunkin kenttään ilmoitetun vaihteluvälin mukainen luku.</p>
+    <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
+      <colgroup><col style="width:42%"><col><col></colgroup>
+      <thead><tr><td></td><th scope="col">Tavallinen kuukausi</th><th scope="col">Kuukausi, jossa on kiireisiä päiviä</th></tr></thead>
+      <tbody><tr>
+      <th scope="row">Kysymyksiä yhteensä</th>
+      <td><bdi data-scenario="typical-total">440</bdi></td>
+      <td><bdi data-scenario="peak-total">540</bdi></td>
+    </tr><tr>
+      <th scope="row">Käsittelyaika tunteina</th>
+      <td><bdi data-scenario="typical-hours">14,7</bdi></td>
+      <td><bdi data-scenario="peak-hours">18</bdi></td>
+    </tr><tr>
+      <th scope="row">Tarkasteltavat kysymykset</th>
+      <td><bdi data-scenario="typical-review">264</bdi></td>
+      <td><bdi data-scenario="peak-review">324</bdi></td>
+    </tr><tr>
+      <th scope="row">Kokoaikavastaavuus (FTE)</th>
+      <td><bdi data-scenario="typical-fte">0,092</bdi></td>
+      <td><bdi data-scenario="peak-fte">0,113</bdi></td>
+    </tr></tbody>
+    </table>
+    <p class="scenario-note">Jaa kysymysten käsittelyyn kuluvat tunnit yhden kokoaikaisen työntekijän kuukausittaisella tuntimäärällä. Kohdekäyntejä ja työvuorojen henkilöstötarvetta ei lasketa mukaan. Tarkasteltavien kysymysten määrä ei kerro mahdollisista säästöistä.</p>
+    <div class="scenario-copy">
+      <button type="button" class="calculator-reset" data-meeting-copy data-done="Kopioitu" hidden>Kopioi yhteenveto kokousta varten</button>
+      <span role="status"></span>
+      <textarea readonly hidden rows="8" aria-label="Kopioi yhteenveto kokousta varten"></textarea>
+    </div>
+    <div class="scenario-next">
+      <p>Selvitä esittelyssä, mitkä kysymykset tekoäly voisi hoitaa, mihin tarvitaan yhä työntekijää ja mitä järjestelmien yhdistäminen maksaisi.</p>
+      <div class="links">
+        <a class="button" href="/fire-safety-ai/fi/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cost#demo-request">Pyydä verkkoesittely</a>
+        <a href="/fire-safety-ai/fi/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi&amp;topic=cost#proposal-request">Lähetä ehdotus sähköpostiini <bdi dir="ltr">(PDF)</bdi></a>
+      </div>
+      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/fi/</small>
+    </div>
+  </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Lähtötietojen valinta pilotin arviointiin</h2>
         <ol>
@@ -294,9 +388,9 @@ footer { color: var(--muted); font-size: .9rem; }
           <li>Erota toistuvat kysymykset poikkeavista palvelupyynnöistä, kiireellisistä tilanteista ja hyväksyntää vaativista pyynnöistä. Käytä näissä tapauksissa kiinteistön nykyisiä kanavia.</li>
           <li>Huomioi pilotin suunnittelussa henkilöstön aika vastausten tarkistamiseen, hyväksyttyjen ohjeiden ylläpitoon ja jatkuvaan tukeen.</li>
         </ol>
+        <details class="calculator-example"><summary>Toistuvia kysymyksiä toimintapäivässä · <bdi>20</bdi></summary><p>Kun toimintapäivänä tulee 20 toistuvaa kysymystä, käsittelyyn kuluu 2 minuuttia kysymystä kohden ja kuukaudessa on 22 toimintapäivää, työmäärä on nykyisin noin 14,7 tuntia kuukaudessa. Kun tarkasteluun valitaan 60 %, tarkasteltavia kysymyksiä on 264. Niiden käsittelyyn kuluu nykyisin noin 8,8 tuntia.</p><p>Jos työntekijän työaika on 160 tuntia kuukaudessa ja kysymyksiin kuluu 14,7 tuntia, osuus on noin 9,2 % työajasta.</p></details>
         
         <div class="links">
-          <a class="button" href="/fire-safety-ai/fi/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=fi">Pyydä verkkoesittely</a>
           <a href="/fire-safety-ai/fi/shift-handover/">Katso vuoronvaihdon tarkistuslista</a>
           <a href="/fire-safety-ai/fi/faq-manual/">Excel-pohja vuokralaisten usein kysyttyihin kysymyksiin</a>
           <a href="/fire-safety-ai/fi/demo-video/">Katso 27 sekunnin esittely</a>

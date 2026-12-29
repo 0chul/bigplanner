@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/fire-safety-ai/share.css">
   <script type="module" src="/fire-safety-ai/share.js"></script>
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>:root {
   color-scheme: light;
   --ink: #17302a;
@@ -177,6 +177,49 @@ footer { color: var(--muted); font-size: .9rem; }
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    
+  .calculator-capacity { margin-block-start: 1.2rem; }
+  .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
+  .calculator-example summary { cursor: pointer; }
+  .scenario-edit { font-size: .93rem; color: var(--green); text-decoration: underline; }
+  .scenario-print { display: none; }
+  #busy-days { margin-block: 1.1rem 1.8rem; overflow-wrap: anywhere; }
+  #busy-days p { margin: .6rem 0 0; max-width: 82ch; }
+  #busy-days table { width: 100%; table-layout: fixed; text-align: end; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  #busy-days td, #busy-days th { padding: .72rem .85rem; border-block-end: 1px solid var(--rule); }
+  #busy-days th { font-size: .96rem; line-height: 1.35; font-weight: 600; text-align: inherit; }
+  #busy-days thead th { vertical-align: bottom; }
+  #busy-days tbody th { text-align: start; }
+  #busy-days tr > :last-child { background: #e7f4ef; color: #105448; font-weight: 720; }
+  #busy-days tbody td { font-size: 1.15rem; }
+  #busy-days .scenario-note { font-size: .93rem; color: var(--muted); }
+  .scenario-copy { margin-block: .8rem; }
+  .scenario-copy textarea { width: 100%; font: inherit; padding: .5rem; }
+  .scenario-copy span { color: var(--green); margin-inline-start: .5rem; }
+  .scenario-next { border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .scenario-next .links { margin-block-start: .85rem; }
+  @media (max-width: 38rem) {
+    #busy-days td, #busy-days th { padding: .6rem .32rem; }
+    #busy-days th { font-size: .86rem; }
+    #busy-days tbody td { font-size: 1rem; }
+  }
+  @media print {
+    @page { margin: 14mm; }
+    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
+    .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
+    .calculator-grid { display: block; }
+    .calculator-wrap { width: 100%; }
+    .calculator-head, .calculator-body, #busy-days, .calculator-capacity, .calculator-panel { padding: .5rem 0; margin: 0; border: none; }
+    .calculator-head h1 { font-size: 1.35rem; max-width: none; }
+    .calculator-panel h2, .calculator-panel legend { font-size: 1rem; }
+    .calculator-panel .calculator-fields { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: .3rem 0; gap: .2rem .7rem; }
+    .calculator-fields input { padding: 0; min-height: 0; border: none; }
+    .calculator-panel, #busy-days td, #busy-days th, .capacity-result strong, #busy-days p { font-size: 10pt; }
+    #busy-days th, #busy-days td, .capacity-result { padding: .25rem; }
+    .scenario-print { display: block; margin-top: .25rem; }
+    .scenario-edit { display: none; }
+  }
   </style>
 </head>
 <body>
@@ -266,9 +309,10 @@ footer { color: var(--muted); font-size: .9rem; }
           </div>
           <span class="calculator-share-label" id="review-share">Aandeel terugkerende vragen om te beoordelen</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          <a class="scenario-jump" href="#busy-days">Wat betekenen drukke dagen voor de werklast? <span aria-hidden="true">↓</span></a>
         </section>
       </div>
-      <p class="calculator-example">Bij 20 terugkerende vragen per operationele dag, 2 minuten per vraag en 22 operationele dagen per maand is de huidige werklast ongeveer 14,7 uur per maand. Als u 60% beoordeelt, gaat het om 264 vragen en ongeveer 8,8 uur van die huidige werklast.</p>
+      
       <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
         <h2 id="capacity-title">Welk deel van de werktijd van één medewerker gaat elke maand op aan terugkerende huurdersvragen?</h2>
         <div class="calculator-fields">
@@ -285,8 +329,58 @@ footer { color: var(--muted); font-size: .9rem; }
         </div>
         <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>Vul voor elk veld een getal in binnen het aangegeven bereik.</p>
         <p>Deel de totale tijd voor terugkerende vragen per maand door het aantal werkuren dat u hebt ingevuld. Bij een uitkomst boven 100% kost het werk meer tijd dan het opgegeven aantal uren. Plan de bezetting per dienst en de tijd voor spoedmeldingen apart.</p>
-        <p class="calculator-example">Als een medewerker 160 uur per maand werkt, komt 14,7 uur aan huurdersvragen overeen met ongeveer 9,2% van de werktijd.</p>
       </section>
+      <section id="busy-days" class="calculator-panel" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Wat betekenen drukke dagen voor de werklast?</h2>
+    <p>Vervang enkele gewone dagen door drukke dagen. De behandeltijd per vraag en het aandeel te beoordelen vragen blijven gelijk. <a class="scenario-edit" href="#workload">Invoer voor de maandelijkse werklast <span aria-hidden="true">↑</span></a></p>
+    <div class="calculator-fields"><label>
+      <span>Drukke dagen deze maand</span>
+      <input type="text" inputmode="numeric" name="busyDays" form="workload" value="5" required disabled
+        autocomplete="off" dir="auto" data-workload-min="0" data-workload-max="22" aria-describedby="busyDays-range scenario-invalid">
+      <small id="busyDays-range"><bdi>0–22</bdi></small>
+    </label><label>
+      <span>Vragen per drukke dag</span>
+      <input type="text" inputmode="numeric" name="busyCount" form="workload" value="40" required disabled
+        autocomplete="off" dir="auto" data-workload-min="20" data-workload-max="100000" aria-describedby="busyCount-range scenario-invalid">
+      <small id="busyCount-range"><bdi>20–100.000</bdi></small>
+    </label></div>
+    <p role="status" id="scenario-invalid" class="calculator-invalid" hidden>Vul voor elk veld een getal in binnen het aangegeven bereik.</p>
+    <table aria-labelledby="comparison-heading" aria-live="polite" aria-atomic="true">
+      <colgroup><col style="width:42%"><col><col></colgroup>
+      <thead><tr><td></td><th scope="col">Gewone maand</th><th scope="col">Maand met drukke dagen</th></tr></thead>
+      <tbody><tr>
+      <th scope="row">Totaal aantal vragen</th>
+      <td><bdi data-scenario="typical-total">440</bdi></td>
+      <td><bdi data-scenario="peak-total">540</bdi></td>
+    </tr><tr>
+      <th scope="row">Behandeltijd in uren</th>
+      <td><bdi data-scenario="typical-hours">14,7</bdi></td>
+      <td><bdi data-scenario="peak-hours">18</bdi></td>
+    </tr><tr>
+      <th scope="row">Te beoordelen vragen</th>
+      <td><bdi data-scenario="typical-review">264</bdi></td>
+      <td><bdi data-scenario="peak-review">324</bdi></td>
+    </tr><tr>
+      <th scope="row">Fulltime-equivalenten (fte)</th>
+      <td><bdi data-scenario="typical-fte">0,092</bdi></td>
+      <td><bdi data-scenario="peak-fte">0,113</bdi></td>
+    </tr></tbody>
+    </table>
+    <p class="scenario-note">Voor het aantal fte delen we de behandeluren door de maanduren van één voltijdbaan. Bezoeken op locatie en de bezetting per dienst tellen niet mee. Het aantal te beoordelen vragen geeft geen schatting van de besparing.</p>
+    <div class="scenario-copy">
+      <button type="button" class="calculator-reset" data-meeting-copy data-done="Gekopieerd" hidden>Samenvatting voor het overleg kopiëren</button>
+      <span role="status"></span>
+      <textarea readonly hidden rows="8" aria-label="Samenvatting voor het overleg kopiëren"></textarea>
+    </div>
+    <div class="scenario-next">
+      <p>Ga tijdens de demo na welke vragen AI kan afhandelen, wanneer een medewerker nodig blijft en wat de koppeling zou kosten.</p>
+      <div class="links">
+        <a class="button" href="/fire-safety-ai/nl/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nl&amp;topic=cost#demo-request">Vraag een online demo aan</a>
+        <a href="/fire-safety-ai/nl/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nl&amp;topic=cost#proposal-request">Stuur mij het voorstel per e-mail <bdi dir="ltr">(PDF)</bdi></a>
+      </div>
+      <small class="scenario-print" dir="ltr">bigplanner.co.kr/fire-safety-ai/nl/</small>
+    </div>
+  </section>
       <section class="calculator-method" aria-labelledby="method-title">
         <h2 id="method-title">Kies invoerwaarden voor een proeftraject</h2>
         <ol>
@@ -294,9 +388,9 @@ footer { color: var(--muted); font-size: .9rem; }
           <li>Houd terugkerende vragen apart van uitzonderingen, spoedgevallen en aanvragen die goedkeuring vereisen. Gebruik voor die gevallen de bestaande kanalen van het gebouw.</li>
           <li>Neem bij het plannen van een proeftraject ook de tijd mee die medewerkers besteden aan het controleren van antwoorden, het bijwerken van goedgekeurde instructies en doorlopende ondersteuning.</li>
         </ol>
+        <details class="calculator-example"><summary>Terugkerende vragen per operationele dag · <bdi>20</bdi></summary><p>Bij 20 terugkerende vragen per operationele dag, 2 minuten per vraag en 22 operationele dagen per maand is de huidige werklast ongeveer 14,7 uur per maand. Als u 60% beoordeelt, gaat het om 264 vragen en ongeveer 8,8 uur van die huidige werklast.</p><p>Als een medewerker 160 uur per maand werkt, komt 14,7 uur aan huurdersvragen overeen met ongeveer 9,2% van de werktijd.</p></details>
         
         <div class="links">
-          <a class="button" href="/fire-safety-ai/nl/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=nl">Vraag een online demo aan</a>
           <a href="/fire-safety-ai/nl/shift-handover/">Bekijk de checklist voor dienstoverdracht</a>
           <a href="/fire-safety-ai/nl/faq-manual/">Excel-sjabloon voor veelgestelde vragen van huurders</a>
           <a href="/fire-safety-ai/nl/demo-video/">Bekijk de demo van 27 seconden</a>
