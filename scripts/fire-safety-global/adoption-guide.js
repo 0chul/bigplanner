@@ -11,6 +11,10 @@ import { faqManualFor } from './faq-authoring.js';
 
 const styles = readFileSync(new URL('./adoption-guide/pilot.css', import.meta.url), 'utf8');
 const proposalCopy = JSON.parse(readFileSync(new URL('../../src/data/fireSafetyProposal.json', import.meta.url), 'utf8'));
+const inquiryCopy = {
+  ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiry.json', import.meta.url), 'utf8')),
+  ...JSON.parse(readFileSync(new URL('../../src/data/fireSafetyInquiryEurope.json', import.meta.url), 'utf8')),
+};
 const policyReference = 'https://www.gov.uk/government/publications/facilities-management-standards-for-govs-004-property/facilities-management-standard-001-management-and-services#access-to-fm-services';
 const hongKongPolicyReference = 'https://www.pmsa.org.hk/tc/licensing-regime/property-management-services';
 const pilotSheetLinks = {
@@ -56,9 +60,12 @@ function renderAdoptionGuide(language, copy) {
   const { title: compareTitle, lead, calc, link, ...labels } = readQuoteCopy(code);
   if (!pilotSheetLinks[code]) throw new Error(`Missing pilot sheet link for ${code}`);
   if (!proposalCopy[code]?.submit?.trim()) throw new Error(`Missing proposal action for ${code}`);
+  if (!inquiryCopy[code]?.title?.trim()) throw new Error(`Missing cost inquiry action for ${code}`);
   const inputCopy = Object.entries(labels).map(([key, value]) =>
     `data-${key === 'oneTime' ? 'one-time' : key}="${escapeHtml(value)}"`).join(' ');
-  const request = escapeHtml(`${requestPath}?utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`);
+  const tracking = `utm_source=adoption_guide&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=${code}`;
+  const request = escapeHtml(`${requestPath}?${tracking}`);
+  const inquiry = escapeHtml(`${path}?${tracking}#cost-inquiry`);
   const resources = [handoverPath, faqManualFor(code).faqPath, workloadPath, resourcesPath];
   if (copy.scope.length !== 6 || copy.example.length !== 3 || copy.metrics.length !== 2 || copy.materials.length !== resources.length) {
     throw new Error(`Invalid facilities pilot checklist structure for ${code}`);
@@ -152,6 +159,9 @@ ${alternates}
         <p>${escapeHtml(lead)}</p>
         <p class="quote-formula">${escapeHtml(calc)}</p>
         <div class="quote-comparison" hidden ${inputCopy}></div>
+        <div class="actions">
+          <a class="button" href="${inquiry}">${escapeHtml(inquiryCopy[code].title)}</a>
+        </div>
       </section>
       <section class="section" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">${escapeHtml(copy.pricingHeading)}</h2>

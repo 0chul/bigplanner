@@ -8,6 +8,7 @@ import { getLandingCopy, type Language, type PageKind } from '../data/fireSafety
 import { internationalDemoRequestCopy } from './fireSafetyInternationalRequestCopy';
 import FireSafetyDemo from './FireSafetyDemo';
 import FireSafetyHeader from '../components/FireSafetyHeader';
+import FireSafetyInquiry from '../components/FireSafetyInquiry';
 import FireSafetyProductDemo from '../components/FireSafetyProductDemo';
 import FireSafetyHero from '../components/FireSafetyHero';
 import FireSafetyScrollStory from '../components/FireSafetyScrollStory';
@@ -206,9 +207,10 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
             <div className="fa-section-heading">
               <h2 id="fa-process-title">{copy?.nav[4] ?? '도입 절차'}</h2>
               {!copy && <p>평소 방재실에 어떤 문의가 들어오고 누가 처리하는지부터 확인합니다.</p>}
-              <div className="fa-price-note">
+              <div className="fa-price-note" id="cost-inquiry">
                 <strong>{copy?.quoteTitle ?? '구축비와 운영비'}</strong>
                 <p>{copy?.quoteText ?? '관리 건물 수, 매뉴얼 분량, 시스템 연동 여부와 운영 지원 범위에 따라 견적을 드립니다.'}</p>
+                <FireSafetyInquiry locale={code} source="pricing" />
               </div>
             </div>
             <ol className="fa-process-list">
@@ -282,6 +284,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
               <p>{translation?.form.introduction ?? demoRequestCopy.ko.introduction}</p>
               {copy && <a className="fa-request-link" data-tour-request="" href={requestLink(language, search, false, sceneTopic)}>{copy.formAction}</a>}
               {copy && <a href={`mailto:bigplanner0799@gmail.com?subject=${encodeURIComponent(copy.subject)}`}><Mail size={18} />{copy.contactAction}</a>}
+              {!copy && <FireSafetyInquiry locale={code} source="demo_section" />}
               <DemoPrivacy translation={translation} id="demo-privacy" />
             </div>
           </div>

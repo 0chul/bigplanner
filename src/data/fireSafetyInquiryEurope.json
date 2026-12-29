@@ -1,0 +1,90 @@
+{
+  "de": {
+    "title": "Preise auch ohne Demo anfragen",
+    "compose": "Preise per E-Mail anfragen",
+    "copy": "E-Mail-Adresse kopieren",
+    "copied": "Adresse kopiert",
+    "subject": "KI für Mieteranfragen – Kosten und Anbindung",
+    "body": "Guten Tag, wir prüfen den Einsatz eines KI-Helpdesks für Mieteranfragen. Welche Kosten fallen für die Einrichtung und den monatlichen Betrieb an? Wie lässt sich unser Wartungsprotokoll anbinden und welche Angaben benötigen Sie für eine Kostenschätzung?"
+  },
+  "fr": {
+    "title": "Demander les tarifs sans réserver de démo",
+    "compose": "Demander les tarifs par e-mail",
+    "copy": "Copier l’adresse e-mail",
+    "copied": "Adresse copiée",
+    "subject": "Assistant IA pour les demandes des locataires – tarifs et intégration",
+    "body": "Bonjour, nous envisageons d’utiliser un assistant IA pour traiter les demandes des locataires. Quels sont les frais de mise en service et les coûts mensuels ? Comment relier l’assistant à notre registre de maintenance ? De quelles informations avez-vous besoin pour établir un devis ?"
+  },
+  "nb": {
+    "title": "Spør om pris uten å bestille demo",
+    "compose": "Spør om pris på e-post",
+    "copy": "Kopier e-postadresse",
+    "copied": "Adressen er kopiert",
+    "subject": "KI for leietakerhenvendelser – pris og integrasjon",
+    "body": "Hei, vi vurderer en KI-assistent for henvendelser fra leietakere. Hva koster det å komme i gang, og hva blir de månedlige kostnadene? Hvordan kan vi koble assistenten til driftsloggen vår, og hvilke opplysninger trenger dere for å gi et prisoverslag?"
+  },
+  "da": {
+    "title": "Spørg om pris uden at booke en demo",
+    "compose": "Spørg om pris på mail",
+    "copy": "Kopiér mailadresse",
+    "copied": "Adressen er kopieret",
+    "subject": "AI til lejerhenvendelser – pris og integration",
+    "body": "Hej, vi overvejer at bruge en AI-assistent til henvendelser fra lejere. Hvad koster opsætningen og den månedlige drift? Hvordan kan vi koble assistenten til vores driftslog, og hvilke oplysninger skal I bruge for at give et prisoverslag?"
+  },
+  "nl": {
+    "title": "Vraag naar de prijs zonder een demo te boeken",
+    "compose": "Vraag de prijs op per e-mail",
+    "copy": "E-mailadres kopiëren",
+    "copied": "Adres gekopieerd",
+    "subject": "AI-helpdesk voor huurders – kosten en koppelingen",
+    "body": "Goedendag, we overwegen een AI-helpdesk voor vragen en meldingen van huurders. Wat zijn de eenmalige inrichtingskosten en de maandelijkse kosten? Hoe kunnen we de helpdesk koppelen aan ons onderhoudslogboek en welke gegevens hebt u nodig voor een prijsindicatie?"
+  },
+  "sv": {
+    "title": "Fråga om pris utan att boka en demo",
+    "compose": "Fråga om pris via mejl",
+    "copy": "Kopiera e-postadress",
+    "copied": "Adressen har kopierats",
+    "subject": "AI för hyresgästärenden – pris och integration",
+    "body": "Hej, vi överväger en AI-assistent för att hantera ärenden från hyresgäster. Vad kostar det att komma igång och vad blir månadskostnaden? Hur kan vi koppla assistenten till vår driftjournal och vilka uppgifter behöver ni för att ge en prisuppskattning?"
+  },
+  "fi": {
+    "title": "Kysy hintaa ilman esittelyvarausta",
+    "compose": "Kysy hintaa sähköpostitse",
+    "copy": "Kopioi sähköpostiosoite",
+    "copied": "Osoite kopioitu",
+    "subject": "Tekoälyavustaja vuokralaisten yhteydenottoihin – hinta ja integraatiot",
+    "body": "Hei, harkitsemme tekoälyavustajaa vuokralaisten yhteydenottojen käsittelyyn. Mitä käyttöönotto ja kuukausittainen käyttö maksavat? Miten avustajan voi yhdistää nykyiseen huoltokirjaamme ja mitä tietoja tarvitsette kustannusarviota varten?"
+  },
+  "it": {
+    "title": "Chiedi i prezzi senza prenotare una demo",
+    "compose": "Chiedi i prezzi via email",
+    "copy": "Copia indirizzo email",
+    "copied": "Indirizzo copiato",
+    "subject": "Assistente IA per le richieste degli inquilini – costi e integrazione",
+    "body": "Buongiorno, stiamo valutando un assistente IA per gestire le richieste degli inquilini. Quali sono i costi di attivazione e le spese mensili? Come possiamo collegare l’assistente al nostro registro di manutenzione e quali dati vi servono per un preventivo?"
+  },
+  "es": {
+    "title": "Consulta precios sin reservar una demo",
+    "compose": "Consultar precios por correo",
+    "copy": "Copiar dirección de correo",
+    "copied": "Dirección copiada",
+    "subject": "Asistente de IA para consultas de inquilinos – costes e integración",
+    "body": "Hola, estamos valorando un asistente de IA para atender las solicitudes de los inquilinos. ¿Cuáles son los costes iniciales y las cuotas mensuales? ¿Cómo podemos conectarlo a nuestro registro de mantenimiento y qué datos necesitan para preparar un presupuesto?"
+  },
+  "is": {
+    "title": "Spyrja um verð án þess að bóka kynningu",
+    "compose": "Spyrja um verð í tölvupósti",
+    "copy": "Afrita netfang",
+    "copied": "Netfang afritað",
+    "subject": "Gervigreind fyrir erindi leigjenda – verð og tengingar",
+    "body": "Góðan dag, við íhugum að nota gervigreind til að sinna erindum leigjenda. Hver er stofnkostnaðurinn og hvað kostar mánaðarlegur rekstur? Hvernig er hægt að tengja kerfið við viðhaldsskrána okkar og hvaða upplýsingar þurfið þið til að gera kostnaðaráætlun?"
+  },
+  "pt": {
+    "title": "Consulte preços sem marcar uma demonstração",
+    "compose": "Pedir preços por e-mail",
+    "copy": "Copiar endereço de e-mail",
+    "copied": "Endereço copiado",
+    "subject": "Assistente de IA para pedidos de inquilinos – preços e integração",
+    "body": "Bom dia, estamos a avaliar um assistente de IA para tratar dos pedidos dos inquilinos. Quais são os custos de implementação e os encargos mensais? Como podemos ligar o assistente ao nosso registo de manutenção e de que dados precisam para apresentar um orçamento?"
+  }
+}

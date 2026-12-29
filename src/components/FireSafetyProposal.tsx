@@ -175,6 +175,12 @@ export default function FireSafetyProposal({ source, locale, demoLabel, demoHref
                     {copy.consent}
                   </label>
                   {status !== 'idle' && status !== 'sending' && <p role="alert">{errors[status]}</p>}
+                  {(status === 'failed' || status === 'unavailable') && (
+                    <a dir="ltr" href={`mailto:bigplanner0799@gmail.com?subject=${encodeURIComponent(copy.title)}`}
+                      onClick={() => trackFireSafetyEvent('contact_email_click', { source: 'proposal_error' })}>
+                      bigplanner0799@gmail.com
+                    </a>
+                  )}
                   <button type="submit" className="fa-proposal-confirm" disabled={busy}>
                     <Mail size={19} aria-hidden="true" />{busy ? copy.sending : delayed && locale === 'ko' ? '제안서 이메일 발송 신청' : copy.submit}
                   </button>

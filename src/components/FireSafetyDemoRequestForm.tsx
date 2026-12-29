@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { appendDemoTopic, demoTopics, topicCopy, type DemoTopic } from '../utils/fireSafetyDemoTopics';
 import { supabase } from '../supabase';
+import FireSafetyInquiry from './FireSafetyInquiry';
 import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import { trackLeadConversion } from '../utils/leadAnalytics';
 import {
@@ -276,6 +277,7 @@ export default function FireSafetyDemoRequestForm({
                     })}
                   </div>
                   <p className="fa-form-intro"><Mail size={16} aria-hidden="true" />{copy.introduction}</p>
+                  <FireSafetyInquiry locale={locale} source="demo_role" />
                 </>
               )}
 
@@ -318,6 +320,7 @@ export default function FireSafetyDemoRequestForm({
               {(step === 'company' || step === 'contact') && (
                 <button className="fa-button fa-form-next" type="submit">{chat.next}<ArrowRight size={19} aria-hidden="true" /></button>
               )}
+              {step === 'company' && <FireSafetyInquiry locale={locale} source="demo_company" />}
 
               {step === 'review' && (
                 <>

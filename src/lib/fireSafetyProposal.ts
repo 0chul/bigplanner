@@ -20,7 +20,7 @@ export async function proposalDeliveryDelayed(signal: AbortSignal): Promise<bool
 export async function requestProposal(payload: ProposalRequest): Promise<RequestResult> {
   const { data, error } = await supabase.functions.invoke('fire-safety-proposal', {
     body: { ...payload, consent_version: 'proposal-v1' },
-    signal: AbortSignal.timeout(30_000),
+    timeout: 30_000,
   });
 
   if (error) {

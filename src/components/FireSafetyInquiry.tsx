@@ -1,0 +1,51 @@
+import { useRef, useState } from 'react';
+import { Check, Copy, Mail, Phone } from 'lucide-react';
+import primary from '../data/fireSafetyInquiry.json';
+import european from '../data/fireSafetyInquiryEurope.json';
+import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
+import './fire-safety-inquiry.css';
+
+const address = 'bigplanner0799@gmail.com';
+const messages: Record<string, typeof primary.ko> = { ...primary, ...european };
+type Placement = 'pricing' | 'demo_section' | 'demo_role' | 'demo_company';
+
+export default function FireSafetyInquiry({ locale, source }: { locale: string; source: Placement }) {
+  const addressRef = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const text = messages[locale];
+  if (!text) return null;
+  // Only prefill the public template. Form answers and URL parameters stay out of email.
+  const href = `mailto:${address}?subject=${encodeURIComponent(text.subject)}&body=${encodeURIComponent(text.body)}`;
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(true);
+      trackFireSafetyEvent('contact_email_copy', { source });
+    } catch {
+      setCopied(false);
+      if (addressRef.current) window.getSelection()?.selectAllChildren(addressRef.current);
+    }
+  }
+
+  return (
+    <div className="fa-inquiry" data-source={source}>
+      {source === 'pricing' && <div className="fa-inquiry-heading">{text.title}</div>}
+      <div className="fa-inquiry-actions">
+        <a href={href} onClick={() => trackFireSafetyEvent('contact_email_click', { source })}>
+          <Mail size={17} aria-hidden="true" />{text.compose}
+        </a>
+        {locale === 'ko' && <a href="tel:027900799" onClick={() => trackFireSafetyEvent('contact_phone_click', { source })}>
+          <Phone size={16} aria-hidden="true" />02-790-0799
+        </a>}
+      </div>
+      <div className="fa-inquiry-address">
+        <bdi dir="ltr" ref={addressRef}>{address}</bdi>
+        <button type="button" title={text.copy} aria-label={text.copy} onClick={copyAddress} onBlur={() => setCopied(false)}>
+          {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+        </button>
+        <span role="status" className="sr-only">{copied ? text.copied : ''}</span>
+      </div>
+    </div>
+  );
+}
