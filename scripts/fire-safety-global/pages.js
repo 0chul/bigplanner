@@ -71,7 +71,8 @@ function renderHandover(language, content, formAction) {
     checklist: content.checklist.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n          '),
     example: content.example.map(([label, value]) =>
       `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join('\n          '),
-    shareAssets,
+    // Previously cached sharing scripts drop the exercise when carrying a blog referral.
+    shareAssets: shareAssets.replace('share.js"', 'share.js?v=handover-time"'),
     pageShare: renderPageShare(code, content.h1, url, content.share),
     resourcesPath: language.resourcesPath,
     integrationTitle: escapeHtml(integrationCopy[code].title),
