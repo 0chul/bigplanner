@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
+import { facilitiesEmail, fireSafetyLanguages, siteOrigin } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough } from './walkthrough.js';
 import { bilingualExample, renderIntakeOptions } from './bilingual-intake.js';
 import { integrationCopy } from './integration.js';
+import { readBrief } from './quote-request.js';
+import { intakeCosts } from './maintenance-cost.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -24,6 +26,9 @@ const styles = `
 .intake-page section + section { border-block-start: 1px solid var(--rule); }
 .intake-page section > p { max-width: 66ch; margin-block-start: .55rem; }
 .intake-notice { padding: .7rem .9rem; border-inline-start: 3px solid var(--green); background: var(--paper); }
+.intake-cost { margin-block-start: 1.5rem; padding: 1.15rem; border-inline-start: 3px solid var(--green); background: var(--paper); overflow-wrap: anywhere; }
+.intake-cost h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.intake-cost p { max-width: 65ch; margin: .65rem 0 1rem; }
 .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.05rem 0; }
 .intake-fields > div { padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; break-inside: avoid; }
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
@@ -93,6 +98,10 @@ export function maintenanceRequestResource(code) {
 function renderPage(language, copy, baseStyles) {
   const { code, label, locale, direction = 'ltr', path, maintenancePath, resourcesPath, handoverPath, adoptionPath, videoPath, feedPath } = language;
   const canonical = siteOrigin + maintenancePath;
+  const brief = readBrief(code);
+  const [costTitle, costQuestion] = intakeCosts[code];
+  const draft = costQuestion + '\n\n' + canonical + '#example-title';
+  const mailto = 'mailto:' + facilitiesEmail + '?subject=' + encodeURIComponent(brief.subject) + '&body=' + encodeURIComponent(draft);
   const pair = renderIntakeOptions(code, canonical, maintenanceRequestLanguages, readCopy);
   const { share, request } = readWorkloadCopy(code);
   const tour = readWalkthrough(code);
@@ -201,6 +210,15 @@ ${linkTags}
         <a href="${videoPath}">${escapeHtml(copy.demo)}</a>
         <a href="${escapeHtml(demoRequestUrl)}">${escapeHtml(request)}</a>
       </div>
+      <aside class="intake-cost" id="intake-cost" aria-labelledby="intake-cost-title">
+        <h3 id="intake-cost-title">${escapeHtml(costTitle)}</h3>
+        <p>${escapeHtml(costQuestion)}</p>
+        <div class="links">
+          <a href="${language.quotePath}">${escapeHtml(brief.open)}</a>
+          <a href="${escapeHtml(mailto)}">${escapeHtml(brief.email)}</a>
+          ${code === 'ko' ? '<a href="/fire-safety-ai/#callback-request">전화로 비용 상담 신청</a>' : ''}
+        </div>
+      </aside>
     </section>
   </main>
   <footer><div class="wrap">
