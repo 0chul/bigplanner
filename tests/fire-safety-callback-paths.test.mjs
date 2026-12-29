@@ -180,6 +180,7 @@ try {
     [campaign('maintenance_request_form'), '시설보수 접수와 재점검 인계'],
     [campaign('site_handover'), '스터디카페 좌석 이동 후 조명 재점검 인계'],
     [campaign('workload_calculator'), '반복 문의 업무량 검토'],
+    [campaign('workload_xlsx'), '반복 문의 업무량 검토'],
     [tags('faq_manual'), '건물 안내 자료로 챗봇 만들기'],
     [tags('quote_mobile','referral'), '초기 구축비와 월 운영비'],
     [campaign('visitor_parking') + '&utm_source=hotel_desk', '초기 구축비와 월 운영비'],

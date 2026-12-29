@@ -36,6 +36,7 @@ import { parkingResource } from './visitor-parking.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { staffingDownload } from './maintenance-staffing.js';
 import { readWalkthrough, worksheetLink } from './walkthrough.js';
 import { integrationCopy, integrationReview } from './integration.js';
 import { readBrief } from './quote-request.js';
@@ -392,6 +393,7 @@ ${alternates}
         <a class="resource-link" href="${copy.product}quote-request/">${escapeHtml(readBrief(copy.code).open)}</a>
         ${worksheetLink(copy.code)}
         ${copy.workloadPath ? `<a class="resource-link" href="${copy.workloadPath}">${escapeHtml(copy.workloadLabel)}</a>` : ''}
+        ${staffingDownload(copy.code)}
         <a class="resource-link" href="${requestHandoverBundleUrl}">${escapeHtml(copy.bundleLabel)}</a>
         <a class="resource-link" href="${faqBundlePath}" download>${escapeHtml(faqBundleLabels[copy.code])} <bdi>(ZIP)</bdi></a>
       </div>

@@ -28,6 +28,7 @@ import { pilotKits } from './pilot-kits.js';
 import { publicationDate } from './publication-dates.js';
 import { captionedDownload, readLocalizedProduct } from './video.js';
 import { readWorkloadCopy } from './workload-calculator.js';
+import { staffingArticle, staffingFile } from './maintenance-staffing.js';
 import { readBrief } from './quote-request.js';
 import { readWalkthrough, worksheetFor } from './walkthrough.js';
 import { integrationCopy, integrationReview } from './integration.js';
@@ -291,6 +292,8 @@ ${entries}
 export async function writeResourceFeeds(browser, distPath) {
   const workbook = await stat(path.join(distPath, scorecardFile));
   if (!workbook.isFile() || !workbook.size) throw new Error('Missing demo scorecard');
+  const staffing = await stat(path.join(distPath, staffingFile));
+  if (!staffing.isFile() || !staffing.size) throw new Error('Missing staffing workbook');
   const languages = fireSafetyLanguages.filter(({ code }) => code !== 'ko' && code !== 'en');
   const workloadLanguages = new Map(fireSafetyLanguages.map(language => [language.code, language]));
   const localized = await Promise.all(languages.map(localizedFeed));
@@ -329,6 +332,8 @@ export async function writeResourceFeeds(browser, distPath) {
         body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(brief.intro)}</p><ol>${brief.items.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}</ol><p><a href="${briefUrl}">${escapeHtml(brief.open)}</a></p></div>`,
       };
       const items = [rfq, review, clip, practiceArticle(feed, direction), calculator, ...articles];
+      const example = staffingArticle(feed.language, url);
+      if (example) items.push(example);
       const plan = maintenancePlanArticle(feed.language, feed.home);
       if (plan) items.push(plan);
       const parking = parkingLanguages.find(page => page.code === feed.language);

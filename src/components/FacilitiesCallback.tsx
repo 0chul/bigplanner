@@ -22,6 +22,7 @@ function topicFor(source: string) {
     case 'naver_faq':
     case 'faq_manual_guide': return '건물 안내 자료로 챗봇 만들기';
     case 'workload_calculator':
+    case 'workload_xlsx':
     case 'newsmeter_workload': return '반복 문의 업무량 검토';
     default: return generalTopics[0];
   }
@@ -68,8 +69,8 @@ export default function FacilitiesCallback() {
           source.current = 'resource_library';
         } else if (campaign?.utm_source === 'newsmeter') {
           source.current = 'newsmeter_workload';
-        } else if (campaign?.utm_source === 'workload_calculator') {
-          source.current = 'workload_calculator';
+        } else if (campaign?.utm_source === 'workload_calculator' || campaign?.utm_source === 'workload_xlsx') {
+          source.current = campaign.utm_source;
         } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'faq_manual') {
           source.current = 'naver_faq';
         } else if (campaign?.utm_source === 'faq_manual_guide') {

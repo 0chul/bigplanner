@@ -11,6 +11,8 @@ import { renderIntakeOptions } from '../scripts/fire-safety-global/bilingual-int
 import { maintenanceRequestLanguages } from '../scripts/fire-safety-global/maintenance-intake.js';
 import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
+import { staffingArticle, staffingDownload, staffingFile, staffingJump, staffingSection } from '../scripts/fire-safety-global/maintenance-staffing.js';
+import { publicationDate } from '../scripts/fire-safety-global/publication-dates.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
 test('Library tags reject unknown labels, duplicates and cross-campaign destinations', () => {
@@ -109,6 +111,32 @@ test('calculator links accept their published language and campaign only', () =>
     for (const change of [{ utm_content: '123' }, { utm_content: code === 'ko' ? 'en' : 'ko' }, { utm_medium: 'email' }]) {
       assert.equal(publishedCampaign(new URLSearchParams({ ...valid, ...change })), undefined);
     }
+  }
+});
+
+test('staffing planner downloads disclose tab languages and only those tabs can refer a demo', () => {
+  for (const code of ['ko', ...fireSafetyTranslations.map(item => item.code)]) {
+    const localized = code === 'ko' || code === 'en';
+    const download = staffingDownload(code);
+    assert.ok(download.includes(staffingFile) && download.includes('English / 한국어') && download.includes('download'));
+    const tags = { utm_source: 'workload_xlsx', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code.toLowerCase() };
+    const query = new URLSearchParams({ ...tags, staffHours: '160', unrelated: 'ignore' });
+    assert.deepEqual(publishedCampaign(query), localized ? tags : undefined);
+    query.append('utm_content', 'ko');
+    assert.equal(publishedCampaign(query), undefined);
+    const url = siteOrigin + '/fire-safety-ai/' + (code === 'ko' ? '' : code + '/') + 'workload-calculator/';
+    const article = staffingArticle(code, url);
+    const section = staffingSection(code, '/example?ref=test&lang=' + code);
+    assert.equal(Boolean(staffingJump(code)), localized);
+    assert.equal(Boolean(section), localized);
+    assert.equal(Boolean(article), localized);
+    if (!localized) continue;
+    assert.equal(article.url, url + '#maintenance-staffing');
+    assert.ok(publicationDate(article.url) > publicationDate(url));
+    assert.ok(article.body.includes(siteOrigin + staffingFile));
+    assert.ok(section.includes('id="maintenance-staffing"') && section.includes('download href="' + staffingFile + '"'));
+    assert.ok(section.includes('158') && section.includes('162') && section.includes('ref=test&amp;lang=' + code));
   }
 });
 

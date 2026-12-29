@@ -41,6 +41,7 @@ const releases = [
   ['2026-12-29T15:42:00Z', 'ko en ja zh-Hant de fr', 'visitor-parking/'],
   ['2026-12-29T16:23:00Z', 'de fr ar nb da nl sv fi it he es is pt', 'hotel-maintenance-handover/'],
   ['2026-12-29T17:22:00Z', 'sv da', 'resources/#plan-example'],
+  ['2026-12-29T18:32:00Z', 'ko en', 'workload-calculator/#maintenance-staffing'],
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

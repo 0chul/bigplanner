@@ -10,6 +10,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { faqManualFor } from './faq-authoring.js';
 import { comparisonPanel, comparisonStyles, comparisonCopy } from './workload-comparison.js';
 import { workloadActions } from './workload-actions.js';
+import { staffingJump, staffingSection, staffingStyles } from './maintenance-staffing.js';
 
 const faqPaths = { ko: fireSafetyKoreanFaqPath, en: fireSafetyEnglishFaqPath };
 const embedCopy = JSON.parse(readFileSync(new URL('./workload-calculator/embed-copy.json', import.meta.url), 'utf8'));
@@ -155,6 +156,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
       .calculator-fields { grid-template-columns: 1fr; }
     }
     ${embedded ? '' : comparisonStyles}
+    ${!embedded && ['en','ko'].includes(code) ? staffingStyles : ''}
   </style>
 </head>
 <body${embedded ? ' class="calculator-embed"' : ''}>
@@ -175,6 +177,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <h1 id="calculator-title">${escapeHtml(embedded && code === 'en' ? copy.open : copy.heading)}</h1>
         <p class="intro">${escapeHtml(embedded && ['ko','en'].includes(code) ? copy.example : copy.intro)}</p>
         ${embedded ? '' : workloadActions(language, requestUrl, query)}
+        ${embedded ? '' : staffingJump(code)}
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
@@ -218,7 +221,8 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>${escapeHtml(copy.invalid)}</p>
         <p>${escapeHtml(capacity.note)}</p>
       </section>
-      ${comparisonPanel({ code, copy, numberFormat, product, campaign })}`}
+      ${comparisonPanel({ code, copy, numberFormat, product, campaign })}
+      ${staffingSection(code, requestUrl)}`}
       ${embedded ? `<div class="links">
         <a class="button" href="${escapeHtml(embeddedRequestUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.request)}</a>
         <a href="${escapeHtml(embeddedCalculatorUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.open)} · <span lang="en">BigPlanner Partners</span></a>
