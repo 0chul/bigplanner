@@ -4,6 +4,12 @@
 
 BigPlanner Partners' AI tenant service desk uses building manuals to answer routine questions and records requests that facilities staff need to follow up across shifts.
 
+## 시연에서 확인할 세 가지 · Three checks for a facilities AI demo
+
+[한·영 Excel 평가표](https://bigplanner.co.kr/fire-safety-ai/facilities-ai-demo-scorecard.xlsx)로 방문 주차 안내, 냉방 민원 인계, 주말 작업 승인을 점검하세요. [가상 사례 열기](https://bigplanner.co.kr/fire-safety-ai/resources/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko#demo-scorecard) · [비용·연동 문의](https://bigplanner.co.kr/fire-safety-ai/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko#cost-inquiry)
+
+Use the [Excel scorecard](https://bigplanner.co.kr/fire-safety-ai/facilities-ai-demo-scorecard.xlsx) to check parking guidance, shift handover and approval wording. [Try all three scenarios](https://bigplanner.co.kr/fire-safety-ai/en/resources/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=en#demo-scorecard) · [Ask about pricing and integration](https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=en#cost-inquiry)
+
 ## 언어별 제품과 시설관리 자료 · Product and facilities resources
 
 [공식 자료 텍스트 안내 · Plain-text resource index](https://bigplanner.co.kr/llms.txt)

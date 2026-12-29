@@ -36,6 +36,7 @@ import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
 import { readWalkthrough, worksheetLink } from './walkthrough.js';
 import { integrationCopy, integrationReview } from './integration.js';
+import { renderScorecard, scorecardText } from './demo-scorecard.js';
 
 const artworkPath = '/images/fire-safety-building.webp';
 const faqBundleLabels = {
@@ -150,6 +151,9 @@ const libraryStyles = `
 .library-plan { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.3rem 3rem; scroll-margin-block: 1rem; }
 .library-plan h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .library-plan p { margin-block-start: .8rem; color: var(--muted); }
+#demo-scorecard .links { margin-block: 1.1rem .45rem; }
+#demo-scorecard .links a { max-width: 100%; white-space: normal; }
+#demo-scorecard .resource-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .library-plan ol { margin: 0; padding-inline-start: 1.6rem; }
 .library-plan li { padding-inline-start: .4rem; }
 .library-plan li::marker { color: var(--green); font-weight: 750; }
@@ -288,6 +292,7 @@ ${alternates}
           <div class="links">
             ${plan ? `${download}<a href="#maintenance-plan">${escapeHtml(plan.jump)}</a>` : ''}
             <a${plan ? '' : ' class="button"'} href="${copy.product}#product-demo">${escapeHtml(tour.title)}</a>
+            ${scorecardText[copy.code] ? `<a href="#demo-scorecard">${escapeHtml(scorecardText[copy.code].title)}</a>` : ''}
             <a href="${video.url}">${escapeHtml(video.title)}</a>
             <a href="${escapeHtml(requestUrl)}">${escapeHtml(copy.requestLabel ?? copy.languageLinks[4])}</a>
             ${copy.code === 'ko' ? '<a href="#field-notes">상황별 작성 예시</a>' : ''}
@@ -298,6 +303,7 @@ ${alternates}
         <img class="library-lead-image" src="${artworkPath}" width="1672" height="941" alt="${escapeHtml(buildingAlt(copy.code))}">
       </div>
     </section>
+    ${renderScorecard(copy.code)}
     ${renderMaintenancePlan(plan, copy.product, download)}
     ${kit ? `<section id="pilot-kit" class="wrap library-section" aria-labelledby="pilot-kit-title">
       <div class="library-pilot">
