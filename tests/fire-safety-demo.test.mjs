@@ -23,9 +23,20 @@ test('calculator links accept their published language and campaign only', () =>
   }
 });
 
+test('pricing links propagate only known campaign fields', () => {
+  for (const [source, campaign, content] of [
+    ['github_release', 'launch', 'pilot_cost_ko'], ['github_release', 'global', 'pilot_cost_en'],
+    ['adoption_guide', 'launch', 'ko'], ['adoption_guide', 'global', 'zh-Hant'],
+  ]) {
+    const tags = { utm_source: source, utm_medium: 'referral', utm_campaign: 'fire_safety_' + campaign, utm_content: content };
+    assert.deepEqual(publishedCampaign(new URLSearchParams({ ...tags, note: 'private', teamHours: '16' })), tags);
+    assert.equal(publishedCampaign(new URLSearchParams({ ...tags, utm_content: 'unknown' })), undefined);
+  }
+});
+
 test('only published Naver routes pass four campaign fields to local guides', () => {
   for (const [name, medium, contents] of [
-    ['launch', 'organic_social', ['blog_integration_pdf', 'blog_integration_demo', 'blog_header_pdf', 'blog_quote_pdf']],
+    ['launch', 'organic_social', ['blog_integration_pdf', 'blog_integration_demo', 'blog_integration_cost', 'blog_header_pdf', 'blog_quote_pdf']],
     ['launch', 'organic_social', ['blog_header_service', 'blog_header_video', 'blog_header_guide', 'blog_header_resources', 'blog_header_request', 'blog_home_widget', 'blog_start']],
     ['global', 'organic_social', ['blog_home_widget', 'blog_start', 'video_watch', 'blog_language_library']],
     ['launch', 'referral', ['weekend_work', 'quote_mobile']],

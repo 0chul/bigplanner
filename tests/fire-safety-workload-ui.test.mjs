@@ -29,7 +29,8 @@ function checkValues(values, expected, label) {
 
 function checkLinks(links, language, source = 'workload_calculator') {
   const { code, path } = language;
-  for (const hash of ['#demo-request', '#proposal-request']) {
+  assert.equal(links.filter(link => link.endsWith('#cost-inquiry')).length, 1, code + ' pricing link count');
+  for (const hash of ['#demo-request', '#proposal-request', '#cost-inquiry']) {
     const url = new URL(links.find(link => link.endsWith(hash)) || 'about:blank');
     assert.equal(url.origin + url.pathname, base.origin + path, code + ' ' + hash);
     const expected = {
@@ -40,6 +41,22 @@ function checkLinks(links, language, source = 'workload_calculator') {
     assert.equal(url.searchParams.size, Object.keys(expected).length, 'Unexpected URL fields');
     assert.deepEqual(Object.fromEntries(url.searchParams), expected, code + ' ' + hash);
   }
+}
+
+function checkBalance(row, state, amount) {
+  assert.equal(row.state, state, row.text);
+  if (state === 'invalid') assert.equal(row.text, '—');
+  if (amount !== undefined) {
+    assert.ok(row.number?.trim(), 'Missing balance amount: ' + row.text);
+    assert.equal(Number(normalize(row.number)), amount, row.text);
+    assert.ok(row.text.replace(row.number, '').trim(), 'Missing balance label: ' + row.text);
+  }
+}
+
+function checkDefaultTeam(result) {
+  assert.equal(Number(normalize(result.teamHours)), 16);
+  checkBalance(result.balance.typical, 'remaining', 1.3);
+  checkBalance(result.balance.peak, 'short', 2);
 }
 
 try {
@@ -79,6 +96,12 @@ try {
       overflow: document.documentElement.scrollWidth - innerWidth,
       links: [...panel.querySelectorAll('a[href]')].map(a => a.href),
       copyDisabled: copy.matches(':disabled'), copies: window.copies,
+      teamHours: panel.querySelector('input[name="teamHours"]').value,
+      balance: Object.fromEntries([...panel.querySelectorAll('[data-balance]')].map(node => [
+        node.dataset.balance, {
+          state: node.dataset.state, text: node.textContent.trim(), number: node.querySelector('bdi')?.textContent,
+        },
+      ])),
       values: Object.fromEntries([...panel.querySelectorAll('bdi[data-scenario]')]
         .map(node => [node.dataset.scenario, node.textContent])),
     };
@@ -97,6 +120,7 @@ try {
       assert.ok(current.overflow <= 1, label + ' overflow ' + current.overflow);
       assert.equal(current.copyDisabled, false, label);
       checkValues(current.values, defaults, label);
+      checkDefaultTeam(current);
       checkLinks(current.links, lang);
       assert.deepEqual(current.copies, [], label);
       await page.click('#busy-days [data-meeting-copy]');
@@ -105,12 +129,22 @@ try {
       assert.equal(copies.length, 1, label);
       assert.ok(normalize(copies[0]).includes('540'), label + ' missing peak volume');
       assert.ok(copies[0].includes('https://bigplanner.co.kr' + lang.path + '#proposal-request'));
-      assert.doesNotMatch(copies[0], /utm_|busyDays=|busyCount=/);
+      assert.ok(copies[0].includes(await page.$eval('#busy-days table + .scenario-note', el => el.textContent)), label + ' missing scope note');
+      assert.ok(copies[0].includes(await page.$eval('#team-hint', el => el.textContent)), label + ' missing team hours assumption');
+      const pricing = 'bigplanner.co.kr' + lang.path + '#cost-inquiry';
+      assert.ok(copies[0].includes('https://' + pricing), label + ' missing pricing URL');
+      assert.doesNotMatch(copies[0], /utm_|busyDays=|busyCount=|teamHours=/);
+      await page.emulateMediaType('print');
+      const printAddress = await page.$eval('#busy-days .scenario-print', node =>
+        node.getClientRects().length && getComputedStyle(node).visibility === 'visible' ? node.innerText : '');
+      assert.ok(printAddress.includes(pricing), label + ' missing printed pricing address');
+      await page.emulateMediaType('screen');
       if (process.env.CAPTURE_WORKLOAD && ['ko', 'ar', 'en'].includes(code)) {
         await page.screenshot({path:'coverage/workload-' + code + '-' + width + '.png'});
       }
       await visit(workloadEmbedPath);
       assert.equal(await page.$('#busy-days'), null, label + ' embed must remain compact');
+      assert.equal(await page.$('a[href$="#cost-inquiry"], [name="teamHours"], [data-balance]'), null, label + ' full page only');
       await edit('requests', 25);
       const embedded = await page.evaluate(() => ({
         editable: document.querySelectorAll('[data-workload-fields] input:enabled:not([readonly])').length,
@@ -121,13 +155,40 @@ try {
       assert.equal(Number(normalize(embedded.count)), 330, label);
       assert.ok(embedded.overflow <= 1, label + ' embed overflow ' + embedded.overflow);
     }
-    console.log('PASS', code, '320/1280, scenarios, copy, CTAs, compact embed');
+    console.log('PASS', code, '320/1280, scenarios, team hours, copy, print, CTAs, compact embed');
   }
 
   const en = fireSafetyLanguages.find(l => l.code === 'en');
   await visit(en.workloadPath + '?utm_source=github_gist&utm_medium=referral&utm_campaign=fire_safety_global' +
-    '&utm_content=widget_library_en&email=private&busyCount=777#busy-days');
+    '&utm_content=widget_library_en&email=private&busyCount=777&teamHours=999#busy-days');
   checkValues((await read()).values, defaults, 'query values ignored');
+  checkDefaultTeam(await read());
+  for (const [hours, typicalState, typical, peakState, peak] of [
+    [0, 'short', 14.7, 'short', 18],
+    [18, 'remaining', 3.3, 'even', undefined],
+    [18.5, 'remaining', 3.8, 'remaining', 0.5],
+  ]) {
+    await edit('teamHours', hours);
+    const result = await read();
+    assert.equal(result.copyDisabled, false);
+    checkValues(result.values, defaults, 'team hours do not affect workload or FTE');
+    checkBalance(result.balance.typical, typicalState, typical);
+    checkBalance(result.balance.peak, peakState, peak);
+  }
+  await edit('teamHours', 100000);
+  assert.equal((await read()).balance.peak.state, 'remaining');
+  for (const hours of [-1, 100001, '16.55', '']) {
+    await edit('teamHours', hours);
+    const invalid = await read();
+    assert.equal(invalid.copyDisabled, true);
+    checkBalance(invalid.balance.typical, 'invalid');
+    checkBalance(invalid.balance.peak, 'invalid');
+    checkValues(invalid.values, defaults, 'invalid team budget must not erase workload or FTE');
+  }
+  await page.click('[data-workload-reset]');
+  const teamReset = await read();
+  checkDefaultTeam(teamReset);
+  assert.equal(teamReset.copyDisabled, false);
   for (const [name, value] of [['busyDays', 23], ['busyCount', 19]]) {
     await edit(name, value);
     const invalid = await read();
@@ -152,13 +213,15 @@ try {
   const changed = await read();
   checkValues(changed.values, { 'typical-total': 200, 'peak-total': 600, 'peak-hours': 10,
     'peak-fte': 0.1, 'peak-review': 150 }, 'all busy');
+  checkBalance(changed.balance.peak, 'remaining', 6);
   checkLinks(changed.links, en, 'github_gist');
   assert.deepEqual(changed.copies, []);
   await page.click('#busy-days [data-meeting-copy]');
   await page.waitForFunction(() => window.copies.length > 0);
   const [summary] = (await read()).copies;
   assert.ok(summary.includes('600') && !summary.includes('540'), 'Copy must reflect the edited scenario');
-  assert.doesNotMatch(summary, /private|widget_library_en|busyCount=777/);
+  assert.ok(summary.includes('https://bigplanner.co.kr' + en.path + '#cost-inquiry'));
+  assert.doesNotMatch(summary, /private|widget_library_en|busyCount=777|teamHours=|utm_/);
   assert.deepEqual(errors, []);
   console.log('PASS validation, reset, zero/all busy days, fresh summary and campaign privacy');
 } finally {

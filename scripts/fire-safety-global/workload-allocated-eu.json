@@ -1,0 +1,101 @@
+{
+  "de": {
+    "label": "Teamstunden für Anfragen in diesem Monat",
+    "hint": "Wie viele Stunden bleiben Ihrem Team neben anderen Aufgaben für Routineanfragen? Die Angabe gilt für beide Monate.",
+    "balance": "Zeitreserve oder Fehlstunden",
+    "remaining": "Std. übrig",
+    "short": "Std. zu wenig",
+    "even": "Zeit genau ausgeschöpft",
+    "next": "Prüfen Sie, welche Anfragen die KI beantworten könnte, welche beim Team bleiben und wie sich Ihr Wartungsprotokoll anbinden lässt."
+  },
+  "fr": {
+    "label": "Heures disponibles pour les demandes ce mois-ci",
+    "hint": "Indiquez le temps que l’équipe peut consacrer aux demandes courantes, une fois les autres tâches déduites. Ce total vaut pour les deux mois.",
+    "balance": "Temps disponible ou manquant",
+    "remaining": "h de marge",
+    "short": "h de déficit",
+    "even": "Tout le temps est utilisé",
+    "next": "Vérifiez quelles demandes l’IA pourrait traiter, lesquelles resteraient à la charge de l’équipe et comment relier l’IA à votre registre de maintenance."
+  },
+  "nb": {
+    "label": "Timer teamet har til henvendelser denne måneden",
+    "hint": "Oppgi hvor mange timer teamet kan bruke på vanlige henvendelser etter andre oppgaver. Samme timetall gjelder for begge månedene.",
+    "balance": "Tid til overs eller i minus",
+    "remaining": "t til overs",
+    "short": "t for lite",
+    "even": "Alle timene er brukt",
+    "next": "Se hvilke henvendelser KI kan svare på, hvilke teamet må følge opp, og hvordan KI kan kobles til driftsloggen."
+  },
+  "da": {
+    "label": "Teamets timer til henvendelser denne måned",
+    "hint": "Angiv, hvor mange timer teamet har til tilbagevendende henvendelser, når andre opgaver er trukket fra. Tallet gælder begge måneder.",
+    "balance": "Timer i overskud eller underskud",
+    "remaining": "t i overskud",
+    "short": "t i underskud",
+    "even": "Alle timer er brugt",
+    "next": "Se, hvilke henvendelser AI kan besvare, hvilke teamet skal følge op på, og hvordan AI kan kobles til jeres driftslog."
+  },
+  "nl": {
+    "label": "Beschikbare uren voor vragen deze maand",
+    "hint": "Vul in hoeveel uur het team naast andere taken aan terugkerende vragen kan besteden. Dit aantal geldt voor beide maanden.",
+    "balance": "Uren over of tekort",
+    "remaining": "uur over",
+    "short": "uur tekort",
+    "even": "Alle uren benut",
+    "next": "Ga na welke vragen AI kan beantwoorden, welke het team zelf behandelt en hoe u AI aan uw onderhoudslogboek kunt koppelen."
+  },
+  "sv": {
+    "label": "Teamets tid för frågor den här månaden i timmar",
+    "hint": "Ange hur många timmar teamet kan lägga på återkommande frågor utöver andra uppgifter. Samma antal gäller för båda månaderna.",
+    "balance": "Tidsmarginal eller tidsbrist",
+    "remaining": "tim kvar",
+    "short": "tim för lite",
+    "even": "Alla timmar är använda",
+    "next": "Se vilka frågor AI kan besvara, vilka teamet behöver hantera och hur AI kan kopplas till er driftjournal."
+  },
+  "fi": {
+    "label": "Tiimin käytettävissä olevat tunnit tässä kuussa",
+    "hint": "Ilmoita, montako tuntia tiimille jää muilta töiltä toistuviin kysymyksiin vastaamiseen. Sama tuntimäärä koskee molempia kuukausia.",
+    "balance": "Aikaa jäljellä tai puuttuu",
+    "remaining": "h jäljellä",
+    "short": "h liian vähän",
+    "even": "Kaikki tunnit käytetty",
+    "next": "Selvitä, mihin kysymyksiin tekoäly voisi vastata, mitkä jäisivät tiimille ja miten tekoälyn voisi yhdistää nykyiseen huoltokirjaan."
+  },
+  "it": {
+    "label": "Ore del team disponibili per le richieste questo mese",
+    "hint": "Indica quante ore il team può dedicare alle richieste ricorrenti, escluse le altre attività. Il totale si applica a entrambi i mesi.",
+    "balance": "Ore residue o mancanti",
+    "remaining": "h di margine",
+    "short": "h in difetto",
+    "even": "Tutte le ore utilizzate",
+    "next": "Verifica quali richieste potrebbe gestire l’IA, quali resterebbero al team e come collegare l’IA al registro di manutenzione."
+  },
+  "es": {
+    "label": "Horas del equipo para consultas este mes",
+    "hint": "Indica cuántas horas puede dedicar el equipo a las consultas habituales tras descontar las demás tareas. La cifra se aplica a ambos meses.",
+    "balance": "Horas disponibles o que faltan",
+    "remaining": "h de margen",
+    "short": "h de déficit",
+    "even": "Se han usado todas las horas",
+    "next": "Comprueba qué consultas podría resolver la IA, cuáles seguiría atendiendo el equipo y cómo conectar la IA con tu registro de mantenimiento."
+  },
+  "is": {
+    "label": "Vinnustundir fyrir fyrirspurnir í þessum mánuði",
+    "hint": "Sláðu inn hve margar stundir teymið hefur aflögu fyrir algengar fyrirspurnir eftir önnur störf. Sama tala gildir fyrir báða mánuði.",
+    "balance": "Tími til afgangs eða sem vantar",
+    "remaining": "klst. eftir",
+    "short": "klst. vantar",
+    "even": "Allur tíminn nýttur",
+    "next": "Kannaðu hvaða fyrirspurnum gervigreind gæti svarað, hvaða erindum starfsfólk þyrfti að sinna og hvernig tengja mætti kerfið við viðhaldsskrána."
+  },
+  "pt": {
+    "label": "Horas da equipa para consultas este mês",
+    "hint": "Indique quantas horas a equipa pode dedicar às consultas de rotina depois de descontar as restantes tarefas. O valor aplica-se aos dois meses.",
+    "balance": "Horas de sobra ou em falta",
+    "remaining": "h de sobra",
+    "short": "h em falta",
+    "even": "Todas as horas utilizadas",
+    "next": "Confirme a que consultas a IA poderia responder, quais ficariam a cargo da equipa e como ligar a IA ao registo de manutenção."
+  }
+}

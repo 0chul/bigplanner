@@ -1,8 +1,8 @@
 {
-  "pageTitle": "Facility maintenance staffing calculator for tenant enquiries",
-  "heading": "How many staff hours do tenant enquiries take?",
-  "description": "Compare monthly helpdesk hours and full-time equivalents (FTE) on typical and busy days. Copy a staffing summary for your team. Free, no sign-up.",
-  "intro": "Estimate monthly hours and full-time equivalents (FTE) for routine tenant enquiries. Compare a typical month with one that includes busy days. Your inputs stay in this browser.",
+  "pageTitle": "Facilities Help Desk Staffing Calculator for Tenant Requests",
+  "heading": "Can your team cover tenant enquiries on busy days?",
+  "description": "Compare monthly tenant enquiry hours with the time your facilities team has available. See the gap on busy days, hours and FTE. Free, no sign-up.",
+  "intro": "Compare the hours your team can set aside for tenant enquiries with the time they take in a typical month and a busier one. Check any shortfall and the workload in full-time equivalents (FTE). Your inputs stay in this browser.",
   "languageLabel": "Calculator languages",
   "example": "At 20 routine enquiries per operating day, 2 minutes per enquiry and 22 operating days, the monthly workload is about 14.7 hours. Reviewing 60% of those enquiries covers 264 enquiries and about 8.8 hours of that current workload.",
   "inputsHeading": "Monthly workload inputs",

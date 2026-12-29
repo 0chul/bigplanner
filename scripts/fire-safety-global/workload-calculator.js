@@ -88,7 +88,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   ${embedded ? '' : shareAssets}
-  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229b"></script>
   <style>${styles}
     .calculator-wrap { width: min(64rem, 100% - 2rem); margin-inline: auto; }
     html[lang="ko"] .calculator-wrap { word-break: keep-all; }
@@ -170,8 +170,8 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
   <main>
     <section class="hero" aria-labelledby="calculator-title">
       <div class="calculator-wrap calculator-head">
-        <h1 id="calculator-title">${escapeHtml(copy.heading)}</h1>
-        <p class="intro">${escapeHtml(copy.intro)}</p>
+        <h1 id="calculator-title">${escapeHtml(embedded && code === 'en' ? copy.open : copy.heading)}</h1>
+        <p class="intro">${escapeHtml(embedded && ['ko','en'].includes(code) ? copy.example : copy.intro)}</p>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
