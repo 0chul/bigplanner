@@ -14,6 +14,8 @@
   const progress = find('progress');
   let index = 0;
   let correct = 0;
+  // The paired-language view follows this round. No answers leave the page.
+  const updatePair = () => check.dispatchEvent(new Event('lightchange'));
 
   function showCase() {
     log.classList.remove('answered');
@@ -28,6 +30,7 @@
       clarify.hidden = !missing;
       if (missing) missing.textContent = clarify.dataset.vague;
     }
+    updatePair();
   }
 
   // A vague report is not enough to judge a repeat. Reveal only the fictional
@@ -37,6 +40,7 @@
     log.replaceChildren(reports[index].content.cloneNode(true));
     clarify.hidden = true;
     choices.hidden = false;
+    updatePair();
     log.focus();
   });
 
@@ -49,11 +53,15 @@
       const verdict = find('[data-eval]');
       const note = find('[data-why]');
       verdict.textContent = ok ? verdict.dataset.right : verdict.dataset.wrong;
+      verdict.dataset.translation = ok ? 'yes' : 'no';
       note.textContent = expected === 'true' ? note.dataset.same : note.dataset.other;
+      note.dataset.translation = expected === 'true' ? 'whySame' : 'whyOther';
       step.textContent = index + 1 === reports.length ? step.dataset.finish : step.dataset.next;
+      step.dataset.translation = index + 1 === reports.length ? 'finish' : 'next';
       log.classList.add('answered');
       choices.hidden = true;
       result.hidden = false;
+      updatePair();
       result.querySelector('p').focus();
     });
   }
@@ -67,6 +75,7 @@
       find('[data-points]').textContent = correct + ' / ' + reports.length;
       round.hidden = true;
       total.hidden = false;
+      updatePair();
       total.querySelector('p').focus();
     }
   });
@@ -77,7 +86,7 @@
     log.focus();
   });
 
-  // Share just the translated exercise. Never include answers, scores or referral parameters.
+  // Share only the exercise and language pair. Omit answers, scores and referrals.
   const copy = find('[data-copy-exercise]');
   if (copy) {
     const link = find('[data-exercise-url]');

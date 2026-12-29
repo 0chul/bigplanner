@@ -15,15 +15,21 @@ export const lightReports = [
   ['B22','B22'], ['B43','B53'], ['A13','C13'], ['C41','C41'],
 ];
 
-export function renderRepeatCheck(language) {
+export function lightingCopy(language) {
   const t = repeatExerciseCopy[language.code];
   if (!t) throw new Error('Missing lighting exercise for ' + language.code);
   const { vague, ask } = followUp[language.code];
-  const { request, share } = readWorkloadCopy(language.code);
-  const permalink = siteOrigin + language.path + 'maintenance-request-form/#repeat-check';
   const demo = new URL(intakeDemoUrl(language, true), siteOrigin);
   demo.searchParams.set('utm_content', language.code.toLowerCase() + '_repeat_check');
   const url = demo.pathname + demo.search + demo.hash;
+  return { ...t, vague, ask, url };
+}
+
+export function renderRepeatCheck(language) {
+  const t = lightingCopy(language);
+  const { vague, ask, url } = t;
+  const { request, share } = readWorkloadCopy(language.code);
+  const permalink = siteOrigin + language.path + 'maintenance-request-form/#repeat-check';
   const parts = (pattern, value, compare) => pattern.split(/(\{[bfz]\})/).map(segment => {
     const i = ['{b}', '{f}', '{z}'].indexOf(segment);
     if (i < 0) return esc(segment);
@@ -33,8 +39,8 @@ export function renderRepeatCheck(language) {
   }).join('');
   const reports = lightReports.map(([a, b], i) => `
       <template data-match="${a === b}">
-        <div><dt>${esc(t.prior)}</dt><dd>${parts(t.place, a, b)}</dd></div>
-        <div><dt>${esc(t.now)}</dt><dd${[0, 5, 9].includes(i) ? ' data-missing' : ''}>${parts(t.report, b, a)}</dd></div>
+        <div><dt>${esc(t.prior)}</dt><dd data-place="${a}">${parts(t.place, a, b)}</dd></div>
+        <div><dt>${esc(t.now)}</dt><dd data-place="${b}"${[0, 5, 9].includes(i) ? ' data-missing' : ''}>${parts(t.report, b, a)}</dd></div>
       </template>`).join('');
   return `<details id="repeat-check" class="light-check">
     <summary>${esc(t.title)}</summary>
@@ -77,6 +83,11 @@ export function renderRepeatCheck(language) {
 export const lightCheckStyles = `
 .light-check { margin-top: 1rem; border-block: 1px solid var(--rule); scroll-margin-top: 1rem; }
 .light-check summary { cursor:pointer; padding: .8rem 1rem; font-weight: 700; color: var(--green); }
+.light-check { overflow-wrap:anywhere; }
+.light-check .intake-translation { font-size:.94em; }
+.light-check :is(summary,button) .intake-translation { color:inherit; }
+.light-check .links a { max-width:100%; white-space:normal; }
+.light-check .light-choices button { min-width:0; }
 .light-check[open] summary { color:white; background:var(--green); }
 .light-sheet { background:var(--paper); padding:clamp(.75rem,3vw,1.4rem); }
 .light-check p { max-width:68ch; margin:0 0 .75rem; }

@@ -21,6 +21,33 @@ test('six repeats and six near matches. Changed floor, block and landmark are ea
   assert.deepEqual(diffs, [2, 2, 2]);
 });
 
+test('each translated request form includes all sixteen secondary lighting drills and their own demo links', () => {
+  const followUp = JSON.parse(readFileSync(new URL('../src/data/fireSafetyClarify.json', import.meta.url), 'utf8'));
+  let pairs = 0;
+  for (const main of fireSafetyLanguages) {
+    const form = main.path + 'maintenance-request-form/';
+    const html = readFileSync(new URL('../dist' + form + 'index.html', import.meta.url), 'utf8');
+    const variants = JSON.parse(html.split('id="intake-languages">')[1].split('</script>')[0]);
+    assert.equal(variants[''].url, siteOrigin + form);
+    for (const other of fireSafetyLanguages.filter(l => l.code !== main.code)) {
+      const key = other.code.toLowerCase();
+      const variant = variants[key];
+      assert.equal(variant.url, siteOrigin + form + '#with=' + key);
+      assert.equal(variant.lang, other.code);
+      assert.equal(variant.dir, other.direction ?? 'ltr');
+      const { url, ask, vague, ...exercise } = variant.lighting;
+      assert.deepEqual(exercise, repeatExerciseCopy[other.code]);
+      assert.equal(ask, followUp[other.code].ask);
+      assert.equal(vague, followUp[other.code].vague);
+      const target = new URL(intakeDemoUrl(other, true), siteOrigin);
+      target.searchParams.set('utm_content', key + '_repeat_check');
+      assert.equal(url, target.pathname + target.search + target.hash);
+      pairs++;
+    }
+  }
+  assert.equal(pairs, 272);
+});
+
 test('all exercises match their feeds, use clean share links and a distinct, validated demo route', () => {
   const languages = fireSafetyLanguages.map(l => l.code).sort();
   assert.equal(languages.length, 17);
@@ -37,6 +64,9 @@ test('all exercises match their feeds, use clean share links and a distinct, val
     const exerciseItems = entries.filter(item => item.includes('#repeat-check'));
     assert.equal(exerciseItems.length, 1, code);
     const copy = repeatExerciseCopy[code];
+    const landing = read(path + 'index.html');
+    assert.ok(landing.includes('href="' + form + '#repeat-check"'), code + ' landing to lighting exercise');
+    assert.ok(landing.includes(escapeHtml(copy.title)), code + ' localized exercise link');
     assert.equal(new Set(copy.zones).size, 4);
     for (const str of [copy.place, copy.report])
       assert.deepEqual(str.match(/{[bfz]}/g).sort(), ['{b}','{f}','{z}']);

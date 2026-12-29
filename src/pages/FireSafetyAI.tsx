@@ -286,6 +286,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
           <a className="fa-text-link" href={link(language.resourcesPath)}>{labels.library} <ArrowUpRight size={18} /></a>
           <div className="fa-reference-links">
             <a href={link(language.handoverPath)}>{labels.handover}</a>
+            <a href={link(path + 'maintenance-request-form/') + '#repeat-check'}>{labels.lighting}</a>
             <a href={link(language.adoptionPath)}>{labels.adoption}</a>
             <a href={link(path + 'faq-manual/')}>{labels.faq}</a>
             <a href={link(language.workloadPath)}>{labels.workload}</a>

@@ -2,6 +2,7 @@ import qrcode from 'qrcode-generator';
 import { escapeHtml as esc } from './sharing.js';
 import { readWalkthrough } from './walkthrough.js';
 import { commonAreaCopy, intakeDemoUrl } from './common-area.js';
+import { lightingCopy } from './repeat-exercise.js';
 
 // The second language describes the same eight fields. Only one set of boxes
 // is filled in, so both teams can use the same copy at shift handover.
@@ -79,6 +80,7 @@ export function renderIntakeOptions(code, canonical, languages, readCopy) {
         values: copy.publishedExample, url: intakeDemoUrl(item),
       } : undefined,
       repeat: commonAreaCopy(item),
+      lighting: primary ? undefined : lightingCopy(item),
       url, image: sourceQr(url),
     };
   }

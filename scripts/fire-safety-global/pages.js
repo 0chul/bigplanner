@@ -9,6 +9,7 @@ import { guideActions, guideActionStyles } from './guide-actions.js';
 import { hotelDesks, renderHotelDesks } from './hotel-desk.js';
 import { parkingLanguages, renderParkingPages } from './visitor-parking.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
+import { repeatExerciseCopy } from './repeat-exercise-copy.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { captionedDownload, demoVideo, readLocalizedProduct } from './video.js';
@@ -124,6 +125,7 @@ export function fireSafetyGlobalPages() {
     return [code, {
       library: code === 'ko' ? '시설관리 자료실' : facilityResourceTitle(code),
       handover: handover?.landingLink ?? '민원 접수·인수인계 체크리스트',
+      lighting: repeatExerciseCopy[code].title,
       faq: faqManualFor(code).copy.materialLabel,
       workload: readWorkloadCopy(code).open,
       quote: open,

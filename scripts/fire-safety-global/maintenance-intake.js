@@ -177,7 +177,7 @@ ${linkTags}
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${breadcrumbs}</script>
-  ${shareAssets.replace('share.js"', 'share.js?v=intake-contact"')}
+  ${shareAssets.replace('share.js"', 'share.js?v=intake-light"')}
   <style>${baseStyles}${styles}${guideActionStyles}${exercise ? lightCheckStyles : ''}</style>
 </head>
 <body>
@@ -268,8 +268,8 @@ ${linkTags}
     <span lang="en" dir="ltr">BigPlanner Partners</span><a href="${resourcesPath}">${library}</a>
   </div></footer>
   ${pair.data}
-  <script src="/fire-safety-ai/maintenance-languages.js?v=2"></script>
-  <script src="/fire-safety-ai/repeat-check.js?v=3"></script>
+  <script src="/fire-safety-ai/maintenance-languages.js?v=3"></script>
+  <script src="/fire-safety-ai/repeat-check.js?v=4"></script>
 </body>
 </html>
 `;

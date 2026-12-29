@@ -50,7 +50,7 @@ import { publishedCampaign } from './campaign.js';
     if (second) {
       const carryPair = () => {
         carry(second);
-        document.querySelectorAll('[data-repeat-link], [data-cooling-link]').forEach(carry);
+        document.querySelectorAll('[data-repeat-link], [data-cooling-link], [data-light-link]').forEach(carry);
       };
       document.querySelector('#second-language')?.addEventListener('change', carryPair);
       window.addEventListener('hashchange', carryPair);
