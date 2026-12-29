@@ -178,6 +178,18 @@ footer { color: var(--muted); font-size: .9rem; }
       .calculator-fields { grid-template-columns: 1fr; }
     }
     
+  .calculator-quick { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1.15rem; }
+  .calculator-quick a { min-height: 2.85rem; max-width: 100%; padding: .55rem .95rem; border-radius: .4rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-align: center; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; }
+  .calculator-quick a:not(.button) { color: var(--green); text-underline-offset: .22em; }
+  .calculator-quick a[data-quick="compare"] { padding-inline: 0; margin-inline-end: .2rem; }
+  .calculator-quick a[data-quick="contact"] { border: 1px solid var(--green); text-decoration: none; }
+  .calculator-quick a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .calculator-quick a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @media screen and (max-width: 38rem) {
+    .calculator-quick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; gap: .38rem .6rem; margin-block-start: .5rem; }
+    .calculator-quick a { padding-inline: .45rem; font-size: .94rem; }
+    .calculator-quick [data-quick="compare"] { grid-column: 1 / -1; justify-self: start; text-align: start; }
+  }
   .calculator-capacity { margin-block-start: 1.2rem; }
   .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
   .calculator-example summary { cursor: pointer; }
@@ -213,7 +225,7 @@ footer { color: var(--muted); font-size: .9rem; }
   }
   @media print {
     @page { margin: 14mm; }
-    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .calculator-quick, .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
     .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
     .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
     .calculator-grid { display: block; }
@@ -265,6 +277,11 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="calculator-wrap calculator-head">
         <h1 id="calculator-title">ビル設備管理の問い合わせ対応工数を試算する</h1>
         <p class="intro">定型的な問い合わせに毎月どれくらいの時間をかけているか試算し、試験導入に向けて検討する対象の割合を選べます。入力内容はこのブラウザー内でのみ処理されます。</p>
+        <div class="calculator-quick">
+          <a data-quick="compare" href="#busy-days">繁忙日と比較 <span aria-hidden="true">↓</span></a>
+          <a data-quick="demo" class="button" href="/fire-safety-ai/ja/request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja">AIデモを申し込む</a>
+          <a data-quick="contact" href="/fire-safety-ai/ja/quote-request/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=ja">見積依頼書</a>
+        </div>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">

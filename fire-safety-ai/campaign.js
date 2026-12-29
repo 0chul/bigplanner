@@ -40,6 +40,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['faq_bundle', domestic ? ['ko'] : [...codes, 'zh-Hant']],
     ]);
     const local = new Map([
+      ['newsmeter', ['workload_ko']],
       ['naver_blog', ['quote_mobile', 'weekend_work']], ['facility_community', ['handover_template']],
       ['handoff_share', ['checklist_share']], ['venturesquare', ['editorial_pitch']],
       ['proptech_forum', ['newsletter_pitch']], ['jarang', ['startup_times']],

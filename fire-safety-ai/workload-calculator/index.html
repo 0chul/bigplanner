@@ -178,6 +178,18 @@ footer { color: var(--muted); font-size: .9rem; }
       .calculator-fields { grid-template-columns: 1fr; }
     }
     
+  .calculator-quick { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1.15rem; }
+  .calculator-quick a { min-height: 2.85rem; max-width: 100%; padding: .55rem .95rem; border-radius: .4rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-align: center; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; }
+  .calculator-quick a:not(.button) { color: var(--green); text-underline-offset: .22em; }
+  .calculator-quick a[data-quick="compare"] { padding-inline: 0; margin-inline-end: .2rem; }
+  .calculator-quick a[data-quick="contact"] { border: 1px solid var(--green); text-decoration: none; }
+  .calculator-quick a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .calculator-quick a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @media screen and (max-width: 38rem) {
+    .calculator-quick { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; gap: .38rem .6rem; margin-block-start: .5rem; }
+    .calculator-quick a { padding-inline: .45rem; font-size: .94rem; }
+    .calculator-quick [data-quick="compare"] { grid-column: 1 / -1; justify-self: start; text-align: start; }
+  }
   .calculator-capacity { margin-block-start: 1.2rem; }
   .scenario-jump { display: block; margin-block-start: .95rem; color: var(--green); font-weight: 650; }
   .calculator-example summary { cursor: pointer; }
@@ -213,7 +225,7 @@ footer { color: var(--muted); font-size: .9rem; }
   }
   @media print {
     @page { margin: 14mm; }
-    .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
+    .calculator-quick, .calculator-language, footer, .calculator-method, .calculator-example, .calculator-results, .calculator-reset,
     .scenario-copy, .scenario-next .links, .calculator-panel small, .calculator-head .intro, .calculator-capacity p:not(.calculator-invalid) { display: none !important; }
     .calculator-grid, .calculator-panel, .calculator-fields { break-inside: avoid; }
     .calculator-grid { display: block; }
@@ -265,6 +277,11 @@ footer { color: var(--muted); font-size: .9rem; }
       <div class="calculator-wrap calculator-head">
         <h1 id="calculator-title">시설관리 반복 문의 응대 업무량 계산기</h1>
         <p class="intro">평소와 문의가 몰리는 달에 팀의 응대 시간이 얼마나 남거나 부족한지 비교하세요. 전일제 환산 인원(FTE)도 확인할 수 있습니다. 입력한 숫자는 이 브라우저에서만 계산에 사용합니다.</p>
+        <div class="calculator-quick">
+          <a data-quick="compare" href="#busy-days">문의가 몰리는 날 비교 <span aria-hidden="true">↓</span></a>
+          <a data-quick="demo" class="button" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">AI 시연 신청</a>
+          <a data-quick="contact" href="/fire-safety-ai/?utm_source=workload_calculator&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">전화 상담 신청</a>
+        </div>
       </div>
     </section>
     <div class="calculator-wrap calculator-body">
