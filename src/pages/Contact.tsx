@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
+import FacilitiesContactLinks from '../components/FacilitiesContactLinks';
 import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Train, Bus } from 'lucide-react';
 import { supabase } from '../supabase';
@@ -86,13 +87,12 @@ export default function Contact() {
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <SEO 
         title={language === 'ko' ? '오시는 길 & 문의 | 빅플래너파트너스' : 'Contact Us | BIGPLANNER PARTNERS'}
-        description={language === 'ko' ? "빅플래너파트너스의 위치와 문의처를 확인하세요. 프롭테크 기업 빅플래너파트너스에 궁금한 점이 있다면 언제든 문의주세요." : "Check the location and contact information of BIGPLANNER PARTNERS. If you have any questions about the proptech company BIGPLANNER PARTNERS, please feel free to contact us."}
-        url="https://bigplanner.co.kr/contact"
+        description={language === 'ko' ? "빅플래너파트너스의 위치와 연락처를 확인하고 부동산 개발·PM을 문의하세요. 방재실 AI 챗봇은 전화 상담을 신청하거나 무료 견적 요청서를 작성할 수 있습니다." : "Find BigPlanner Partners, contact the property project team or request a facilities AI chatbot demo. Prepare a free quote request for your building."}
+        url="https://bigplanner.co.kr/contact/"
+        keywords="빅플래너파트너스, 오시는길, 문의, 프롭테크, 부동산개발, 방재실 AI 챗봇, BIGPLANNER PARTNERS, Contact Us, Inquiry, Proptech, Real Estate Development"
         image="https://injrbniytgtubemniaps.supabase.co/storage/v1/object/public/bigplanner/logo.png"
       />
       <Helmet>
-        <meta name="keywords" content="빅플래너파트너스, 오시는길, 문의, 프롭테크, 부동산개발, BIGPLANNER PARTNERS, Contact Us, Inquiry, Proptech, Real Estate Development" />
-        <link rel="canonical" href="https://bigplanner.co.kr/contact" />
         <script type="application/ld+json">
           {`
             [
@@ -101,7 +101,7 @@ export default function Contact() {
                 "@type": "ContactPage",
                 "name": "${language === 'ko' ? '오시는 길 & 문의 | 빅플래너파트너스' : 'Contact Us | BIGPLANNER PARTNERS'}",
                 "description": "${language === 'ko' ? '빅플래너파트너스의 위치와 문의처를 확인하세요.' : 'Check the location and contact information of BIGPLANNER PARTNERS.'}",
-                "url": "https://bigplanner.co.kr/contact"
+                "url": "https://bigplanner.co.kr/contact/"
               },
               {
                 "@context": "https://schema.org",
@@ -117,7 +117,7 @@ export default function Contact() {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "${language === 'ko' ? '오시는 길 & 문의' : 'Contact Us'}",
-                    "item": "https://bigplanner.co.kr/contact"
+                    "item": "https://bigplanner.co.kr/contact/"
                   }
                 ]
               }
@@ -131,10 +131,13 @@ export default function Contact() {
       <div className="pt-24 pb-12 md:pt-32 md:pb-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6">오시는 길 & 문의</h1>
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6">
+              {language === 'ko' ? '오시는 길 & 문의' : 'Directions & contact'}
+            </h1>
             <p className="text-lg md:text-xl text-gray-600">
-              빅플래너파트너스와 함께 새로운 가치를 만들어갈 준비가 되셨나요?
+              {language === 'ko' ? '빅플래너파트너스와 함께 새로운 가치를 만들어갈 준비가 되셨나요?' : 'Get in touch with the BigPlanner Partners team.'}
             </p>
+            <FacilitiesContactLinks placement="contact" />
           </div>
         </div>
       </div>

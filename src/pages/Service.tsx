@@ -342,7 +342,7 @@ export default function Service() {
       </div>
       
       <FAQ surface="white" />
-      <ContactCTA />
+      <ContactCTA facilitiesFrom="service" />
       <Footer />
     </div>
   );

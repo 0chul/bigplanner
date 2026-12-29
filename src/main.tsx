@@ -13,7 +13,7 @@ const isFireSafetyRoute =
   fireSafetyLanguages.some(({path, videoPath}) => pathWithTrailingSlash === path || pathWithTrailingSlash === videoPath) ||
   isDemoRequest ||
   (hostname === fireSafetyHost && pathname === '/');
-if (isFireSafetyRoute || pathWithTrailingSlash === '/service/') {
+if (isFireSafetyRoute || ['/', '/service/', '/contact/'].includes(pathWithTrailingSlash)) {
   // React 19 recreates these route tags after loading a fallback or pre-rendered page.
   document.head.querySelectorAll('title, link[rel="canonical"], meta[name="description"], meta[name="keywords"], meta[property^="og:"], meta[name^="twitter:"]')
     .forEach(tag => tag.remove());

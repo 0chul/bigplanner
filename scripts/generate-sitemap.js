@@ -65,7 +65,7 @@ async function generateSitemap() {
       }),
       { path: '/projects', priority: 0.9, changefreq: 'daily' },
       { path: '/partners', priority: 0.7, changefreq: 'monthly' },
-      { path: '/contact', priority: 0.8, changefreq: 'monthly' },
+      { path: '/contact/', priority: 0.8, changefreq: 'monthly' },
     ];
 
     let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n`;

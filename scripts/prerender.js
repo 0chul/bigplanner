@@ -23,7 +23,8 @@ const fireSafetyStaticPaths = [
     [adoptionPath, handoverPath, workloadPath, resourcesPath]),
 ];
 const servicePath = '/service/';
-const requiredSpaRoutes = new Set(['/', servicePath, ...indexedCampaignPages, ...fireSafetyRequestPages.keys()]);
+const contactPath = '/contact/';
+const requiredSpaRoutes = new Set(['/', servicePath, contactPath, ...indexedCampaignPages, ...fireSafetyRequestPages.keys()]);
 
 async function verifyFireSafetyPage(page, language, isVideo, sitemap) {
   const { code, path: landingPath, handoverPath, videoPath, resourcesPath, workloadPath, adoptionPath, captions } = language;
@@ -286,6 +287,7 @@ async function prerender() {
   const spaUrls = urls.filter((url) => !fireSafetyStaticPaths.includes(url) && !indexedCampaignPages.includes(url));
   const targetUrls = process.env.PRERENDER_ALL === 'true' ? spaUrls : spaUrls.slice(0, 25);
   if (!targetUrls.includes(servicePath)) throw new Error('Missing services page in sitemap.');
+  if (!targetUrls.includes(contactPath)) throw new Error('Missing contact page in sitemap.');
   // Request forms are linked from their localized pages and intentionally absent from the sitemap.
   if (urls.some((url) => fireSafetyRequestPages.has(url))) throw new Error('Demo request forms must stay out of the sitemap.');
   targetUrls.push(...indexedCampaignPages, ...fireSafetyRequestPages.keys());
@@ -342,9 +344,24 @@ async function prerender() {
           if (language) await verifyFireSafetyPage(page, language, videoPages.has(url), sitemapContent);
           else if (requestLanguage) await verifyDemoRequest(page, requestLanguage);
           else if (url === servicePath) await verifyServicePage(page);
+          else if (url === contactPath) {
+            await page.waitForSelector('[data-facilities-contact="contact"]');
+            await page.waitForSelector('form #phone');
+            await page.waitForSelector('link[rel="canonical"][href="' + siteOrigin + contactPath + '"]');
+            // Only the mounted React form may accept personal details.
+            await page.$$eval('form input, form textarea, form button', fields => {
+              fields.forEach(field => { field.disabled = true; });
+            });
+          }
           else if (url === '/') await page.waitForSelector('#services-overview a[href="' + fireSafetyPath + '"]');
           else await new Promise(r => setTimeout(r, 50));
           if (url === '/' || url === servicePath) await verifyCorporateFaq(page);
+          if (url === '/' || url === servicePath || url === contactPath) {
+            const links = await page.$$eval('[data-facilities-contact] a', anchors => anchors.map(a => a.getAttribute('href')));
+            if (!links.includes(fireSafetyPath + '#callback-request') || !links.includes(fireSafetyPath + 'quote-request/')) {
+              throw new Error('Missing facilities quote or callback link on ' + url);
+            }
+          }
           if (language || requestLanguage) {
             // The saved form must not accept input before React attaches the submit handler.
             await page.$eval('.fa-request-form form fieldset', (fieldset) => { fieldset.disabled = true; });

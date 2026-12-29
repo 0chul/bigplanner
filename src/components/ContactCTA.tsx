@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { CtaHorizonMotion } from './motion/LandingMotionGraphics';
+import FacilitiesContactLinks from './FacilitiesContactLinks';
 
-export default function ContactCTA() {
+export default function ContactCTA({ facilitiesFrom }: { facilitiesFrom?: 'home' | 'service' }) {
   const { language } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
 
@@ -30,13 +31,13 @@ export default function ContactCTA() {
           <p className="text-base md:text-xl text-gray-300 mb-9 max-w-2xl mx-auto leading-relaxed">
             {language === 'ko' ? (
               <>
-                대상지 검토부터 개발 기획, PM 감리, AI 빌딩 운영까지
+                대상지 검토부터 개발 기획, PM 감리, AI 빌딩 운영까지{' '}
                 <br className="hidden md:block" />
                 빅플래너파트너스 전담 PM이 신속하게 안내해 드립니다.
               </>
             ) : (
               <>
-                From parcel feasibility to architectural PM and AI building operations,
+                From parcel feasibility to architectural PM and AI building operations,{' '}
                 <br className="hidden md:block" />
                 our dedicated PM team will respond promptly.
               </>
@@ -49,6 +50,7 @@ export default function ContactCTA() {
             <span>{language === 'ko' ? '문의하기' : 'Contact Us'}</span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          {facilitiesFrom && <div><FacilitiesContactLinks placement={facilitiesFrom} /></div>}
         </motion.div>
       </div>
     </section>

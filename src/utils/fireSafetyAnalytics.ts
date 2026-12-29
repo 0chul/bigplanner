@@ -2,6 +2,9 @@ import { fireSafetyPath, fireSafetyRequestPages } from './fireSafetyLocales.js';
 
 type FireSafetyEvent =
   | 'landing_view'
+  | 'corporate_quote_click'
+  | 'corporate_demo_click'
+  | 'corporate_callback_click'
   | 'directory_language_click'
   | 'contact_email_click'
   | 'contact_phone_click'
@@ -39,10 +42,12 @@ export function trackFireSafetyEvent(
     Object.entries(properties).filter(([key]) => allowedKeys.includes(key)),
   );
   const currentPath = window.location?.pathname.replace(/\/$/, '');
+  const corporate = name.startsWith('corporate_') && ['', '/service', '/contact'].includes(currentPath);
   try {
     analytics('event', `fire_safety_${name}`, {
       ...safeProperties,
-      page_path: fireSafetyRequestPages.has(`${currentPath}/`) ? currentPath : fireSafetyPath.slice(0, -1),
+      page_path: corporate ? currentPath || '/' :
+        fireSafetyRequestPages.has(`${currentPath}/`) ? currentPath : fireSafetyPath.slice(0, -1),
     });
   } catch {
     // Analytics availability must never affect navigation or an application.
