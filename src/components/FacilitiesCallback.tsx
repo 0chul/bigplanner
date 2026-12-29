@@ -18,6 +18,7 @@ function topicFor(source: string) {
     case 'after_hours_hvac_guide': return '냉난방 연장 신청과 고장 접수';
     case 'visitor_parking': return '방문차량 등록과 장애 접수';
     case 'maintenance_request_form': return '시설보수 접수와 재점검 인계';
+    case 'site_handover': return '스터디카페 좌석 이동 후 조명 재점검 인계';
     case 'naver_faq':
     case 'faq_manual_guide': return '건물 안내 자료로 챗봇 만들기';
     case 'workload_calculator':
@@ -81,6 +82,8 @@ export default function FacilitiesCallback() {
           source.current = 'after_hours_hvac_guide';
         } else if (campaign?.utm_source === 'maintenance_request_form') {
           source.current = 'maintenance_request_form';
+        } else if (campaign?.utm_source === 'site_handover' && campaign.utm_content === 'ko') {
+          source.current = 'site_handover';
         } else {
           source.current = 'callback_link';
         }

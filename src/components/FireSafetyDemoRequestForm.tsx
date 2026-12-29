@@ -45,7 +45,7 @@ export default function FireSafetyDemoRequestForm({
   const chat = demoConversation[locale];
   const source = typeof window !== 'undefined'
     ? referral(window.location.search, locale)?.utm_source : undefined;
-  const topics = topicCopy(locale, topic === 'cooling' ? source : undefined);
+  const topics = topicCopy(locale, topic === 'cooling' || topic === 'repeat' ? source : undefined);
   // referral() validates the published campaign. Only its fixed source label
   // belongs in event properties, never the query or a visitor's answers.
   const attribution: Record<string, string> = source ? { source } : {};

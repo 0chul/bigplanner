@@ -28,7 +28,7 @@ import { publishedCampaign } from './campaign.js';
       // The first OpenDirs link has no UTM values. Its language picker assigns
       // the visitor's selected locale before any subsequent handoff.
       if (openDirsEntry && link.closest('[data-product-languages]')) return;
-      if (['parking', 'cooling'].includes(link.dataset.guideDemo)) {
+      if (['parking', 'cooling', 'repeat'].includes(link.dataset.guideDemo)) {
         next.set('topic', link.dataset.guideDemo);
       } else if (link.hasAttribute('data-tour-request')) {
         link.dataset.campaignTopic = '';

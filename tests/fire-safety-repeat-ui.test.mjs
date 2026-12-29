@@ -112,6 +112,57 @@ try {
       origin + '/fire-safety-ai/' + code + '/request/?' + referral + '&topic=repeat',
     ]);
   }
+  const siteCases = {
+    ko: ['S-12','스터디카페'], ja: ['O-19','シェアオフィス'], 'zh-Hant': ['P-08','走道照明'],
+    en: ['R-12','terminal shop'], de: ['R-12','Flughafen'],
+  };
+  for (const {code, path} of fireSafetyLanguages) {
+    const url = origin + path + 'maintenance-request-form/';
+    if (!siteCases[code]) {
+      await page.goto(url);
+      assert.equal(await page.$('#site-handover'), null);
+      continue;
+    }
+    const [ticket,topic] = siteCases[code];
+    for (const width of [320,1280]) {
+      await page.setViewport({width, height:820});
+      await page.goto(url + '?note=PrivateQA#site-handover');
+      await page.waitForSelector('.site-handover[open] .button', {visible:true});
+      const state = await page.$eval('#site-handover',el=>({
+        text:el.innerText, overflow:document.documentElement.scrollWidth-innerWidth,
+        demo:el.querySelector('.button').href, links:el.querySelectorAll('a').length,
+      }));
+      assert.ok(state.text.includes(ticket) && state.overflow <= 1, code);
+      assert.equal(state.links,code === 'ko' ? 2 : 1);
+      const dest = new URL(state.demo);
+      assert.equal(dest.origin + dest.pathname,origin + path + (code==='ko'?'':'request/'));
+      assert.equal(dest.searchParams.get('topic'),'repeat');
+      assert.equal(publishedCampaign(dest.searchParams)?.utm_source,'site_handover');
+      assert.ok(!state.demo.includes('PrivateQA'));
+      if (process.env.CAPTURE_HANDOVER) await (await page.$('.site-handover')).screenshot({path:`coverage/field-${code}-${width}.png`});
+      await page.emulateMediaType('print');
+      assert.equal(await page.$eval('#site-handover',el=>el.getClientRects().length),0);
+      await page.emulateMediaType('screen');
+      if (width===320) {
+        await page.goto(state.demo);
+        await page.locator('button[name=role][value=site]').click();
+        await page.locator('#fa-demo-company').fill('QA');
+        await page.locator('.fa-form-next').click();
+        await page.locator('#fa-demo-name').fill('QA');
+        await page.locator('#fa-demo-email').fill('qa@example.invalid');
+        await page.locator('.fa-form-next').click();
+        const suggestion = '.fa-topic-suggestion [data-topic=repeat]';
+        await page.waitForSelector(suggestion,{visible:true});
+        assert.equal(await page.$eval('#fa-demo-interests', el=>el.value),'');
+        await page.locator(suggestion).click();
+        assert.ok((await page.$eval('#fa-demo-interests', el=>el.value)).includes(topic));
+        assert.equal(await page.$eval('#fa-demo-consent', el=>el.checked),false);
+      }
+    }
+    console.log('PASS site handover',code);
+  }
+  await page.goto(origin + '/fire-safety-ai/maintenance-request-form/?' + referral + '&discard=test#site-handover');
+  assert.equal(await page.$eval('#site-handover .button', a=>a.href),origin + '/fire-safety-ai/?' + referral + '&topic=repeat#demo-request');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

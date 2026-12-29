@@ -112,8 +112,17 @@ const hotelCooling: Record<string, string> = {
   pt: 'Como encaminhar uma falha no ar condicionado do quarto para a manutenção',
 };
 
+const handoverTopics: Record<string, string> = {
+  ko: '스터디카페 좌석 이동 후 조명 재점검 인계',
+  ja: 'シェアオフィスで夜間に再発した照明の不具合の引き継ぎ',
+  'zh-Hant': '停車場走道照明重複報修與交班',
+  en: 'Handing over a recurring cooling issue in a terminal shop',
+  de: 'Schichtübergabe bei erneuter Kühlstörung im Laden am Flughafen',
+};
+
 export function topicCopy(locale: string, source?: string) {
   const copy = labels[locale] ?? labels.ko;
+  if (source === 'site_handover' && handoverTopics[locale]) return { ...copy, repeat: handoverTopics[locale] };
   if (source === 'hotel_desk' && hotelCooling[locale]) return { ...copy, cooling: hotelCooling[locale] };
   if (source === 'maintenance_plan') {
     if (locale === 'sv') return { ...copy, cooling: 'Följa upp en felanmälan om rum 5 vid skiftbyte' };

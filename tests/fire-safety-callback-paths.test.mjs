@@ -178,6 +178,7 @@ try {
     [campaign('visitor_parking'), '방문차량 등록과 장애 접수'],
     [campaign('hotel_desk'), '호텔 객실 점검 인계'],
     [campaign('maintenance_request_form'), '시설보수 접수와 재점검 인계'],
+    [campaign('site_handover'), '스터디카페 좌석 이동 후 조명 재점검 인계'],
     [campaign('workload_calculator'), '반복 문의 업무량 검토'],
     [tags('faq_manual'), '건물 안내 자료로 챗봇 만들기'],
     [tags('quote_mobile','referral'), '초기 구축비와 월 운영비'],

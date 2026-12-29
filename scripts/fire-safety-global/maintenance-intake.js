@@ -9,6 +9,7 @@ import { guideActions, guideActionStyles } from './guide-actions.js';
 import { readBrief } from './quote-request.js';
 import { intakeCosts } from './maintenance-cost.js';
 import { intakeDemoUrl, renderCommonArea } from './common-area.js';
+import { renderSiteHandover } from './site-handover.js';
 
 const downloadName = 'maintenance-request-form.txt';
 export const maintenanceRequestLanguages = fireSafetyLanguages.map(language => ({
@@ -44,10 +45,11 @@ const styles = `
 .intake-next .links a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
-.intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
-.intake-repeat summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
-.intake-repeat summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.intake-repeat[open] summary { background: var(--paper); }
+:is(.intake-repeat, .site-handover) { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
+:is(.intake-repeat, .site-handover) summary { padding: .85rem 1rem; cursor: pointer; color: var(--green); font-weight: 700; }
+:is(.intake-repeat, .site-handover) summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+:is(.intake-repeat, .site-handover)[open] summary { background: var(--paper); }
+#site-handover { scroll-margin-block-start: 7rem; }
 .repeat-body { padding: 1rem; }
 .repeat-report { font-weight: 650; font-size: 1.16rem; }
 .repeat-body ol { margin: 1rem 0; padding-inline-start: 1.45rem; }
@@ -202,6 +204,7 @@ ${linkTags}
         </div>
         ${pair.shortcut}
         ${renderCommonArea(language)}
+        ${renderSiteHandover(language)}
         <div class="intake-tour">
           <p>${escapeHtml(tour.intro)}</p>
           <div class="links">
