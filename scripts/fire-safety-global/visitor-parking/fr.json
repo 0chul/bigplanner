@@ -1,0 +1,58 @@
+{
+  "title": "Modèle de consignes pour le stationnement des visiteurs en copropriété",
+  "intro": "Choisissez la procédure confirmée par le syndic. Vous obtiendrez un message pour les résidents et une note distincte pour l’équipe de relève.",
+  "description": "Rédigez et imprimez des consignes bilingues pour le stationnement des visiteurs en copropriété. Préparez une réponse et une note de relève en cas de demande préalable, de confirmation en attente ou de panne de barrière.",
+  "library": "Ressources pour l’exploitation des bâtiments",
+  "heading": "Préparer les consignes de stationnement",
+  "lang": "Langue de l’interface",
+  "choose": "Consignes de la résidence",
+  "questions": [
+    "Quelle est la demande du résident ?",
+    "Quelle procédure le syndic a-t-il confirmée ?",
+    "Quelle deuxième langue ajouter au message ?"
+  ],
+  "none": "Une seule langue",
+  "cases": [
+    "Avant la visite",
+    "Confirmation absente",
+    "Barrière bloquée"
+  ],
+  "rules": [
+    "Procédure à vérifier",
+    "Appli de la résidence",
+    "Syndic",
+    "Gardien"
+  ],
+  "guidance": [
+    "Vérifiez d’abord auprès du syndic comment enregistrer le véhicule de votre visiteur.",
+    "Avant la visite, enregistrez le véhicule de votre visiteur dans l’application de la résidence.",
+    "Avant la visite, demandez au syndic d’enregistrer le véhicule de votre visiteur.",
+    "Avant la visite, demandez au gardien d’enregistrer le véhicule de votre visiteur."
+  ],
+  "reply": [
+    "Consultez le dernier avis de la résidence pour connaître les horaires et les tarifs de stationnement.",
+    "Si la confirmation n’apparaît pas, vérifiez la date de visite et le moyen utilisé pour faire la demande. Demandez ensuite au syndic s’il l’a bien reçue.",
+    "Si la barrière reste fermée, suivez les consignes affichées sur place et indiquez au responsable du site l’accès concerné et l’heure de l’incident."
+  ],
+  "notes": [
+    "Vérifiez la procédure d’enregistrement et les tarifs dans le dernier avis de la résidence.",
+    "Vérifiez la réception de la demande et la date de validité. Attendez la validation de l’enregistrement avant de le confirmer au résident.",
+    "Relevez l’accès concerné et l’heure de l’incident. Vérifiez séparément l’enregistrement et l’état de la barrière. Notez qui se charge du contrôle et quand informer le résident du suivi."
+  ],
+  "notice": "Stationnement des visiteurs",
+  "staff": "Points à vérifier à la relève",
+  "copy": "Copier le message",
+  "memoCopy": "Copier la note",
+  "print": "Imprimer le message",
+  "done": "Texte copié.",
+  "failed": "Sélectionnez le texte et copiez-le manuellement.",
+  "limit": "Cet outil sert à rédiger les consignes. Il ne peut ni enregistrer un véhicule ni autoriser l’accès au parking.",
+  "hint": "Vérifiez que le message respecte le règlement du parking. En cas de problème d’accès, un responsable doit effectuer une vérification sur place.",
+  "demo": "Demander une démo sur le stationnement",
+  "pitch": "À quelles questions sur le stationnement l’IA peut-elle répondre ?",
+  "body": "Comparez deux cas fictifs pour voir quand l’IA peut s’appuyer sur les consignes de la résidence et quand l’équipe doit prendre le relais. Les coûts et la possibilité de relier le chatbot au registre de suivi sont étudiés pour chaque site.",
+  "quote": "Préparer une demande de devis",
+  "subject": "Demande de démo sur le stationnement des visiteurs et la relève",
+  "ask": "J’aimerais voir, dans une résidence fictive, comment le chatbot distingue une demande d’enregistrement d’un véhicule du signalement d’une panne de barrière.",
+  "mail": "Demander une démo par e-mail"
+}

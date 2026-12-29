@@ -16,6 +16,7 @@ import {
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestLanguages } from './maintenance-intake.js';
 import { hotelDesks } from './hotel-desk.js';
+import { parkingLanguages } from './visitor-parking.js';
 import { faqBundlePath, faqManuals } from './faq-authoring.js';
 import { requestHandoverBundleUrl } from './pilot-kits.js';
 import { worksheetPath } from './walkthrough.js';
@@ -79,6 +80,10 @@ ${languageLinks}
 - [Download blank request forms and shift handover workbooks in 17 languages (ZIP)](${requestHandoverBundleUrl})
 
 ${maintenanceRequestLanguages.map(({ label, maintenancePath }) => officialLink(label, maintenancePath)).join('\n')}
+
+## Visitor parking notices and staff handovers
+
+${parkingLanguages.map(({ copy, parkingPath }) => officialLink(copy.title, parkingPath)).join('\n')}
 
 ## Hotel front desk maintenance handover
 

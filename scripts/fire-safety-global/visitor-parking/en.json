@@ -1,0 +1,58 @@
+{
+  "title": "Visitor parking notice template for apartment buildings",
+  "intro": "Choose the registration method your building has approved. Get a notice for residents and a separate handover note for staff.",
+  "description": "Create a printable visitor parking notice in two languages. Get separate replies for advance registration, missing bookings and a barrier that won’t open.",
+  "library": "Facilities resources",
+  "heading": "Create a visitor parking notice",
+  "lang": "Page language",
+  "choose": "Building instructions",
+  "questions": [
+    "What did the resident ask about?",
+    "How does your building register visitors’ vehicles?",
+    "Add a second language to the notice"
+  ],
+  "none": "One language only",
+  "cases": [
+    "How to register",
+    "Registration missing",
+    "Barrier won’t open"
+  ],
+  "rules": [
+    "Still to be confirmed",
+    "Resident app",
+    "Management office",
+    "Security desk"
+  ],
+  "guidance": [
+    "Please check with the management office about how to register a visitor’s vehicle.",
+    "Please register your visitor’s vehicle in the building app before they arrive.",
+    "Please ask the management office to register your visitor’s vehicle before they arrive.",
+    "Please ask the security desk to register your visitor’s vehicle before they arrive."
+  ],
+  "reply": [
+    "Check the latest building notice for parking hours and fees.",
+    "If you can’t see a registration, check the visit date and how you submitted it. Ask the management office to confirm receipt.",
+    "If the barrier won’t open, follow the instructions on site. Tell staff which entrance you used and when it happened."
+  ],
+  "notes": [
+    "Check the latest building notice for the registration process and fees.",
+    "Check receipt and the date the registration covers. Wait for confirmation before telling the resident it is complete.",
+    "Record the entrance and time. Check the registration and barrier separately. Note who will investigate and when to update the resident."
+  ],
+  "notice": "Visitor parking",
+  "staff": "Staff handover",
+  "copy": "Copy notice",
+  "memoCopy": "Copy staff note",
+  "print": "Print notice",
+  "done": "Copied.",
+  "failed": "Select the text to copy it manually.",
+  "limit": "This tool drafts notices. It cannot register a vehicle or authorise entry.",
+  "hint": "Check the wording against your building rules. On-site staff need to check any issue at the gate.",
+  "demo": "Request a parking demo",
+  "pitch": "Which parking questions can AI answer?",
+  "body": "Try an example where the handbook answers a question, then see what staff need to check in person. We can review integration and costs for your building.",
+  "quote": "Prepare a quote request",
+  "subject": "Visitor parking and staff handover demo",
+  "ask": "Could we see how a sample building handles a parking registration question and a faulty barrier report?",
+  "mail": "Ask by email"
+}

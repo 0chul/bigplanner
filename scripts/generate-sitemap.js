@@ -5,6 +5,7 @@ import { fireSafetyEnglishAfterHoursPath, fireSafetyEnglishVideoPath, fireSafety
 import { demoVideo, demoWorkflowImage, readLocalizedProduct } from './fire-safety-global/video.js';
 import { maintenanceRequestLanguages } from './fire-safety-global/maintenance-intake.js';
 import { hotelDesks } from './fire-safety-global/hotel-desk.js';
+import { parkingLanguages } from './fire-safety-global/visitor-parking.js';
 import { faqManuals } from './fire-safety-global/faq-authoring.js';
 
 const supabaseUrl = 'https://injrbniytgtubemniaps.supabase.co';
@@ -45,6 +46,7 @@ async function generateSitemap() {
       ...fireSafetyLanguages.map(({ adoptionPath }) => ({ path: adoptionPath, priority: 0.8, changefreq: 'monthly' })),
       ...maintenanceRequestLanguages.map(({ maintenancePath }) => ({ path: maintenancePath, priority: 0.8, changefreq: 'monthly' })),
       ...hotelDesks.map(({ hotelPath }) => ({ path: hotelPath, priority: 0.8, changefreq: 'monthly' })),
+      ...parkingLanguages.map(({ parkingPath }) => ({ path: parkingPath, priority: 0.8, changefreq: 'monthly' })),
       { path: fireSafetyKoreanAfterHoursPath, priority: 0.8, changefreq: 'monthly' },
       { path: fireSafetyEnglishAfterHoursPath, priority: 0.8, changefreq: 'monthly' },
       ...faqManuals.map(({ faqPath }) => ({ path: faqPath, priority: 0.8, changefreq: 'monthly' })),

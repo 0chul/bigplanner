@@ -38,6 +38,7 @@ const releases = [
   ['2026-12-29T10:09:00Z', 'ko en', 'resources/#demo-scorecard'],
   ['2026-12-29T11:26:00Z', 'ko en de fr ja zh-Hant ar nb da nl sv fi it he es is pt', 'quote-request/'],
   ['2026-12-29T13:42:00Z', 'ko en ja zh-Hant', 'hotel-maintenance-handover/'],
+  ['2026-12-29T15:42:00Z', 'ko en ja zh-Hant de fr', 'visitor-parking/'],
 ];
 
 const homes = new Map(fireSafetyLanguages.map(({ code, path }) => [code, siteOrigin + path]));

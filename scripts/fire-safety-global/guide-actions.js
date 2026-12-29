@@ -33,7 +33,7 @@ export const guideActionStyles = `
 `;
 
 export function guideActions({ code, path, requestPath }, source, requestLabel) {
-  const parking = source === 'faq_manual_guide';
+  const parking = source === 'faq_manual_guide' || source === 'visitor_parking';
   const topic = parking ? 'parking' : 'cooling';
   const campaign = code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global';
   const tags = new URLSearchParams({

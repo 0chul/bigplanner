@@ -1,0 +1,58 @@
+{
+  "title": "Vorlage für Hinweise zum Besucherparken in Wohnanlagen",
+  "intro": "Wählen Sie das von der Hausverwaltung bestätigte Anmeldeverfahren. Sie erhalten einen Hinweis für die Bewohner und eine separate Notiz für die nächste Schicht.",
+  "description": "Hinweise zum Besucherparken in zwei Sprachen erstellen und drucken. Mit Antworten und Übergabenotizen zu Voranmeldung, fehlender Bestätigung und Störungen an der Schranke.",
+  "library": "Vorlagen für den Gebäudebetrieb",
+  "heading": "Hinweis zum Besucherparken erstellen",
+  "lang": "Sprache der Seite",
+  "choose": "Regeln der Wohnanlage",
+  "questions": [
+    "Welche Anfrage liegt vor?",
+    "Welches Anmeldeverfahren ist bestätigt?",
+    "Zweite Sprache für den Hinweis"
+  ],
+  "none": "Nur eine Sprache anzeigen",
+  "cases": [
+    "Vorab anmelden",
+    "Eintrag fehlt",
+    "Schranke bleibt zu"
+  ],
+  "rules": [
+    "Noch nicht geklärt",
+    "Über die Haus-App",
+    "Hausverwaltung",
+    "Sicherheitsdienst"
+  ],
+  "guidance": [
+    "Fragen Sie die Hausverwaltung, wie Sie ein Besucherfahrzeug anmelden können.",
+    "Melden Sie das Fahrzeug Ihres Besuchs vorab in der Haus-App an.",
+    "Bitten Sie die Hausverwaltung vor dem Besuch, das Fahrzeug anzumelden.",
+    "Bitten Sie den Sicherheitsdienst vor dem Besuch, das Fahrzeug anzumelden."
+  ],
+  "reply": [
+    "Die geltenden Parkzeiten und Gebühren finden Sie in der aktuellen Mitteilung der Hausverwaltung.",
+    "Fehlt der Eintrag, prüfen Sie das Besuchsdatum und den Anmeldeweg. Fragen Sie dann bei der Hausverwaltung nach, ob die Anmeldung eingegangen ist.",
+    "Falls sich die Schranke nicht öffnet, folgen Sie den Hinweisen vor Ort. Melden Sie dem zuständigen Personal, an welcher Zufahrt und zu welcher Uhrzeit das Problem aufgetreten ist."
+  ],
+  "notes": [
+    "Anmeldeverfahren und Gebühren mit der aktuellen Mitteilung der Hausverwaltung abgleichen.",
+    "Eingang der Anmeldung und Gültigkeitsdatum prüfen. Die Anmeldung erst nach der Prüfung bestätigen.",
+    "Zufahrt und Uhrzeit klären. Anmeldung und Funktion der Schranke getrennt prüfen. Festhalten, wer die Prüfung übernimmt und wann die nächste Rückmeldung erfolgt."
+  ],
+  "notice": "Hinweis zum Besucherparken",
+  "staff": "Prüfpunkte für die nächste Schicht",
+  "copy": "Hinweis kopieren",
+  "memoCopy": "Notiz kopieren",
+  "print": "Hinweis drucken",
+  "done": "Kopiert.",
+  "failed": "Bitte markieren Sie den Text und kopieren Sie ihn manuell.",
+  "limit": "Dieses Werkzeug erstellt Hinweistexte. Es kann keine Fahrzeuge anmelden oder Zufahrten freigeben.",
+  "hint": "Gleichen Sie den Hinweis vor der Verwendung mit der geltenden Parkordnung ab. Störungen an der Zufahrt muss das Personal vor Ort prüfen.",
+  "demo": "Demo zum Besucherparken anfragen",
+  "pitch": "Welche Fragen zum Besucherparken kann die KI beantworten?",
+  "body": "Sehen Sie an fiktiven Beispielen, wann die KI anhand der Hausregeln antwortet und wann das Personal übernimmt. Die Anbindung an Ihre Verwaltungssoftware und die Kosten klären wir für jede Wohnanlage einzeln.",
+  "quote": "Angebotsanfrage erstellen",
+  "subject": "Demo zum Besucherparken und zur Übergabe an das Personal vor Ort",
+  "ask": "Ich möchte an einer fiktiven Wohnanlage sehen, wie der Chatbot eine Frage zur Fahrzeuganmeldung und eine Störungsmeldung zur Schranke jeweils bearbeitet.",
+  "mail": "Demo per E-Mail anfragen"
+}

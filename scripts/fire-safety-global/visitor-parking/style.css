@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+body{margin:0;color:#122f40;background:#f5f8fa;font:1rem/1.55 system-ui,"Segoe UI","Malgun Gothic","Yu Gothic UI",sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+[hidden]{display:none!important}
+a{color:#075c6a;text-underline-offset:.23em;text-decoration-thickness:1px}
+.wrap{width:min(68rem,92%);margin:auto}
+header,header nav,.actions,.caption{display:flex;align-items:center}
+header{justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap;padding-block:1rem;border-bottom:1px solid #c4d3da}
+header nav,.actions{gap:.45rem 1.2rem;flex-wrap:wrap}
+header nav a{display:inline-flex;align-items:center;min-height:2.55rem;font-size:.9rem;text-decoration:none;color:#365562}
+header nav a[aria-current],header nav a:hover{text-decoration:underline;color:#06464a;font-weight:650}
+.brand{font-size:1.13rem;color:#122f40;font-weight:760;letter-spacing:-.04em;text-decoration:none}
+.brand span{color:#087367}
+.back{font-size:.94rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.8rem,4.2vw,3.15rem);letter-spacing:-.045em;line-height:1.17;margin-block:.75rem}
+h2,h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.32}
+.lead{margin:2rem 0 1.65rem}
+.lead p,.sales p{color:#425b68;max-width:73ch;line-height:1.7}
+.lead .guide-actions{border:none;margin-top:.6rem;align-items:center;gap:.25rem 1.25rem}
+.lead .guide-actions [data-guide-demo]{order:-1}
+.board{display:grid;grid-template-columns:4fr 5fr;gap:clamp(1.25rem,4vw,4.2rem);align-items:start}
+.controls{background:white;padding:clamp(1rem,2.7vw,2rem);border-radius:12px;border:1px solid #d0dce0}
+fieldset{min-width:0;border:none;padding:0;margin:0}
+label{font-weight:650;display:block;margin:1.1rem 0 .4rem}
+button,select,.lead .guide-actions [data-guide-demo],.request{font:inherit;min-height:2.85rem;color:#103641;border:1px solid #9db4bd;background:white;border-radius:6px;padding:.52rem .95rem;cursor:pointer}
+select{width:100%;padding:.65rem .35rem;font-size:1rem;white-space:normal}
+.actions button,.staff button,.request,.lead .guide-actions [data-guide-demo]{font-weight:650;font-size:.96rem}
+.lead .guide-actions [data-guide-demo],.request{color:white;background:#075951;border:1px solid #075951;text-decoration:none;line-height:1.45}
+button:hover{background:#e7f4f1}
+.lead .guide-actions [data-guide-demo]:hover,.request:hover{background:#073e3b}
+:focus-visible{outline:3px solid #c7550a;outline-offset:3px}
+.controls p,.hint,[role=status]{font-size:.91rem;line-height:1.6;color:#465f69;margin-top:1.05rem}
+.sign{border-radius:15px;background:#005c50;box-shadow:inset 0 0 0 5px #005c50,inset 0 0 0 7px #f0fff8;padding:clamp(1.5rem,3.4vw,2.6rem);color:#fff}
+.caption{gap:1rem}
+.caption svg{flex:none;width:clamp(3.9rem,7vw,5.5rem);height:auto;color:#ffdd72}
+.caption h2,.sign h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+.sign p{font-size:1.17rem;line-height:1.67;margin-top:1rem}
+#second{border-top:2px solid #92c8bd;padding-top:1.35rem;margin-top:1.35rem}
+.actions{margin-top:1rem;gap:.6rem}
+.actions [role=status]{margin:0}
+.staff{margin-top:1.6rem;border-left:4px solid #dbab39;padding-left:1rem}
+.staff p,.sales p{margin:.55rem 0 .85rem}
+.sales{padding:1.8rem 0 3rem;border-top:1px solid #b6cbd2;margin-top:2rem}
+.sales .actions{gap:.85rem 1.4rem}
+@media(max-width:56rem){
+  .board{grid-template-columns:1fr}
+  .wrap{max-width:40rem}
+  .lead{margin:1.15rem 0}
+  header{padding:.55rem 0;gap:.25rem}
+  header nav{gap:.1rem .9rem}
+  .caption{gap:.75rem;flex-wrap:wrap}
+  .caption h2{flex:1 1 12rem}
+  .sign h2:lang(de),.sign h2:lang(fr){font-size:1.3rem}
+  .controls{padding:1rem}
+  .controls select{letter-spacing:-.02em}
+}
+@media print{
+  @page{margin:16mm}
+  body{background:white}
+  header.wrap,.lead,.sales,.controls,.output>:not(.sign){display:none}
+  .board,.wrap{display:block;width:100%;max-width:none}
+  .sign{box-shadow:none;background:white;color:#102e3a;border:3px solid;padding:8mm}
+  .sign h2,.sign h3{font-size:22pt}
+  .sign p{font-size:15pt;line-height:1.48}
+  .sign svg{color:#102e3a}
+  #second{border-color:#102e3a}
+}
