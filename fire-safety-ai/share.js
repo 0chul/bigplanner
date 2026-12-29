@@ -5,7 +5,7 @@ import { publishedCampaign } from './campaign.js';
   if (window[shareInstalled]) return;
   window[shareInstalled] = true;
 
-  // Static guides have no visitor storage. Pass only published campaign codes
+  // Pass only published campaign codes
   // on local navigation, keeping the reusable share/print addresses clean.
   const query = new URLSearchParams(location.search);
   const openDirsEntry = query.get('ref') === 'opendirs' && document.querySelector('[data-product-languages]');
