@@ -5,13 +5,16 @@ import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import { fireSafetyLanguages } from '../src/utils/fireSafetyLocales.js';
 
-const paths = fireSafetyLanguages.map(language => language.resourcesPath);
+const paths = fireSafetyLanguages.flatMap(({ resourcesPath, workloadPath }) => [resourcesPath, workloadPath]);
 const worker = readFileSync(new URL('../dist/sw.js', import.meta.url), 'utf8');
-assert.equal(paths.length, 17);
+assert.equal(new Set(paths).size, 34);
 for (const path of paths) assert.ok(!worker.includes(path.slice(1) + 'index.html'), path);
-assert.ok(worker.includes('fire-safety-ai/en/workload-calculator/index.html'));
+for (const { workloadEmbedPath } of fireSafetyLanguages) {
+  assert.ok(worker.includes(workloadEmbedPath.slice(1) + 'index.html'), workloadEmbedPath);
+}
 
 let revision = 'old';
+let offline = false;
 const server = await preview({
   configFile: false, logLevel: 'error',
   preview: { host: '127.0.0.1', port: 0 },
@@ -21,6 +24,9 @@ const server = await preview({
       server.middlewares.use((req, res, next) => {
         const path = new URL(req.url, 'http://localhost').pathname;
         if (path !== '/sw-test' && !paths.includes(path)) return next();
+        // A service worker can still reach loopback when only the page is offline.
+        // Fail on the server too, so this check exercises the saved response.
+        if (offline) return res.destroy();
         res.setHeader('Content-Type', 'text/html');
         res.setHeader('Cache-Control', 'no-store');
         res.end('<main>' + revision + '</main>');
@@ -48,17 +54,22 @@ try {
   }
   for (const path of paths) await visit(path, 'old');
   revision = 'new';
-  for (const path of paths) await visit(path + '#demo-scorecard', 'new');
-  await visit(paths[0] + '?utm_source=example&note=unsaved', 'new');
+  for (const { resourcesPath, workloadPath } of fireSafetyLanguages) {
+    await visit(resourcesPath + '#demo-scorecard', 'new');
+    await visit(workloadPath + '#maintenance-staffing', 'new');
+  }
+  revision = 'referral';
+  for (const path of paths.slice(0, 2)) await visit(path + '?utm_source=example&note=unsaved', 'referral');
   const urls = await page.evaluate(async () => {
     const cache = await caches.open('facilities-resource-library');
     // Chrome retains the most recent section fragment on the stored request.
     return (await cache.keys()).map(r => r.url.split('#')[0]);
   });
   assert.deepEqual(urls.sort(), paths.map(path => origin + path).sort());
+  offline = true;
   await page.setOfflineMode(true);
   for (const path of paths.slice().reverse()) await visit(path, 'new');
-  console.log('PASS: 17 returning visits, 17 offline visits, no query strings stored');
+  console.log('PASS: 34 returning visits, 34 offline visits, 17 embeds precached, no referral data stored');
 } finally {
   await browser?.close();
   await server.close();

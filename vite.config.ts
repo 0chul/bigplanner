@@ -21,8 +21,13 @@ export default defineConfig(() => {
           clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           // A link from a feed can target a section that did not exist in the
-          // installed worker's HTML. Let the library's network route run first.
-          globIgnores: ['fire-safety-ai/**/resources/index.html', 'fire-safety-ai/resources/index.html', '**/node_modules/**/*'],
+          // installed worker's HTML. Fetch the two published resource types before
+          // falling back to their last visited copy. Keep the compact embeds precached.
+          globIgnores: [
+            'fire-safety-ai/**/resources/index.html', 'fire-safety-ai/resources/index.html',
+            'fire-safety-ai/**/workload-calculator/index.html', 'fire-safety-ai/workload-calculator/index.html',
+            '**/node_modules/**/*',
+          ],
           navigateFallbackDenylist: [
             // Child pages have their own published HTML. A referral query or a
             // newly released path can miss precache and must not return the SPA home.
@@ -36,10 +41,10 @@ export default defineConfig(() => {
           ],
           runtimeCaching: [
             {
-              // Cache only the public, parameter-free library pages, never referrals or form data.
+              // Keep referral queries and private inputs out of the offline copy.
               urlPattern: ({ request, url, sameOrigin }) =>
                 sameOrigin && request.mode === 'navigate' && !url.search &&
-                /^\/fire-safety-ai\/(?:[a-zA-Z-]+\/)?resources\/(?:index\.html)?$/.test(url.pathname),
+                /^\/fire-safety-ai\/(?:[a-zA-Z-]+\/)?(?:resources|workload-calculator)\/(?:index\.html)?$/.test(url.pathname),
               handler: 'NetworkFirst',
               options: {
                 cacheName: 'facilities-resource-library',
