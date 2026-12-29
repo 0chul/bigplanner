@@ -7,6 +7,13 @@
     <language>de</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/de/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Angebotsanfrage für einen KI-Chatbot im Gebäudemanagement</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/de/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/de/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="de" dir="ltr"><p>Wählen Sie die gewünschten Aufgaben aus. Senden Sie allen Anbietern dieselbe Anfrage und vergleichen Sie anschließend die Gesamtkosten für das erste Jahr.</p><ol><li>Kosten für die Einrichtung, die Aufbereitung des Gebäudehandbuchs und die Schulung des Personals.</li><li>Monatliche Gebühren, darin enthaltene Nachrichten und Benachrichtigungen sowie die Preise bei Überschreitung der jeweiligen Kontingente.</li><li>Kosten für die Systemanbindung, verbleibende manuelle Schritte und Möglichkeiten zum Export offener Vorgänge bei Vertragsende.</li><li>Gesamtkosten für die ersten 12 Monate, Währung, Angabe der Steuern und voraussichtlicher Betriebsbeginn.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/de/quote-request/">Angebotsanfrage erstellen</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Passt ein KI-Helpdesk zu unserem Wartungsprotokoll?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/de/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/de/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Kosten für einen KI-Assistenten im ersten Jahr vergleichen</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/de/quote-request/">Angebotsanfrage erstellen</a></p>
         <p>Vergleichen Sie Angebote für dieselben Gebäude und dieselbe erwartete Anzahl an Anfragen. Verwenden Sie eine einheitliche Währung und geben Sie alle Beträge entweder brutto oder netto an. Geben Sie nur dann 0 ein, wenn die Gebühr entfällt oder bereits in einem anderen Betrag enthalten ist.</p>
         <p>Gesamtkosten im ersten Jahr = Einrichtungskosten + 12 × monatliche Kosten</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Vorlagen und Werkzeuge</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/de/quote-request/">Angebotsanfrage erstellen</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=2">Übungsblatt zur Übergabe einer Kühlungsstörung in 17 Sprachen <bdi>(A4 PDF)</bdi></a>
         
         Vorlagen für Instandhaltungsmeldungen und Schichtübergabe in 17 Sprachen herunterladen (ZIP)

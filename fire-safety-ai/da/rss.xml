@@ -7,6 +7,13 @@
     <language>da</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/da/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Tilbudsforespørgsel på en AI-chatbot til ejendomsdrift</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/da/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="da" dir="ltr"><p>Vælg de opgaver, som tilbuddet skal omfatte. Kopiér den samme forespørgsel til hver leverandør, og sammenlign udgifterne for det første år.</p><ol><li>Opstart, udarbejdelse af bygningens brugervejledning og oplæring af medarbejdere.</li><li>Månedlige priser, antal inkluderede beskeder og notifikationer samt priser for forbrug ud over grænserne.</li><li>Integrationsomkostninger, resterende manuelle arbejdsgange og mulighed for at eksportere åbne sager ved aftalens ophør.</li><li>Samlede omkostninger for de første 12 måneder, valuta, håndtering af moms og forventet startdato.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/da/quote-request/">Lav en tilbudsforespørgsel</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Kan vi koble en AI-assistent til vores driftslog?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/da/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/da/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Sammenlign udgifterne til en AI-helpdesk det første år</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/da/quote-request/">Lav en tilbudsforespørgsel</a></p>
         <p>Brug samme valuta, og beregn skatter og afgifter på samme måde i alle tilbud. Tag udgangspunkt i de samme bygninger og det samme forventede antal henvendelser. Angiv kun 0, hvis et gebyr er bortfaldet eller indgår i en anden post.</p>
         <p>I alt det første år = opsætning + 12 × månedlig udgift</p>
         
@@ -311,6 +319,7 @@
     <section>
       <h2>Skabeloner og værktøjer</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/da/quote-request/">Lav en tilbudsforespørgsel</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=7">Øvelsesark til vagtskifte ved køleproblemer på 17 sprog <bdi>(A4 PDF)</bdi></a>
         
         Hent skabeloner til vedligeholdelsesanmodninger og vagtskifte på 17 sprog (ZIP)

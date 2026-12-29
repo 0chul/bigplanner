@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  --ink:#102e29; --muted:#485f59; --green:#086348; --line:#ccdad4; --paper:#f1f6f3;
+  background: var(--paper); color: var(--ink);
+  font: 100%/1.55 "Pretendard", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+}
+body, p, h1, h2, h3, fieldset, dd { margin: 0; }
+body { overflow-wrap:anywhere; }
+:lang(ko) { word-break:keep-all; }
+.wrap { width:min(92%, 74rem); margin-inline:auto; }
+a, button { color:var(--green); font-weight:650; text-underline-offset:.21em; }
+a:hover, button:hover { color:var(--ink); }
+:is(input, select, button) { font:inherit; min-width:0; }
+button, summary, input[type=checkbox], select { cursor:pointer; }
+:focus-visible { outline:3px solid #2562ab; outline-offset:3px; }
+header { background:white; border-bottom:1px solid var(--line); }
+.bar, .actions, footer, .contact { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1.3rem; }
+.bar { min-height:4.2rem; padding-block:.5rem; font-size:.95rem; }
+.bar a, footer a, summary, .jump, button { display:inline-flex; align-items:center; min-height:44px; }
+.brand { margin-inline-end:auto; }
+.brand img { width:clamp(9.8rem,21vw,14rem); height:auto; filter:brightness(0); }
+details { position:relative; }
+summary { gap:.65rem; color:var(--ink); font-weight:650; }
+summary::after { content:""; width:.48rem; height:.48rem; border:solid var(--green); border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+details[open] summary::after { transform:rotate(225deg); }
+nav { position:absolute; inset-inline-end:0; top:100%; display:grid; grid-template-columns:1fr 1fr; width:min(20rem,90vw); padding:.6rem; background:white; box-shadow:0 .5rem 2rem #17433120; border:1px solid var(--line); z-index:5; }
+nav a { padding:.2rem .55rem; font-weight:500; }
+nav a[aria-current] { background:var(--paper); font-weight:700; }
+.intro { margin-block:clamp(1.6rem,4vw,3.5rem) 1.85rem; }
+h1 { font-size:clamp(1.9rem,3.7vw,3.25rem); line-height:1.18; letter-spacing:-.04em; text-wrap:balance; }
+[dir=rtl] h1 { letter-spacing:normal; }
+.intro p { font-size:clamp(1rem,1.6vw,1.2rem); margin-block-start:.8rem; max-width:74ch; color:var(--muted); }
+.workspace { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.35fr); align-items:start; gap:clamp(1.4rem,5vw,5rem); }
+.workspace:not(:has(.editor:not([hidden]))) { grid-template-columns:1fr; }
+.editor { padding-block-start:.55rem; }
+.counts { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:end; }
+.counts label, legend, .system { display:block; font-weight:700; }
+input[type=text],select { display:block; width:100%; background:white; color:var(--ink); padding:.72rem .8rem; margin-block-start:.45rem; border:1px solid #8da89f; border-radius:.28rem; font-weight:450; font-size:1rem; }
+input[aria-invalid=true] { border-color:#a42127; }
+#q-invalid { color:#922425; margin-block-start:.55rem; }
+fieldset, .system { min-inline-size:0; border:none; padding:0; margin-block:1.45rem; }
+legend { padding:0; margin-block-end:.35rem; }
+fieldset label { display:flex; align-items:flex-start; gap:.8rem; padding-block:.74rem; cursor:pointer; border-bottom:1px solid var(--line); }
+input[type=checkbox] { width:1.2rem; height:1.2rem; flex:none; margin:.18rem 0 0; accent-color:var(--green); }
+button { border:0; padding:.6rem 0; background:none; text-decoration:underline; text-underline-offset:.22em; font-weight:630; text-align:start; }
+button:disabled { opacity:.55; cursor:default; }
+.primary,.mail { background:var(--green); color:white; padding:.7rem 1.15rem; border-radius:.35rem; text-decoration:none; }
+.primary:enabled:hover,.mail:enabled:hover { background:var(--ink); color:white; }
+.notice, .contact bdi, footer { color:var(--muted); font-size:.93rem; }
+.notice { margin-block-start:.6rem; max-width:43ch; }
+#q-tools { margin-block-end:.8rem; }
+.jump { display:none; }
+#q-status:not(:empty) { margin-block-end:1rem; color:var(--green); }
+article { scroll-margin-block:1rem; background:white; border-top:5px solid var(--ink); padding:clamp(1.2rem,3.3vw,2.6rem); box-shadow:0 2px 4px #122f2312,0 18px 35px #122f230a; }
+h2 { line-height:1.3; font-size:clamp(1.25rem,2vw,1.62rem); margin-block-end:.85rem; }
+h3 { font-size:1rem; }
+dl { margin-block:1.25rem; }
+dl div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1rem; padding:.56rem .25rem; border-bottom:1px solid var(--line); }
+dl div:first-child { border-top:1px solid var(--line); }
+dt { color:var(--muted); }
+dd { font-weight:650; }
+ol { margin-block:.55rem 1rem; padding-inline-start:1.55rem; }
+li { padding-inline-start:.3rem; }
+li+li { margin-block-start:.35rem; }
+li::marker { font-weight:700; color:var(--green); }
+.contact { margin-block:1.35rem; }
+.contact bdi { user-select:all; }
+footer { padding-block:1rem 2rem; border-top:1px solid var(--line); }
+@media(max-width:52rem) {
+  .workspace { grid-template-columns:minmax(0,1fr); gap:2rem; }
+  .jump { display:inline-flex; }
+  .wrap { width:min(90%,39rem); }
+  .intro { margin-block-end:1.2rem; }
+  .notice { max-width:none; }
+  .bar { gap:.15rem 1rem; }
+  .bar > a:not(.brand) { order:3; flex-basis:100%; min-height:36px; }
+  .bar details { margin-inline-start:auto; }
+  .result { min-width:0; }
+  #q-tools { scroll-margin-block:1rem; }
+}
+@media(max-width:29rem) {
+  .bar { position:relative; }
+  .bar details { position:static; }
+  nav { inset-block-start:3.3rem; inset-inline-end:0; width:100%; }
+  .counts { grid-template-columns:minmax(0,1fr); }
+  dl div { grid-template-columns:minmax(0,1fr); gap:.1rem; }
+  .actions { gap:.2rem 1rem; }
+}
+@page { size:A4; margin:16mm; }
+@media print {
+  header,footer,.intro,.editor,#q-tools,.contact,#q-status { display:none !important; }
+  :root { color:#000; background:white; font-size:11pt; line-height:1.45; }
+  .workspace,.result,.wrap { display:block; width:100%; max-width:none; }
+  article { padding:0; box-shadow:none; border:0; }
+  h2 { font-size:16pt; }
+  dl div { grid-template-columns:2fr 3fr; gap:1rem; }
+  dl div, li { break-inside:avoid; }
+}

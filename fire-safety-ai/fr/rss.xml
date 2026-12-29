@@ -7,6 +7,13 @@
     <language>fr</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fr/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Demande de devis pour un chatbot IA de gestion d’immeubles</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fr/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="fr" dir="ltr"><p>Sélectionnez les tâches à couvrir. Copiez la même demande pour chaque fournisseur, puis comparez les coûts de la première année.</p><ol><li>La mise en service, la préparation du guide de l’immeuble et la formation du personnel.</li><li>Le tarif mensuel, les volumes de messages et de notifications inclus et le prix des dépassements.</li><li>Les frais d’intégration, les tâches qui resteront manuelles et les modalités d’export des demandes en cours à la fin du contrat.</li><li>Le coût total des 12 premiers mois, la devise, les taxes applicables et la date de mise en service prévue.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/quote-request/">Préparer une demande de devis</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Peut-on relier un assistant IA à notre registre de maintenance ?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fr/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fr/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Comparer les coûts d’un assistant IA sur la première année</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/fr/quote-request/">Préparer une demande de devis</a></p>
         <p>Comparez des devis portant sur les mêmes immeubles et le même nombre prévisionnel de demandes. Utilisez une seule devise et saisissez tous les montants hors taxes ou tous les montants TTC. Saisissez 0 uniquement si les frais sont offerts ou déjà inclus dans un autre montant.</p>
         <p>Total de la première année = frais de mise en place + 12 × coût mensuel</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Modèles et outils</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/fr/quote-request/">Préparer une demande de devis</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=4">Fiche d’exercice sur la relève en cas de climatisation insuffisante en 17 langues <bdi>(A4 PDF)</bdi></a>
         
         Télécharger les modèles de demande d’intervention et de relève en 17 langues (ZIP)

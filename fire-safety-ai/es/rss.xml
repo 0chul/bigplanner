@@ -7,6 +7,13 @@
     <language>es</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/es/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Solicitud de presupuesto para un chatbot con IA para la gestión de instalaciones</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/es/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="es" dir="ltr"><p>Elige las tareas que necesitas cubrir. Copia la misma solicitud para cada proveedor y compara los costes del primer año.</p><ol><li>Puesta en marcha, preparación del manual del edificio y formación del personal.</li><li>Cuota mensual, cantidad de mensajes y notificaciones incluidos y cargos por superar esos límites.</li><li>Costes de integración, tareas que seguirán siendo manuales y procedimiento para exportar las incidencias abiertas al finalizar el contrato.</li><li>Coste total de los primeros 12 meses, moneda, impuestos aplicables y fecha prevista de puesta en marcha.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/es/quote-request/">Preparar una solicitud de presupuesto</a></p></div>]]></description>
+    </item>
+    <item>
       <title>¿Podemos conectar un asistente de IA a nuestro registro de mantenimiento?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/es/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/es/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Compara el coste del primer año de un asistente de IA para inquilinos</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/es/quote-request/">Preparar una solicitud de presupuesto</a></p>
         <p>Usa la misma moneda y el mismo tratamiento fiscal en todos los presupuestos. Comprueba que cubran los mismos edificios y el mismo volumen previsto de solicitudes. Introduce 0 solo si se ha suprimido el cargo o ya está incluido en otra partida.</p>
         <p>Total del primer año = coste de implantación + 12 × coste mensual</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Recursos disponibles</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/es/quote-request/">Preparar una solicitud de presupuesto</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=16">Ficha de práctica para el relevo de turno ante una incidencia de climatización en 17 idiomas <bdi>(A4 PDF)</bdi></a>
         
         Descargar plantillas de solicitud de mantenimiento y relevo de turno en 17 idiomas (ZIP)

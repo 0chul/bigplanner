@@ -7,6 +7,13 @@
     <language>ar</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ar/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>طلب عرض سعر لروبوت محادثة بالذكاء الاصطناعي لإدارة المرافق</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ar/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ar/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ar" dir="rtl"><p>اختر المهام المطلوبة. انسخ الطلب نفسه وأرسله إلى كل مورّد، ثم قارن التكلفة الإجمالية للسنة الأولى في العروض التي تتلقاها.</p><ol><li>تكلفة الإعداد وتجهيز دليل المبنى وتدريب الموظفين.</li><li>الرسوم الشهرية وعدد الرسائل والإشعارات المشمولة وتكلفة تجاوز كل حدّ.</li><li>تكلفة الربط بالأنظمة والخطوات التي ستبقى يدوية وطريقة تصدير الطلبات المفتوحة عند انتهاء العقد.</li><li>التكلفة الإجمالية لأول 12 شهرًا والعملة وكيفية احتساب الضرائب والتاريخ المتوقع لبدء التشغيل.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/ar/quote-request/">إعداد طلب عرض سعر</a></p></div>]]></description>
+    </item>
+    <item>
       <title>هل يمكن ربط مساعد الذكاء الاصطناعي بسجل الصيانة الحالي؟</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ar/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ar/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>قارنوا تكاليف السنة الأولى لمساعد بلاغات المستأجرين بالذكاء الاصطناعي</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/ar/quote-request/">إعداد طلب عرض سعر</a></p>
         <p>استخدموا العملة نفسها والمعاملة الضريبية نفسها في جميع عروض الأسعار. تأكّدوا من أن العروض تشمل المباني نفسها والعدد المتوقّع نفسه من البلاغات. أدخلوا 0 فقط إذا أُعفيتم من الرسوم أو كانت مشمولة في بند آخر.</p>
         <p>لحساب إجمالي السنة الأولى، اضربوا التكلفة الشهرية في 12 ثم أضيفوا رسوم الإعداد.</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>النماذج والأدوات</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/ar/quote-request/">إعداد طلب عرض سعر</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=8">ورقة تدريب على تسليم بلاغات التبريد بين المناوبات بـ 17 لغة <bdi>(A4 PDF)</bdi></a>
         
         تنزيل نماذج بلاغات الصيانة وتسليم المناوبات بـ17 لغة (ZIP)

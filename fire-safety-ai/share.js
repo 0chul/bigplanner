@@ -11,7 +11,7 @@ import { publishedCampaign } from './campaign.js';
   const openDirsEntry = query.get('ref') === 'opendirs' && document.querySelector('[data-product-languages]');
   const campaign = publishedCampaign(query, openDirsEntry ? document.documentElement.lang : '');
   if (campaign) {
-    const route = /^\/fire-safety-ai\/(?:(?:en|de|fr|ja|zh-hant|ar|nb|da|nl|sv|fi|it|he|es|is|pt)\/)?(?:(?:request|demo-video|resources|maintenance-request-form|workload-calculator|adoption-guide|faq-manual|after-hours-hvac-request|shift-handover|handoff-checklist)\/)?$/;
+    const route = /^\/fire-safety-ai\/(?:(?:en|de|fr|ja|zh-hant|ar|nb|da|nl|sv|fi|it|he|es|is|pt)\/)?(?:(?:request|demo-video|resources|quote-request|maintenance-request-form|workload-calculator|adoption-guide|faq-manual|after-hours-hvac-request|shift-handover|handoff-checklist)\/)?$/;
     function carry(link) {
       if (!link.href || link.hasAttribute('download') || link.closest('[data-fs-share], .intake-source, .calculator-embedding')) return;
       if (!link.href.startsWith(location.origin + '/fire-safety-ai/')) return;

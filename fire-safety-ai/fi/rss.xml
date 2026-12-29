@@ -7,6 +7,13 @@
     <language>fi</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/fi/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Tarjouspyyntö kiinteistönhoidon tekoälychatbotista</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="fi" dir="ltr"><p>Valitse, mitä tehtäviä tarjouksen tulee kattaa. Kopioi sama tarjouspyyntö kaikille toimittajille ja vertaa ensimmäisen vuoden kustannuksia.</p><ol><li>Käyttöönotto, kiinteistön ohjeiden laatiminen ja henkilöstön koulutus.</li><li>Kuukausimaksut, hintaan sisältyvien viestien ja ilmoitusten määrät sekä rajojen ylittämisestä perittävät maksut.</li><li>Integraation kustannukset, käsin tehtäviksi jäävät työvaiheet ja tapa, jolla avoimet palvelupyynnöt voi viedä järjestelmästä sopimuksen päättyessä.</li><li>Ensimmäisten 12 kuukauden kokonaiskustannukset, valuutta, verojen käsittely ja arvioitu aloituspäivä.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/">Laadi tarjouspyyntö</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Voiko tekoälyavustajan yhdistää nykyiseen huoltokirjaamme?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/fi/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/fi/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Vertaa tekoälyavusteisen vuokralaispalvelun ensimmäisen vuoden kustannuksia</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/">Laadi tarjouspyyntö</a></p>
         <p>Käytä kaikissa tarjouksissa samaa valuuttaa ja käsittele verot samalla tavalla. Vertaa tarjouksia samoista kiinteistöistä ja käytä samaa arviota palvelupyyntöjen määrästä. Syötä 0 vain, jos maksua ei peritä tai se sisältyy toiseen erään.</p>
         <p>Ensimmäisen vuoden kustannukset = käyttöönottomaksu + 12 × kuukausikustannus</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Saatavilla olevat työkalut</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/fi/quote-request/">Laadi tarjouspyyntö</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=13">Harjoituslomake jäähdytysongelman siirrosta seuraavalle vuorolle 17 kielellä <bdi>(A4 PDF)</bdi></a>
         
         Lataa vikailmoituksen ja vuoronvaihdon lomakkeet 17 kielellä (ZIP)

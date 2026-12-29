@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>시설관리 AI 챗봇 견적 요청서</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ko" dir="ltr"><p>필요한 업무를 선택하세요. 같은 요청서를 여러 업체에 보내면 첫해 비용과 연동 범위를 비교하기 쉽습니다.</p><ol><li>초기 구축비, 매뉴얼 정리비, 담당자 교육비</li><li>월 운영비, 기본 제공 메시지·알림 수와 초과 단가</li><li>기존 시스템 연동비, 사람이 계속 처리할 업무, 계약 종료 시 미처리 기록을 내보내는 방법</li><li>첫 12개월 총액, 결제 통화, 부가세 포함 여부와 운영 시작 가능일</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/quote-request/">무료 견적 요청서 작성하기</a></p></div>]]></description>
+    </item>
+    <item>
       <title>방재실 AI 시연 평가표</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/resources/#demo-scorecard</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/resources/#demo-scorecard</guid>
@@ -372,7 +379,7 @@
 
       <section>
         <h2>시설관리 AI 챗봇 첫해 비용 계산기</h2>
-        <p>아직 견적을 받지 않으셨나요? <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=adoption_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">구축비와 월 운영비를 전화로 문의하기</a></p>
+        <p>아직 견적을 받지 않으셨나요? <a href="https://bigplanner.co.kr/fire-safety-ai/quote-request/">무료 견적 요청서 작성하기</a> · <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=adoption_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">구축비와 월 운영비를 전화로 문의하기</a></p>
         <p>건물 수와 월 예상 문의량, 통화와 부가세 기준을 맞춰 주세요. 면제되거나 다른 항목에 포함된 비용만 0을 입력하고, 아직 모르는 비용은 비워 두세요.</p>
         <p>첫해 비용 = 초기 구축비 + 월 운영비 × 12개월</p>
         

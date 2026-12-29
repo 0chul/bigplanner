@@ -7,6 +7,13 @@
     <language>it</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/it/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Richiesta di preventivo per un chatbot IA per la gestione degli edifici</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/it/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/it/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="it" dir="ltr"><p>Scegli le attività da includere. Copia la stessa richiesta per ciascun fornitore, poi confronta i costi del primo anno.</p><ol><li>Avvio del servizio, preparazione del manuale dell’edificio e formazione del personale.</li><li>Canone mensile, numero di messaggi e notifiche inclusi e tariffe per il superamento delle soglie.</li><li>Costi di integrazione, operazioni che resteranno manuali e modalità di esportazione delle richieste ancora aperte alla scadenza del contratto.</li><li>Costo complessivo per i primi 12 mesi, valuta, trattamento fiscale e data di avvio prevista.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/it/quote-request/">Prepara la richiesta di preventivo</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Possiamo collegare l’assistente IA al nostro registro di manutenzione?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/it/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/it/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Confronta i costi di un help desk IA per il primo anno</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/it/quote-request/">Prepara la richiesta di preventivo</a></p>
         <p>Confronta preventivi per gli stessi edifici e lo stesso numero previsto di richieste. Usa un’unica valuta e inserisci tutti gli importi al netto o al lordo delle imposte. Inserisci 0 solo se la voce è gratuita o già inclusa in un altro importo.</p>
         <p>Totale del primo anno = costo di configurazione + 12 × costo mensile</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Risorse disponibili</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/it/quote-request/">Prepara la richiesta di preventivo</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=14">Scheda pratica per il passaggio di consegne su un problema di raffrescamento in 17 lingue <bdi>(A4 PDF)</bdi></a>
         
         Scarica i moduli per le richieste di manutenzione e il passaggio di consegne in 17 lingue (ZIP)

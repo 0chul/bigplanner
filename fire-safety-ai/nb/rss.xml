@@ -7,6 +7,13 @@
     <language>nb</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/nb/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Tilbudsforespørsel for en KI-chatbot til eiendomsdrift</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="nb" dir="ltr"><p>Velg hvilke oppgaver tilbudet skal dekke. Kopier samme forespørsel til hver leverandør og sammenlign kostnadene for det første året.</p><ol><li>Oppstart, utarbeiding av byggets brukerveiledning og opplæring av ansatte.</li><li>Månedspriser, antall meldinger og varsler som er inkludert, og priser for forbruk utover grensene.</li><li>Integrasjonskostnader, gjenværende manuelle oppgaver og hvordan åpne saker kan eksporteres når avtalen utløper.</li><li>Totalkostnad for de første 12 månedene, valuta, hvordan avgifter er beregnet og forventet oppstartsdato.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/">Lag en tilbudsforespørsel</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Kan vi koble en KI-assistent til driftsloggen vår?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/nb/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/nb/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Sammenlign hva en KI-assistent for leietakere koster det første året</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/">Lag en tilbudsforespørsel</a></p>
         <p>Bruk samme valuta og beregn skatter og avgifter på samme måte i alle tilbudene. Legg de samme byggene og samme forventede antall henvendelser til grunn. Oppgi 0 bare hvis en kostnad er frafalt eller inngår i en annen post.</p>
         <p>Totalt første år = oppsett + 12 × månedlig kostnad</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>Maler og verktøy</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/nb/quote-request/">Lag en tilbudsforespørsel</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=3">Øvingsark for vaktskifte ved kjøleproblemer på 17 språk <bdi>(A4 PDF)</bdi></a>
         
         Last ned maler for vedlikeholdsmeldinger og vaktskifte på 17 språk (ZIP)

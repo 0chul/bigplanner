@@ -7,6 +7,13 @@
     <language>zh-Hant</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>物業管理 AI 聊天機器人詢價單</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="zh-Hant" dir="ltr"><p>選擇要交由系統處理的工作，複製同一份詢價單給各家供應商。收到報價後，即可比較第一年的總費用。</p><ol><li>系統建置、管理手冊整理和員工培訓的費用。</li><li>月費、包含的訊息及通知數量，以及超出各項額度的收費。</li><li>系統整合費用、仍需由人員處理的步驟，以及合約結束時如何匯出尚未完成的工單。</li><li>首 12 個月的總費用、幣別、稅費計算方式和預計啟用日期。</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/quote-request/">製作詢價單</a></p></div>]]></description>
+    </item>
+    <item>
       <title>引入 AI 客服後，還能沿用現有的維修紀錄表嗎？</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/zh-hant/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/zh-hant/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>比較租戶查詢 AI 助手的首年費用</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/quote-request/">製作詢價單</a></p>
         <p>請確保各份報價採用相同的貨幣和計稅方式，涵蓋相同的大廈，並以相同的預計查詢宗數計算。只有在費用獲豁免或已計入其他項目時，才輸入 0。</p>
         <p>首年總費用 = 一次性部署費 + 12 × 每月費用</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>範本和工具</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/quote-request/">製作詢價單</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=11">冷氣不足個案交更練習表（17 種語言） <bdi>(A4 PDF)</bdi></a>
         
         下載 17 種語言的設備報修表及交更紀錄表（ZIP）

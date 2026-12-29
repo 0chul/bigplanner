@@ -7,6 +7,13 @@
     <language>sv</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/sv/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Begär offert på en AI-chattbot för fastighetsdrift</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="sv" dir="ltr"><p>Välj vilka arbetsuppgifter offerten ska omfatta. Kopiera samma underlag till varje leverantör och jämför kostnaderna för det första året.</p><ol><li>Uppstart, framtagning av fastighetens handbok och utbildning av personal.</li><li>Månadsavgifter, antal meddelanden och aviseringar som ingår samt kostnader för att överskrida dessa gränser.</li><li>Integrationskostnader, kvarvarande manuella arbetsmoment och hur öppna ärenden kan exporteras när avtalet upphör.</li><li>Totalkostnad för de första 12 månaderna, valuta, hur moms hanteras och beräknat startdatum.</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/">Skapa en offertförfrågan</a></p></div>]]></description>
+    </item>
+    <item>
       <title>Kan vi koppla en AI-assistent till vår driftjournal?</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/sv/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/sv/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>Jämför vad en AI-assistent för hyresgästärenden kostar första året</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/">Skapa en offertförfrågan</a></p>
         <p>Använd samma valuta och hantera skatter och avgifter på samma sätt i alla offerter. Utgå från samma byggnader och samma förväntade antal ärenden. Ange 0 bara om en avgift har strukits eller ingår i en annan post.</p>
         <p>Totalt första året = införande + 12 × månadskostnad</p>
         
@@ -311,6 +319,7 @@
     <section>
       <h2>Tillgängliga verktyg</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/sv/quote-request/">Skapa en offertförfrågan</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=10">Övningsblad för överlämning av kylärenden på 17 språk <bdi>(A4 PDF)</bdi></a>
         
         Ladda ner mallar för felanmälan och skiftöverlämning på 17 språk (ZIP)

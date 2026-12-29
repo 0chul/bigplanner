@@ -7,6 +7,13 @@
     <language>ja</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ja/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>ビル管理向けAIチャットボットの見積依頼書</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/</guid>
+      <pubDate>Tue, 29 Dec 2026 11:26:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ja" dir="ltr"><p>依頼したい業務を選び、作成した依頼文をコピーして各社にお送りください。見積もりが届いたら、初年度の総費用を比較できます。</p><ol><li>初期設定、マニュアル整備、担当者研修の各費用。</li><li>月額料金、料金に含まれるメッセージ数と通知件数、それぞれの超過料金。</li><li>システム連携費用、導入後も手作業が残る工程、契約終了時に未完了の案件データを出力する方法。</li><li>最初の12か月間の総費用、通貨、消費税等の扱い、利用開始予定日。</li></ol><p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/">見積依頼書を作成</a></p></div>]]></description>
+    </item>
+    <item>
       <title>設備管理の台帳を残したままAIを導入できますか？</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/resources/#integration-review</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/resources/#integration-review</guid>
@@ -241,6 +248,7 @@
       </section>
       <section>
         <h2>テナント問い合わせ対応AIの初年度費用を比較する</h2>
+        <p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/">見積依頼書を作成</a></p>
         <p>すべての見積もりで、通貨、税込・税抜の区分、対象のビル、想定する問い合わせ件数をそろえてください。費用が免除されている場合や、別の項目に含まれている場合に限り、0を入力してください。</p>
         <p>初年度の合計額 ＝ 構築費 ＋ 12 × 月額費用</p>
         
@@ -298,6 +306,7 @@
     <section>
       <h2>テンプレートとツール</h2>
       <div>
+        <a href="https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/">見積依頼書を作成</a>
         <a href="https://bigplanner.co.kr/fire-safety-ai/facilities-tenant-request-17-languages.pdf#page=15">冷房不調の申し出を引き継ぐ練習シート（17言語） <bdi>(A4 PDF)</bdi></a>
         
         設備修繕依頼書と引き継ぎ台帳を17言語まとめてダウンロード（ZIP）
