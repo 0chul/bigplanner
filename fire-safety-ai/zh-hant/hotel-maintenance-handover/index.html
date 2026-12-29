@@ -16,7 +16,16 @@
   <meta property="og:title" content="酒店前台客房維修交接表">
   <meta property="og:description" content="建立可列印的客房維修交接紀錄，分別記下住客方便的時段、是否同意人員進房，以及工程部已確認的到場時間。">
   <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
-  <style>:root {
+  <style>
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.35rem; margin-block-start: .85rem; border-block-start: 1px solid var(--rule); padding-block-start: .5rem; }
+  .guide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; font-size: .96rem; line-height: 1.45; font-weight: 650; color: var(--green); overflow-wrap: anywhere; }
+  .guide-actions a[data-guide-case] { font-weight: 500; }
+  @media (max-width: 33rem) {
+    .guide-actions:lang(ko) a[data-guide-case] { flex-basis: 100%; }
+  }
+  @media print { .guide-actions { display: none; } }
+
+:root {
   --ink: #132f36;
   --teal: #13594e;
   --quiet: #45616a;
@@ -48,6 +57,7 @@ nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650;
 .lead p, .business p { max-width: 72ch; }
 .lead p { font-size: 1.09rem; }
 .lead .warning { font-size: .92rem; color: var(--rust); margin-top: .5rem; }
+.lead .guide-actions { --rule: var(--line); --green: var(--teal); }
 .desk { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.8rem, 6vw, 5rem); }
 .choices { padding-top: 1.3rem; border-top: 4px solid var(--teal); }
 .hint { margin-top: .6rem; }
@@ -123,6 +133,11 @@ li { margin-top: .4rem; }
       <h1>把客房設備問題交給下一班跟進</h1>
       <p>每間客房可建立一份維修交接紀錄。選擇住客反映的問題和工程部已確認的事項，紀錄會隨即更新。</p>
       <p class="warning">如遇緊急情況，請立即依照館內的緊急應變程序處理。</p>
+      <div class="guide-actions">
+          <a data-guide-case href="/fire-safety-ai/zh-hant/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=zh-hant#sample-cooling">查看 AI 如何記錄冷氣報修</a>
+          <a data-guide-demo="cooling" href="/fire-safety-ai/zh-hant/request/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=zh-hant&amp;topic=cooling">申請客房報修示範</a>
+          
+        </div>
     </div>
     <div class="desk">
       <section class="choices" aria-labelledby="desk-title">
@@ -178,7 +193,7 @@ li { margin-top: .4rem; }
       <h2 id="vendor-title">如何在不同分館交接客房維修事項？</h2>
       <p>BigPlanner 的 AI 聊天機器人會依照各館的作業手冊回答常見問題，並記下設備故障情況，方便人員跟進。您可以在 20 分鐘的示範中，用虛構案例與現行前台流程比較。如需與現有的旅宿管理系統（PMS）整合，我們會另行評估。</p>
       <div class="actions">
-        <a class="primary" href="/fire-safety-ai/zh-hant/request/">申請客房報修示範</a>
+        <a class="primary" href="/fire-safety-ai/zh-hant/request/?utm_source=hotel_desk&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=zh-hant&amp;topic=cooling">申請客房報修示範</a>
         <a href="/fire-safety-ai/zh-hant/quote-request/">製作詢價單</a>
         <a href="mailto:bigplanner0799@gmail.com?subject=%E7%94%B3%E8%AB%8B%E5%AE%A2%E6%88%BF%E8%A8%AD%E5%82%99%E5%A0%B1%E4%BF%AE%E6%B5%81%E7%A8%8B%E7%A4%BA%E7%AF%84&amp;body=%E8%AB%8B%E7%A4%BA%E7%AF%84%E5%89%8D%E5%8F%B0%E5%A6%82%E4%BD%95%E6%8A%8A%E4%BD%8F%E5%AE%A2%E5%8F%8D%E6%98%A0%E7%9A%84%E5%AE%A2%E6%88%BF%E8%A8%AD%E5%82%99%E5%95%8F%E9%A1%8C%E4%BA%A4%E7%B5%A6%E5%B7%A5%E7%A8%8B%E9%83%A8%E8%B7%9F%E9%80%B2%EF%BC%8C%E4%B8%A6%E5%88%86%E5%88%A5%E6%8F%90%E4%BE%9B%E5%88%9D%E6%9C%9F%E5%BB%BA%E7%BD%AE%E8%B2%BB%E7%94%A8%E5%8F%8A%E4%B8%B2%E6%8E%A5%E7%8F%BE%E6%9C%89%E7%B6%AD%E4%BF%AE%E7%B4%80%E9%8C%84%E7%B3%BB%E7%B5%B1%E7%9A%84%E8%B2%BB%E7%94%A8%E3%80%82%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fzh-hant%2Fhotel-maintenance-handover%2F">寫信給設施管理團隊</a>
         
