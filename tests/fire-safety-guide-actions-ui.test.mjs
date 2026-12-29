@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer';
 import { fireSafetyLanguages } from '../src/utils/fireSafetyLocales.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
+import { readBrief } from '../scripts/fire-safety-global/quote-request.js';
 
 const { origin, hostname } = new URL(process.env.FIRE_SAFETY_TEST_URL || 'http://127.0.0.1:4173');
 assert.ok(['127.0.0.1', 'localhost'].includes(hostname));
@@ -46,7 +47,8 @@ try {
   const requests = [];
   const callbacks = [];
   let count = 0;
-  for (const { code, path, requestPath } of fireSafetyLanguages) {
+  for (const { code, path, requestPath, quotePath } of fireSafetyLanguages) {
+    const quoteLabel = readBrief(code).open;
     for (const [directory, source, topic, file] of guides) {
       if (code === 'ko' && directory === 'shift-handover/') continue;
       const url = origin + path + directory;
@@ -65,11 +67,14 @@ try {
             const nodes = document.querySelectorAll('.guide-actions a[data-guide-' + type + ']');
             return nodes.length === 1 && visible(nodes[0]) ? nodes[0].href : null;
           };
+          const callback = document.querySelector('.guide-actions a[href$="#callback-request"]');
           return {
             overflow: document.documentElement.scrollWidth - innerWidth,
             sample: action('case'),
             demo: action('demo'),
-            callback: document.querySelector('.guide-actions a[href$="#callback-request"]')?.href,
+            quote: action('quote'),
+            quoteLabel: document.querySelector('.guide-actions a[data-guide-quote]')?.textContent.trim(),
+            callback: callback ? visible(callback) && callback.href : undefined,
             downloads: [...document.querySelectorAll('a[download]')].filter(visible).map(a => a.href),
           };
         });
@@ -77,6 +82,8 @@ try {
         assert.ok(state.overflow <= 1, context + ' overflow ' + state.overflow);
         assert.ok(state.downloads.includes(url + file), context + ' missing download');
         assert.ok(state.sample && state.demo, context + ' missing or clipped action');
+        assert.equal(state.quote, origin + quotePath, context + ' missing, clipped or incorrect quote link');
+        assert.equal(state.quoteLabel, quoteLabel, context + ' quote label');
         const sample = new URL(state.sample);
         const demo = new URL(state.demo);
         assert.equal(sample.origin + sample.pathname + sample.hash, origin + path + '#sample-' + topic, context);
@@ -97,6 +104,7 @@ try {
         assert.equal(demo.searchParams.size, 5, context);
         assert.deepEqual(Object.fromEntries(demo.searchParams), { ...tags, topic }, context);
         if (code === 'ko') {
+          assert.ok(state.callback, context + ' missing or clipped callback');
           const callback = new URL(state.callback);
           assert.equal(callback.origin + callback.pathname + callback.hash, origin + path + '#callback-request');
           assert.deepEqual(Object.fromEntries(callback.searchParams), tags);
@@ -128,13 +136,14 @@ try {
       assert.deepEqual(Object.fromEntries(new URL(callback).searchParams), referral);
       callbacks.push([callback,'naver_faq']);
     }
-    for (const kind of ['case', 'demo']) {
+    for (const kind of ['case', 'demo', 'quote']) {
       const href = await page.$eval('.guide-actions a[data-guide-' + kind + ']', a => a.href);
       const target = new URL(href);
       const expected = kind === 'demo' ? { ...referral, topic } : referral;
       assert.equal(target.searchParams.size, Object.keys(expected).length, url);
       assert.deepEqual(Object.fromEntries(target.searchParams), expected, url);
       if (kind === 'case') assert.equal(target.hash, '#sample-' + topic, url);
+      if (kind === 'quote') assert.equal(target.pathname + target.hash, path + 'quote-request/', url);
     }
     assert.ok((await page.$$eval('a[download]', links => links.map(link => link.href))).includes(url + file));
   }

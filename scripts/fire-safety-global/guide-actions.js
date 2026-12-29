@@ -1,4 +1,5 @@
 import { escapeHtml as esc } from './sharing.js';
+import { readBrief } from './quote-request.js';
 
 // A self-guided example and a live demo are separate actions. The example
 // matches the worked case in the worksheet. It never contains worksheet data.
@@ -48,9 +49,12 @@ export function guideLinks({ code, path, requestPath }, source) {
 export function guideActions(language, source, requestLabel) {
   const { sample, demo, call, topic } = guideLinks(language, source);
   const callback = call ? `<a href="${esc(call)}">전화 상담 요청</a>` : '';
+  const quote = ['faq_manual_guide', 'handover_template', 'maintenance_request_form'].includes(source)
+    ? `<a data-guide-quote href="${esc(language.quotePath)}">${esc(readBrief(language.code).open)}</a>`
+    : '';
   return `<div class="guide-actions">
           <a data-guide-case href="${esc(sample)}">${esc(labels[language.code][topic === 'parking' ? 0 : 1])}</a>
           <a data-guide-demo="${topic}" href="${esc(demo)}">${esc(requestLabel)}</a>
-          ${callback}
+          ${callback}${quote}
         </div>`;
 }
