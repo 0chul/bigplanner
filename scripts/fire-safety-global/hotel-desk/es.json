@@ -76,6 +76,7 @@
   "clock": "Todos los horarios corresponden al mismo día y a la hora local del hotel.",
   "pitch": "¿Cómo funcionaría en tus hoteles?",
   "detail": "El chatbot con IA de BigPlanner responde a preguntas frecuentes según el manual del hotel y registra las incidencias para el equipo de mantenimiento. En una demostración de 20 minutos puedes comparar un caso ficticio con el proceso que sigue tu recepción. Evaluamos por separado la integración con el sistema de gestión hotelera.",
+  "exercisePdf": "Ejercicio de cambio de turno para la reunión de equipo (PDF en inglés, 1 página)",
   "demo": "Solicitar una demo para hoteles",
   "quote": "Preparar una solicitud de presupuesto",
   "email": "Escribir al equipo de BigPlanner",

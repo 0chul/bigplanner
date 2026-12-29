@@ -112,6 +112,7 @@ function render(desk) {
         <a href="${esc(mail)}">${esc(c.email)}</a>
         ${call ? `<a href="${esc(call)}">${esc(c.callback)}</a>` : ''}
       </div>
+      <p class="hint"><a href="/fire-safety-ai/en/hotel-handover.pdf" type="application/pdf" hreflang="en">${esc(c.exercisePdf)}</a></p>
     </section>
   </main>
 </body>

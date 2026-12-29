@@ -76,6 +76,7 @@
   "clock": "Alla tider anges i lokal tid för samma datum.",
   "pitch": "Hur skulle det fungera på era hotell?",
   "detail": "BigPlanners AI-chattbot besvarar vanliga frågor utifrån byggnadens handbok och registrerar fel som personalen kan följa upp. Under en demo på 20 minuter kan ni jämföra ett fiktivt fall med era rutiner i receptionen. Vi bedömer eventuell integration med ert hotellsystem separat.",
+  "exercisePdf": "Övning om skiftbyte till teammötet (PDF på engelska, 1 sida)",
   "demo": "Be om en hotelldemo",
   "quote": "Skapa offertförfrågan",
   "email": "Mejla driftteamet",

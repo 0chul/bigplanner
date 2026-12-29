@@ -76,6 +76,7 @@
   "clock": "Alle klokkeslett gjelder samme dato og er oppgitt i lokal tid.",
   "pitch": "Hvordan vil dette fungere på hotellene deres?",
   "detail": "KI-chatboten fra BigPlanner svarer på vanlige spørsmål ut fra byggets håndbok og registrerer feil for de ansatte. I en 20 minutters demo kan dere sammenligne et tenkt tilfelle med rutinene i resepsjonen. Vi vurderer eventuell integrasjon med hotellsystemet separat.",
+  "exercisePdf": "Øvelse i vaktskifte til teammøtet (PDF på engelsk, 1 side)",
   "demo": "Be om en hotelldemo",
   "quote": "Lag en tilbudsforespørsel",
   "email": "Send e-post til driftsteamet",

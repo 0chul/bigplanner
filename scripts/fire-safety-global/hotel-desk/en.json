@@ -76,6 +76,7 @@
   "clock": "All times refer to the same local service date.",
   "pitch": "How would this work across your hotels?",
   "detail": "BigPlanner’s AI chatbot uses your building handbook to answer routine questions and logs maintenance issues for staff. Compare a fictional case with your front desk process in a 20-minute demo. We’ll review any integration with your property management system separately.",
+  "exercisePdf": "Handover exercise for your team meeting (one-page PDF in English)",
   "demo": "Request a hotel demo",
   "quote": "Prepare a quote request",
   "email": "Email the facilities team",

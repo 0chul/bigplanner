@@ -9,6 +9,14 @@ import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const built = path => read('../dist' + path);
 const hotelScript = '/fire-safety-ai/hotel-desk.js';
+const teamExercise = '/fire-safety-ai/en/hotel-handover.pdf';
+test('hotel team exercise is the public, single-page PDF', () => {
+  const source = new URL('../public' + teamExercise, import.meta.url);
+  const pdf = readFileSync(new URL('../dist' + teamExercise, import.meta.url));
+  assert.deepEqual(pdf, readFileSync(source));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1);
+});
 assert.equal(fireSafetyLanguages.length, 17);
 const locales = fireSafetyLanguages.map(language => {
   return { ...language, hotelPath: language.path + 'hotel-maintenance-handover/' };
@@ -58,6 +66,12 @@ for (const { code, path, hotelPath, resourcesPath, quotePath, requestPath } of l
   test(code + ' hotel handover renders all local choices and a fixed public email draft', () => {
     const html = built(hotelPath + 'index.html');
     const copy = JSON.parse(read('../scripts/fire-safety-global/hotel-desk/' + code.toLowerCase() + '.json'));
+    assert.ok(copy.exercisePdf?.trim());
+    const exercise = html.match(/<a [^>]*type="application\/pdf"[^>]*>[^<]+<\/a>/g);
+    assert.equal(exercise?.length, 1);
+    assert.equal(attr(exercise[0], 'href'), teamExercise);
+    assert.equal(attr(exercise[0], 'hreflang'), 'en');
+    assert.ok(exercise[0].includes(escapeHtml(copy.exercisePdf)));
     const selects = [...html.matchAll(/<select\b[^>]*>([\s\S]*?)<\/select>/gi)];
     assert.equal(selects.length, 5);
     assert.equal(copy.options.length, 5);
