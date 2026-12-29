@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel maintenance handover sheet for front desk teams | BigPlanner Partners</title>
+  <meta name="description" content="Build a printable note for a hotel room repair. Keep guest availability separate from permission to enter and a confirmed engineering visit.">
+  <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Hotel maintenance handover sheet for front desk teams">
+  <meta property="og:description" content="Build a printable note for a hotel room repair. Keep guest availability separate from permission to enter and a confirmed engineering visit.">
+  <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <style>:root {
+  --ink: #132f36;
+  --teal: #13594e;
+  --quiet: #45616a;
+  --line: #bed1d0;
+  --sea: #edf5f4;
+  --rust: #903715;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: white; font: 1rem/1.55 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+h1, h2, h3, p, fieldset, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.24; text-wrap: balance; letter-spacing: -.03em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: .65rem 0 .8rem; }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+h3 { font-size: 1.05rem; }
+a { color: var(--teal); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #226bb7; outline-offset: 3px; }
+.wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
+.bar { justify-content: space-between; padding: .95rem 0; }
+.brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
+.brand span { font-weight: 400; }
+nav a { font-size: .91rem; padding: .45rem 0; text-decoration: none; }
+nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
+.lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
+.lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
+.lead p, .business p { max-width: 72ch; }
+.lead p { font-size: 1.09rem; }
+.lead .warning { font-size: .92rem; color: var(--rust); margin-top: .5rem; }
+.desk { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.8rem, 6vw, 5rem); }
+.choices { padding-top: 1.3rem; border-top: 4px solid var(--teal); }
+.hint { margin-top: .6rem; }
+fieldset { border: 0; min-width: 0; padding: 0; }
+label { display: block; font-weight: 650; margin-top: 1.1rem; }
+select, button, .primary { font: inherit; color: inherit; padding: .63rem .82rem; border: 1px solid #8ba8a8; background: white; border-radius: .35rem; }
+select { display: block; width: 100%; min-height: 46px; margin-top: .28rem; text-overflow: ellipsis; }
+.repeat { display: flex; align-items: center; gap: .6rem; margin-top: .65rem; font-weight: 400; cursor: pointer; }
+input { accent-color: var(--teal); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; }
+button, .primary { font-weight: 650; cursor: pointer; text-decoration: none; min-height: 44px; }
+button:hover { background: var(--sea); }
+#copy, .primary { color: white; background: var(--teal); border-color: var(--teal); }
+#copy:hover, .primary:hover { background: var(--ink); }
+#reset { border-color: transparent; color: var(--quiet); }
+.example { padding: 1.1rem 0 0; margin-top: 1.3rem; border-top: 1px solid var(--line); }
+.example p { margin: .6rem 0 .8rem; }
+.docket { background: var(--sea); padding: clamp(.8rem, 2.3vw, 1.85rem); }
+.paper { background: white; padding: 0 clamp(1rem, 2.25vw, 1.75rem) 1.1rem; border-top: 4px solid var(--teal); }
+.ticket-title { border-bottom: 2px solid var(--ink); padding: 1.15rem 0; }
+.ticket-title svg { width: 2.9rem; color: var(--teal); }
+dl > div { display: grid; gap: .4rem .85rem; grid-template-columns: 39% 1fr; padding: .84rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { color: var(--quiet); font-size: .93rem; }
+dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.follow { padding: 1.3rem 0 .2rem; }
+.follow h3 { color: var(--rust); }
+ul { padding-left: 1.2rem; }
+li { margin-top: .4rem; }
+.actions { padding-top: 1.1rem; }
+.paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
+.privacy, .notice:not(:empty) { margin-top: 1rem; }
+.notice { color: var(--teal); font-weight: 650; }
+.blanks { display: none; }
+.business { margin: 2.4rem 0; border-top: 1px solid var(--line); padding: 2rem 0; }
+.business p { margin: .8rem 0 .3rem; }
+.business .actions { gap: 1.2rem; }
+@media (max-width: 49rem) {
+  .desk { grid-template-columns: 100%; }
+  .docket { margin-inline: -1.2rem; }
+  .bar { flex-direction: column; align-items: start; }
+  nav { gap: .4rem .85rem; }
+}
+@media (max-width: 25rem) {
+  dl > div { grid-template-columns: 1fr; gap: .12rem; }
+  .ticket-title { gap: .6rem; }
+  .ticket-title svg { width: 2rem; }
+  select { font-size: 1rem; padding-inline: .4rem; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { font-size: 11pt; }
+  body, dt, .hint, .follow h3 { color: black; }
+  header, .lead, .choices, .business, .actions, .privacy, .notice { display: none; }
+  .wrap, .desk, .blanks { display: block; width: 100%; }
+  .docket, .paper { background: white; border: none; padding: 0; margin: 0; }
+  .blanks p { display: flex; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .blanks span { border-bottom: 1px solid; flex: 1; }
+  .ticket-title, dl > div { padding-block: .48rem; }
+  #note-title { outline: none; }
+}
+</style>
+  <script src="/fire-safety-ai/hotel-desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/fire-safety-ai/en/" lang="en">BigPlanner <span>Partners</span></a>
+      <nav aria-label="Language"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" hreflang="ko">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" hreflang="en" aria-current="page">English</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" hreflang="ja">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><a href="/fire-safety-ai/en/resources/">Resources</a> <span aria-hidden="true"> / </span> Hotel operations</div>
+      <h1>Hand a room issue to the next shift</h1>
+      <p>Create a maintenance note for one room. Choose what the guest reported and what engineering has confirmed. The note updates as you go.</p>
+      <p class="warning">For emergencies, follow your hotel’s emergency procedures immediately.</p>
+    </div>
+    <div class="desk">
+      <section class="choices" aria-labelledby="desk-title">
+        <h2 id="desk-title">Front desk checklist</h2>
+        <p class="hint">All times refer to the same local service date.</p>
+        <fieldset disabled>
+        <label for="desk-0">What did the guest report?</label>
+        <select id="desk-0"><option value="0">Cooling is weak</option><option value="1">Hot water is lukewarm</option><option value="2">Bathroom drain is slow</option><option value="3">Room light won’t switch on</option></select>
+        <label class="repeat"><input type="checkbox" id="repeat">The same issue was reported before</label>
+        <label for="desk-1">When is the guest available?</label>
+        <select id="desk-1"><option value="0">Time unknown</option><option value="1">Now</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">After 18:00</option></select>
+        
+        <label for="desk-2">Has the guest agreed to a visit?</label>
+        <select id="desk-2"><option value="0">Ask the guest first</option><option value="1">Only with the guest present</option><option value="2">An accompanied visit was agreed</option></select>
+        
+        <label for="desk-3">Has engineering confirmed a slot?</label>
+        <select id="desk-3"><option value="0">No confirmed time</option><option value="1">Now</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">After 18:00</option></select>
+        
+        <label for="desk-4">Who follows up?</label>
+        <select id="desk-4"><option value="0">Front desk</option><option value="1">Engineering</option><option value="2">Duty manager</option></select>
+        </fieldset>
+        <div class="example"><h3>Try a sample handover</h3>
+          <p>“The AC is still weak. I’ll be in after 18:00.” Engineering has offered 16:00–18:00. Check what the next shift should do.</p>
+          <button id="sample" type="button" disabled>Load sample</button>
+        </div>
+      </section>
+      <section class="docket" aria-labelledby="note-title">
+        <div class="paper">
+          <div id="note">
+            <div class="ticket-title"><svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <path d="M5 40h62M10 33a26 26 0 0 1 52 0ZM36 7V3m-5 0h10M20 22q3-6 10-8"/><path d="M11 46h51" stroke-width="2"/>
+</svg><h2 id="note-title">Shift handover</h2></div>
+            <p id="sample-caption" class="hint" hidden>Try a sample handover</p>
+            <dl><div><dt>Issue</dt><dd>Cooling is weak</dd></div><div><dt>Guest availability</dt><dd>Time unknown</dd></div><div><dt>Visit conditions</dt><dd>Ask the guest first</dd></div><div><dt>Engineering slot</dt><dd>No confirmed time</dd></div><div><dt>Follow-up owner</dt><dd>Front desk</dd></div></dl>
+            <div class="follow" aria-live="polite" aria-atomic="true">
+              <h3>Next step</h3>
+              <ul><li>Ask the guest about a visit before arranging access.</li><li>Confirm when the guest is available.</li><li>Ask engineering for a slot. Keep the visit pending.</li><li hidden>The times differ. Agree on a new slot before confirming a visit.</li><li hidden>The times match. Recheck the agreed visit conditions with both parties.</li><li hidden>Look up the earlier ticket and add the latest symptom.</li></ul>
+            </div>
+            <p class="hint">Add the building, room, date and next check time in your hotel’s own log.</p>
+            <div class="blanks"><p>Building / room<span></span></p><p>Service date<span></span></p><p>Next check<span></span></p></div>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy" disabled>Copy note</button>
+            <button type="button" id="print" disabled>Print note</button>
+            <button type="button" id="reset" disabled>Reset</button>
+          </div>
+          <p class="notice" role="status" data-ok="Note copied" data-fail="Select the note above and copy it manually."></p>
+        </div>
+        <p class="privacy">Selections stay in this tab. No guest details are needed. This tool does not dispatch staff, authorise entry or book a visit.</p>
+      </section>
+    </div>
+    <section class="business" aria-labelledby="vendor-title">
+      <h2 id="vendor-title">How would this work across your hotels?</h2>
+      <p>BigPlanner’s AI chatbot uses your building handbook to answer routine questions and logs maintenance issues for staff. Compare a fictional case with your front desk process in a 20-minute demo. We’ll review any integration with your property management system separately.</p>
+      <div class="actions">
+        <a class="primary" href="/fire-safety-ai/en/request/">Request a hotel demo</a>
+        <a href="/fire-safety-ai/en/quote-request/">Prepare a quote request</a>
+        <a href="mailto:bigplanner0799@gmail.com?subject=Hotel%20maintenance%20intake%20demonstration&amp;body=Please%20show%20us%20how%20a%20front%20desk%20team%20can%20pass%20a%20room%20issue%20to%20engineering.%20Please%20quote%20initial%20setup%20and%20any%20connection%20to%20our%20existing%20maintenance%20log%20separately.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fen%2Fhotel-maintenance-handover%2F">Email the facilities team</a>
+        
+      </div>
+    </section>
+  </main>
+</body>
+</html>

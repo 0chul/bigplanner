@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>호텔 프런트용 객실 시설 민원 인계표 | BigPlanner Partners</title>
+  <meta name="description" content="객실 냉난방·온수·배수·조명 문의를 접수하고, 고객이 객실에 있는 시간과 출입 동의 여부, 시설팀이 확정한 시간을 구분해 인계표로 인쇄하세요.">
+  <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="호텔 프런트용 객실 시설 민원 인계표">
+  <meta property="og:description" content="객실 냉난방·온수·배수·조명 문의를 접수하고, 고객이 객실에 있는 시간과 출입 동의 여부, 시설팀이 확정한 시간을 구분해 인계표로 인쇄하세요.">
+  <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <style>:root {
+  --ink: #132f36;
+  --teal: #13594e;
+  --quiet: #45616a;
+  --line: #bed1d0;
+  --sea: #edf5f4;
+  --rust: #903715;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: white; font: 1rem/1.55 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+h1, h2, h3, p, fieldset, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.24; text-wrap: balance; letter-spacing: -.03em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: .65rem 0 .8rem; }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+h3 { font-size: 1.05rem; }
+a { color: var(--teal); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #226bb7; outline-offset: 3px; }
+.wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
+.bar { justify-content: space-between; padding: .95rem 0; }
+.brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
+.brand span { font-weight: 400; }
+nav a { font-size: .91rem; padding: .45rem 0; text-decoration: none; }
+nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
+.lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
+.lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
+.lead p, .business p { max-width: 72ch; }
+.lead p { font-size: 1.09rem; }
+.lead .warning { font-size: .92rem; color: var(--rust); margin-top: .5rem; }
+.desk { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.8rem, 6vw, 5rem); }
+.choices { padding-top: 1.3rem; border-top: 4px solid var(--teal); }
+.hint { margin-top: .6rem; }
+fieldset { border: 0; min-width: 0; padding: 0; }
+label { display: block; font-weight: 650; margin-top: 1.1rem; }
+select, button, .primary { font: inherit; color: inherit; padding: .63rem .82rem; border: 1px solid #8ba8a8; background: white; border-radius: .35rem; }
+select { display: block; width: 100%; min-height: 46px; margin-top: .28rem; text-overflow: ellipsis; }
+.repeat { display: flex; align-items: center; gap: .6rem; margin-top: .65rem; font-weight: 400; cursor: pointer; }
+input { accent-color: var(--teal); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; }
+button, .primary { font-weight: 650; cursor: pointer; text-decoration: none; min-height: 44px; }
+button:hover { background: var(--sea); }
+#copy, .primary { color: white; background: var(--teal); border-color: var(--teal); }
+#copy:hover, .primary:hover { background: var(--ink); }
+#reset { border-color: transparent; color: var(--quiet); }
+.example { padding: 1.1rem 0 0; margin-top: 1.3rem; border-top: 1px solid var(--line); }
+.example p { margin: .6rem 0 .8rem; }
+.docket { background: var(--sea); padding: clamp(.8rem, 2.3vw, 1.85rem); }
+.paper { background: white; padding: 0 clamp(1rem, 2.25vw, 1.75rem) 1.1rem; border-top: 4px solid var(--teal); }
+.ticket-title { border-bottom: 2px solid var(--ink); padding: 1.15rem 0; }
+.ticket-title svg { width: 2.9rem; color: var(--teal); }
+dl > div { display: grid; gap: .4rem .85rem; grid-template-columns: 39% 1fr; padding: .84rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { color: var(--quiet); font-size: .93rem; }
+dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.follow { padding: 1.3rem 0 .2rem; }
+.follow h3 { color: var(--rust); }
+ul { padding-left: 1.2rem; }
+li { margin-top: .4rem; }
+.actions { padding-top: 1.1rem; }
+.paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
+.privacy, .notice:not(:empty) { margin-top: 1rem; }
+.notice { color: var(--teal); font-weight: 650; }
+.blanks { display: none; }
+.business { margin: 2.4rem 0; border-top: 1px solid var(--line); padding: 2rem 0; }
+.business p { margin: .8rem 0 .3rem; }
+.business .actions { gap: 1.2rem; }
+@media (max-width: 49rem) {
+  .desk { grid-template-columns: 100%; }
+  .docket { margin-inline: -1.2rem; }
+  .bar { flex-direction: column; align-items: start; }
+  nav { gap: .4rem .85rem; }
+}
+@media (max-width: 25rem) {
+  dl > div { grid-template-columns: 1fr; gap: .12rem; }
+  .ticket-title { gap: .6rem; }
+  .ticket-title svg { width: 2rem; }
+  select { font-size: 1rem; padding-inline: .4rem; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { font-size: 11pt; }
+  body, dt, .hint, .follow h3 { color: black; }
+  header, .lead, .choices, .business, .actions, .privacy, .notice { display: none; }
+  .wrap, .desk, .blanks { display: block; width: 100%; }
+  .docket, .paper { background: white; border: none; padding: 0; margin: 0; }
+  .blanks p { display: flex; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .blanks span { border-bottom: 1px solid; flex: 1; }
+  .ticket-title, dl > div { padding-block: .48rem; }
+  #note-title { outline: none; }
+}
+</style>
+  <script src="/fire-safety-ai/hotel-desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/fire-safety-ai/" lang="en">BigPlanner <span>Partners</span></a>
+      <nav aria-label="언어"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" hreflang="en">English</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" hreflang="ja">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><a href="/fire-safety-ai/resources/">자료실</a> <span aria-hidden="true"> / </span> 호텔 운영</div>
+      <h1>객실 점검 요청을 다음 근무자에게</h1>
+      <p>고객이 알린 증상과 시설팀이 확인한 내용을 선택하세요. 다음 근무자에게 전달할 메모가 바로 작성됩니다.</p>
+      <p class="warning">긴급 상황은 즉시 호텔의 비상 대응 절차를 따르세요.</p>
+    </div>
+    <div class="desk">
+      <section class="choices" aria-labelledby="desk-title">
+        <h2 id="desk-title">프런트 확인 사항</h2>
+        <p class="hint">시간은 모두 호텔 현지의 같은 날짜 기준입니다.</p>
+        <fieldset disabled>
+        <label for="desk-0">고객이 알린 증상은 무엇인가요?</label>
+        <select id="desk-0"><option value="0">냉방이 약함</option><option value="1">온수가 미지근함</option><option value="2">욕실 물이 천천히 빠짐</option><option value="3">객실 조명이 켜지지 않음</option></select>
+        <label class="repeat"><input type="checkbox" id="repeat">이전에 같은 증상이 접수됐어요</label>
+        <label for="desk-1">고객이 객실에 있는 시간은 언제인가요?</label>
+        <select id="desk-1"><option value="0">시간 미확인</option><option value="1">지금</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18시 이후</option></select>
+        
+        <label for="desk-2">고객이 방문 점검에 동의했나요?</label>
+        <select id="desk-2"><option value="0">고객에게 먼저 확인</option><option value="1">고객이 객실에 있을 때만 동의</option><option value="2">직원 동행 조건으로 동의</option></select>
+        
+        <label for="desk-3">시설팀이 확정한 시간은 언제인가요?</label>
+        <select id="desk-3"><option value="0">확정된 시간 없음</option><option value="1">지금</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18시 이후</option></select>
+        
+        <label for="desk-4">다음 확인은 누가 맡나요?</label>
+        <select id="desk-4"><option value="0">프런트</option><option value="1">시설팀</option><option value="2">당직 책임자</option></select>
+        </fieldset>
+        <div class="example"><h3>교대 상황 예시</h3>
+          <p>“에어컨이 여전히 약해요. 오늘 저녁 6시 이후에 방에 있어요.” 시설팀은 16시부터 18시까지 점검할 수 있습니다. 다음 근무자가 무엇을 확인해야 할까요?</p>
+          <button id="sample" type="button" disabled>예시 불러오기</button>
+        </div>
+      </section>
+      <section class="docket" aria-labelledby="note-title">
+        <div class="paper">
+          <div id="note">
+            <div class="ticket-title"><svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <path d="M5 40h62M10 33a26 26 0 0 1 52 0ZM36 7V3m-5 0h10M20 22q3-6 10-8"/><path d="M11 46h51" stroke-width="2"/>
+</svg><h2 id="note-title">교대 인계 메모</h2></div>
+            <p id="sample-caption" class="hint" hidden>교대 상황 예시</p>
+            <dl><div><dt>접수 증상</dt><dd>냉방이 약함</dd></div><div><dt>고객 재실 시간</dt><dd>시간 미확인</dd></div><div><dt>방문 조건</dt><dd>고객에게 먼저 확인</dd></div><div><dt>시설팀 확정 시간</dt><dd>확정된 시간 없음</dd></div><div><dt>후속 담당</dt><dd>프런트</dd></div></dl>
+            <div class="follow" aria-live="polite" aria-atomic="true">
+              <h3>다음 조치</h3>
+              <ul><li>고객에게 점검 방문 동의 여부를 먼저 확인하세요.</li><li>고객이 객실에 있는 시간을 확인하세요.</li><li>시설팀에 점검 시간을 요청하세요. 방문은 아직 미정입니다.</li><li hidden>두 시간대가 다릅니다. 일정을 다시 조율한 뒤 고객에게 안내하세요.</li><li hidden>두 시간대가 같습니다. 양쪽에 방문 조건을 다시 확인하세요.</li><li hidden>기존 접수번호를 찾아 재발한 증상을 덧붙이세요.</li></ul>
+            </div>
+            <p class="hint">건물과 객실, 점검 날짜, 다음 확인 시각은 호텔 내부 대장에 기록하세요.</p>
+            <div class="blanks"><p>건물·객실<span></span></p><p>점검 날짜<span></span></p><p>다음 확인 시각<span></span></p></div>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy" disabled>메모 복사</button>
+            <button type="button" id="print" disabled>메모 인쇄</button>
+            <button type="button" id="reset" disabled>초기화</button>
+          </div>
+          <p class="notice" role="status" data-ok="메모를 복사했습니다." data-fail="위 메모를 선택해 직접 복사하세요."></p>
+        </div>
+        <p class="privacy">선택한 내용은 이 탭에서만 사용합니다. 투숙객 정보는 필요 없습니다. 여기서 담당자를 배정하거나 객실 출입을 승인하거나 방문을 예약할 수는 없습니다.</p>
+      </section>
+    </div>
+    <section class="business" aria-labelledby="vendor-title">
+      <h2 id="vendor-title">우리 호텔의 접수 방식과 비교해 보세요</h2>
+      <p>빅플래너의 AI 챗봇은 건물 안내 자료를 바탕으로 일반 문의에 답하고 점검 요청을 기록해 시설팀에 전달합니다. 가상의 객실 문의로 기존 방식과 20분간 비교할 수 있습니다. 호텔 관리 시스템 연동은 별도로 검토합니다.</p>
+      <div class="actions">
+        <a class="primary" href="/fire-safety-ai/#demo-request">호텔 맞춤 시연 신청</a>
+        <a href="/fire-safety-ai/quote-request/">견적 요청서 작성</a>
+        <a href="mailto:bigplanner0799@gmail.com?subject=%ED%98%B8%ED%85%94%20%EA%B0%9D%EC%8B%A4%20%EB%AF%BC%EC%9B%90%20%EC%A0%91%EC%88%98%EC%99%80%20%EC%9D%B8%EA%B3%84%20%EC%8B%9C%EC%97%B0%20%EB%AC%B8%EC%9D%98&amp;body=%EA%B0%9D%EC%8B%A4%20%EC%A0%90%EA%B2%80%20%EC%9A%94%EC%B2%AD%EC%9D%84%20%ED%94%84%EB%9F%B0%ED%8A%B8%EC%97%90%EC%84%9C%20%EC%8B%9C%EC%84%A4%ED%8C%80%EC%97%90%20%EB%84%98%EA%B8%B0%EB%8A%94%20%EA%B3%BC%EC%A0%95%EC%9D%84%20%EC%8B%9C%EC%97%B0%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%20%EC%B4%88%EA%B8%B0%20%EA%B5%AC%EC%B6%95%EB%B9%84%EC%99%80%20%EA%B8%B0%EC%A1%B4%20%EC%8B%9C%EC%84%A4%20%EB%8C%80%EC%9E%A5%20%EC%97%B0%EB%8F%99%EB%B9%84%EB%A5%BC%20%EA%B5%AC%EB%B6%84%ED%95%B4%20%EA%B2%AC%EC%A0%81%EC%9D%84%20%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fhotel-maintenance-handover%2F">시설관리팀에 견적 메일 쓰기</a>
+        <a href="/fire-safety-ai/#callback-request">전화 상담 신청</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

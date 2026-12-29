@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホテルフロント向け客室設備の不具合引き継ぎシート | BigPlanner Partners</title>
+  <meta name="description" content="ホテルの客室設備に関する引き継ぎメモを作成し、印刷できます。お客様のご都合、入室の許可と条件、設備担当者が確定した訪問時間を分けて記録します。">
+  <link rel="canonical" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ko" href="https://bigplanner.co.kr/fire-safety-ai/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="en" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="ja" href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bigplanner.co.kr/fire-safety-ai/zh-hant/hotel-maintenance-handover/">
+  <link rel="alternate" hreflang="x-default" href="https://bigplanner.co.kr/fire-safety-ai/en/hotel-maintenance-handover/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ホテルフロント向け客室設備の不具合引き継ぎシート">
+  <meta property="og:description" content="ホテルの客室設備に関する引き継ぎメモを作成し、印刷できます。お客様のご都合、入室の許可と条件、設備担当者が確定した訪問時間を分けて記録します。">
+  <meta property="og:url" content="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">
+  <style>:root {
+  --ink: #132f36;
+  --teal: #13594e;
+  --quiet: #45616a;
+  --line: #bed1d0;
+  --sea: #edf5f4;
+  --rust: #903715;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: white; font: 1rem/1.55 "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Yu Gothic UI", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+h1, h2, h3, p, fieldset, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.24; text-wrap: balance; letter-spacing: -.03em; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: .65rem 0 .8rem; }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+h3 { font-size: 1.05rem; }
+a { color: var(--teal); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #226bb7; outline-offset: 3px; }
+.wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.bar, nav, .actions, .ticket-title { display: flex; gap: .5rem 1.1rem; align-items: center; flex-wrap: wrap; }
+.bar { justify-content: space-between; padding: .95rem 0; }
+.brand { font-weight: 750; font-size: 1.16rem; text-decoration: none; color: var(--ink); }
+.brand span { font-weight: 400; }
+nav a { font-size: .91rem; padding: .45rem 0; text-decoration: none; }
+nav a[aria-current], nav a:hover { text-decoration: underline; font-weight: 650; }
+.lead { padding: clamp(1.4rem, 3.7vw, 2.7rem) 0 1.75rem; }
+.lead > div, .hint, .privacy { color: var(--quiet); font-size: .91rem; }
+.lead p, .business p { max-width: 72ch; }
+.lead p { font-size: 1.09rem; }
+.lead .warning { font-size: .92rem; color: var(--rust); margin-top: .5rem; }
+.desk { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.8rem, 6vw, 5rem); }
+.choices { padding-top: 1.3rem; border-top: 4px solid var(--teal); }
+.hint { margin-top: .6rem; }
+fieldset { border: 0; min-width: 0; padding: 0; }
+label { display: block; font-weight: 650; margin-top: 1.1rem; }
+select, button, .primary { font: inherit; color: inherit; padding: .63rem .82rem; border: 1px solid #8ba8a8; background: white; border-radius: .35rem; }
+select { display: block; width: 100%; min-height: 46px; margin-top: .28rem; text-overflow: ellipsis; }
+.repeat { display: flex; align-items: center; gap: .6rem; margin-top: .65rem; font-weight: 400; cursor: pointer; }
+input { accent-color: var(--teal); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; }
+button, .primary { font-weight: 650; cursor: pointer; text-decoration: none; min-height: 44px; }
+button:hover { background: var(--sea); }
+#copy, .primary { color: white; background: var(--teal); border-color: var(--teal); }
+#copy:hover, .primary:hover { background: var(--ink); }
+#reset { border-color: transparent; color: var(--quiet); }
+.example { padding: 1.1rem 0 0; margin-top: 1.3rem; border-top: 1px solid var(--line); }
+.example p { margin: .6rem 0 .8rem; }
+.docket { background: var(--sea); padding: clamp(.8rem, 2.3vw, 1.85rem); }
+.paper { background: white; padding: 0 clamp(1rem, 2.25vw, 1.75rem) 1.1rem; border-top: 4px solid var(--teal); }
+.ticket-title { border-bottom: 2px solid var(--ink); padding: 1.15rem 0; }
+.ticket-title svg { width: 2.9rem; color: var(--teal); }
+dl > div { display: grid; gap: .4rem .85rem; grid-template-columns: 39% 1fr; padding: .84rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { color: var(--quiet); font-size: .93rem; }
+dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.follow { padding: 1.3rem 0 .2rem; }
+.follow h3 { color: var(--rust); }
+ul { padding-left: 1.2rem; }
+li { margin-top: .4rem; }
+.actions { padding-top: 1.1rem; }
+.paper .actions { margin-top: 1.15rem; border-top: 1px dashed #738e8c; gap: .5rem; }
+.privacy, .notice:not(:empty) { margin-top: 1rem; }
+.notice { color: var(--teal); font-weight: 650; }
+.blanks { display: none; }
+.business { margin: 2.4rem 0; border-top: 1px solid var(--line); padding: 2rem 0; }
+.business p { margin: .8rem 0 .3rem; }
+.business .actions { gap: 1.2rem; }
+@media (max-width: 49rem) {
+  .desk { grid-template-columns: 100%; }
+  .docket { margin-inline: -1.2rem; }
+  .bar { flex-direction: column; align-items: start; }
+  nav { gap: .4rem .85rem; }
+}
+@media (max-width: 25rem) {
+  dl > div { grid-template-columns: 1fr; gap: .12rem; }
+  .ticket-title { gap: .6rem; }
+  .ticket-title svg { width: 2rem; }
+  select { font-size: 1rem; padding-inline: .4rem; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { font-size: 11pt; }
+  body, dt, .hint, .follow h3 { color: black; }
+  header, .lead, .choices, .business, .actions, .privacy, .notice { display: none; }
+  .wrap, .desk, .blanks { display: block; width: 100%; }
+  .docket, .paper { background: white; border: none; padding: 0; margin: 0; }
+  .blanks p { display: flex; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .blanks span { border-bottom: 1px solid; flex: 1; }
+  .ticket-title, dl > div { padding-block: .48rem; }
+  #note-title { outline: none; }
+}
+</style>
+  <script src="/fire-safety-ai/hotel-desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/fire-safety-ai/ja/" lang="en">BigPlanner <span>Partners</span></a>
+      <nav aria-label="言語"><a href="/fire-safety-ai/hotel-maintenance-handover/" lang="ko" hreflang="ko">한국어</a><a href="/fire-safety-ai/en/hotel-maintenance-handover/" lang="en" hreflang="en">English</a><a href="/fire-safety-ai/ja/hotel-maintenance-handover/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/fire-safety-ai/zh-hant/hotel-maintenance-handover/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><a href="/fire-safety-ai/ja/resources/">資料一覧</a> <span aria-hidden="true"> / </span> ホテル運営</div>
+      <h1>客室設備の不具合を次のシフトへ引き継ぐ</h1>
+      <p>客室ごとに引き継ぎメモを作成できます。お客様から伺った内容と設備担当者に確認した事項を選ぶと、メモに反映されます。</p>
+      <p class="warning">緊急時は直ちにホテル所定の緊急時対応手順に従ってください。</p>
+    </div>
+    <div class="desk">
+      <section class="choices" aria-labelledby="desk-title">
+        <h2 id="desk-title">フロントの確認事項</h2>
+        <p class="hint">時刻はすべてホテルの現地時間で、同じ日の対応を想定しています。</p>
+        <fieldset disabled>
+        <label for="desk-0">お客様からどのようなご連絡がありましたか？</label>
+        <select id="desk-0"><option value="0">冷房の効きが弱い</option><option value="1">お湯がぬるい</option><option value="2">浴室の水はけが悪い</option><option value="3">客室の照明がつかない</option></select>
+        <label class="repeat"><input type="checkbox" id="repeat">以前にも同じ不具合の連絡があった</label>
+        <label for="desk-1">お客様のご都合がよいのはいつですか？</label>
+        <select id="desk-1"><option value="0">未確認</option><option value="1">今すぐ</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18:00以降</option></select>
+        
+        <label for="desk-2">点検のための入室について、お客様の了承は得られましたか？</label>
+        <select id="desk-2"><option value="0">入室前にお客様への確認が必要</option><option value="1">お客様の立ち会いがある場合のみ入室可</option><option value="2">同行者がいる場合の入室は了承済み</option></select>
+        
+        <label for="desk-3">設備担当者の訪問時間は確定しましたか？</label>
+        <select id="desk-3"><option value="0">未確定</option><option value="1">今すぐ</option><option value="2">14:00–16:00</option><option value="3">16:00–18:00</option><option value="4">18:00以降</option></select>
+        
+        <label for="desk-4">次の確認は誰が担当しますか？</label>
+        <select id="desk-4"><option value="0">フロント</option><option value="1">設備担当者</option><option value="2">当直責任者</option></select>
+        </fieldset>
+        <div class="example"><h3>引き継ぎの例を試す</h3>
+          <p>「まだ冷房の効きが弱いです。18:00以降なら部屋にいます」とお客様から連絡がありました。設備担当者が訪問できるのは16:00–18:00です。次のシフトで何をすべきか確認してみましょう。</p>
+          <button id="sample" type="button" disabled>例を読み込む</button>
+        </div>
+      </section>
+      <section class="docket" aria-labelledby="note-title">
+        <div class="paper">
+          <div id="note">
+            <div class="ticket-title"><svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+  <path d="M5 40h62M10 33a26 26 0 0 1 52 0ZM36 7V3m-5 0h10M20 22q3-6 10-8"/><path d="M11 46h51" stroke-width="2"/>
+</svg><h2 id="note-title">引き継ぎメモ</h2></div>
+            <p id="sample-caption" class="hint" hidden>引き継ぎの例を試す</p>
+            <dl><div><dt>不具合の内容</dt><dd>冷房の効きが弱い</dd></div><div><dt>お客様のご都合</dt><dd>未確認</dd></div><div><dt>入室条件</dt><dd>入室前にお客様への確認が必要</dd></div><div><dt>設備担当者の訪問時間</dt><dd>未確定</dd></div><div><dt>引き継ぎ後の担当</dt><dd>フロント</dd></div></dl>
+            <div class="follow" aria-live="polite" aria-atomic="true">
+              <h3>次の対応</h3>
+              <ul><li>入室の手配をする前に、お客様に点検に伺ってよいか確認してください。</li><li>お客様のご都合がよい時間帯を確認してください。</li><li>設備担当者に訪問可能な時間帯を確認してください。訪問は未確定のままにします。</li><li hidden>時間帯が合いません。双方の都合を再度調整してから訪問時間を確定してください。</li><li hidden>時間帯は一致しています。お客様と設備担当者の双方に、合意した入室条件を再確認してください。</li><li hidden>前回の受付記録を確認し、今回の症状を追記してください。</li></ul>
+            </div>
+            <p class="hint">棟名・客室番号・対応日・次回の確認時刻は、ホテル所定の台帳に記入してください。</p>
+            <div class="blanks"><p>棟名・客室番号<span></span></p><p>対応日<span></span></p><p>次回の確認時刻<span></span></p></div>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy" disabled>メモをコピー</button>
+            <button type="button" id="print" disabled>メモを印刷</button>
+            <button type="button" id="reset" disabled>リセット</button>
+          </div>
+          <p class="notice" role="status" data-ok="メモをコピーしました" data-fail="上のメモを選択し、手動でコピーしてください。"></p>
+        </div>
+        <p class="privacy">選択内容はこのタブ内でのみ保持されます。お客様の個人情報は不要です。このツールでは、スタッフの手配、入室の許可、訪問の予約はできません。</p>
+      </section>
+    </div>
+    <section class="business" aria-labelledby="vendor-title">
+      <h2 id="vendor-title">複数のホテルでの運用をお考えですか？</h2>
+      <p>BigPlannerのAIチャットボットは、各施設の運用マニュアルに沿ってよくある質問に答え、設備の不具合を担当者向けに記録します。20分のデモでは、架空の事例を使って現在のフロント業務と比較できます。ホテル管理システム（PMS）との連携は別途検討します。</p>
+      <div class="actions">
+        <a class="primary" href="/fire-safety-ai/ja/request/">ホテル向けデモを申し込む</a>
+        <a href="/fire-safety-ai/ja/quote-request/">見積依頼書を作成</a>
+        <a href="mailto:bigplanner0799@gmail.com?subject=%E3%83%9B%E3%83%86%E3%83%AB%E3%81%AE%E5%AE%A2%E5%AE%A4%E8%A8%AD%E5%82%99%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E5%8F%97%E4%BB%98%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%83%87%E3%83%A2%E3%81%AE%E3%81%8A%E9%A1%98%E3%81%84&amp;body=%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%81%A7%E5%8F%97%E3%81%91%E4%BB%98%E3%81%91%E3%81%9F%E5%AE%A2%E5%AE%A4%E8%A8%AD%E5%82%99%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E3%82%92%E8%A8%AD%E5%82%99%E6%8B%85%E5%BD%93%E8%80%85%E3%81%AB%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%90%E6%B5%81%E3%82%8C%E3%82%92%E3%80%81%E3%83%87%E3%83%A2%E3%81%A7%E3%81%94%E7%B4%B9%E4%BB%8B%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%88%9D%E6%9C%9F%E5%B0%8E%E5%85%A5%E8%B2%BB%E3%81%A8%E6%97%A2%E5%AD%98%E3%81%AE%E8%A8%AD%E5%82%99%E7%AE%A1%E7%90%86%E5%8F%B0%E5%B8%B3%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA%E8%B2%BB%E3%82%92%E5%88%86%E3%81%91%E3%81%A6%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%0A%0Ahttps%3A%2F%2Fbigplanner.co.kr%2Ffire-safety-ai%2Fja%2Fhotel-maintenance-handover%2F">設備管理AIの担当者にメールを送る</a>
+        
+      </div>
+    </section>
+  </main>
+</body>
+</html>

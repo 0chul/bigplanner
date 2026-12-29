@@ -7,6 +7,13 @@
     <language>ja</language>
     <atom:link href="https://bigplanner.co.kr/fire-safety-ai/ja/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>ホテルフロント向け客室設備の不具合引き継ぎシート</title>
+      <link>https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/</link>
+      <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/</guid>
+      <pubDate>Tue, 29 Dec 2026 13:42:00 GMT</pubDate>
+      <description><![CDATA[<div lang="ja"><p>ホテルの客室設備に関する引き継ぎメモを作成し、印刷できます。お客様のご都合、入室の許可と条件、設備担当者が確定した訪問時間を分けて記録します。</p><p>「まだ冷房の効きが弱いです。18:00以降なら部屋にいます」とお客様から連絡がありました。設備担当者が訪問できるのは16:00–18:00です。次のシフトで何をすべきか確認してみましょう。</p><p><a href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">客室設備の引き継ぎ</a></p></div>]]></description>
+    </item>
+    <item>
       <title>ビル管理向けAIチャットボットの見積依頼書</title>
       <link>https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/</link>
       <guid isPermaLink="true">https://bigplanner.co.kr/fire-safety-ai/ja/quote-request/</guid>
@@ -327,6 +334,12 @@
           <p>商業ビルの空調・照明・給排水設備の不具合を報告するための無料テンプレートです。詳しい場所、気付いた症状、設備管理スタッフが現地を確認できる時間を記入します。</p>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/#with=en">2言語併記の依頼書を作成</a><br>
           <a href="https://bigplanner.co.kr/fire-safety-ai/ja/maintenance-request-form/maintenance-request-form.txt" download="">空欄の依頼書をダウンロード（TXT）</a>
+        </article></li>
+        <li><article>
+          <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/hotel-maintenance-handover/">ホテルフロント向け客室設備の不具合引き継ぎシート</a></h3>
+          <p>ホテルの客室設備に関する引き継ぎメモを作成し、印刷できます。お客様のご都合、入室の許可と条件、設備担当者が確定した訪問時間を分けて記録します。</p>
+          
+          
         </article></li>
         <li><article>
           <h3><a href="https://bigplanner.co.kr/fire-safety-ai/ja/shift-handover/">ビル設備管理の引き継ぎチェックリスト</a></h3>
