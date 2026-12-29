@@ -37,6 +37,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['faq_manual_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
       ['visitor_parking', domestic ? ['ko'] : ['en', 'de', 'fr', 'ja', 'zh-hant']],
       ['hotel_desk', codes],
+      ['after_hours_hvac_guide', domestic ? ['ko'] : ['en']],
       ['handover_template', domestic ? [] : codes],
       ['adoption_guide', domestic ? ['ko'] : [...codes, 'zh-Hant']],
       ['resource_library', [domestic ? 'scorecard_ko' : 'scorecard_en']],

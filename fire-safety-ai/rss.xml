@@ -269,6 +269,11 @@
       <section>
         <h2>연장 운전과 냉난방 불편을 구분하기</h2>
         <p>야간 회의나 휴일 행사처럼 미리 예정된 사용은 연장 운전으로 접수합니다. 평상시 운전 시간에 실내가 계속 덥거나 냉난방 설비가 작동하지 않는 경우는 고장·불편 접수로 전달합니다. 긴급 상황은 건물의 기존 신고 절차를 따릅니다.</p>
+        <p>“오늘만 저녁 9시까지 냉방을 연장해 주세요”와 “가동 시간인데도 회의실이 더워요”를 예로 들어, AI가 접수한 뒤 운영팀과 시설팀이 각각 확인할 내용을 비교해 보세요.</p>
+        <div>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=cooling#demo-request">냉난방 문의 구분 시연 신청</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#callback-request">AI 도입 전화 상담 요청</a>
+        </div>
         <ol>
           <li><strong>입주사 담당자가 신청합니다.</strong> 건물·층·호실 또는 공조 구역, 냉방·난방 구분, 시작일과 종료일 및 건물 현지 시각을 적습니다. 자정을 넘기면 종료 날짜도 별도로 씁니다.</li>
           <li><strong>관리자가 일정을 확인합니다.</strong> 정규 운전 시간, 접수 마감, 휴일 기준, 취소 조건과 비용 승인 필요 여부를 건물의 운영 기준과 대조합니다. 반복 요청은 적용 날짜를 건별로 확인합니다.</li>
@@ -308,9 +313,9 @@
         <h2>접수 정보를 시설팀에 넘기는 흐름</h2>
         <p>방재실 AI 민원 도우미 시연에서 문의를 접수 카드로 정리하고 관리자가 담당자를 지정하는 흐름을 볼 수 있습니다. 연장 운전 승인과 실제 설비 조작은 현장 담당자가 수행합니다.</p>
         <div>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/">27초 데모 영상</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/demo-video/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko">27초 냉방 민원 시연 영상</a>
           <a href="https://bigplanner.co.kr/fire-safety-ai/handoff-checklist/">시설관리 교대 인계표</a>
-          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko#demo-request">우리 건물 기준으로 시연 신청</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_launch&amp;utm_content=ko&amp;topic=cooling#demo-request">우리 건물 기준으로 시연 신청</a>
         </div>
       </section>
     </div>]]></description>
