@@ -2,6 +2,7 @@ import { fireSafetyPath, fireSafetyRequestPages } from './fireSafetyLocales.js';
 
 type FireSafetyEvent =
   | 'landing_view'
+  | 'shift_sample_click'
   | 'corporate_quote_click'
   | 'corporate_demo_click'
   | 'corporate_callback_click'

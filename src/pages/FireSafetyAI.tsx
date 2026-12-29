@@ -21,6 +21,12 @@ import { trackFireSafetyEvent } from '../utils/fireSafetyAnalytics';
 import './fire-safety-ai.css';
 import './fire-safety-locales.css';
 
+const shiftPracticeLabels: Partial<Record<string, string>> = {
+  ko: '냉난방 민원 3건으로 인계 비교하기',
+  ja: '共用灯の故障など、引き継ぎ練習用の3例',
+  en: 'Compare shift handovers with three sample requests',
+};
+
 const koreanProcess = [
   { title: '현장 업무 확인', text: '방재실에 자주 들어오는 문의와 민원 접수 방법, 건물 운영 매뉴얼을 함께 살펴봅니다.' },
   { title: '챗봇 설정', text: '입주사의 접속 방법, 민원 접수에 필요한 정보, 담당자에게 전달할 내용을 정합니다.' },
@@ -85,6 +91,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
   const { search } = useLocation();
   const link = (url: string) => guideLink(url, search, code);
   const labels = resources.links[code];
+  const shiftPractice = shiftPracticeLabels[code];
   const translation = internationalDemoRequestCopy[code];
   const request = copy?.request ?? demoRequestCopy.ko.heading;
   const benefits = copy ? [
@@ -156,6 +163,13 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
               <CirclePlay size={20} aria-hidden="true" />{copy?.demoTitle ?? '냉방 민원 처리 영상 보기 · 27초'}
             </a>
             <a className="fa-text-link" type="application/pdf" href={labels.worksheet.path}>{labels.worksheet.label} (PDF)</a>
+            {shiftPractice && (
+              <a className="fa-text-link fa-shift-sample-link" type="application/pdf"
+                href={`/fire-safety-ai/shift-samples/${code}.pdf`}
+                onClick={() => trackFireSafetyEvent('shift_sample_click', { source: code })}>
+                {shiftPractice} (PDF)
+              </a>
+            )}
             </div>
           </div>
         </section>

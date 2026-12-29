@@ -10,6 +10,12 @@ BigPlanner Partners' AI tenant service desk uses building manuals to answer rout
 
 Use the [Excel scorecard](https://bigplanner.co.kr/fire-safety-ai/facilities-ai-demo-scorecard.xlsx) to check parking guidance, shift handover and approval wording. [Try all three scenarios](https://bigplanner.co.kr/fire-safety-ai/en/resources/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=en#demo-scorecard) · [Ask about pricing and integration](https://bigplanner.co.kr/fire-safety-ai/en/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_global&utm_content=en#cost-inquiry)
 
+두 사람이 이용자와 접수 담당자를 맡아 세 건을 처리해 보세요. 두 방식에서 추가 연락이 필요했던 횟수와 기록에 빠진 항목 수를 비교합니다.
+
+- [냉난방 불편과 재점검 요청을 넘기는 절차 (PDF)](public/fire-safety-ai/shift-samples/ko.pdf)
+- [共用灯の故障や点検依頼を引き継ぐ練習シート (PDF)](public/fire-safety-ai/shift-samples/ja.pdf)
+- [Compare your team's intake process with a chatbot using three fictional requests (PDF)](public/fire-safety-ai/shift-samples/en.pdf)
+
 ## 첫해 비용 비교 · Compare first-year costs
 
 [무료 견적 요청서](https://bigplanner.co.kr/fire-safety-ai/quote-request/?utm_source=github&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko)에 건물 수와 월 문의량을 적고, 원하는 업무와 관리대장 종류를 고르세요. 같은 요청서로 여러 업체에 연동비와 첫해 총액을 물어볼 수 있습니다. 빅플래너의 답변을 원하시면 조건을 전화 상담 신청서로 옮겨 검토한 뒤 제출하세요.
