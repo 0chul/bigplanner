@@ -395,6 +395,7 @@
           <a href="https://bigplanner.co.kr/fire-safety-ai/en/after-hours-hvac-request/after-hours-hvac-request.txt" download="">Download the editable text form</a>
           
           <a href="https://bigplanner.co.kr/fire-safety-ai/en/after-hours-hvac-request/#blank-form">View the blank form</a>
+          <a href="https://bigplanner.co.kr/fire-safety-ai/en/after-hours-hvac-request/#compare-hvac">Compare two cooling requests</a>
         </div>
         
       </div>
@@ -404,8 +405,21 @@
       <section>
         <h2>When to use this form</h2>
         <p>Use it to extend service for planned evening, weekend or holiday occupancy. For a room that is already scheduled for service and has weak or failed heating or cooling, use the building’s maintenance request process. For an emergency, follow the building’s established procedures.</p>
-        <p>Compare “Can we keep the AC on until 9 tonight?” with “The meeting room is hot even though the AC is on.” In a demo, your team can see which details the chatbot records and which decisions stay with staff.</p>
+        <p>Two fictional messages concern the same fifth-floor meeting room. Open each one to compare the follow-up question and the note for the next shift.</p>
+        <div>
+          <details>
+            <summary>“Could we have cooling in the meeting room on Saturday?”</summary>
+            <p><strong>Ask the tenant</strong> — What start and end times do you need? Will you use only the fifth-floor meeting room?</p>
+            <p><strong>Handover note</strong> — After-hours cooling requested. Operations will confirm the zone and times, check whether cost approval is needed and reply to the tenant. Scheduling is still pending.</p>
+          </details>
+          <details>
+            <summary>“The AC is on, but the meeting room is hot right now.”</summary>
+            <p><strong>Ask the tenant</strong> — When did you notice the problem? Does it affect the whole room or only some seats?</p>
+            <p><strong>Handover note</strong> — Weak cooling reported in the fifth-floor meeting room. Facilities will confirm the affected area, assign the inspection and set a time to update the tenant. The cause is still unknown.</p>
+          </details>
+        </div>
         <a href="https://bigplanner.co.kr/fire-safety-ai/en/request/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en&amp;topic=cooling">Request a demo of these two HVAC cases</a>
+        <p>For pricing and integration questions,  · <bdi>bigplanner0799@gmail.com</bdi></p>
         <p>Check the tenant handbook or ask building management for standard hours, advance notice, minimum run times, any fees and how to make or cancel a request. These rules can vary by site and day.</p>
       </section>
 

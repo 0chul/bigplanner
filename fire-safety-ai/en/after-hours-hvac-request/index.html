@@ -65,6 +65,15 @@
       .example dl, .blank { grid-template-columns: minmax(0, 1fr); }
       .example dd { border: 0; padding-block-start: 0; }
     }
+    .hvac-cases { margin-block: 1.1rem; border-block-start: 1px solid #cbd8d2; }
+    .hvac-cases details { border-block-end: 1px solid #cbd8d2; }
+    .hvac-cases summary { cursor: pointer; font-weight: 680; color: var(--green); padding: .85rem .1rem; }
+    .hvac-cases summary::marker { color: var(--green); }
+    .hvac-cases details[open] { background: var(--paper); }
+    .hvac-cases details[open] summary, .hvac-cases details p { padding-inline: .85rem; }
+    .hvac-cases details p { margin: 0; padding-block-end: .75rem; }
+    .hvac-contact { font-size: .95rem; margin-block: .65rem 1rem; }
+    #compare-hvac { scroll-margin-top: 1rem; }
     @media print {
       @page { margin: .6in; }
       body { color: #000; font-size: 11pt; }
@@ -94,6 +103,7 @@
           <a class="button" href="after-hours-hvac-request.txt" download>Download the editable text form</a>
           <button class="secondary" id="print-hvac-form" type="button" hidden>Print the blank form</button>
           <a href="#blank-form">View the blank form</a>
+          <a href="#compare-hvac">Compare two cooling requests</a>
         </div>
         <details class="fs-share share" data-fs-share>
           <summary>Share link</summary>
@@ -111,11 +121,24 @@
     </section>
 
     <div class="wrap guide">
-      <section aria-labelledby="when-title">
+      <section id="compare-hvac" aria-labelledby="when-title">
         <h2 id="when-title">When to use this form</h2>
         <p>Use it to extend service for planned evening, weekend or holiday occupancy. For a room that is already scheduled for service and has weak or failed heating or cooling, use the building’s maintenance request process. For an emergency, follow the building’s established procedures.</p>
-        <p>Compare “Can we keep the AC on until 9 tonight?” with “The meeting room is hot even though the AC is on.” In a demo, your team can see which details the chatbot records and which decisions stay with staff.</p>
+        <p>Two fictional messages concern the same fifth-floor meeting room. Open each one to compare the follow-up question and the note for the next shift.</p>
+        <div class="hvac-cases">
+          <details>
+            <summary>“Could we have cooling in the meeting room on Saturday?”</summary>
+            <p><strong>Ask the tenant</strong> — What start and end times do you need? Will you use only the fifth-floor meeting room?</p>
+            <p><strong>Handover note</strong> — After-hours cooling requested. Operations will confirm the zone and times, check whether cost approval is needed and reply to the tenant. Scheduling is still pending.</p>
+          </details>
+          <details>
+            <summary>“The AC is on, but the meeting room is hot right now.”</summary>
+            <p><strong>Ask the tenant</strong> — When did you notice the problem? Does it affect the whole room or only some seats?</p>
+            <p><strong>Handover note</strong> — Weak cooling reported in the fifth-floor meeting room. Facilities will confirm the affected area, assign the inspection and set a time to update the tenant. The cause is still unknown.</p>
+          </details>
+        </div>
         <a href="/fire-safety-ai/en/request/?utm_source=after_hours_hvac_guide&amp;utm_medium=referral&amp;utm_campaign=fire_safety_global&amp;utm_content=en&amp;topic=cooling">Request a demo of these two HVAC cases</a>
+        <p class="hvac-contact">For pricing and integration questions, <a href="mailto:bigplanner0799@gmail.com?subject=Facilities%20AI%20pricing%20for%20HVAC%20requests&amp;body=We%20are%20evaluating%20AI%20intake%20for%20after-hours%20cooling%20requests%20and%20fault%20reports.%20Could%20you%20email%20us%20the%20basis%20for%20setup%20and%20monthly%20costs%2C%20and%20what%20you%20would%20need%20to%20assess%20compatibility%20with%20our%20maintenance%20log%3F">draft an email</a> · <bdi>bigplanner0799@gmail.com</bdi></p>
         <p>Check the tenant handbook or ask building management for standard hours, advance notice, minimum run times, any fees and how to make or cancel a request. These rules can vary by site and day.</p>
       </section>
 
