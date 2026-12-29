@@ -13,6 +13,7 @@
   const swap = form.querySelector('.intake-swap');
   const examples = form.querySelector('.intake-examples');
   const repeat = form.querySelector('.intake-repeat');
+  const light = form.querySelector('#repeat-check');
   const cooling = document.querySelector('.intake-example');
   const jump = form.querySelector('.intake-jump');
   const followup = document.querySelector('[data-intake-followup]');
@@ -25,6 +26,7 @@
     secondary.dir = language.dir;
     secondary.textContent = text;
     element.appendChild(secondary);
+    return secondary;
   }
 
   function demoLink(language, url, attribute) {
@@ -51,6 +53,71 @@
     followup?.appendChild(demoLink(other, other.cooling.url, 'data-cooling-link'));
   }
 
+  // Build the second description from the same fictional fixture as the first.
+  // In right-to-left text the block letter and floor number stay independent.
+  function describeLight(node, pattern, other, compare) {
+    const line = addTranslation(node, '', other);
+    const place = node.dataset.place;
+    for (const part of pattern.split(/(\{[bfz]\})/)) {
+      const i = ['{b}', '{f}', '{z}'].indexOf(part);
+      if (i < 0) { line.append(part); continue; }
+      const label = document.createElement(i === 2 ? 'span' : 'bdi');
+      if (i < 2) label.dir = 'ltr';
+      label.textContent = i === 2 ? other.lighting.zones[place[i]] : place[i];
+      if (place[i] !== compare[i]) label.dataset.change = '';
+      line.append(label);
+    }
+  }
+
+  function translateRound() {
+    const other = select.value && variants[select.value];
+    const t = other?.lighting;
+    if (!t) return;
+    const find = selector => light.querySelector(selector);
+    const round = find('[data-round]');
+    round.querySelectorAll('.intake-translation').forEach(node => node.remove());
+    const [prior, now] = round.querySelectorAll('dd[data-place]');
+    if (!prior || !now || round.hidden) return;
+    addTranslation(prior.previousElementSibling, t.prior, other);
+    addTranslation(now.previousElementSibling, t.now, other);
+    describeLight(prior, t.place, other, now.dataset.place);
+    const ask = find('[data-clarify]');
+    if (!ask.hidden) {
+      addTranslation(now, t.vague, other);
+      addTranslation(ask, t.ask, other);
+    } else {
+      describeLight(now, t.report, other, prior.dataset.place);
+    }
+    if (!find('[data-result]').hidden) {
+      for (const el of round.querySelectorAll('[data-translation]')) {
+        addTranslation(el, t[el.dataset.translation], other);
+      }
+    } else if (ask.hidden) {
+      addTranslation(find('[data-choice="true"]'), t.same, other);
+      addTranslation(find('[data-choice="false"]'), t.other, other);
+    }
+  }
+
+  function updateLight(other) {
+    if (!light) return;
+    light.querySelector('[data-light-link]')?.remove();
+    const link = light.querySelector('[data-exercise-url]');
+    link.href = link.textContent = other ? other.url + '&exercise=light' : primary.url + '#repeat-check';
+    link.hidden = true;
+    light.querySelector('[data-exercise-status]').textContent = '';
+    if (!other?.lighting) return;
+    const t = other.lighting;
+    for (const [selector, text] of [
+      ['summary', t.title], ['.light-help', t.help], ['[data-total] p', t.score],
+      ['[data-total] p + p', t.recap], ['[data-again]', t.reset],
+    ]) addTranslation(light.querySelector(selector), text, other);
+    const secondDemo = demoLink(other, t.url, 'data-light-link');
+    secondDemo.dataset.guideDemo = 'repeat';
+    light.querySelector('[data-copy-exercise]').before(secondDemo);
+    translateRound();
+  }
+  light?.addEventListener('lightchange', translateRound);
+
   function updateDownload(other) {
     if (file) URL.revokeObjectURL(file);
     file = null;
@@ -76,7 +143,8 @@
     for (const link of languages) {
       const code = link.hreflang.toLowerCase();
       const example = ['#repeat-check', '#repeat-example'].includes(location.hash) ? location.hash : '';
-      link.hash = other ? 'with=' + (code === key ? first : key) : example;
+      const practice = light?.open && location.hash.endsWith('&exercise=light') ? '&exercise=light' : '';
+      link.hash = other ? 'with=' + (code === key ? first : key) + practice : example;
     }
     if (!swap || !examples) return;
     swap.hidden = examples.hidden = !other;
@@ -100,6 +168,7 @@
     select.value = key;
     form.querySelectorAll('.intake-translation').forEach(node => node.remove());
     updateCooling(other);
+    updateLight(other);
     repeat?.querySelector('[data-repeat-link]')?.remove();
     if (other) {
       addTranslation(form.querySelector('#fields-title'), other.heading, other);
@@ -127,11 +196,13 @@
   }
 
   function syncFromAddress() {
-    const hash = location.hash;
-    const key = hash.startsWith('#with=') ? hash.slice(6).toLowerCase() : '';
+    const match = /^#with=([a-zA-Z-]+)(&exercise=light)?$/.exec(location.hash);
+    const key = match ? match[1].toLowerCase() : '';
     const valid = key && Object.hasOwn(variants, key);
+    const practice = valid && match[2] && light;
+    if (practice) light.open = true;
     render(valid ? key : '');
-    if (valid) form.scrollIntoView({ block: 'start' });
+    if (valid) (practice || form).scrollIntoView({ block: 'start' });
   }
 
   // Keep the language pair in the URL while moving to the worked example.
@@ -144,10 +215,11 @@
   });
 
   select.addEventListener('change', () => {
-    render(select.value);
     const url = new URL(location.href);
-    url.hash = select.value ? 'with=' + select.value : '';
+    const exercise = light?.open ? '&exercise=light' : '';
+    url.hash = select.value ? 'with=' + select.value + exercise : (exercise ? 'repeat-check' : '');
     history.replaceState(history.state, '', url);
+    render(select.value);
   });
   window.addEventListener('hashchange', syncFromAddress);
   print.addEventListener('click', () => window.print());
