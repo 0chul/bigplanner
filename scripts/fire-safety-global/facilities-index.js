@@ -15,6 +15,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestLanguages } from './maintenance-intake.js';
+import { hotelDesks } from './hotel-desk.js';
 import { faqBundlePath, faqManuals } from './faq-authoring.js';
 import { requestHandoverBundleUrl } from './pilot-kits.js';
 import { worksheetPath } from './walkthrough.js';
@@ -78,6 +79,10 @@ ${languageLinks}
 - [Download blank request forms and shift handover workbooks in 17 languages (ZIP)](${requestHandoverBundleUrl})
 
 ${maintenanceRequestLanguages.map(({ label, maintenancePath }) => officialLink(label, maintenancePath)).join('\n')}
+
+## Hotel front desk maintenance handover
+
+${hotelDesks.map(({ copy, hotelPath }) => officialLink(copy.title, hotelPath)).join('\n')}
 
 ## Facilities templates and product briefs
 

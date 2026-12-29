@@ -31,6 +31,7 @@ import { captionedDownload } from './video.js';
 import { buildingAlt } from '../../src/utils/fireSafetyBuilding.js';
 import { faqBundlePath, faqManualFor, faqWorksheetName } from './faq-authoring.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
+import { hotelResource } from './hotel-desk.js';
 import { pilotKits, requestHandoverBundleUrl } from './pilot-kits.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { readWorkloadCopy } from './workload-calculator.js';
@@ -247,7 +248,7 @@ function renderLibrary(copy, styles, requests) {
   const alternates = fireSafetyResourcesAlternates.map(({ code, path }) =>
     `  <link rel="alternate" hreflang="${code}" href="${siteOrigin}${path}">`).join('\n');
   const maintenance = maintenanceRequestResource(copy.code);
-  const resources = maintenance ? [maintenance, ...copy.resources] : copy.resources;
+  const resources = [maintenance, hotelResource(copy.code), ...copy.resources].filter(Boolean);
   const cards = resources.map(renderResource).join('\n        ');
   const languages = copy.languageLinks
     ? fireSafetyLanguages.map((language) => renderLanguage(language, copy.languageLinks, requests, copy.code)).join('\n        ')

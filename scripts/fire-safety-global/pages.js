@@ -5,6 +5,7 @@ import { readBrief, renderQuoteRequests } from './quote-request.js';
 import { faqManualFor, faqManuals, renderFaqManualPages } from './faq-authoring.js';
 import { renderFacilitiesFullIndex, renderFacilitiesIndex } from './facilities-index.js';
 import { integrationCopy } from './integration.js';
+import { hotelDesks, renderHotelDesks } from './hotel-desk.js';
 import { maintenanceRequestLanguages, renderMaintenanceRequestPages } from './maintenance-intake.js';
 import { facilityResourceTitle, renderFacilityResourcePages } from './resource-library.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
@@ -13,6 +14,7 @@ import { readWorkloadCopy, renderWorkloadCalculatorPages } from './workload-calc
 import { worksheetFor } from './walkthrough.js';
 
 const pagePaths = new Set([
+  ...hotelDesks.map(({ hotelPath }) => hotelPath),
   ...faqManuals.map(({ faqPath }) => faqPath),
   ...maintenanceRequestLanguages.map(({ maintenancePath }) => maintenancePath),
   ...fireSafetyLanguages.flatMap(({ resourcesPath, workloadPath, workloadEmbedPath }) => [resourcesPath, workloadPath, workloadEmbedPath]),
@@ -88,6 +90,7 @@ export function fireSafetyGlobalPages() {
     ...renderQuoteRequests(),
     ...renderFaqManualPages(styles),
     ...renderMaintenanceRequestPages(styles),
+    ...renderHotelDesks(),
     ...renderFacilityResourcePages(styles, localizations),
     ...renderWorkloadCalculatorPages(styles),
   ]);

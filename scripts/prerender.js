@@ -7,6 +7,7 @@ import { fireSafetyAdoptionAlternates, fireSafetyAlternates, fireSafetyChecklist
 import { faqBundlePath, faqManuals, faqWorksheetName } from './fire-safety-global/faq-authoring.js';
 import { writeResourceFeeds } from './fire-safety-global/feeds.js';
 import { maintenanceRequestLanguages } from './fire-safety-global/maintenance-intake.js';
+import { hotelDesks } from './fire-safety-global/hotel-desk.js';
 import { demoVideo } from './fire-safety-global/video.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -19,6 +20,7 @@ const fireSafetyStaticPaths = [
   fireSafetyKoreanAfterHoursPath, fireSafetyEnglishAfterHoursPath,
   ...faqManuals.map(({ faqPath }) => faqPath),
   ...maintenanceRequestLanguages.map(({ maintenancePath }) => maintenancePath),
+  ...hotelDesks.map(({ hotelPath }) => hotelPath),
   ...fireSafetyLanguages.flatMap(({ adoptionPath, handoverPath, workloadPath, resourcesPath }) =>
     [adoptionPath, handoverPath, workloadPath, resourcesPath]),
 ];

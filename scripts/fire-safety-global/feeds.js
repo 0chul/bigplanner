@@ -19,6 +19,7 @@ import {
   siteOrigin,
 } from '../../src/utils/fireSafetyLocales.js';
 import { maintenanceRequestResource } from './maintenance-intake.js';
+import { hotelDesks } from './hotel-desk.js';
 import { faqManualFor } from './faq-authoring.js';
 import { escapeHtml } from './sharing.js';
 import { pilotKits } from './pilot-kits.js';
@@ -326,6 +327,15 @@ export async function writeResourceFeeds(browser, distPath) {
         body: `<div lang="${feed.language}" dir="${direction}"><p>${escapeHtml(brief.intro)}</p><ol>${brief.items.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}</ol><p><a href="${briefUrl}">${escapeHtml(brief.open)}</a></p></div>`,
       };
       const items = [rfq, review, clip, practiceArticle(feed, direction), calculator, ...articles];
+      const hotel = hotelDesks.find(desk => desk.code === feed.language);
+      if (hotel) {
+        const { copy: c, hotelPath } = hotel;
+        items.push({
+          title: c.title,
+          url: siteOrigin + hotelPath,
+          body: `<div lang="${hotel.code}"><p>${escapeHtml(c.description)}</p><p>${escapeHtml(c.sample)}</p><p><a href="${siteOrigin + hotelPath}">${escapeHtml(c.short)}</a></p></div>`,
+        });
+      }
       if (scorecardText[feed.language]) {
         items.unshift({
           title: scorecardText[feed.language].title,

@@ -1,0 +1,93 @@
+{
+  "title": "Hotel maintenance handover sheet for front desk teams",
+  "heading": "Hand a room issue to the next shift",
+  "intro": "Create a maintenance note for one room. Choose what the guest reported and what engineering has confirmed. The note updates as you go.",
+  "badge": "Hotel operations",
+  "short": "Hotel maintenance handover",
+  "description": "Build a printable note for a hotel room repair. Keep guest availability separate from permission to enter and a confirmed engineering visit.",
+  "language": "Language",
+  "library": "Resources",
+  "form": "Front desk checklist",
+  "step": [
+    "What did the guest report?",
+    "When is the guest available?",
+    "Has the guest agreed to a visit?",
+    "Has engineering confirmed a slot?",
+    "Who follows up?"
+  ],
+  "options": [
+    [
+      "Cooling is weak",
+      "Hot water is lukewarm",
+      "Bathroom drain is slow",
+      "Room light won’t switch on"
+    ],
+    [
+      "Time unknown",
+      "Now",
+      "14:00–16:00",
+      "16:00–18:00",
+      "After 18:00"
+    ],
+    [
+      "Ask the guest first",
+      "Only with the guest present",
+      "An accompanied visit was agreed"
+    ],
+    [
+      "No confirmed time",
+      "Now",
+      "14:00–16:00",
+      "16:00–18:00",
+      "After 18:00"
+    ],
+    [
+      "Front desk",
+      "Engineering",
+      "Duty manager"
+    ]
+  ],
+  "repeat": "The same issue was reported before",
+  "record": "Shift handover",
+  "labels": [
+    "Issue",
+    "Guest availability",
+    "Visit conditions",
+    "Engineering slot",
+    "Follow-up owner",
+    "Next step"
+  ],
+  "flags": [
+    "Ask the guest about a visit before arranging access.",
+    "Confirm when the guest is available.",
+    "Ask engineering for a slot. Keep the visit pending.",
+    "The times differ. Agree on a new slot before confirming a visit.",
+    "The times match. Recheck the agreed visit conditions with both parties."
+  ],
+  "recheck": "Look up the earlier ticket and add the latest symptom.",
+  "missing": "Add the building, room, date and next check time in your hotel’s own log.",
+  "privacy": "Selections stay in this tab. No guest details are needed. This tool does not dispatch staff, authorise entry or book a visit.",
+  "alert": "For emergencies, follow your hotel’s emergency procedures immediately.",
+  "copy": "Copy note",
+  "copied": "Note copied",
+  "copyFailed": "Select the note above and copy it manually.",
+  "print": "Print note",
+  "reset": "Reset",
+  "clock": "All times refer to the same local service date.",
+  "pitch": "How would this work across your hotels?",
+  "detail": "BigPlanner’s AI chatbot uses your building handbook to answer routine questions and logs maintenance issues for staff. Compare a fictional case with your front desk process in a 20-minute demo. We’ll review any integration with your property management system separately.",
+  "demo": "Request a hotel demo",
+  "quote": "Prepare a quote request",
+  "email": "Email the facilities team",
+  "subject": "Hotel maintenance intake demonstration",
+  "ask": "Please show us how a front desk team can pass a room issue to engineering. Please quote initial setup and any connection to our existing maintenance log separately.",
+  "callback": "Request a call",
+  "example": "Try a sample handover",
+  "sample": "“The AC is still weak. I’ll be in after 18:00.” Engineering has offered 16:00–18:00. Check what the next shift should do.",
+  "load": "Load sample",
+  "blank": [
+    "Building / room",
+    "Service date",
+    "Next check"
+  ]
+}
