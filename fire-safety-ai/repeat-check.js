@@ -60,6 +60,25 @@
     log.focus();
   });
 
+  // Share just the translated exercise. Never include answers, scores or referral parameters.
+  const copy = find('[data-copy-exercise]');
+  if (copy) {
+    const link = find('[data-exercise-url]');
+    const status = find('[data-exercise-status]');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(link.textContent);
+        status.textContent = status.dataset.ok;
+        link.hidden = true;
+      } catch {
+        link.hidden = false;
+        link.focus();
+      }
+    });
+  }
+
   function openLinkedExample() {
     if (!['#repeat-check', '#repeat-example'].includes(location.hash)) return;
     const target = document.getElementById(location.hash.slice(1));

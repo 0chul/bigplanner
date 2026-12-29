@@ -75,7 +75,8 @@
     const first = primary.lang.toLowerCase();
     for (const link of languages) {
       const code = link.hreflang.toLowerCase();
-      link.hash = other ? 'with=' + (code === key ? first : key) : '';
+      const example = ['#repeat-check', '#repeat-example'].includes(location.hash) ? location.hash : '';
+      link.hash = other ? 'with=' + (code === key ? first : key) : example;
     }
     if (!swap || !examples) return;
     swap.hidden = examples.hidden = !other;
