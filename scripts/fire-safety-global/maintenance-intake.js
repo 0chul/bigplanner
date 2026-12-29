@@ -35,6 +35,12 @@ const styles = `
 .intake-fields dt { font-weight: 650; line-height: 1.35; }
 .intake-fields dd { margin: .35rem 0 0; }
 .intake-blank dd { min-height: 1.55rem; border-block-end: 1px solid var(--rule); }
+.intake-jump { display: block; width: fit-content; padding-block: .65rem; font-weight: 650; text-underline-offset: .17em; overflow-wrap: anywhere; }
+.intake-jump::before { content: '↓ '; }
+.intake-example { overflow-wrap: anywhere; }
+.intake-example h2 { scroll-margin-block-start: 1.25rem; }
+.intake-example dd .intake-translation { margin-block-start: .55rem; border-block-start: 1px solid var(--rule); padding-block-start: .55rem; }
+.intake-next .links a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .intake-print { font: inherit; color: var(--green); background: white; border: 1px solid var(--rule); border-radius: .4rem; padding: .65rem .95rem; cursor: pointer; }
 .intake-print:focus-visible { outline: 3px solid #367e71; outline-offset: 4px; }
 .intake-repeat { margin-block-start: 1rem; border: 1px solid var(--rule); border-radius: .45rem; overflow-wrap: anywhere; }
@@ -92,7 +98,11 @@ function readCopy(code) {
       copy.fields.some(field => !Array.isArray(field) || field.length !== 2 || field.some(value => typeof value !== 'string' || !value.trim()))) {
     throw new Error(`Invalid maintenance request fields for ${code}`);
   }
-  return copy;
+  // Only the fictional ticket already printed on the public page can be paired.
+  if (!copy.fields[7][1].includes('DEMO-012') || !copy.fields[1][1].includes('A-5.12')) {
+    throw new Error('Unexpected cooling example for ' + code);
+  }
+  return { ...copy, publishedExample: copy.fields.map(([, value]) => value) };
 }
 
 export function maintenanceRequestResource(code) {
@@ -188,6 +198,7 @@ ${linkTags}
           <a class="button" href="${maintenancePath + downloadName}" download>${escapeHtml(copy.download)}</a>
           <button type="button" class="intake-print" hidden>${escapeHtml(copy.print)}</button>
         </div>
+        ${pair.shortcut}
         ${renderCommonArea(language)}
         <div class="intake-tour">
           <p>${escapeHtml(tour.intro)}</p>
@@ -205,7 +216,7 @@ ${linkTags}
       ${pair.source}
     </section>
     <section class="intake-example" aria-labelledby="example-title">
-      <h2 id="example-title">${escapeHtml(copy.exampleTitle)}</h2>
+      <h2 id="example-title" tabindex="-1">${escapeHtml(copy.exampleTitle)}</h2>
       <p>${escapeHtml(copy.exampleNote)}</p>
       <dl class="intake-fields">
         ${renderFields(false)}
@@ -214,7 +225,7 @@ ${linkTags}
     <section class="intake-next" aria-labelledby="next-title">
       <h2 id="next-title">${escapeHtml(copy.nextTitle)}</h2>
       <p>${escapeHtml(copy.nextText)}</p>
-      <div class="links">
+      <div class="links" data-intake-followup>
         <a href="${handoverPath}">${escapeHtml(copy.handover)}</a>
         <a href="${adoptionPath}">${escapeHtml(copy.pilot)}</a>
         <a href="${resourcesPath}#integration-review">${escapeHtml(integrationCopy[code].title)}</a>

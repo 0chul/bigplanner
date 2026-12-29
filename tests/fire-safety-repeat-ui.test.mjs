@@ -1,6 +1,6 @@
 // Run against a Vite preview of dist only. No remote traffic or form submissions.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import puppeteer from 'puppeteer';
 import { fireSafetyLanguages } from '../src/utils/fireSafetyLocales.js';
 import { intakeDemoUrl, commonAreaCopy } from '../scripts/fire-safety-global/common-area.js';
@@ -26,8 +26,9 @@ try {
   page.setDefaultTimeout(7000);
   for (const language of fireSafetyLanguages) {
     const { code, path } = language;
-    const pair = { fr: 'nl', nl: 'fr', nb: 'en', en: 'ar', ar: 'he', he: 'en', ko: 'zh-Hant' }[code] || 'ko';
+    const pair = { fr: 'nl', nl: 'fr', nb: 'en', en: 'ar', ar: 'en', he: 'en', ko: 'zh-Hant', 'zh-Hant': 'en', it: 'he' }[code] || 'ko';
     const second = fireSafetyLanguages.find(l => l.code === pair);
+    const sample = JSON.parse(readFileSync(new URL('../scripts/fire-safety-global/maintenance-intake/' + pair.toLowerCase() + '.json', import.meta.url), 'utf8'));
     const url = origin + path + 'maintenance-request-form/';
     for (const repeat of [true, false]) {
       const query = new URL(intakeDemoUrl(language,repeat),origin).searchParams;
@@ -41,6 +42,15 @@ try {
       if (width === 320) await page.goto(url + '#with=' + pair.toLowerCase(), { waitUntil: 'load' });
       else await page.reload({ waitUntil:'load' });
       await page.waitForSelector('.intake-repeat summary', { visible:true });
+      await page.click('.intake-jump');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'example-title');
+      assert.equal(page.url(), url + '#with=' + pair.toLowerCase());
+      const translated = await page.$$eval('.intake-example .intake-translation', els =>
+        els.map(el => [el.textContent, el.lang, el.dir]));
+      assert.deepEqual(translated, [sample.exampleTitle, sample.exampleNote, ...sample.fields.flat()]
+        .map(text => [text, pair, second.direction || 'ltr']));
+      assert.equal(await page.$eval('[data-cooling-link]', a => a.href), origin + intakeDemoUrl(second));
+      assert.equal(await page.$$eval('.intake-blank dd', els => els.map(el => el.textContent).join('')), '');
       await page.click('.intake-repeat summary');
       const state = await page.evaluate(() => {
         const box = document.querySelector('.intake-repeat');
@@ -63,13 +73,16 @@ try {
       assert.deepEqual(state.links, [language,second].map(l => origin + intakeDemoUrl(l,true)));
       assert.equal(state.output, url.replace(origin,'https://bigplanner.co.kr') + '#with=' + pair.toLowerCase());
       await page.emulateMediaType('print');
+      assert.equal(await page.$eval('.intake-example', e => e.getClientRects().length), 0);
       assert.equal(await page.$eval('.intake-repeat', e => e.getClientRects().length), 0);
       assert.equal(await page.$$eval('.intake-blank dt', els => els.filter(e => e.offsetHeight).length), 8);
       await page.emulateMediaType('screen');
       await page.select('#second-language','');
+      assert.equal(await page.$$eval('.intake-example .intake-translation, .intake-jump span, [data-cooling-link]', els => els.length), 0);
       assert.equal(await page.$$eval('.intake-repeat .intake-translation, [data-repeat-link]', els => els.length), 0);
       assert.equal(await page.$eval('.intake-form a[download]', a => a.href), url + 'maintenance-request-form.txt');
       await page.select('#second-language', pair.toLowerCase());
+      assert.equal(await page.$$eval('.intake-example .intake-translation', els => els.length), 18);
       assert.equal(await page.$$eval('.intake-repeat a', links => links.length), 2);
     }
     await page.goto(await page.$eval('.intake-repeat a.button', a => a.href), {waitUntil:'load'});
@@ -92,6 +105,7 @@ try {
   await page.goto(origin + '/fire-safety-ai/maintenance-request-form/?' + referral + '&discard=test#with=nl');
   for (const code of ['nl', 'fr']) {
     await page.select('#second-language', code);
+    assert.equal(await page.$eval('[data-cooling-link]', a => a.href), origin + '/fire-safety-ai/' + code + '/request/?' + referral);
     const links = await page.$$eval('.intake-repeat a', list => list.map(link => link.href));
     assert.deepEqual(links, [
       origin + '/fire-safety-ai/?' + referral + '&topic=repeat#demo-request',

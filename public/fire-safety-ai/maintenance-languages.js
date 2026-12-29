@@ -13,6 +13,9 @@
   const swap = form.querySelector('.intake-swap');
   const examples = form.querySelector('.intake-examples');
   const repeat = form.querySelector('.intake-repeat');
+  const cooling = document.querySelector('.intake-example');
+  const jump = form.querySelector('.intake-jump');
+  const followup = document.querySelector('[data-intake-followup]');
   let file;
 
   function addTranslation(element, text, language) {
@@ -22,6 +25,30 @@
     secondary.dir = language.dir;
     secondary.textContent = text;
     element.appendChild(secondary);
+  }
+
+  function demoLink(language, url, attribute) {
+    const link = document.createElement('a');
+    link.setAttribute(attribute, '');
+    link.href = url;
+    link.hreflang = link.lang = language.lang;
+    link.dir = language.dir;
+    link.textContent = language.repeat.button;
+    return link;
+  }
+
+  function updateCooling(other) {
+    cooling?.querySelectorAll('.intake-translation').forEach(node => node.remove());
+    followup?.querySelector('[data-cooling-link]')?.remove();
+    if (!cooling || !other?.cooling) return;
+    if (jump) addTranslation(jump, other.cooling.label, other);
+    addTranslation(cooling.querySelector('h2'), other.cooling.title, other);
+    addTranslation(cooling.querySelector('p'), other.cooling.note, other);
+    cooling.querySelectorAll('dt').forEach((node, i) => {
+      addTranslation(node, other.fields[i], other);
+      addTranslation(node.nextElementSibling, other.cooling.values[i], other);
+    });
+    followup?.appendChild(demoLink(other, other.cooling.url, 'data-cooling-link'));
   }
 
   function updateDownload(other) {
@@ -71,6 +98,7 @@
     const current = other || primary;
     select.value = key;
     form.querySelectorAll('.intake-translation').forEach(node => node.remove());
+    updateCooling(other);
     repeat?.querySelector('[data-repeat-link]')?.remove();
     if (other) {
       addTranslation(form.querySelector('#fields-title'), other.heading, other);
@@ -81,13 +109,7 @@
         repeat.querySelectorAll('[data-repeat]').forEach(node => {
           addTranslation(node, other.repeat[node.dataset.repeat], other);
         });
-        const link = document.createElement('a');
-        link.dataset.repeatLink = '';
-        link.href = other.repeat.url;
-        link.hreflang = link.lang = other.lang;
-        link.dir = other.dir;
-        link.textContent = other.repeat.button;
-        repeat.querySelector('.links').appendChild(link);
+        repeat.querySelector('.links').appendChild(demoLink(other, other.repeat.url, 'data-repeat-link'));
       }
     }
     form.classList.toggle('is-paired', !!other);
@@ -110,6 +132,15 @@
     render(valid ? key : '');
     if (valid) form.scrollIntoView({ block: 'start' });
   }
+
+  // Keep the language pair in the URL while moving to the worked example.
+  jump?.addEventListener('click', event => {
+    if (!select.value || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const heading = cooling.querySelector('h2');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  });
 
   select.addEventListener('change', () => {
     render(select.value);
