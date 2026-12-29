@@ -46,8 +46,9 @@ export default function FireSafetyDemoRequestForm({
   const source = typeof window !== 'undefined'
     ? referral(window.location.search, locale)?.utm_source : undefined;
   const topics = topicCopy(locale, topic === 'cooling' ? source : undefined);
-  const worksheet: Record<string, string> =
-    source && ['hotel_desk', 'visitor_parking', 'after_hours_hvac_guide', 'maintenance_plan'].includes(source) ? { source } : {};
+  // referral() validates the published campaign. Only its fixed source label
+  // belongs in event properties, never the query or a visitor's answers.
+  const attribution: Record<string, string> = source ? { source } : {};
   const [step, setStep] = useState<Step>('role');
   const [editing, setEditing] = useState<Answer>();
   const index = steps.indexOf(step);
@@ -94,7 +95,7 @@ export default function FireSafetyDemoRequestForm({
   function update<K extends keyof DemoFormValues>(key: K, value: DemoFormValues[K]) {
     if (!startedRef.current) {
       startedRef.current = true;
-      trackFireSafetyEvent('demo_form_start', worksheet);
+      trackFireSafetyEvent('demo_form_start', attribution);
     }
     setValues(current => ({ ...current, [key]: value }));
     setErrors(current => ({ ...current, [key]: undefined }));
@@ -114,7 +115,7 @@ export default function FireSafetyDemoRequestForm({
     if (Object.values(nextErrors).some(Boolean)) {
       if (!validationTrackedRef.current) {
         validationTrackedRef.current = true;
-        trackFireSafetyEvent('demo_form_invalid', worksheet);
+        trackFireSafetyEvent('demo_form_invalid', attribution);
       }
       if ((nextErrors.buildingCount || nextErrors.interests) && extrasRef.current) extrasRef.current.open = true;
       requestAnimationFrame(() => {
@@ -152,7 +153,7 @@ export default function FireSafetyDemoRequestForm({
       setComplete(true);
       setValues({ ...EMPTY_DEMO_FORM });
       attemptRef.current = null;
-      trackFireSafetyEvent('demo_request_success', { ...worksheet, role: payload.role });
+      trackFireSafetyEvent('demo_request_success', { ...attribution, role: payload.role });
       trackLeadConversion({
         leadType: 'fire_safety_demo',
         leadSource: locale === 'ko' ? 'fire_safety_landing' : 'fire_safety_international',
@@ -162,7 +163,7 @@ export default function FireSafetyDemoRequestForm({
     } catch {
       setSubmitError('failedRequest');
       requestAnimationFrame(() => bodyRef.current?.querySelector<HTMLElement>('[role="alert"]')?.focus());
-      trackFireSafetyEvent('demo_request_error', worksheet);
+      trackFireSafetyEvent('demo_request_error', attribution);
     } finally {
       window.clearTimeout(timeout);
       controllerRef.current = null;

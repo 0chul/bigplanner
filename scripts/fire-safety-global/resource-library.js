@@ -366,7 +366,8 @@ ${alternates}
             ${scorecardText[copy.code] ? `<a href="#demo-scorecard">${escapeHtml(scorecardText[copy.code].title)}</a>` : ''}
             <a href="${video.url}">${escapeHtml(video.title)}</a>
             <a href="${escapeHtml(planRequest || requestUrl)}"${plan ? ' data-guide-demo="cooling"' : ''}>${escapeHtml(plan?.request ?? copy.requestLabel ?? copy.languageLinks[4])}</a>
-            ${copy.code === 'ko' ? '<a href="#field-notes">상황별 작성 예시</a>' : ''}
+            ${ko ? `<a href="${escapeHtml(requestUrl.replace('#demo-request', '#callback-request'))}">시연 일정 전화로 문의</a>
+            <a href="#field-notes">상황별 작성 예시</a>` : ''}
           </div>
           <p><a class="resource-link" href="#integration-review">${escapeHtml(integrationCopy[copy.code].title)}</a></p>
           ${renderPageShare(copy.code, copy.title, canonical, copy.emailShare, copy.shareCopy)}

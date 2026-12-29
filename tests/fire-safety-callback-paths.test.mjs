@@ -87,6 +87,7 @@ try {
     await clear();
     const events = await page.evaluate(() => window.events);
     assert.ok(!JSON.stringify(events).includes('SampleQA'));
+    assert.ok(events.some(([,key,v]) => key === 'fire_safety_demo_form_start' && v.source === 'naver_blog'));
     assert.ok(events.some(([,key,v]) => key === 'fire_safety_callback_link' && v.source === 'demo_company'));
     await page.goBack();
     await page.waitForSelector(form + ' #fa-demo-company',{visible:true});
@@ -112,6 +113,20 @@ try {
     assert.ok(actions.some(([,key,v]) => key === 'fire_safety_callback_link' && v.source === 'demo_contact'));
     assert.ok(actions.some(([,key,v]) => key === 'fire_safety_callback_start' && v.source === 'naver_demo'));
     assert.doesNotMatch(JSON.stringify(actions), /SampleQA|example.org|기존 관리대장/);
+    console.log('Checking direct resource library callback',width);
+    await page.goto(base + 'resources/?note=SampleQA');
+    const library = '.library-lead ' + link;
+    assert.equal(await page.$eval(library, a => a.href),
+      base + '?utm_source=resource_library&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=ko' + callback);
+    if (process.env.CAPTURE_CALLBACK) await (await page.$('.library-lead')).screenshot({path:'coverage/library-call-' + width + '.png'});
+    await Promise.all([page.waitForNavigation(),page.locator(library).click()]);
+    await clear();
+    assert.equal(await page.$eval('#fa-call-topic', el => el.value), '현장 맞춤 시연 일정과 준비 사항');
+    await page.evaluate(() => { window.events=[]; window.gtag=(...args)=>window.events.push(args); });
+    await page.type('#fa-call-name','SampleQA');
+    const libraryEvents = await page.evaluate(() => window.events);
+    assert.ok(libraryEvents.some(([,key,v]) => key === 'fire_safety_callback_start' && v.source === 'resource_library'));
+    assert.ok(!JSON.stringify(libraryEvents).includes('SampleQA'));
     console.log('Checking Naver video',width);
     await page.goto(base + 'demo-video/' + tags('blog_header_video') + '&extra=SampleQA');
     await page.waitForSelector('.fa-reference-links ' + link);

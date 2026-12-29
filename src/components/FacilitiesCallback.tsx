@@ -12,6 +12,7 @@ const generalTopics = ['초기 구축비와 월 운영비', '기존 관리대장
 // Show one relevant choice alongside the general questions. Never use raw URL text in an inquiry.
 function topicFor(source: string) {
   switch (source) {
+    case 'resource_library':
     case 'naver_demo': return demoTopic;
     case 'hotel_desk': return '호텔 객실 점검 인계';
     case 'after_hours_hvac_guide': return '냉난방 연장 신청과 고장 접수';
@@ -61,6 +62,9 @@ export default function FacilitiesCallback() {
           source.current = 'naver_quote';
         } else if (campaign?.utm_source === 'naver_blog' && campaign.utm_content === 'blog_header_request') {
           source.current = 'naver_demo';
+        } else if (campaign?.utm_source === 'resource_library' &&
+          ['ko', 'ko_list_ko', 'en_list_ko'].includes(campaign.utm_content)) {
+          source.current = 'resource_library';
         } else if (campaign?.utm_source === 'newsmeter') {
           source.current = 'newsmeter_workload';
         } else if (campaign?.utm_source === 'workload_calculator') {

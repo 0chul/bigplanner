@@ -91,8 +91,8 @@ async function newPage(width = 1440, height = 1000) {
   return { page, state };
 }
 
-async function navigate(page) {
-  await page.goto(`${origin}/fire-safety-ai/`, { waitUntil: 'domcontentloaded' });
+async function navigate(page, search = '') {
+  await page.goto(`${origin}/fire-safety-ai/${search}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#fa-demo-dialog fieldset:not(:disabled)');
   await page.waitForSelector(heroRequest, { visible: true });
   await page.evaluate(() => document.fonts.ready);
@@ -278,6 +278,12 @@ try {
       const { page, state } = await newPage(width, height);
       try {
         await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+        // Synchronise with the lazy route and its layout. Unrelated requests
+        // (such as the favicon) need not be idle to test fragment placement.
+        const waitForLayout = async id => {
+          await page.waitForSelector('#' + id);
+          await page.evaluate(() => document.fonts.ready);
+        };
         const waitForFragment = (id) => page.waitForFunction((targetId) => {
           const target = document.getElementById(targetId);
           const top = target?.getBoundingClientRect().top;
@@ -287,7 +293,7 @@ try {
 
         for (const [route, id] of routes) {
           await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
-          await page.waitForNetworkIdle();
+          await waitForLayout(id);
           if (id === 'demo-request') {
             await page.waitForSelector(`${openDialog} ${siteRole}`, { visible: true });
             assert.ok(await page.$eval(siteRole, (button) => {
@@ -301,7 +307,7 @@ try {
           }
         }
         await page.goBack({ waitUntil: 'domcontentloaded' });
-        await page.waitForNetworkIdle();
+        await waitForLayout('product-demo');
         await waitForFragment('product-demo');
 
         await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
@@ -670,7 +676,7 @@ try {
 
   await check('pending submission waits for acknowledgement and suppresses duplicates', async () => {
     const { page, state } = await newPage();
-    await navigate(page);
+    await navigate(page, '?utm_source=resource_library&utm_medium=referral&utm_campaign=fire_safety_launch&utm_content=en_list_ko&note=PrivateQA');
     await openRequest(page, '.fa-case button[aria-haspopup="dialog"]');
     const expected = await fillValid(page);
     assert.equal(state.posts.length, 0);
@@ -698,6 +704,12 @@ try {
     const eventText = JSON.stringify(events);
     for (const personalValue of ['qa-demo@example.invalid', 'QA Example Building', 'QA Contact']) assert.equal(eventText.includes(personalValue), false);
     assert.match(eventText, /fire_safety_demo_request_success/);
+    const demoEvents = events.filter(([, key]) => ['fire_safety_demo_form_start', 'fire_safety_demo_request_success'].includes(key));
+    assert.deepEqual(demoEvents.map(([, , value]) => value), [
+      { source: 'resource_library', page_path: '/fire-safety-ai' },
+      { source: 'resource_library', role: 'site', page_path: '/fire-safety-ai' },
+    ]);
+    assert.doesNotMatch(JSON.stringify(state.posts), /PrivateQA|resource_library|en_list_ko/);
     assert.deepEqual(events.filter(item => item[1] === 'generate_lead').map(item => item[2]), [{
       lead_type: 'fire_safety_demo', lead_source: 'fire_safety_landing', page_path: '/fire-safety-ai',
       lead_category: 'site', language: 'ko',
@@ -712,7 +724,7 @@ try {
 
   await check('network failure preserves values, same retry UUID resolves a prior saved request', async () => {
     const { page, state } = await newPage();
-    await navigate(page);
+    await navigate(page, '?utm_source=naver_blog&utm_medium=organic_social&utm_campaign=fire_safety_launch&utm_content=blog_header_request');
     await openRequest(page);
     const expected = await fillValid(page);
     state.responses.push({ status: 503, body: { code: 'XX000', message: 'Temporary test failure' } });
@@ -728,6 +740,12 @@ try {
     await page.waitForSelector('.fa-form-success');
     assert.equal(state.posts.length, 2);
     assert.equal(state.posts[0].id, state.posts[1].id);
+    const results = await page.evaluate(() => (window.dataLayer || []).map(item => Array.from(item))
+      .filter(([,key]) => ['fire_safety_demo_request_error','fire_safety_demo_request_success'].includes(key))
+      .map(([,key,props]) => [key, props.source]));
+    assert.deepEqual(results, [
+      ['fire_safety_demo_request_error', 'naver_blog'], ['fire_safety_demo_request_success', 'naver_blog'],
+    ]);
     await page.close();
   });
 

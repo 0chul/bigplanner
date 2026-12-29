@@ -13,6 +13,23 @@ import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
+test('Library tags reject unknown labels, duplicates and cross-campaign destinations', () => {
+  for (const [campaign, content] of [
+    ['launch', 'en'], ['launch', 'ko_list_ja'], ['global', 'en_list_ko'],
+    ['global', 'fr_list_fr'], ['global', 'sv'], ['global', 'en_list_PersonalData'],
+  ]) {
+    const query = new URLSearchParams({utm_source:'resource_library', utm_medium:'referral',
+      utm_campaign:'fire_safety_' + campaign, utm_content:content});
+    assert.equal(publishedCampaign(query), undefined);
+  }
+  const tags = new URLSearchParams({utm_source:'resource_library', utm_medium:'referral',
+    utm_campaign:'fire_safety_global', utm_content:'ko_list_zh-hant', message:'PrivateQA'});
+  assert.equal(publishedCampaign(tags)?.utm_content, 'ko_list_zh-hant');
+  assert.doesNotMatch(JSON.stringify(publishedCampaign(tags)), /PrivateQA/);
+  tags.append('utm_source', 'resource_library');
+  assert.equal(publishedCampaign(tags), undefined);
+});
+
 test('Only published hotel locales suggest the room handover example and preserve existing topics', () => {
   for (const code of ['ko', ...fireSafetyTranslations.map(lang => lang.code), 'unpublished']) {
     const tags = new URLSearchParams({utm_source: 'hotel_desk', utm_medium: 'referral',

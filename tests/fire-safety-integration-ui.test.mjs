@@ -52,6 +52,14 @@ try {
     const hotel = hotelDesks.find(item => item.code === code);
     const parking = parkingLanguages.find(item => item.code === code);
     const hasPlan = ['sv','da'].includes(code);
+    const libraryLinks = [...load(resourcesPath + 'index.html').matchAll(/href="([^"]+\?utm_source=resource_library[^"]+)"/g)]
+      .map(match => new URL(match[1].replaceAll('&amp;', '&'), base))
+      .filter(url => url.hash === '#demo-request' || url.pathname.endsWith('/request/'));
+    const expectedCodes = hasPlan ? [] : [code.toLowerCase()];
+    if (['ko','en'].includes(code)) {
+      expectedCodes.push(...fireSafetyLanguages.map(lang => code + '_list_' + lang.code.toLowerCase()));
+    }
+    assert.deepEqual(libraryLinks.map(url => publishedCampaign(url.searchParams)?.utm_content).sort(), expectedCodes.sort(), code);
     const planPath = resourcesPath + '#plan-example';
     const planEntries = entries.filter(item => item.includes('<link>' + siteOrigin + planPath + '</link>'));
     assert.equal(planEntries.length, hasPlan ? 1 : 0);
