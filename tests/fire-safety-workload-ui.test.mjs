@@ -1,0 +1,166 @@
+// Run against a local production preview. Block external traffic and stub clipboard writes.
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import puppeteer from 'puppeteer';
+import { fireSafetyLanguages } from '../src/utils/fireSafetyLocales.js';
+
+const base = new URL(process.env.FIRE_SAFETY_TEST_URL || 'http://127.0.0.1:4173');
+assert.ok(['localhost', '127.0.0.1'].includes(base.hostname));
+const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROME_PATH || (existsSync(chrome) ? chrome : undefined),
+  args: ['--disable-background-networking', '--no-sandbox'],
+});
+const errors = [];
+const defaults = {
+  'typical-total': 440, 'peak-total': 540, 'typical-hours': 14.7, 'peak-hours': 18,
+  'typical-review': 264, 'peak-review': 324, 'typical-fte': 0.092, 'peak-fte': 0.113,
+};
+const normalize = text => text.normalize('NFKC')
+  .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
+  .replace(/[\u061C\u200E\u200F\u2066-\u2069]/g, '').replace(/[,٫]/g, '.').trim();
+
+function checkValues(values, expected, label) {
+  for (const [key, value] of Object.entries(expected)) {
+    assert.ok(values[key]?.trim(), label + ' missing ' + key);
+    assert.equal(Number(normalize(values[key])), value, label + ' ' + key + ': ' + values[key]);
+  }
+}
+
+function checkLinks(links, language, source = 'workload_calculator') {
+  const { code, path } = language;
+  for (const hash of ['#demo-request', '#proposal-request']) {
+    const url = new URL(links.find(link => link.endsWith(hash)) || 'about:blank');
+    assert.equal(url.origin + url.pathname, base.origin + path, code + ' ' + hash);
+    const expected = {
+      topic: 'cost', utm_source: source, utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global',
+      utm_content: source === 'github_gist' ? 'widget_library_en' : code.toLowerCase(),
+    };
+    assert.equal(url.searchParams.size, Object.keys(expected).length, 'Unexpected URL fields');
+    assert.deepEqual(Object.fromEntries(url.searchParams), expected, code + ' ' + hash);
+  }
+}
+
+try {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(12000);
+  await page.setBypassServiceWorker(true);
+  await page.setCacheEnabled(false);
+  await page.setRequestInterception(true);
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', req => {
+    if (req.method() !== 'GET') errors.push('Unexpected ' + req.method() + ' request');
+    if (req.method() === 'GET' && new URL(req.url()).origin === base.origin) return req.continue();
+    return req.abort();
+  });
+  await page.evaluateOnNewDocument(() => {
+    window.copies = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async text => { window.copies.push(text); } },
+    });
+  });
+  async function visit(path) {
+    const res = await page.goto(base.origin + path, { waitUntil: 'load' });
+    assert.equal(res.status(), 200, path);
+    await page.waitForSelector('input[name="requests"]:enabled');
+  }
+  const edit = (name, value) => page.evaluate((name, value) => {
+    const input = document.querySelector('input[name="' + name + '"]');
+    if (!input || input.matches(':disabled') || input.readOnly) throw Error('Not editable: ' + name);
+    input.value = String(value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, name, value);
+  const read = () => page.evaluate(() => {
+    const panel = document.querySelector('#busy-days');
+    const copy = panel.querySelector('[data-meeting-copy]');
+    return {
+      direction: document.documentElement.dir, lang: document.documentElement.lang,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      links: [...panel.querySelectorAll('a[href]')].map(a => a.href),
+      copyDisabled: copy.matches(':disabled'), copies: window.copies,
+      values: Object.fromEntries([...panel.querySelectorAll('bdi[data-scenario]')]
+        .map(node => [node.dataset.scenario, node.textContent])),
+    };
+  });
+  assert.equal(fireSafetyLanguages.length, 17);
+  for (const lang of fireSafetyLanguages) {
+    const { code, workloadPath, workloadEmbedPath } = lang;
+    for (const width of [320, 1280]) {
+      const label = code + ' ' + width;
+      await page.setViewport({ width, height: 840 });
+      await visit(workloadPath + '#busy-days');
+      await page.waitForSelector('#busy-days [data-meeting-copy]', { visible: true });
+      const current = await read();
+      assert.equal(current.direction, lang.direction || 'ltr', label);
+      assert.equal(current.lang, code, label);
+      assert.ok(current.overflow <= 1, label + ' overflow ' + current.overflow);
+      assert.equal(current.copyDisabled, false, label);
+      checkValues(current.values, defaults, label);
+      checkLinks(current.links, lang);
+      assert.deepEqual(current.copies, [], label);
+      await page.click('#busy-days [data-meeting-copy]');
+      await page.waitForFunction(() => window.copies.length > 0);
+      const { copies } = await read();
+      assert.equal(copies.length, 1, label);
+      assert.ok(normalize(copies[0]).includes('540'), label + ' missing peak volume');
+      assert.ok(copies[0].includes('https://bigplanner.co.kr' + lang.path + '#proposal-request'));
+      assert.doesNotMatch(copies[0], /utm_|busyDays=|busyCount=/);
+      if (process.env.CAPTURE_WORKLOAD && ['ko', 'ar', 'en'].includes(code)) {
+        await page.screenshot({path:'coverage/workload-' + code + '-' + width + '.png'});
+      }
+      await visit(workloadEmbedPath);
+      assert.equal(await page.$('#busy-days'), null, label + ' embed must remain compact');
+      await edit('requests', 25);
+      const embedded = await page.evaluate(() => ({
+        editable: document.querySelectorAll('[data-workload-fields] input:enabled:not([readonly])').length,
+        count: document.querySelector('[data-workload-result="requests"]').textContent,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      }));
+      assert.equal(embedded.editable, 4, label);
+      assert.equal(Number(normalize(embedded.count)), 330, label);
+      assert.ok(embedded.overflow <= 1, label + ' embed overflow ' + embedded.overflow);
+    }
+    console.log('PASS', code, '320/1280, scenarios, copy, CTAs, compact embed');
+  }
+
+  const en = fireSafetyLanguages.find(l => l.code === 'en');
+  await visit(en.workloadPath + '?utm_source=github_gist&utm_medium=referral&utm_campaign=fire_safety_global' +
+    '&utm_content=widget_library_en&email=private&busyCount=777#busy-days');
+  checkValues((await read()).values, defaults, 'query values ignored');
+  for (const [name, value] of [['busyDays', 23], ['busyCount', 19]]) {
+    await edit(name, value);
+    const invalid = await read();
+    assert.equal(invalid.copyDisabled, true, name);
+    for (const key of Object.keys(defaults).filter(key => key.startsWith('peak-'))) {
+      assert.equal(invalid.values[key].trim(), '—', name + ' ' + key);
+    }
+    await page.click('[data-workload-reset]');
+    const restored = await read();
+    checkValues(restored.values, defaults, 'reset after ' + name);
+    assert.equal(restored.copyDisabled, false);
+  }
+  await edit('busyDays', 0);
+  const zero = await read();
+  for (const key of ['hours', 'total', 'review', 'fte']) {
+    assert.equal(zero.values['peak-' + key], zero.values['typical-' + key], key);
+  }
+  // All days busy, ten per month. One minute per request, 25% in scope.
+  for (const [name, value] of Object.entries({ days: 10, busyDays: 10, busyCount: 60, minutes: 1, eligible: 25, staffHours: 100 })) {
+    await edit(name, value);
+  }
+  const changed = await read();
+  checkValues(changed.values, { 'typical-total': 200, 'peak-total': 600, 'peak-hours': 10,
+    'peak-fte': 0.1, 'peak-review': 150 }, 'all busy');
+  checkLinks(changed.links, en, 'github_gist');
+  assert.deepEqual(changed.copies, []);
+  await page.click('#busy-days [data-meeting-copy]');
+  await page.waitForFunction(() => window.copies.length > 0);
+  const [summary] = (await read()).copies;
+  assert.ok(summary.includes('600') && !summary.includes('540'), 'Copy must reflect the edited scenario');
+  assert.doesNotMatch(summary, /private|widget_library_en|busyCount=777/);
+  assert.deepEqual(errors, []);
+  console.log('PASS validation, reset, zero/all busy days, fresh summary and campaign privacy');
+} finally {
+  await browser.close();
+}

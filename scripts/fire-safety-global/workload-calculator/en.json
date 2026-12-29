@@ -1,8 +1,8 @@
 {
   "pageTitle": "Facility maintenance staffing calculator for tenant enquiries",
   "heading": "How many staff hours do tenant enquiries take?",
-  "description": "Estimate monthly helpdesk hours from enquiry volume and handling time. Compare that workload with one person’s monthly hours and scope an AI pilot.",
-  "intro": "Enter your team’s daily enquiry count and average handling time. This calculator covers routine tenant questions. Plan site visits and shift coverage separately. Your inputs stay in this browser.",
+  "description": "Compare monthly helpdesk hours and full-time equivalents (FTE) on typical and busy days. Copy a staffing summary for your team. Free, no sign-up.",
+  "intro": "Estimate monthly hours and full-time equivalents (FTE) for routine tenant enquiries. Compare a typical month with one that includes busy days. Your inputs stay in this browser.",
   "languageLabel": "Calculator languages",
   "example": "At 20 routine enquiries per operating day, 2 minutes per enquiry and 22 operating days, the monthly workload is about 14.7 hours. Reviewing 60% of those enquiries covers 264 enquiries and about 8.8 hours of that current workload.",
   "inputsHeading": "Monthly workload inputs",
@@ -38,7 +38,7 @@
   "enableScripts": "Enable JavaScript to calculate with your own figures.",
   "capacity": {
     "heading": "How much of one person’s monthly capacity is used?",
-    "label": "Monthly working hours per person",
+    "label": "Monthly hours per full-time employee",
     "result": "Share of one person’s monthly hours",
     "note": "The calculator divides total monthly enquiry time by the hours you enter here. Above 100%, the workload exceeds those hours. Plan shift coverage, maintenance visits and urgent work separately.",
     "example": "For example, 14.7 hours of enquiries in a 160-hour month take up about 9.2% of one person’s time."

@@ -8,6 +8,7 @@ import {
 } from '../../src/utils/fireSafetyLocales.js';
 import { escapeHtml, renderPageShare, shareAssets } from './sharing.js';
 import { faqManualFor } from './faq-authoring.js';
+import { comparisonPanel, comparisonStyles, comparisonCopy } from './workload-comparison.js';
 
 const faqPaths = { ko: fireSafetyKoreanFaqPath, en: fireSafetyEnglishFaqPath };
 const embedCopy = JSON.parse(readFileSync(new URL('./workload-calculator/embed-copy.json', import.meta.url), 'utf8'));
@@ -87,7 +88,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
   <meta property="og:image" content="${siteOrigin}/images/fire-safety-organic-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   ${embedded ? '' : shareAssets}
-  <script defer src="/fire-safety-ai/workload-calculator.js"></script>
+  <script defer src="/fire-safety-ai/workload-calculator.js?v=20261229"></script>
   <style>${styles}
     .calculator-wrap { width: min(64rem, 100% - 2rem); margin-inline: auto; }
     html[lang="ko"] .calculator-wrap { word-break: keep-all; }
@@ -151,6 +152,7 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
     @media (max-width: 25rem) {
       .calculator-fields { grid-template-columns: 1fr; }
     }
+    ${embedded ? '' : comparisonStyles}
   </style>
 </head>
 <body${embedded ? ' class="calculator-embed"' : ''}>
@@ -192,9 +194,10 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
           </div>
           <span class="calculator-share-label" id="review-share">${escapeHtml(copy.result.share)}</span>
           <progress data-workload-share aria-labelledby="review-share" value="60" max="100"></progress>
+          ${embedded ? '' : `<a class="scenario-jump" href="#busy-days">${escapeHtml(comparisonCopy[code].heading)} <span aria-hidden="true">↓</span></a>`}
         </section>
       </div>
-      ${embedded ? '' : `<p class="calculator-example">${escapeHtml(copy.example)}</p>
+      ${embedded ? '' : `
       <section class="calculator-panel calculator-capacity" id="staff-hours" aria-labelledby="capacity-title">
         <h2 id="capacity-title">${escapeHtml(capacity.heading)}</h2>
         <div class="calculator-fields">
@@ -211,8 +214,8 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         </div>
         <p class="calculator-invalid" id="capacity-invalid" role="status" hidden>${escapeHtml(copy.invalid)}</p>
         <p>${escapeHtml(capacity.note)}</p>
-        <p class="calculator-example">${escapeHtml(capacity.example)}</p>
-      </section>`}
+      </section>
+      ${comparisonPanel({ code, copy, numberFormat, product, campaign })}`}
       ${embedded ? `<div class="links">
         <a class="button" href="${escapeHtml(embeddedRequestUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.request)}</a>
         <a href="${escapeHtml(embeddedCalculatorUrl)}" target="_blank" rel="noopener">${escapeHtml(copy.open)} · <span lang="en">BigPlanner Partners</span></a>
@@ -221,9 +224,9 @@ ${embedded ? '  <meta name="robots" content="noindex, follow">' : alternates}
         <ol>
           ${copy.method.map(item => `<li>${escapeHtml(item)}</li>`).join('\n          ')}
         </ol>
+        <details class="calculator-example"><summary>${escapeHtml(copy.fields.requests)} · <bdi>${numberFormat.format(20)}</bdi></summary><p>${escapeHtml(copy.example)}</p><p>${escapeHtml(capacity.example)}</p></details>
         ${code === 'ko' ? '<p><a href="https://blog.naver.com/bigplannerpartners/224513634236">예시로 보기 · 방재실 주차 문의 100건을 두 유형으로 나누는 법</a></p>' : ''}
         <div class="links">
-          <a class="button" href="${escapeHtml(requestUrl)}">${escapeHtml(copy.request)}</a>
           <a href="${guidePath}">${escapeHtml(copy.readGuide)}</a>
           ${faq && faq.faqPath !== guidePath ? `<a href="${faq.faqPath}">${escapeHtml(faq.copy.materialLabel)}</a>` : ''}
           <a href="${videoPath}">${escapeHtml(copy.watch)}</a>

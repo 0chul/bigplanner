@@ -12,6 +12,17 @@ import { demoVideo } from '../scripts/fire-safety-global/video.js';
 import { publishedCampaign } from '../public/fire-safety-ai/campaign.js';
 import { appendDemoTopic, demoTopics, directTopic, suggestedTopic, topicCopy } from '../src/utils/fireSafetyDemoTopics.ts';
 
+test('calculator links accept their published language and campaign only', () => {
+  for (const code of ['ko', ...fireSafetyTranslations.map(({ code }) => code.toLowerCase())]) {
+    const valid = { utm_source: 'workload_calculator', utm_medium: 'referral',
+      utm_campaign: code === 'ko' ? 'fire_safety_launch' : 'fire_safety_global', utm_content: code };
+    assert.deepEqual(publishedCampaign(new URLSearchParams({ ...valid, topic: 'cost', busyDays: '9' })), valid);
+    for (const change of [{ utm_content: '123' }, { utm_content: code === 'ko' ? 'en' : 'ko' }, { utm_medium: 'email' }]) {
+      assert.equal(publishedCampaign(new URLSearchParams({ ...valid, ...change })), undefined);
+    }
+  }
+});
+
 test('only published Naver routes pass four campaign fields to local guides', () => {
   for (const [name, medium, contents] of [
     ['launch', 'organic_social', ['blog_integration_pdf', 'blog_integration_demo', 'blog_header_pdf', 'blog_quote_pdf']],
