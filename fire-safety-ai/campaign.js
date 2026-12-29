@@ -55,6 +55,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['faq_bundle', domestic ? ['ko'] : [...codes, 'zh-Hant']],
     ]);
     const local = new Map([
+      ['linkai', ['ko']], ['aifinder', ['ko']],
       ['newsmeter', ['workload_ko']],
       ['naver_blog', ['quote_mobile', 'weekend_work']], ['facility_community', ['handover_template']],
       ['handoff_checklist', ['ko']], ['handoff_share', ['checklist_share']], ['venturesquare', ['editorial_pitch']],
@@ -62,6 +63,7 @@ export function publishedCampaign(query, openDirsLanguage = '') {
       ['facilities_kit', ['kr_ko_video', 'kr_ko_demo']],
     ]);
     const global = new Map([
+      ['aiso_tools', ['en']],
       ['opendirs', languages], ['toolsbot-com', ['ja']], ['offline_kit', languages.map(code => 'paired_' + code)],
       ['the_tool_directory', ['en']], ['techtools_launchpad', ['en', 'workload_calculator_en']],
       ['ai_tool_picked', ['fr']], ['chuzoly', ['ja']], ['business_tool_vault', ['chatbot']],
