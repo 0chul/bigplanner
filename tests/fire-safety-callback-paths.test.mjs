@@ -166,7 +166,7 @@ try {
     const pdf = await page.pdf({format:'A4',preferCSSPageSize:true});
     assert.equal((Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1);
     if (lang === 'ko') {
-      assert.equal(await page.$eval('#compare-hvac a[href^="tel:"]', a => a.href), 'tel:+8227900799');
+      assert.equal(await page.$('#compare-hvac a[href^="tel:"]'), null);
       // Older shared callback URLs should still open the right topic.
       const saved = new URL(demos[0]);
       saved.searchParams.delete('topic');

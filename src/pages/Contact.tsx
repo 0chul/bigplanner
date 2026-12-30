@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import FacilitiesContactLinks from '../components/FacilitiesContactLinks';
 import Footer from '../components/Footer';
-import { MapPin, Phone, Mail, Clock, Train, Bus } from 'lucide-react';
+import { MapPin, Printer, Mail, Clock, Train, Bus } from 'lucide-react';
 import { supabase } from '../supabase';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -163,10 +163,10 @@ export default function Contact() {
                 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone size={24} />
+                    <Printer size={24} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-1">Phone</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-1">Fax</h3>
                     <p className="text-gray-600">02-790-0799</p>
                   </div>
                 </div>

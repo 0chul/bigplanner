@@ -9,7 +9,6 @@ type FireSafetyEvent =
   | 'directory_language_click'
   | 'hero_cost_click'
   | 'contact_email_click'
-  | 'contact_phone_click'
   | 'contact_email_copy'
   | 'contact_draft_copy'
   | 'callback_open'

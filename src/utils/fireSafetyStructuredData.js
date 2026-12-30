@@ -54,7 +54,7 @@ export function fireSafetyProductStructuredData({
       '@type': 'ImageObject',
       url: `${siteOrigin}/images/bigplanner-logo.png`,
     },
-    telephone: '+82-2-790-0799',
+    faxNumber: '+82-2-790-0799',
     email: 'bigplanner0799@gmail.com',
     address: {
       '@type': 'PostalAddress',

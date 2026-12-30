@@ -222,7 +222,7 @@ export default function FacilitiesCallback() {
               개인정보 수집·이용에 동의합니다 (필수)
             </label>
             {(validation || status === 'error') && <div role="alert">{validation ||
-              '접수 여부를 확인하지 못했습니다. 다시 시도하거나 02-790-0799로 전화해 주세요.'}</div>}
+              '접수 여부를 확인하지 못했습니다. 다시 시도하거나 bigplanner0799@gmail.com으로 문의해 주세요.'}</div>}
             <button type="submit">{status === 'sending' ? '접수 중…' : '전화 상담 요청하기'}</button>
           </fieldset>
         </form>

@@ -30,7 +30,7 @@ test('Korean HTML letterhead and text alternative match the approved proposal', 
   assert.match(proposalEmail.html, /bigplanner-logo\.png/);
   for (const body of [proposalEmail.text, proposalEmail.html]) {
     assert.doesNotMatch(body, /삭제해|직접 신청하지/);
-    for (const item of ['빅플래너파트너스', '6주 시범 도입', '월 운영비', '02-790-0799', '회신해 주세요']) {
+    for (const item of ['빅플래너파트너스', '6주 시범 도입', '월 운영비', 'bigplanner0799@gmail.com', '회신해 주세요']) {
       assert.ok(body.includes(item));
     }
   }
@@ -182,7 +182,7 @@ test('every application language has matching email parts and a unique private P
     assert.ok(letter.subject.includes(copy.title));
     assert.doesNotMatch(letter.subject + letter.text + letter.html, /[가-힣]/);
     for (const part of [letter.text, letter.html]) {
-      for (const item of [copy.greeting, copy.guide, copy.scope, copy.pilot, copy.cost, copy.regards, '+82 2 790 0799']) {
+      for (const item of [copy.greeting, copy.guide, copy.scope, copy.pilot, copy.cost, copy.regards, 'bigplanner0799@gmail.com']) {
         assert.ok(item && part.includes(item), locale + ' missing ' + item);
       }
     }

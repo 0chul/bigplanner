@@ -74,7 +74,7 @@ async function check({ code, path, adoptionPath }, width) {
         el.querySelector('button').getAttribute('aria-label'), el.querySelector('a[href^="tel:"]')?.href || null,
         el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1,
       ]);
-      assert.deepEqual(actual, [expected, text.compose, text.copy, code === 'ko' ? 'tel:027900799' : null, true]);
+      assert.deepEqual(actual, [expected, text.compose, text.copy, null, true]);
     };
     await verify('pricing');
     if (code === 'ko') await verify('demo_section');
@@ -87,7 +87,6 @@ async function check({ code, path, adoptionPath }, width) {
     await page.click(pricing + ' .fa-copy-draft');
     assert.deepEqual(await page.evaluate(() => window.writes), [email, text.body]);
     await page.click(pricing + ' a');
-    if (code === 'ko') await page.click(pricing + ' a[href^="tel:"]');
     await page.evaluate(() => document.querySelector('.fa-intro-actions [aria-controls="fa-demo-dialog"]').click());
     await verify('demo_role');
     if (code === 'ko') await page.screenshot({ path: 'coverage/inquiry-form-' + width + '.png' });

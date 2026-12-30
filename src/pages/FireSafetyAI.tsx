@@ -348,7 +348,7 @@ function Landing({ language, copy, sceneTopic, onDemoTopic }: {
                 <p>서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호</p>
               </>}
               <p>
-                <a dir="ltr" href={copy ? 'tel:+8227900799' : 'tel:027900799'}><Phone size={12} />{copy ? '+82 2 790 0799' : '02-790-0799'}</a>
+                <span dir="ltr">{copy ? 'Fax +82 2 790 0799' : '팩스 02-790-0799'}</span>
                 <a dir="ltr" href="mailto:bigplanner0799@gmail.com"><Mail size={12} />bigplanner0799@gmail.com</a>
               </p>
             </div>

@@ -209,7 +209,7 @@
 .fa-footer-bottom a:hover { color:#fff; }
 .fa-footer-bottom > div:last-child > span { display: block; margin-top: 10px; font-size: 13px; }
 .fa-footer-bottom > div:first-child > p:last-child { display: flex; gap: 18px; flex-wrap: wrap; }
-.fa-footer-bottom > div:first-child > p:last-child > a { display: inline-flex; gap: 6px; align-items: center; overflow-wrap: anywhere; }
+.fa-footer-bottom > div:first-child > p:last-child > :is(a, span) { display: inline-flex; gap: 6px; align-items: center; overflow-wrap: anywhere; }
 .fa-mobile-cta { display: none; }
 
 @media (max-width: 1190px) {

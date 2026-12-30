@@ -34,7 +34,7 @@ export function proposalEmailFor(locale: ProposalLocale) {
     [ko ? '7쪽' : '7', cost],
   ];
   const signature = ko ? '빅플래너파트너스 드림' : 'Bigplanner Partners';
-  const phone = ko ? '02-790-0799' : '+82 2 790 0799';
+  const email = 'bigplanner0799@gmail.com';
   const heading = ko ? title + ' ' + documentType : documentType + ' · ' + title;
   const teaser = ko
     ? '신청하신 제안서를 첨부합니다. 민원 처리 사례와 6주 시범 도입 일정, 비용 산정 기준을 확인하실 수 있습니다.'
@@ -47,7 +47,7 @@ export function proposalEmailFor(locale: ProposalLocale) {
     text: [
       greeting, introduction,
       guide + ' (PDF, ' + length + ')\n' + contents.map(row => row.join('  ')).join('\n'),
-      invitation + '\n' + followUp, regards + '\n' + signature, contact + '  ' + phone,
+      invitation + '\n' + followUp, regards + '\n' + signature, contact + '  ' + email,
     ].join('\n\n'),
     html: `<!doctype html>
 <html lang="${locale}" dir="${direction}">
@@ -109,7 +109,7 @@ export function proposalEmailFor(locale: ProposalLocale) {
           <p style="${prose}margin:24px 0 18px;">${invitation}<br>${followUp}</p>
           <p style="${prose}margin:0;">${regards}<br><strong style="color:#102942;">${signature}</strong></p>
         </td></tr>
-        <tr><td bgcolor="#e8eff9" class="bp-pad" style="${font}background-color:#e8eff9;padding:16px 40px;font-size:14px;line-height:22px;color:#324d6a;">${contact} &nbsp; <a dir="ltr" href="tel:${ko ? phone : '+8227900799'}" style="color:#123f82;font-weight:700;text-decoration:none;white-space:nowrap;">${phone}</a></td></tr>
+        <tr><td bgcolor="#e8eff9" class="bp-pad" style="${font}background-color:#e8eff9;padding:16px 40px;font-size:14px;line-height:22px;color:#324d6a;">${contact} &nbsp; <a dir="ltr" href="mailto:${email}" style="color:#123f82;font-weight:700;text-decoration:none;white-space:nowrap;">${email}</a></td></tr>
       </table>
       <!--[if mso]></td></tr></table><![endif]-->
     </td></tr>

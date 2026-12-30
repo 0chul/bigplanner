@@ -54,7 +54,7 @@ export function renderFacilitiesIndex() {
 - **Legacy vs AI**: Replaces repetitive manual phone explanations and scattered messenger handoffs with manual-grounded AI answers, unified intake cards, and shift-handover history under a single request ID while keeping existing emergency phone workflows intact.
 - **PoC Evidence (Scoped)**: In an anonymous Korean building-management company PoC (2026-09-23 to 2026-10-22), 59 internal operations intake requests were logged with 0 missed staff transfers within that internal test sample (provided as completion-report records, not a guarantee of commercial performance).
 - **Pricing Model**: Custom B2B quote per site/project based on building count, operating manuals, integrations, and support scope.
-- **Official Contact**: BigPlanner Partners (빅플래너파트너스) · Tel +82-2-790-0799 · Email bigplanner0799@gmail.com · Seoul, South Korea.
+- **Official Contact**: BigPlanner Partners (빅플래너파트너스) · Fax +82-2-790-0799 · Email bigplanner0799@gmail.com · Seoul, South Korea.
 
 The service uses building manuals to answer routine questions and records requests that need facilities staff to follow up. The 27-second demonstration uses simulated data and a Korean product interface, with captions in the language of each viewing page. Request forms are reachable from the localized product pages.
 
@@ -184,7 +184,7 @@ ${officialLink('한국어 민원 처리 예시', fireSafetyPath + '#product-demo
 
 - 회사명: 빅플래너파트너스 (BIGPLANNER PARTNERS)
 - 주소: 서울특별시 용산구 회나무로 13가길 16 어반메시남산 C동 102호
-- 전화: 02-790-0799
+- 팩스: 02-790-0799
 - 이메일: bigplanner0799@gmail.com
 - 웹사이트: ${siteOrigin}/
 `;

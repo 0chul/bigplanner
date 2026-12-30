@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Mail, Phone, PhoneIncoming } from 'lucide-react';
+import { Check, Copy, Mail, PhoneIncoming } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { guideLink } from '../utils/fireSafetyNavigation';
 import { facilitiesEmail as address, fireSafetyPath } from '../utils/fireSafetyLocales.js';
@@ -73,9 +73,6 @@ export default function FireSafetyInquiry({ locale, source }: { locale: string; 
         <a href={href} onClick={() => trackFireSafetyEvent('contact_email_click', { source })}>
           <Mail size={17} aria-hidden="true" />{text.compose}
         </a>
-        {locale === 'ko' && <a href="tel:027900799" onClick={() => trackFireSafetyEvent('contact_phone_click', { source })}>
-          <Phone size={16} aria-hidden="true" />02-790-0799
-        </a>}
         {locale === 'ko' && source !== 'pricing' && <CallbackLink source={source} />}
       </div>
       <div className="fa-inquiry-address">
